@@ -1,0 +1,86 @@
+[
+  {
+    "id": "carrier-mc-1970",
+    "palette": "1970",
+    "serial": "7-667",
+    "researchOnEqualsOff": true,
+    "validation": null,
+    "drawingUnits": {
+      "width": 200,
+      "height": 130
+    },
+    "dimensionEvidence": "provisional"
+  },
+  {
+    "id": "carrier-mc-1970",
+    "palette": "1971",
+    "serial": "3389",
+    "researchOnEqualsOff": true,
+    "validation": null,
+    "drawingUnits": {
+      "width": 200,
+      "height": 130
+    },
+    "dimensionEvidence": "provisional"
+  },
+  {
+    "id": "carrier-mc-1972",
+    "palette": "1972",
+    "serial": "2-816",
+    "researchOnEqualsOff": true,
+    "validation": null,
+    "drawingUnits": {
+      "width": 200,
+      "height": 130
+    },
+    "dimensionEvidence": "provisional"
+  },
+  {
+    "id": "carrier-mc-1972",
+    "palette": "1972",
+    "serial": "13-990",
+    "researchOnEqualsOff": true,
+    "validation": null,
+    "drawingUnits": {
+      "width": 200,
+      "height": 130
+    },
+    "dimensionEvidence": "provisional"
+  },
+  {
+    "id": "carrier-mc-1972",
+    "palette": "1973",
+    "serial": "259",
+    "researchOnEqualsOff": true,
+    "validation": null,
+    "drawingUnits": {
+      "width": 200,
+      "height": 130
+    },
+    "dimensionEvidence": "provisional"
+  },
+  {
+    "id": "carrier-mc-1974",
+    "palette": "1974",
+    "serial": "13-878",
+    "researchOnEqualsOff": true,
+    "validation": null,
+    "drawingUnits": {
+      "width": 200,
+      "height": 102
+    },
+    "dimensionEvidence": "provisional"
+  },
+  {
+    "id": "carrier-mc-1974-overrun",
+    "palette": "1974",
+    "serial": "19-435",
+    "researchOnEqualsOff": true,
+    "validation": null,
+    "drawingUnits": {
+      "width": 200,
+      "height": 130
+    },
+    "dimensionEvidence": "provisional"
+  }
+]

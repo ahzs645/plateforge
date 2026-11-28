@@ -13,8 +13,8 @@
   "current": {
     "sourceTree": {
       "algorithm": "SHA-256 of JSON [relative path, file SHA-256] pairs sorted by path traversal",
-      "files": 458,
-      "sha256": "64a7a5992b9fa5dec5da054a60a3761b2fc485b78cd10ad859068c3cd4f1dc00"
+      "files": 467,
+      "sha256": "4ce5baec50d722e09a38262ff55610d3a6ad3a69a296cd3f6940798e9bd73bb5"
     },
     "registrySha256": "3929f31db1a126911f58e943960c36286935b0a5442f03142b140bf531793743"
   },
@@ -36,16 +36,16 @@
     "invalidSampleCases": 0
   },
   "after": {
-    "formats": 447,
-    "defaultCases": 447,
+    "formats": 453,
+    "defaultCases": 453,
     "explicitDieCases": 193,
     "focusCases": 13,
-    "totalCases": 653,
-    "sampledGlyphOccurrences": 13286,
-    "sampledNonWhitespace": 12960,
-    "research": 10354,
-    "profileOverride": 1315,
-    "constructed": 1291,
+    "totalCases": 659,
+    "sampledGlyphOccurrences": 13448,
+    "sampledNonWhitespace": 13118,
+    "research": 10263,
+    "profileOverride": 1503,
+    "constructed": 1352,
     "unlabelled": 0,
     "separateArtworkCharacters": 125,
     "structuralErrors": 0,
@@ -54,8 +54,88 @@
   },
   "caseCoverage": {
     "before": 653,
-    "after": 653,
-    "added": [],
+    "after": 659,
+    "added": [
+      "trailer-utility-1968-error/default",
+      "trailer-utility-1969-six-digit/default",
+      "trailer-utility-flag-2000-astro/default",
+      "trailer-utility-flag-waldale-single/default",
+      "carrier-mc-1972/default",
+      "carrier-mc-1974-overrun/default"
+    ],
+    "removed": []
+  },
+  "additionalReview": {
+    "schemaVersion": 1,
+    "id": "bc-trailer-carrier-2026-11-28",
+    "baseRevision": "fa497e4b6278c70206595fc32081e9dcd1ee00fa",
+    "scope": "Additional, explicitly bounded source review after the original 1985 die-selection comparison. Changed generated samples can reflect grammar/field changes as well as lettering; these signatures are not photographic accuracy scores.",
+    "evidence": [
+      "carrier-README.md",
+      "carrier-source-ledger.json",
+      "utility-coverage.md",
+      "utility-render-verification.json"
+    ],
+    "changed": [
+      {
+        "id": "trailer-utility-1970/default",
+        "reason": "Five/six-digit documented allocation union and all four photographed annual palettes."
+      },
+      {
+        "id": "trailer-utility-1974/default",
+        "reason": "Documented five-digit numeric issue and class-specific renewal fields; selected sticker does not imply an embossed frame."
+      },
+      {
+        "id": "trailer-utility-1979/default",
+        "reason": "Documented E-prefix overflow and later renewal coverage alter the generated input."
+      },
+      {
+        "id": "trailer-utility-1979/bc-acme-1979",
+        "reason": "Same changed E-capable input exercised with the existing explicit ACME die."
+      },
+      {
+        "id": "trailer-utility-1979/bc-hisigns-1982",
+        "reason": "Same changed E-capable input exercised with the existing explicit Hi-Signs die."
+      },
+      {
+        "id": "trailer-utility-flag-2000/default",
+        "reason": "U-series grammar excludes the separately implemented Olympic UYM series; legacy preset now identifies Waldale dual-well coverage."
+      },
+      {
+        "id": "carrier-mc-1970/default",
+        "reason": "1970–71 arrangement, both observed annual palettes, dash-preserving and undashed grammar, independent carrier lettering."
+      },
+      {
+        "id": "carrier-mc-1974/default",
+        "reason": "Cut-down 1974 shell preserves upper arrangement with its own carrier serial; full overrun is separate."
+      }
+    ],
+    "added": [
+      {
+        "id": "trailer-utility-1968-error/default",
+        "reason": "Exact photographed 101105 error; separate repeated-one occurrences, missing TRAILER and top-right date."
+      },
+      {
+        "id": "trailer-utility-1969-six-digit/default",
+        "reason": "Photographed Type II 109413 and six-digit coverage."
+      },
+      {
+        "id": "trailer-utility-flag-2000-astro/default",
+        "reason": "Astrographic U-series single renewal well."
+      },
+      {
+        "id": "trailer-utility-flag-waldale-single/default",
+        "reason": "Photographed Waldale U-series single renewal well, distinct from dual-well examples."
+      },
+      {
+        "id": "carrier-mc-1972/default",
+        "reason": "1972–73 wording order and the supplied 2-816 specimen; independent role-specific lettering."
+      },
+      {
+        "id": "carrier-mc-1974-overrun/default",
+        "reason": "Full 1974 overrun arrangement, large serial and province at bottom, evidenced by 19-435."
+      }
+    ],
     "removed": []
   },
   "changedCases": [
@@ -88,6 +168,62 @@
       "selectedDie": "bc-waldale"
     },
     {
+      "id": "trailer-utility-1970/default",
+      "format": "trailer-utility-1970",
+      "kind": "default",
+      "serial": "338549",
+      "selectedDie": null
+    },
+    {
+      "id": "trailer-utility-1974/default",
+      "format": "trailer-utility-1974",
+      "kind": "default",
+      "serial": "B80-808",
+      "selectedDie": null
+    },
+    {
+      "id": "trailer-utility-1979/default",
+      "format": "trailer-utility-1979",
+      "kind": "default",
+      "serial": "E13-883",
+      "selectedDie": "bc-acme-1979"
+    },
+    {
+      "id": "trailer-utility-1979/bc-acme-1979",
+      "format": "trailer-utility-1979",
+      "kind": "explicit-die",
+      "serial": "E13-883",
+      "selectedDie": "bc-acme-1979"
+    },
+    {
+      "id": "trailer-utility-1979/bc-hisigns-1982",
+      "format": "trailer-utility-1979",
+      "kind": "explicit-die",
+      "serial": "E13-883",
+      "selectedDie": "bc-hisigns-1982"
+    },
+    {
+      "id": "trailer-utility-flag-2000/default",
+      "format": "trailer-utility-flag-2000",
+      "kind": "default",
+      "serial": "UYD-79G",
+      "selectedDie": null
+    },
+    {
+      "id": "carrier-mc-1970/default",
+      "format": "carrier-mc-1970",
+      "kind": "default",
+      "serial": "1961",
+      "selectedDie": null
+    },
+    {
+      "id": "carrier-mc-1974/default",
+      "format": "carrier-mc-1974",
+      "kind": "default",
+      "serial": "18-084",
+      "selectedDie": null
+    },
+    {
       "id": "focus/0/1985-flag",
       "format": "1985-flag",
       "kind": "focus",
@@ -117,7 +253,7 @@
     }
   ],
   "unchangedDefaultCasesDefinition": "Identical sampled glyph-outline/provenance signatures, including text and fit; not pixel, spacing or full-scene equivalence.",
-  "unchangedDefaultCases": 447,
+  "unchangedDefaultCases": 441,
   "unexpectedChangedCases": [],
   "focusedChanges": [
     {

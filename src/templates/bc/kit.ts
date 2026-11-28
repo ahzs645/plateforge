@@ -2,7 +2,7 @@
  * Reusable B.C. plate kit: one data-driven scene builder for every base that is
  * not one of the original 1940–1985 passenger recipes. A recipe lists the shell,
  * artwork, legends, serial die and renewal well; nothing here is drawn per plate.
- * All coordinates are millimetres on the physical plate.
+ * Coordinates use millimetres unless a recipe explicitly marks its dimensions provisional.
  */
 import type { Parts } from '../../core/types';
 import { node as n, type SvgNode } from '../svg-scene';
@@ -64,6 +64,9 @@ export interface KitSerial {
   color?: string;
   /** Pair spacing for a documented fixed serial wordmark. */
   kerning?: Readonly<Record<string, number>>;
+  /** Individually positioned die runs for an exact photographed mixed-die serial.
+   * Never extrapolated to other numbers; the original serial remains the stored value. */
+  specimenRuns?: Readonly<Record<string, readonly KitText[]>>;
   /** A separately sized letter stamp before the number, as on early trailers.
    * The stored serial keeps its prefix; numeric position/size are independent. */
   prefix?: { x: number; baseline: number; cap: number; maxWidth: number; die: string };
@@ -74,7 +77,7 @@ export interface KitSerial {
   /** How the stored dash is shown: a dash, a centre dot, a gap, or an artwork (e.g. the flag). */
   separator?: { kind: 'dash' | 'dot' | 'gap' | 'none' } | { kind: 'art'; art: KitArt; gap: number };
 }
-export interface KitDecal { x: number; y: number; width: number; height: number; rx?: number; /** Unprinted colour of a blank well over a graphic background. */ background?: string }
+export interface KitDecal { x: number; y: number; width: number; height: number; rx?: number; /** Unprinted colour of a blank well over a graphic background. */ background?: string; /** False for a sticker position without a stamped placement frame. */ frame?: boolean }
 /** Plain drawn elements: frames, rules, stitching, grommets. */
 export type KitShape =
   | { kind: 'rect'; x: number; y: number; width: number; height: number; rx?: number; stroke?: string; fill?: string; strokeWidth?: number; dash?: string }
@@ -105,6 +108,8 @@ export interface KitRecipe {
   /** Physical size, mm. */
   width: number;
   height: number;
+  /** Provisional recipes use drawing units; they do not assert a measured physical size. */
+  dimensionEvidence?: 'documented' | 'provisional';
   radius: number;
   background: string;
   /** Default ink for the serial, legends and rim. */
@@ -153,7 +158,7 @@ export function kitGeometry(recipe: KitRecipe, parts: Parts = {}) {
   return {width, height};
 }
 
-function text(t: KitText, ink: string): SvgNode {
+function textRun(t: KitText, ink: string): DieRun {
   const profile = dieProfile(t.die);
   let spacing = t.spacing;
   if (t.spread && t.maxWidth) {
@@ -161,8 +166,10 @@ function text(t: KitText, ink: string): SvgNode {
     if (gaps > 0 && natural < t.maxWidth) spacing = ((t.maxWidth - natural) / gaps) * (100 / t.cap);
   }
   return buildDieText({ text: t.text, profile, x: t.x, baseline: t.baseline, capHeight: t.cap, maxWidth: t.maxWidth,
-    anchor: t.anchor ?? 'middle', ink: t.color ?? ink, role: t.role, letterSpacing: spacing, kerning: t.kerning }).node;
+    anchor: t.anchor ?? 'middle', ink: t.color ?? ink, role: t.role, letterSpacing: spacing, kerning: t.kerning });
 }
+
+const text = (t: KitText, ink: string): SvgNode => textRun(t, ink).node;
 
 /** Serial, split around an artwork separator when the recipe asks for one. */
 const FONTS = { serif: 'Georgia, "Times New Roman", serif', sans: '"Barlow Condensed", "Arial Narrow", sans-serif' };
@@ -178,6 +185,13 @@ function withSerialContext<T>(recipe: KitRecipe, build: () => T): T {
 
 function serialNodesInContext(recipe: KitRecipe, serial: string, ink: string): { nodes: SvgNode[]; fit: DieRun['fit'] } {
   const s = recipe.serial, profile = serialProfile(recipe), color = s.color ?? ink;
+  const specimen = s.specimenRuns?.[serial];
+  if (specimen) {
+    if (specimen.map(run => run.text).join('') !== serial) throw new RangeError('Specimen lettering must preserve the complete photographed serial.');
+    const runs = specimen.map(run => textRun(run, color));
+    return {nodes: [n('g', {'data-role': 'serial', 'aria-label': serial, 'data-rendering': 'documented-specimen-runs'}, ...runs.map(run => run.node))],
+      fit: runs.some(run => run.fit === 'reduced') ? 'reduced' : 'natural'};
+  }
   if (s.font) {
     // Typeface serials: sized by cap height (0.72 em) and never stretched.
     return { nodes: [n('text', { x: s.x, y: s.baseline, fill: color, fontFamily: FONTS[s.font.family], fontSize: s.cap / 0.72, fontWeight: s.font.weight ?? 700,
@@ -297,8 +311,8 @@ export function buildKitScene(recipe: KitRecipe, parts: Parts, options: KitScene
   const decalNodes = !decal ? [] : options.decal
     ? [buildDecal(options.decal, decalBox(options.decal, decal)),
       ...(options.decal.day && recipe.extraWells?.[0] ? [buildDaySticker(options.decal.day, { x: recipe.extraWells[0].x + 3, y: recipe.extraWells[0].y + 2.5, width: recipe.extraWells[0].width - 6, height: recipe.extraWells[0].height - 5 })] : [])]
-    : [n('rect', { x: decal.x, y: decal.y, width: decal.width, height: decal.height, rx: decal.rx ?? 2, fill: decal.background ?? 'none', stroke: recipe.rim?.color ?? ink, strokeWidth: 0.8, 'data-role': 'blank-renewal-box' })];
-  const wells = (recipe.extraWells ?? []).map((well) => n('rect', { x: well.x, y: well.y, width: well.width, height: well.height, rx: well.rx ?? 2, fill: 'none', stroke: recipe.rim?.color ?? ink, strokeWidth: 0.8, 'data-role': 'renewal-well' }));
+    : decal.frame === false ? [] : [n('rect', { x: decal.x, y: decal.y, width: decal.width, height: decal.height, rx: decal.rx ?? 2, fill: decal.background ?? 'none', stroke: recipe.rim?.color ?? ink, strokeWidth: 0.8, 'data-role': 'blank-renewal-box' })];
+  const wells = (recipe.extraWells ?? []).filter(well => well.frame !== false).map((well) => n('rect', { x: well.x, y: well.y, width: well.width, height: well.height, rx: well.rx ?? 2, fill: 'none', stroke: recipe.rim?.color ?? ink, strokeWidth: 0.8, 'data-role': 'renewal-well' }));
   const rim = recipe.rim === undefined ? { inset: 4, width: 1.5 } : recipe.rim;
   const fonts = FONTS;
   const fontLegend = (t: KitFontText, x: number, y: number, fillColor: string, role: string) => n('text', { x, y, fill: fillColor, fontFamily: fonts[t.font], fontSize: t.size,
@@ -312,17 +326,25 @@ export function buildKitScene(recipe: KitRecipe, parts: Parts, options: KitScene
   const inscriptions = [...(recipe.shapes ?? []).map((sh) => shape(sh, ink)), ...recipe.legends.filter(t => !t.screened).map((t) => text({ ...t, text: fill(t.text) }, ink)), ...serialNode];
   const panels = [...(recipe.panels ?? []), ...(recipe.renewalPanel && parts.renewal !== 'base-only' ? [recipe.renewalPanel] : [])]
     .map((p, i) => panel(p, serial, `${id}-panel${i}`, `${id}-lift`));
+  const specimenRuns = recipe.serial.specimenRuns?.[serial]?.map(run => ({
+    text: run.text, role: run.role, die: run.die, evidence: dieProfile(run.die).evidence.status,
+  }));
+  const serialEvidence = specimenRuns ? [...new Set(specimenRuns.map(run => run.evidence))].join(', ') : profile.evidence.status;
   const meta = {
-    jurisdiction: 'CA-BC', recipe: recipe.id, status: recipe.status ?? 'issued', physicalMm: { width: w, height: h },
+    jurisdiction: 'CA-BC', recipe: recipe.id, status: recipe.status ?? 'issued',
+    ...(recipe.dimensionEvidence === 'provisional'
+      ? {drawingUnits: {width: w, height: h}, dimensionEvidence: 'provisional; physical dimensions not measured'}
+      : {physicalMm: {width: w, height: h}}),
     serial, parts, source: recipe.source, construction: recipe.embossed ? 'embossed' : 'flat',
-    dies: { serial: profile.id, evidence: profile.evidence.status, fit,
+    dies: { serial: profile.id, evidence: serialEvidence, fit,
+      ...(specimenRuns ? {rendering: 'documented-specimen-runs', specimenRuns} : {}),
       ...(prefixed ? {prefix: {die: recipe.serial.prefix!.die, capMm: recipe.serial.prefix!.cap, numericCapMm: recipe.serial.cap}} : {}),
       ...(serialResearchContext(recipe.serial.die, recipe.serial.researchFormats?.[recipe.serial.die])
         ? {sharedPassengerFormat: serialResearchContext(recipe.serial.die, recipe.serial.researchFormats?.[recipe.serial.die])} : {}) },
     renewal: recipe.renewalPanel ? {rendering: parts.renewal === 'base-only' ? 'base only' : 'separately mounted tab',
       physicalMm: {width: recipe.renewalPanel.width, height: recipe.renewalPanel.height}, independentSerial: 'not supplied'}
-      : decal ? (options.decal ? { rendering: 'dated decal', year: options.decal.year, month: options.decal.month ?? null, style: options.decal.style } : { rendering: 'empty placement box only' }) : null,
-    accuracy: { artwork: recipe.artworkAccuracy ?? 'approximate vector reconstruction', dies: profile.evidence.status, paint: 'uncalibrated digital approximation', allocations: 'supported subset only' },
+      : decal ? (options.decal ? { rendering: 'dated decal', year: options.decal.year, month: options.decal.month ?? null, style: options.decal.style } : { rendering: decal.frame === false ? 'no renewal sticker fitted' : 'empty placement box only' }) : null,
+    accuracy: { artwork: recipe.artworkAccuracy ?? 'approximate vector reconstruction', dies: serialEvidence, paint: 'uncalibrated digital approximation', allocations: 'supported subset only' },
     note: recipe.note, ...options.metadata,
   };
   const label = options.title ?? `British Columbia · ${recipe.label} · ${serial}`;

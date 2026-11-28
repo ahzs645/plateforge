@@ -11,6 +11,8 @@
 import type { PlateEra, PlateFamily, PlateFormat, PlateStatus } from '../../core/types';
 import type { KitArt, KitDecal, KitFontText, KitRecipe, KitSerial, KitText } from '../../templates/bc/kit';
 import { registerDash, registerLetterBox } from '../../templates/bc/art-trade';
+import { registerArtwork } from '../../templates/bc/art';
+import { node as svgNode } from '../../templates/svg-scene';
 import { dieProfile } from '../../templates/dies/profiles';
 import { dieRunWidth } from '../../templates/dies/engine';
 import { kitFormat, type KitPalette, type SerialGrammar } from './bc-kit';
@@ -468,15 +470,54 @@ const cl1951 = small('carrier-cl-1951', '1951–69 Motor Carrier · B.C.-yyyy-C.
   legends: [t('B.C.-{yyyy}-C.L.', 101.5, 32, 17, 'bc-legend-1955', { maxWidth: 184, spread: true, role: 'legend' })],
   serial: { x: 101.5, baseline: 108, cap: 56, maxWidth: 186, die: 'bc-oakalla-1955' },
 });
-const mc1970 = small('carrier-mc-1970', '1970–73 Motor Carrier · Public Utilities Commission', SMALL('#f0f0f0', '#2a60b0'), SRC.carrier, {
-  legends: [t('BRITISH COLUMBIA', 101.5, 27, 12, 'bc-legend-1964', { maxWidth: 150, spread: true, role: 'province' }),
-    t('{yyyy} MOTOR CARRIER', 101.5, 50, 16, 'bc-legend-1964', { maxWidth: 176, role: 'class' }),
-    t('PUBLIC UTILITIES COMMISSION', 101.5, 113, 11, 'bc-legend-1964', { maxWidth: 176, spread: true, role: 'commission' })],
-  serial: { x: 101.5, baseline: 91, cap: 28, maxWidth: 120, die: 'bc-oakalla-1970' },
+const CARRIER_BLUE = '#20558b', CARRIER_WHITE = '#efede2';
+const CARRIER_NOTE = 'Motor Carrier operating-authority plate reconstruction, separate from vehicle or utility-trailer registration. Canvas coordinates are provisional drawing units based on photographs, not measured millimetres. Province, MOTOR, CARRIER/year, commission and serial lettering are independent reconstructions; paint is uncalibrated. The supplied 1972 2-816 supports the large 1, 2, 6, 8 and dash only; other large digits are constructed. Nearby-year reuse remains approximate. No manufacturer, owner, vehicle or class meaning is assigned to the numeric prefix. Validation checks supported notation, not actual allocations.';
+const carrierHoles = [
+  {cx:34.8,cy:14.1,width:23.4,height:6.2,rx:3.1},
+  {cx:165.6,cy:13.8,width:22.2,height:6.0,rx:3.0},
+  {cx:33.5,cy:116.3,width:23.0,height:6.1,rx:3.0},
+  {cx:164.9,cy:116.2,width:23.8,height:6.3,rx:3.1},
+];
+const carrierProvince = t('BRITISH COLUMBIA',102.6,29.5,11.2,'bc-carrier-province-1972',{maxWidth:148.5,spread:true,role:'province'});
+const carrierCommission = t('PUBLIC UTILITIES COMMISSION',100.2,113,11.6,'bc-carrier-commission-1972',{maxWidth:177,role:'commission'});
+const carrierClassAfterYear = [
+  t('{yyyy}',32,53.3,18.3,'bc-carrier-class-1972',{maxWidth:35.5,role:'year'}),
+  t('MOTOR',82,54.3,18.3,'bc-carrier-motor-1972',{maxWidth:56,role:'class-motor'}),
+  t('CARRIER',150,53.7,18.1,'bc-carrier-class-1972',{maxWidth:64.2,role:'class-carrier'}),
+];
+const carrierClassBeforeYear = [
+  t('MOTOR',43.3,54.3,18.3,'bc-carrier-motor-1972',{maxWidth:56,role:'class-motor'}),
+  t('CARRIER',112.7,53.7,18.1,'bc-carrier-class-1972',{maxWidth:64.2,role:'class-carrier'}),
+  t('{yyyy}',168.3,53.3,18.3,'bc-carrier-class-1972',{maxWidth:35.5,role:'year'}),
+];
+const carrierSerial: KitSerial = {x:107.2,baseline:89.5,cap:25.5,maxWidth:125,die:'bc-carrier-serial-1972',separator:{kind:'dash'}};
+const carrierBase: Pick<KitRecipe,'dimensionEvidence'|'radius'|'rim'|'holeGeometry'|'note'> = {
+  dimensionEvidence:'provisional',radius:14,rim:{inset:4,width:1.6},holeGeometry:carrierHoles,note:CARRIER_NOTE,
+};
+const mc1970 = recipe('carrier-mc-1970','1970–71 Motor Carrier · year before class',{w:200,h:130,bg:CARRIER_BLUE,ink:CARRIER_WHITE},SRC.carrier,{
+  ...carrierBase,legends:[carrierProvince,...carrierClassAfterYear,carrierCommission],serial:carrierSerial,
 });
-const mc1974 = small('carrier-mc-1974', '1974 Motor Carrier', SMALL('#1a5ab0', '#f0f0f0'), SRC.carrier, {
-  legends: [t('BRITISH COLUMBIA', 101.5, 27, 12, 'bc-legend-1973', { maxWidth: 150, spread: true, role: 'province' }), t('MOTOR CARRIER {yyyy}', 101.5, 55, 17, 'bc-legend-1973', { maxWidth: 184, role: 'class' })],
-  serial: { x: 101.5, baseline: 104, cap: 36, maxWidth: 150, die: 'bc-oakalla-1973' },
+const mc1972 = recipe('carrier-mc-1972','1972–73 Motor Carrier · Public Utilities Commission',{w:200,h:130,bg:CARRIER_BLUE,ink:CARRIER_WHITE},SRC.carrier,{
+  ...carrierBase,legends:[carrierProvince,...carrierClassBeforeYear,carrierCommission],serial:carrierSerial,
+});
+// The gallery's 1974 13-878 retains the upper old-layout shell after its lower
+// commission strip was removed. The exposed bottom edge is not a painted rim.
+registerArtwork('carrier-1974-cutdown-rim',{viewBox:[200,102],aspect:'meet',draw:() => [
+  svgNode('path',{d:'M4 102 V14 Q4 4 14 4 H186 Q196 4 196 14 V102',fill:'none',stroke:'currentColor',strokeWidth:1.6}),
+]});
+const mc1974 = recipe('carrier-mc-1974','1974 Motor Carrier · cut-down P.U.C. shell',{w:200,h:102,bg:CARRIER_BLUE,ink:CARRIER_WHITE},SRC.carrier,{
+  ...carrierBase,radius:0,rim:null,holeGeometry:carrierHoles.slice(0,2),
+  cutOutline:{path:'M0 14 Q0 0 14 0 H186 Q200 0 200 14 V102 H0 Z',viewBox:[200,102]},
+  art:[{art:'carrier-1974-cutdown-rim',x:0,y:0,width:200,height:102,role:'cutdown-rim'}],
+  legends:[carrierProvince,...carrierClassBeforeYear],serial:{...carrierSerial,x:101.5,baseline:92,cap:28.5,maxWidth:142},
+  note:CARRIER_NOTE+' The 1974 cut-down shell is a separate layout: commission strip, lower slots and lower painted rim omitted. The exact cut line and surviving shell dimensions are unmeasured.',
+});
+const mc1974Overrun = recipe('carrier-mc-1974-overrun','1974 Motor Carrier · full-shell overrun',{w:200,h:130,bg:CARRIER_BLUE,ink:CARRIER_WHITE},SRC.carrier,{
+  ...carrierBase,
+  legends:[t('MOTOR CARRIER {yyyy}',100,35,16.5,'bc-carrier-class-1972',{maxWidth:174,role:'class-year'}),
+    t('BRITISH COLUMBIA',100,108.5,13,'bc-carrier-province-1972',{maxWidth:161,spread:true,role:'province'})],
+  serial:{x:100,baseline:88.4,cap:43.8,maxWidth:170,die:'bc-carrier-overrun-1974',separator:{kind:'dash'}},
+  note:CARRIER_NOTE+' Separate full-shell 1974 overrun, following photographed 19-435: class/year above a much larger, lighter serial, province below, four slots and complete rim. Its serial is a geometric approximation, not the small 1972 tooling. The source establishes a 1974 issue, not a precise manufacture month.',
 });
 const mc1975 = small('carrier-mc-1975', '1975–81 Motor Carrier', SMALL('#f0f0f0', '#2a50a0'), SRC.carrier, {
   legends: [t('MOTOR CARRIER {yyyy}', 101.5, 30, 16, 'bc-legend-1973', { maxWidth: 178, role: 'class' }), t('BRITISH COLUMBIA', 101.5, 113, 13, 'bc-legend-1973', { maxWidth: 170, spread: true, role: 'province' })],
@@ -601,14 +642,31 @@ const carrierSpecs: Spec[] = [
     dies: [{ id: 'bc-oakalla-1955', label: 'Oakalla (1955–69)' }, { id: 'bc-early-1940', label: 'Early rounded (1951–54)' }],
     grammar: runs('A–L + 1–99999; 1969 plain numbers', ...each('ABCDEFGHJKL', { from: 1, to: 99999, fmt: plain }), { from: 1, to: 9999, fmt: plain }),
     description: 'Large stand-alone class letter before the number with B.C.-yyyy-C.L. above (L41173 1953, J15888 1965). The 1969 plates display no letter prefix (6315).' },
-  { id: 'carrier-mc-1970', label: '1970–73 Motor Carrier · P.U.C.', family: 'carrier', era: 'carrier-annual', period: [1970, 1973], recipe: mc1970,
-    palettes: [pal(1971, '#f0f0f0', '#2a60b0', 'blue on white')],
-    grammar: runs('1–9999', { from: 1, to: 9999, fmt: plain }),
-    description: 'BRITISH COLUMBIA, the year and MOTOR CARRIER, then an “unduly small” number and PUBLIC UTILITIES COMMISSION along the bottom.' },
-  { id: 'carrier-mc-1974', label: '1974 Motor Carrier', family: 'carrier', era: 'carrier-annual', period: [1974, 1974], recipe: mc1974,
-    palettes: [pal(1974, '#1a5ab0', '#f0f0f0', 'white on blue')],
-    grammar: runs('1–19-999', { from: 1, to: 19999, fmt: dash3 }),
-    description: 'After the Public Utilities Commission was abolished: BRITISH COLUMBIA and MOTOR CARRIER 1974 above a dashed number, white on blue.' },
+  { id:'carrier-mc-1970',label:'1970–71 Motor Carrier · year before class',family:'carrier',era:'carrier-annual',period:[1970,1971],recipe:mc1970,
+    palettes:[pal(1970,CARRIER_BLUE,CARRIER_WHITE,'white on blue'),pal(1971,CARRIER_WHITE,CARRIER_BLUE,'blue on white')],
+    grammar:runs('Up to four figures, plain or a dash before the last three; format coverage, allocations unknown',
+      {from:1,to:9999,fmt:plain},{from:1000,to:9999,fmt:dash3}),
+    description:'Supplementary Motor Carrier operating-authority plate: BRITISH COLUMBIA, year before MOTOR CARRIER, small serial and PUBLIC UTILITIES COMMISSION. Photographed 1970 7-667 is white on blue; 1971 3389 is blue on white and undashed. Numeric notation does not establish a carrier class or vehicle registration.',
+    references:[{title:'1970 7-667 · Ron Garay Collection via BCpl8s',url:'https://www.bcpl8s.ca/images/MotorCarrier/1970-7667.jpg'},
+      {title:'1971 3389 · Ron Garay Collection via BCpl8s',url:'https://www.bcpl8s.ca/images/MotorCarrier/1971-3389.jpg'}]},
+  { id:'carrier-mc-1972',label:'1972–73 Motor Carrier · P.U.C.',family:'carrier',era:'carrier-annual',period:[1972,1973],recipe:mc1972,
+    palettes:[pal(1972,CARRIER_BLUE,CARRIER_WHITE,'white on blue'),pal(1973,CARRIER_WHITE,CARRIER_BLUE,'blue on white')],
+    grammar:runs('Up to five figures, dash before the last three; format coverage, allocations unknown',{from:1,to:99999,fmt:dash3}),
+    description:'Supplementary Motor Carrier operating-authority plate: BRITISH COLUMBIA, MOTOR CARRIER followed by the year, small dashed serial and PUBLIC UTILITIES COMMISSION. The supplied 1972 2-816 and photographed 13-990 belong here; 1973 259 uses the same arrangement in blue on white. Separate from utility-trailer and ordinary vehicle registration. The leading 2 in 2-816 is not assigned a class or district meaning.',
+    references:[{title:'1972 13-990 · Ron Garay Collection via BCpl8s',url:'https://www.bcpl8s.ca/images/MotorCarrier/1972-13990.jpg'},
+      {title:'1973 259 · Ron Garay Collection via BCpl8s',url:'https://www.bcpl8s.ca/images/MotorCarrier/1973-259.jpg'},
+      {title:'1967 Motor Carrier Act and Regulations · government facsimile, regulations 5.31–5.32',url:'https://www.bcpl8s.ca/PDFs/Legislation/MotorCarrierAct/1967.pdf'}]},
+  { id:'carrier-mc-1974',label:'1974 Motor Carrier · cut-down shell',family:'carrier',era:'carrier-annual',period:[1974,1974],recipe:mc1974,
+    palettes:[pal(1974,CARRIER_BLUE,CARRIER_WHITE,'white on blue')],
+    grammar:runs('Up to five figures, dash before the last three; format coverage, allocations unknown',{from:1,to:99999,fmt:dash3}),
+    description:'The cut-down 1974 layout illustrated by 13-878 retains BRITISH COLUMBIA above MOTOR CARRIER 1974. The former commission strip and lower mounting slots are absent. Physical plate changes are distinct from the 1973 legal transfer to the Motor Carrier Commission; the 1974 overrun is a separate full-shell layout.',
+    references:[{title:'1974 13-878 · Ron Garay Collection via BCpl8s',url:'https://www.bcpl8s.ca/images/MotorCarrier/1974-13878.jpg'},
+      {title:'Energy Act 1973, sections 174–175 · Motor Carrier Commission transition',url:'https://free.bcpublications.ca/civix/document/id/hstats/hstats/305612376'}]},
+  { id:'carrier-mc-1974-overrun',label:'1974 Motor Carrier · full-shell overrun',family:'carrier',era:'carrier-annual',period:[1974,1974],recipe:mc1974Overrun,
+    palettes:[pal(1974,CARRIER_BLUE,CARRIER_WHITE,'white on blue')],
+    grammar:runs('Up to five figures, dash before the last three; format coverage, allocations unknown',{from:1,to:99999,fmt:dash3}),
+    description:'The separate 1974 overrun illustrated by 19-435: full-height shell, MOTOR CARRIER 1974 at top, a larger serial and BRITISH COLUMBIA below. Four mounting slots and the full border distinguish it from the cut-down 1974 plate. Exact dimensions, manufacture month and tooling are unconfirmed.',
+    references:[{title:'1974 19-435 · Dave Hollins Collection via BCpl8s',url:'https://www.bcpl8s.ca/images/MotorCarrier/1974-19435(mid).jpg'}]},
   { id: 'carrier-mc-1975', label: '1975–81 Motor Carrier', family: 'carrier', era: 'carrier-annual', period: [1975, 1981], recipe: mc1975,
     palettes: [pal(1977, '#f0f0f0', '#2a50a0', 'blue on white')],
     grammar: runs('1–19·999 (raised dot)', { from: 1, to: 19999, fmt: dash3 }),

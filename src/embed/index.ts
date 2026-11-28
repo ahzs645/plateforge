@@ -15,6 +15,7 @@
  * The host supplies its own chrome and CSS; PlateView renders a bare <div><svg/></div>.
  */
 import { countryOf } from '../core/timeline';
+import type { FormatFilter } from '../core/timeline';
 import { gallerySectionsFor, type Section } from '../core/gallery';
 import { templateFor } from '../core/registry';
 import type { Plate, Region } from '../core/types';
@@ -23,13 +24,15 @@ import { loadResearchDies, researchDiesEnabled, researchRegistryLoaded } from '.
 import { download, fileSafe, serializeSvg, svgToPngBlob } from '../ui/exporting';
 import { nextPaint } from '../ui/font-loading';
 
-export type { FieldDef, FieldOption, Parts, Plate, PlateEra, PlateFamily, PlateFormat, PlateGap, PlateStatus, Region } from '../core/types';
+export type { FieldDef, FieldOption, Parts, Plate, PlateEra, PlateFamily, PlateFormat, PlateGap, PlateSpecimen, PlateStatus, PlateSubtype, Region } from '../core/types';
+export type { FormatFilter, SubtypeSummary } from '../core/timeline';
 export type { Card, Section } from '../core/gallery';
-export { gallerySectionsFor } from '../core/gallery';
+export { formatSearchText, gallerySectionsFor } from '../core/gallery';
 export { generatePlate, getFormat, getRegion, getRegions, makePlate, templateFor } from '../core/registry';
 export { createRng } from '../core/random';
-export { buildTimeline, familyOf, formatPeriod, regionFamilies, statusBadge, stepTimeline } from '../core/timeline';
+export { buildTimeline, familyOf, formatPeriod, formatsForFamily, regionFamilies, regionSubtypes, statusBadge, stepTimeline } from '../core/timeline';
 export { PlateView } from '../ui/PlateView';
+export { SpecimenEvidence } from '../ui/SpecimenEvidence';
 export { useResearchDiesVersion } from '../ui/ResearchDiesToggle';
 export { samplePlate } from '../ui/samples';
 export { download, fileSafe };
@@ -52,8 +55,8 @@ export function setupPlates(doc: Document = document): void {
 }
 
 /** One region's designs as gallery sections: per family, its eras in date order, then undated designs. */
-export const regionSections = (region: Region, { family = '', query = '' }: { family?: string; query?: string } = {}): Section[] =>
-  gallerySectionsFor({ country: countryOf(region), flag: region.flag, regions: [region] }, query, family);
+export const regionSections = (region: Region, { family = '', query = '', ...options }: { family?: string; query?: string } & FormatFilter = {}): Section[] =>
+  gallerySectionsFor({ country: countryOf(region), flag: region.flag, regions: [region] }, query, family, options);
 
 /**
  * A portable SVG or PNG of a rendered plate, with its fonts embedded (fetched and checked against

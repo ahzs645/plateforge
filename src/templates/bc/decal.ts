@@ -82,7 +82,62 @@ export function buildDecal(art: DecalArt, b: Box): SvgNode {
       run.profile === 'outline-1970' ? 'bc-decal-1970' : `bc-decal-print-${run.profile}`, run.tracking, run.kerning);
   };
 
-  if (art.style === 'annual' && art.year === '78') {
+  if (art.style === 'annual' && art.system === 'utility-annual') {
+    // M/C TRAILER renewals have class-specific palettes and printing. These
+    // four layouts are inspected on the utility chapter's 1974-base specimens;
+    // the shared printed font and dogwood remain visual approximations.
+    parts.push(n('rect', {x, y, width: w, height: h, fill: art.background}));
+    const control = (top: number, height: number, full = false) => {
+      const left = full ? 0 : .075, width = full ? 1 : .85;
+      parts.push(n('rect', {x: x+w*left, y: y+h*top, width: w*width, height: h*height, fill: art.ink, 'data-role': 'decal-control-panel'}));
+      if (art.serial) parts.push(t(art.serial, x+w*.5, y+h*(top+height*.77), h*height*.56, w*width*.91, art.serialInk, 'decal-serial', 'middle', 'bc-decal-control'));
+    };
+    const classLine = (cx: number, baseline: number, cap: number, width: number, hyphen: boolean) => {
+      const left = x+w*(cx-width/2), capHeight = h*cap;
+      const m = buildDieText({text: 'M', profile: dieProfile('bc-decal-print-normal'), x: left, baseline: y+h*baseline,
+        capHeight, ink: art.ink, role: 'decal-class-fragment', anchor: 'start'});
+      const slashX = left+m.width+capHeight*.12, cX = slashX+capHeight*.43;
+      const c = buildDieText({text: 'C', profile: dieProfile('bc-decal-print-normal'), x: cX, baseline: y+h*baseline,
+        capHeight, ink: art.ink, role: 'decal-class-fragment', anchor: 'start'});
+      const hyphenX = cX+c.width+capHeight*.12, trailerX = hyphenX+capHeight*(hyphen ? .52 : .30);
+      parts.push(n('g', {'data-role': 'decal-class', 'aria-label': hyphen ? 'M/C-TRAILER' : 'M/C TRAILER'}, m.node, c.node,
+        // The slash is a simple independent printing approximation, not a
+        // fabricated extension of the shared decal typeface's glyph set.
+        n('path', {d: `M${slashX} ${y+h*baseline} l${capHeight*.28} ${-capHeight}`, stroke: art.ink, strokeWidth: capHeight*.10, 'data-role': 'decal-class-slash'}),
+        ...(hyphen ? [n('path', {d: `M${hyphenX} ${y+h*baseline-capHeight*.43} h${capHeight*.35}`, stroke: art.ink, strokeWidth: capHeight*.10, 'data-role': 'decal-class-hyphen'})] : []),
+        t('TRAILER', trailerX, y+h*baseline, capHeight,
+          w*width-(trailerX-left), art.ink, 'decal-class-fragment', 'start')));
+    };
+    if (art.year === '75') {
+      parts.push(t('BRITISH', x+w*.5, y+h*.16, h*.085, w*.72, art.ink, 'decal-legend'),
+        t('COLUMBIA', x+w*.5, y+h*.28, h*.085, w*.86, art.ink, 'decal-legend'));
+      control(.34, .19, true);
+      classLine(.5, .66, .085, .91, false);
+      parts.push(t('1975', x+w*.5, y+h*.94, h*.22, w*.88, art.ink, 'decal-year'));
+    } else if (art.year === '76') {
+      parts.push(t('BRITISH', x+w*.32, y+h*.21, h*.12, w*.51, art.ink, 'decal-legend'),
+        t('COLUMBIA', x+w*.34, y+h*.39, h*.12, w*.56, art.ink, 'decal-legend'),
+        buildDecalFlower(x+w*.80, y+h*.25, h*.37, art.ink),
+        t('76', x+w*.12, y+h*.58, h*.12, w*.15, art.ink, 'decal-year'));
+      classLine(.60, .58, .12, .70, true);
+      control(.66, .27);
+    } else if (art.year === '77') {
+      parts.push(t('B', x+w*.10, y+h*.25, h*.12, w*.10, art.ink, 'decal-class'),
+        t('C', x+w*.10, y+h*.43, h*.12, w*.10, art.ink, 'decal-class'),
+        t('77', x+w*.44, y+h*.43, h*.34, w*.44, art.ink, 'decal-year'),
+        buildDecalFlower(x+w*.81, y+h*.25, h*.34, art.ink));
+      classLine(.5, .61, .115, .85, true);
+      control(.67, .27);
+    } else if (art.year === '78') {
+      parts.push(t('78', x+w*.38, y+h*.64, h*.51, w*.45, art.ink, 'decal-year', 'middle', 'bc-decal-print-normal'),
+        t('B', x+w*.68, y+h*.34, h*.22, w*.18, art.ink, 'decal-class'),
+        t('C', x+w*.68, y+h*.63, h*.22, w*.18, art.ink, 'decal-class'));
+      for (const [text, column] of [['MC', .08], ['TRLR', .94]] as const) {
+        [...text].forEach((char, i) => parts.push(t(char, x+w*column, y+h*(.24+i*.13), h*.10, w*.065, art.ink, 'decal-class')));
+      }
+      control(.72, .28, true);
+    }
+  } else if (art.style === 'annual' && art.year === '78') {
     parts.push(n('rect', { x, y, width: w, height: h, fill: art.background }),
       t('78', x+w*.35, y+h*.71, h*.55, w*.43, art.ink, 'decal-year', 'middle', 'bc-decal-print-normal'),
       t('B', x+w*.635, y+h*.395, h*.22, w*.19, art.ink, 'decal-class', 'middle', 'bc-decal-province'),

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { galleryCountryIsSimple, gallerySectionsFor, type Card } from '../core/gallery';
-import { buildTimeline, countryOf, familyOf, formatPeriod, groupByCountry, regionFamilies, statusBadge, type CountryGroup } from '../core/timeline';
+import { buildTimeline, countryOf, formatPeriod, formatsForFamily, groupByCountry, regionFamilies, regionSubtypes, statusBadge, type CountryGroup } from '../core/timeline';
 import type { PlateFormat, Region } from '../core/types';
 import { ChevronDown, CloseIcon, SearchIcon } from './icons';
 import { PlateView } from './PlateView';
@@ -32,6 +32,9 @@ export function GalleryView({ regions, region, format, onOpen, onSelectRegion }:
   const families = useMemo(() => regionFamilies(region), [region]);
   const [familyFilter, setFamilyFilter] = useState('');
   const activeFamily = scope !== 'continent' && families.some((f) => f.id === familyFilter) ? familyFilter : '';
+  const subtypes = useMemo(() => regionSubtypes(region, activeFamily), [region, activeFamily]);
+  const [subtypeFilter, setSubtypeFilter] = useState('');
+  const activeSubtype = scope !== 'continent' && subtypes.some(s => s.id === subtypeFilter) ? subtypeFilter : '';
   const countries = useMemo(() => scope === 'region'
     ? (current ? [{ ...current, regions: [region] }] : [])
     : (continent?.countries ?? []).filter((g) => scope === 'continent' || g.country === countryOf(region)), [continent, current, scope, region]);
@@ -41,16 +44,16 @@ export function GalleryView({ regions, region, format, onOpen, onSelectRegion }:
     const q = query.trim().toLowerCase();
     const national: Card[] = countries.filter(simple).flatMap((g) => g.regions[0].formats.map((f) => ({ region: g.regions[0], format: f, title: g.country, meta: f.label })))
       .filter((c) => !q || `${c.title} ${c.meta} ${c.region.code}`.toLowerCase().includes(q));
-    const list = countries.filter((g) => !simple(g)).map((g) => ({ key: g.country, group: g as CountryGroup | undefined, sections: gallerySectionsFor(g, query, g.regions.includes(region) ? activeFamily : '') }));
+    const list = countries.filter((g) => !simple(g)).map((g) => ({ key: g.country, group: g as CountryGroup | undefined, sections: gallerySectionsFor(g, query, g.regions.includes(region) ? activeFamily : '', {subtype: g.regions.includes(region) ? activeSubtype : ''}) }));
     if (national.length) list.push({ key: 'national', group: undefined, sections: [{ id: 'national', heading: 'National designs', label: 'National designs', summary: 'Countries with a single national plate system.', cards: national }] });
     return list.filter((b) => b.sections.length);
-  }, [countries, query, scope, region, activeFamily]);
+  }, [countries, query, scope, region, activeFamily, activeSubtype]);
   const countryCount = new Set(blocks.flatMap((b) => b.sections.flatMap((s) => s.cards.map((c) => countryOf(c.region))))).size;
   const total = blocks.reduce((n, b) => n + b.sections.reduce((m, s) => m + s.cards.length, 0), 0);
-  const timeline = buildTimeline(region, familyOf(region, format));
+  const timeline = buildTimeline(region, activeFamily || undefined, {includeRelated: !!activeFamily, subtype: activeSubtype});
   const [filtersOpen, setFiltersOpen] = useState(false);
   const family = families.find((f) => f.id === activeFamily);
-  const scopeLabel = [scope === 'region' ? region.name : scope === 'country' ? current?.country ?? 'Country' : region.group, family?.label].filter(Boolean).join(' · ');
+  const scopeLabel = [scope === 'region' ? region.name : scope === 'country' ? current?.country ?? 'Country' : region.group, family?.label, subtypes.find(s => s.id === activeSubtype)?.label].filter(Boolean).join(' · ');
   // Once the bar is stuck, a new filter starts the results from the top instead of leaving you mid-list.
   const sentinel = useRef<HTMLDivElement>(null);
   const changed = useRef(false);
@@ -61,7 +64,7 @@ export function GalleryView({ regions, region, format, onOpen, onSelectRegion }:
     const offset = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topbar')) || 60;
     const top = el.getBoundingClientRect().top;
     if (top < offset) window.scrollBy({ top: top - offset });
-  }, [query, scope, activeFamily, region.id]);
+  }, [query, scope, activeFamily, activeSubtype, region.id]);
 
   return (
     <section className="gallery" aria-label="Plate gallery">
@@ -102,9 +105,13 @@ export function GalleryView({ regions, region, format, onOpen, onSelectRegion }:
           {scope === 'region' && current && <div className="select gallery-family"><select aria-label={`Choose a ${current.country} region`} value={region.id} onChange={(e) => onSelectRegion(e.target.value)}>
             {current.regions.map((r) => <option key={r.id} value={r.id}>{r.name} ({r.formats.length})</option>)}
           </select></div>}
-          {scope !== 'continent' && families.length > 1 && <div className="select gallery-family"><select aria-label="Plate family" value={activeFamily} onChange={(e) => setFamilyFilter(e.target.value)}>
+          {scope !== 'continent' && families.length > 1 && <div className="select gallery-family"><select aria-label="Plate family" value={activeFamily} onChange={(e) => {setFamilyFilter(e.target.value); setSubtypeFilter('');}}>
             <option value="">All families ({families.reduce((n, f) => n + f.formats.length, 0)})</option>
-            {families.map((f) => <option key={f.id} value={f.id}>{f.label} ({f.formats.length})</option>)}
+            {families.map((f) => <option key={f.id} value={f.id}>{f.label} ({formatsForFamily(region, f.id).length})</option>)}
+          </select></div>}
+          {scope !== 'continent' && subtypes.length > 0 && <div className="select gallery-family"><select aria-label="Plate subtype" value={activeSubtype} onChange={e => setSubtypeFilter(e.target.value)}>
+            <option value="">All subtypes</option>
+            {subtypes.map(subtype => <option key={subtype.id} value={subtype.id}>{subtype.label} ({subtype.formats.length})</option>)}
           </select></div>}
         </div>
       </div>

@@ -35,9 +35,40 @@ for (const section of regionSections(BRITISH_COLUMBIA, { family: family.id })) {
 | `samplePlate(region, format)` | A stable, seeded example (the same format always shows the same serial), for thumbnails. |
 | `makePlate`, `generatePlate`, `createRng` | Build a plate from edited parts, or a random one. `format.fields` describes the editable parts; `format.validate(parts)` returns an error message or `null`. |
 | `regionFamilies`, `regionSections`, `gallerySectionsFor`, `buildTimeline`, `stepTimeline`, `formatPeriod`, `statusBadge` | The same family → era → design grouping PlateForge's gallery uses (`src/core/gallery.ts`), with documented gaps kept in place. |
+| `formatsForFamily(region, family?, {subtype?, includeRelated?})`, `regionSubtypes(region, family?)` | Shared subtype labels and filtered formats. Explicit family browsing includes cross-listed formats by default; no format is copied. |
+| `SpecimenEvidence` | Source photograph, observations, provenance and issuing-authority link from `format.specimens`. The `onUse(specimen)` callback applies its recorded `parts` in the host editor. Includes its own scoped CSS. |
 | `exportPlate(svg, plate, 'svg' \| 'png')`, `exportName`, `download` | A portable file with its fonts embedded and checked against their recorded SHA-256. Rejects an invalid serial. |
 | `plateforgeLink(region, format?)` | The design in the full editor (`#/ca-bc/1953`), or the region's gallery. |
 | `researchDiesEnabled`, `setResearchDiesEnabled`, `useResearchDiesVersion` | The research-lettering switch PlateForge's inspector shows. |
+
+## Classification and photographed specimens
+
+PlateForge owns format recipes, validation, subtype definitions and specimen metadata. PofBC keeps
+its historical institutions and links to the shared format/specimen IDs. It does not maintain a
+second plate catalogue or another copy of a specimen photograph.
+
+`regionFamilies` reports **canonical membership**: summing its counts gives the unique total.
+`regionSections(region)` also lists every design once. When a family is explicitly requested,
+`regionSections(region, {family: 'trailer', subtype: 'trailer-utility'})` includes related designs
+such as the existing Olympic UYM utility plate. The same format object remains in its primary
+specialty family. A host that loops over all families should pass `includeRelated: false` to each
+`regionSections` call to retain one occurrence per design. `buildTimeline` retains canonical
+membership by default; pass `includeRelated: true` for an explicit discovery timeline.
+
+Subtype controls should use `regionSubtypes`, not another local list. Blank subtypes include the
+whole family. Early common trailer plates remain separate from the later commercial/utility split.
+
+`format.specimens` describes actual photographed objects independently of the editable model. For
+example, `carrier-mc-1972` contains `bc-carrier-1972-2-816`. To apply the photographed example:
+
+```jsx
+<SpecimenEvidence format={format} onUse={specimen =>
+  setParts({...samplePlate(region, format).parts, ...specimen.parts})} />
+```
+
+The photo URL is resolved from the library's asset at build time, including in a subpath deployment;
+hosts should not copy it into their own public directory. Provisional physical dimensions, inferred
+lettering and unknown serial meaning remain explicit in the specimen's limits and SVG metadata.
 
 ## React and fonts
 

@@ -66,13 +66,15 @@ export interface KitFormatSpec {
   dies?: readonly { id: string; label?: string }[];
   /** Years of dated renewal decals offered for the well (inclusive). */
   decals?: readonly [number, number];
+  /** Class-specific photographed renewals; overrides the passenger year range. */
+  decalChoices?: readonly BcDecal[];
   /** Annual colours for one layout; the first is the default. */
   palettes?: readonly KitPalette[];
   description: string;
   references?: readonly { title: string; url: string }[];
 }
 
-const recipes = new Map<string, { recipe: KitRecipe; palettes: readonly KitPalette[] }>();
+const recipes = new Map<string, { recipe: KitRecipe; palettes: readonly KitPalette[]; decalChoices?: readonly BcDecal[] }>();
 /** Colour and token overrides for the chosen palette, if any. */
 export function kitPalette(recipeId: string, paletteId: string | undefined): { background?: string; ink?: string; tokens?: Record<string, string> } {
   const entry = recipes.get(recipeId);
@@ -115,8 +117,8 @@ export function decalArt(decal: BcDecal, parts: Record<string, string | undefine
     ...(decal.year >= 1993 ? { day: String(1 + (Number(derived(seed, 2)) % 28)) } : {}),
   };
 }
-export function kitDecal(_recipeId: string, parts: Record<string, string | undefined>): DecalArt | null {
-  const decal = BC_DECALS.find((d) => decalId(d) === parts.decal);
+export function kitDecal(recipeId: string, parts: Record<string, string | undefined>): DecalArt | null {
+  const decal = (recipes.get(recipeId)?.decalChoices ?? BC_DECALS).find((d) => decalId(d) === parts.decal);
   return decal ? decalArt(decal, parts) : null;
 }
 
@@ -131,13 +133,13 @@ export function kitFormat(spec: KitFormatSpec): PlateFormat {
   const recipe = spec.dies?.length === 1
     ? {...spec.recipe, serial: {...spec.recipe.serial, die: spec.dies[0].id}}
     : spec.recipe;
-  recipes.set(recipe.id, { recipe, palettes: spec.palettes ?? [] });
+  recipes.set(recipe.id, { recipe, palettes: spec.palettes ?? [], ...(spec.decalChoices ? {decalChoices: spec.decalChoices} : {}) });
   const paletteOptions: FieldOption[] = (spec.palettes ?? []).map((p) => ({ value: p.id, label: p.label }));
   const blocks = compile(spec.grammar);
   const dies = spec.dies ?? [{ id: spec.recipe.serial.die }];
   const dieOptions: FieldOption[] = dies.map((d) => ({ value: d.id, label: d.label ?? dieProfile(d.id).label }));
-  const decals = spec.decals && spec.recipe.decal ? decalsBetween(...spec.decals) : [];
-  const decalOptions: FieldOption[] = decals.length ? [{ value: 'blank', label: 'Empty well' },
+  const decals = spec.recipe.decal ? spec.decalChoices ?? (spec.decals ? decalsBetween(...spec.decals) : []) : [];
+  const decalOptions: FieldOption[] = decals.length ? [{ value: 'blank', label: spec.recipe.decal?.frame === false ? 'No decal' : 'Empty well' },
     ...decals.map((d) => ({ value: decalId(d), label: `${d.year}${d.variant ? ` (${d.variant})` : ''} · ${d.colours}` }))] : [];
   const monthField = decals.some((d) => d.year >= 1980);
   const numbered = spec.grammar !== NO_SERIAL;

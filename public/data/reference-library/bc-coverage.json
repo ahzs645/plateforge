@@ -5,9 +5,9 @@
  "reviewedCommit": "ffadf0e47f9fd33ee7c1471b82ef7871461f5529",
  "scope": "Main BCpl8s plate/topic navigation (links 1–55), specialty programme link 65 and selected linked child families. Family-level audit, not exhaustive specimen adjudication.",
  "limitations": [
-  "No application code was changed.",
-  "No repository checkout, test suite or browser-render comparison was completed in this review.",
-  "No font or glyph masters were produced.",
+  "The original 2026-09-27 family inventory was read-only; subsequent implementation reviews are listed under repositoryUpdates.",
+  "The original inventory did not run a checkout, test suite or browser comparison; the focused trailer/carrier implementation has its own verification ledger.",
+  "Original inventory produced no glyph masters; source-specific carrier and utility reconstructions were added in the focused 2026-11-28 review.",
   "Thousands of referenced photographs have not each been visually inspected.",
   "Repository reference-index inclusion is not independently checked per family in this manifest.",
   "Documented source attribution may be tentative and does not certify actual issuance."
@@ -20,7 +20,7 @@
   "earlyPresets": 25,
   "laterPresets": 17,
   "countsUnit": "Inventory topics and presets, NOT distinct historical plate designs",
-  "registeredPresets": 447
+  "registeredPresets": 453
  },
  "registeredPresets": {
   "passenger": [
@@ -185,10 +185,14 @@
    "trailer-comm-flag",
    "trailer-comm-flag-dual",
    "trailer-utility-1955",
+   "trailer-utility-1968-error",
+   "trailer-utility-1969-six-digit",
    "trailer-utility-1970",
    "trailer-utility-1974",
    "trailer-utility-1979",
    "trailer-utility-flag",
+   "trailer-utility-flag-2000-astro",
+   "trailer-utility-flag-waldale-single",
    "trailer-utility-flag-2000",
    "trailer-utility-2016",
    "trailer-floater-1974",
@@ -261,7 +265,9 @@
    "carrier-cl-1946",
    "carrier-cl-1951",
    "carrier-mc-1970",
+   "carrier-mc-1972",
    "carrier-mc-1974",
+   "carrier-mc-1974-overrun",
    "carrier-mc-1975",
    "carrier-mc-1982",
    "carrier-mc-1985",
@@ -565,6 +571,12 @@
    "path": "src/regions/canada/bc.ts",
    "url": "https://github.com/ahzs645/plateforge/blob/ffadf0e47f9fd33ee7c1471b82ef7871461f5529/src/regions/canada/bc.ts",
    "finding": "1951 strip and 1953/54 tabs, loose/base-only modes, W/Y entries and blank-base options already exist. Some accompanying notes incorrectly describe these as absent."
+  },
+  {
+   "id": "utility-carrier-specimen-gaps",
+   "title": "Photographed trailer and carrier variants",
+   "finding": "The 2026-11-28 focused review adds the 1972–73 PUC arrangement and 1974 overrun, 1968/1969 utility variants and separate U-series die/shell treatments; actual source serials are regression fixtures. Physical measurements and unobserved glyphs remain unverified.",
+   "resolved": true
   }
  ],
  "proposedDieProfiles": [
@@ -1439,22 +1451,26 @@
    "sourceUrl": "https://www.bcpl8s.ca/MotorCarrier.htm",
    "group": "Commercial and vehicle classes",
    "issueScope": "supplementary-plate-and-decal",
-   "reviewDepth": "family-page",
+   "reviewDepth": "focused source/specimen review, 2026-11-28",
    "implementationStatus": "implemented",
    "homepageLinkId": 26,
    "parentId": null,
    "distinctions": [
-    "Letter-classification plates, changing layouts and later decals."
+    "Letter-classification plates, changing layouts and later decals.",
+    "1970–71 year-first and 1972–73 year-last PUC layouts; 1974 cut-down and full overrun shells.",
+    "The supplied 1972 2-816 specimen has independent province, class/year, commission and serial comparisons."
    ],
-   "nextAction": "Represent carrier class, period and artefact type independently.",
-   "caution": null,
+   "nextAction": "Verify unobserved carrier glyphs and measured physical dimensions; do not infer a class meaning from the 1972 serial prefix.",
+   "caution": "Carrier dimensions remain provisional, paint uncalibrated and unobserved glyphs constructed; this is an authorization plate, separate from ordinary registration.",
    "additionalSources": [],
    "formats": [
     "carrier-cl-1936",
     "carrier-cl-1946",
     "carrier-cl-1951",
     "carrier-mc-1970",
+    "carrier-mc-1972",
     "carrier-mc-1974",
+    "carrier-mc-1974-overrun",
     "carrier-mc-1975",
     "carrier-mc-1982",
     "carrier-mc-1985",
@@ -1993,9 +2009,10 @@
    "homepageLinkId": 46,
    "parentId": null,
    "distinctions": [
-    "Commercial trailer chronology; utility and floater are separate linked families."
+    "Commercial trailer chronology; utility and floater are separate linked families.",
+    "Olympic commercial and utility designs are cross-listed for explicit trailer discovery without duplicate recipes."
    ],
-   "nextAction": "Create separate commercial, utility and floater recipes.",
+   "nextAction": "Use the shared commercial, utility, floater and early/common subtype filters; preserve unknown historical changeover boundaries.",
    "caution": "Do not infer that every historical T prefix denotes a trailer.",
    "additionalSources": [
     "https://www.bcpl8s.ca/Trailer-Utility.htm",
@@ -2015,10 +2032,14 @@
     "trailer-comm-flag",
     "trailer-comm-flag-dual",
     "trailer-utility-1955",
+    "trailer-utility-1968-error",
+    "trailer-utility-1969-six-digit",
     "trailer-utility-1970",
     "trailer-utility-1974",
     "trailer-utility-1979",
     "trailer-utility-flag",
+    "trailer-utility-flag-2000-astro",
+    "trailer-utility-flag-waldale-single",
     "trailer-utility-flag-2000",
     "trailer-utility-2016",
     "trailer-floater-1974",
@@ -2331,22 +2352,29 @@
    "sourceUrl": "https://www.bcpl8s.ca/Trailer-Utility.htm",
    "group": "Commercial and vehicle classes",
    "issueScope": "provincial-road",
-   "reviewDepth": "family-page",
+   "reviewDepth": "focused source/specimen review, 2026-11-28",
    "implementationStatus": "implemented",
    "homepageLinkId": null,
    "parentId": "trailer",
    "distinctions": [
-    "Utility trailer series and associated special-issue forms."
+    "Utility trailer series and associated special-issue forms.",
+    "1968 mixed-die error 101105, overlapping 1969 stacked/six-digit types, 1970–73 six-digit issues, 1974-base five-digit and 1979-base E-prefix examples.",
+    "Separate Astrographic single-well, Waldale single-well and Waldale dual-well U-series treatments; Olympic UYM is discoverable through the utility subtype.",
+    "1975–78 M/C TRAILER renewals have their own photographed colours, layouts and control lengths."
    ],
-   "nextAction": "Build separately from commercial trailer.",
-   "caution": null,
+   "nextAction": "Verify remaining early fixing/lettering variants and exact U-series shell changeovers from physical evidence; renewal dates alone cannot date manufacture.",
+   "caution": "Source chapter spans can overlap. Validation covers documented syntax or allocation subsets, not actual registrations or every photographed year-specific tooling change.",
    "additionalSources": [],
    "formats": [
     "trailer-utility-1955",
+    "trailer-utility-1968-error",
+    "trailer-utility-1969-six-digit",
     "trailer-utility-1970",
     "trailer-utility-1974",
     "trailer-utility-1979",
     "trailer-utility-flag",
+    "trailer-utility-flag-2000-astro",
+    "trailer-utility-flag-waldale-single",
     "trailer-utility-flag-2000",
     "trailer-utility-2016",
     "olympic-utility"
@@ -2539,6 +2567,13 @@
    "id": "families",
    "summary": "Specialty, consular, commercial, farm, trailer, motorcycle, trade, industrial, carrier, amateur radio, official, events, municipal and bicycle families, plus samples, prototypes and props with explicit status.",
    "resolves": "all-families"
+  },
+  {
+   "id": "trailer-carrier-2026-11-28",
+   "summary": "Six source-backed trailer/carrier variants, photographed serial regressions, four class-specific utility renewals, shared subtype discovery and one canonical 1972 specimen with authority link. Original family audit remains broader than this focused review.",
+   "resolves": "utility-carrier-specimen-gaps"
   }
- ]
+ ],
+ "implementationReviewDate": "2026-11-28",
+ "implementationBaseCommit": "fa497e4b6278c70206595fc32081e9dcd1ee00fa"
 }

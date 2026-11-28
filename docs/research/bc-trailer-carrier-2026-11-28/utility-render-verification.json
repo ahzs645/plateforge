@@ -1,0 +1,234 @@
+[
+  {
+    "id": "trailer-utility-1968-error",
+    "parts": {
+      "serial": "101105"
+    },
+    "validation": null,
+    "palette": {
+      "background": "#e9eae3",
+      "ink": "#245d8b",
+      "tokens": {
+        "yy": "68",
+        "yyyy": "1968",
+        "y1": "6",
+        "y2": "8"
+      }
+    },
+    "decal": null,
+    "note": "Source-specific 1968 over-run/error specimen 101105: six figures, top-right 68 and no TRAILER legend. The first and third characters use a narrow shouldered 1; the fourth uses a wider horizontal-head 1. These independently reconstructed occurrences remain research candidates from a small photograph, not recovered dies or a general mixed-die rule. The extra allotment and precise manufacturing sequence are inferred by BCpl8s, not an official complete serial range."
+  },
+  {
+    "id": "trailer-utility-1969-six-digit",
+    "parts": {
+      "serial": "109413"
+    },
+    "validation": null,
+    "palette": {
+      "background": "#215c9a",
+      "ink": "#eaece3",
+      "tokens": {
+        "yy": "69",
+        "yyyy": "1969",
+        "y1": "6",
+        "y2": "9"
+      }
+    },
+    "decal": null,
+    "note": "Vehicle-class reconstruction from BCpl8s photographs: layout proportions are measured from photos, colours are read from aged plates, and dies are the nearest passenger die of the period. Validation checks the documented serial format, not a real registration."
+  },
+  {
+    "id": "trailer-utility-1970",
+    "parts": {
+      "serial": "446888",
+      "palette": "1972"
+    },
+    "validation": null,
+    "palette": {
+      "background": "#eeeee5",
+      "ink": "#b6352d",
+      "tokens": {
+        "yy": "72",
+        "yyyy": "1972",
+        "y1": "7",
+        "y2": "2"
+      }
+    },
+    "decal": null,
+    "note": "Vehicle-class reconstruction from BCpl8s photographs: layout proportions are measured from photos, colours are read from aged plates, and dies are the nearest passenger die of the period. Validation checks the documented serial format, not a real registration."
+  },
+  {
+    "id": "trailer-utility-1974",
+    "parts": {
+      "serial": "62872",
+      "decal": "blank"
+    },
+    "validation": null,
+    "palette": {},
+    "decal": null,
+    "note": "Vehicle-class reconstruction from BCpl8s photographs: layout proportions are measured from photos, colours are read from aged plates, and dies are the nearest passenger die of the period. Validation checks the documented serial format, not a real registration."
+  },
+  {
+    "id": "trailer-utility-1974",
+    "parts": {
+      "serial": "230354",
+      "decal": "1975-utility",
+      "decalSerial": "3206035"
+    },
+    "validation": null,
+    "palette": {},
+    "decal": {
+      "system": "utility-annual",
+      "background": "#126332",
+      "ink": "#d9b328",
+      "year": "75",
+      "serial": "3206035"
+    },
+    "note": "Vehicle-class reconstruction from BCpl8s photographs: layout proportions are measured from photos, colours are read from aged plates, and dies are the nearest passenger die of the period. Validation checks the documented serial format, not a real registration."
+  },
+  {
+    "id": "trailer-utility-1974",
+    "parts": {
+      "serial": "434954",
+      "decal": "1976-utility",
+      "decalSerial": "334871"
+    },
+    "validation": null,
+    "palette": {},
+    "decal": {
+      "system": "utility-annual",
+      "background": "#242a29",
+      "ink": "#dfdfc6",
+      "year": "76",
+      "serial": "334871"
+    },
+    "note": "Vehicle-class reconstruction from BCpl8s photographs: layout proportions are measured from photos, colours are read from aged plates, and dies are the nearest passenger die of the period. Validation checks the documented serial format, not a real registration."
+  },
+  {
+    "id": "trailer-utility-1974",
+    "parts": {
+      "serial": "C01-800",
+      "decal": "1977-utility",
+      "decalSerial": "4055437"
+    },
+    "validation": null,
+    "palette": {},
+    "decal": {
+      "system": "utility-annual",
+      "background": "#9f2939",
+      "ink": "#e9e3d6",
+      "year": "77",
+      "serial": "4055437"
+    },
+    "note": "Vehicle-class reconstruction from BCpl8s photographs: layout proportions are measured from photos, colours are read from aged plates, and dies are the nearest passenger die of the period. Validation checks the documented serial format, not a real registration."
+  },
+  {
+    "id": "trailer-utility-1974",
+    "parts": {
+      "serial": "499485",
+      "decal": "1978-utility",
+      "decalSerial": "3205043"
+    },
+    "validation": null,
+    "palette": {},
+    "decal": {
+      "system": "utility-annual",
+      "background": "#315c3c",
+      "ink": "#d6b137",
+      "year": "78",
+      "serial": "3205043"
+    },
+    "note": "Vehicle-class reconstruction from BCpl8s photographs: layout proportions are measured from photos, colours are read from aged plates, and dies are the nearest passenger die of the period. Validation checks the documented serial format, not a real registration."
+  },
+  {
+    "id": "trailer-utility-1979",
+    "parts": {
+      "serial": "E23-584",
+      "die": "bc-hisigns-1982"
+    },
+    "validation": null,
+    "palette": {},
+    "decal": null,
+    "note": "Vehicle-class reconstruction from BCpl8s photographs: layout proportions are measured from photos, colours are read from aged plates, and dies are the nearest passenger die of the period. Validation checks the documented serial format, not a real registration."
+  },
+  {
+    "id": "trailer-utility-flag-2000-astro",
+    "parts": {
+      "serial": "UAN-14H"
+    },
+    "validation": null,
+    "palette": {},
+    "decal": null,
+    "note": "Small-format plate. Size is estimated (see description); layout proportions are measured from photos. Flag-base slogan typeface and flag artwork are approximate."
+  },
+  {
+    "id": "trailer-utility-flag-waldale-single",
+    "parts": {
+      "serial": "UCK-18L"
+    },
+    "validation": null,
+    "palette": {},
+    "decal": null,
+    "note": "Small-format plate. Size is estimated (see description); layout proportions are measured from photos. Flag-base slogan typeface and flag artwork are approximate."
+  },
+  {
+    "id": "trailer-utility-flag-2000",
+    "parts": {
+      "serial": "UES-03W"
+    },
+    "validation": null,
+    "palette": {},
+    "decal": null,
+    "note": "Small-format plate. Size is estimated (see description); layout proportions are measured from photos. Flag-base slogan typeface and flag artwork are approximate."
+  },
+  {
+    "id": "trailer-utility-2016",
+    "parts": {
+      "serial": "WAC-07B"
+    },
+    "validation": null,
+    "palette": {},
+    "decal": null,
+    "note": "Small-format plate. Size is estimated (see description); layout proportions are measured from photos. Flag-base slogan typeface and flag artwork are approximate."
+  },
+  {
+    "id": "trailer-utility-1955",
+    "parts": {
+      "serial": "22375",
+      "palette": "1956"
+    },
+    "validation": null,
+    "palette": {
+      "background": "#24262b",
+      "ink": "#e8bd35",
+      "tokens": {
+        "yy": "56",
+        "yyyy": "1956",
+        "y1": "5",
+        "y2": "6"
+      }
+    },
+    "decal": null,
+    "note": "Vehicle-class reconstruction from BCpl8s photographs: layout proportions are measured from photos, colours are read from aged plates, and dies are the nearest passenger die of the period. Validation checks the documented serial format, not a real registration."
+  },
+  {
+    "id": "trailer-utility-1955",
+    "parts": {
+      "serial": "23550",
+      "palette": "1961"
+    },
+    "validation": null,
+    "palette": {
+      "background": "#dcb7b3",
+      "ink": "#422c30",
+      "tokens": {
+        "yy": "61",
+        "yyyy": "1961",
+        "y1": "6",
+        "y2": "1"
+      }
+    },
+    "decal": null,
+    "note": "Vehicle-class reconstruction from BCpl8s photographs: layout proportions are measured from photos, colours are read from aged plates, and dies are the nearest passenger die of the period. Validation checks the documented serial format, not a real registration."
+  }
+]

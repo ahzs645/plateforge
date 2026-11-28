@@ -15,6 +15,7 @@ import './bc-flag'; // registers the passenger flag recipes reused below
 import type { PlateEra, PlateFamily, PlateFormat, PlateStatus } from '../../core/types';
 import type { KitDecal, KitFontText, KitRecipe, KitSerial, KitShape, KitText } from '../../templates/bc/kit';
 import { kitFormat, kitRecipe, numericGrammar, type KitPalette, type SerialGrammar } from './bc-kit';
+import type { BcDecal } from './bc-decals';
 
 const page = (file: string, title: string) => ({ title: `BCpl8s · ${title}`, url: `https://www.bcpl8s.ca/${file}` });
 const SRC = {
@@ -78,6 +79,8 @@ const lookOf = (w: number, h: number, p: KitPalette): Look => ({ w, h, bg: p.bac
 interface Spec {
   id: string; label: string; family: string; era: string; period: [number, number]; recipe: KitRecipe; grammar: SerialGrammar;
   description: string; palettes?: KitPalette[]; dies?: { id: string; label?: string }[]; decals?: [number, number]; status?: PlateStatus;
+  decalChoices?: readonly BcDecal[];
+  references?: { title: string; url: string }[];
 }
 const g = (hint: string, blocks: string[], sets?: Record<string, string>, avoid?: (s: string) => boolean): SerialGrammar =>
   ({ hint, blocks: blocks.map((pattern) => ({ pattern })), ...(sets ? { sets } : {}), ...(avoid ? { avoid } : {}) });
@@ -411,7 +414,64 @@ const farm: Spec[] = [
 // ── trailers ────────────────────────────────────────────────────────────────
 const T1949: KitPalette[] = [pal(1949, '#d8a840', '#302820', 'black on yellow'), pal(1952, '#c8c8c8', '#202020', 'black on aluminium'),
   pal(1960, '#30c8c0', '#301818', 'maroon on turquoise'), pal(1971, '#1a70c8', '#e8f0f8', 'white on blue')];
-const U1955: KitPalette[] = [pal(1955, '#e8b040', '#303030', 'black on yellow'), pal(1965, '#2a80c8', '#f0f4f8', 'white on blue')];
+// Every annual colour below has a photographed utility-trailer specimen. These
+// are approximate aged-paint readings, not passenger-year colour assumptions.
+const U1955: KitPalette[] = [
+  pal(1955, '#e8b040', '#303030', 'black on yellow'),
+  pal(1956, '#24262b', '#e8bd35', 'yellow on black'),
+  pal(1957, '#ebece5', '#20374b', 'dark blue on white'),
+  pal(1958, '#d5bd66', '#315d3d', 'green on gold'),
+  pal(1959, '#40242c', '#6ccaca', 'turquoise on maroon'),
+  pal(1960, '#64d6d0', '#48242e', 'maroon on turquoise'),
+  pal(1961, '#dcb7b3', '#422c30', 'maroon on pink'),
+  pal(1962, '#512c36', '#e7bebd', 'pink on maroon'),
+  pal(1963, '#2680bf', '#eeeae0', 'white on blue'),
+  pal(1964, '#ebeee8', '#2674a7', 'blue on white'),
+  pal(1965, '#2a80c8', '#f0f4f8', 'white on blue'),
+  pal(1966, '#ecede8', '#215e91', 'blue on white'),
+  pal(1967, '#edeee7', '#ad302c', 'red on white'),
+  pal(1968, '#e9eae3', '#245d8b', 'blue on white'),
+  pal(1969, '#215c9a', '#eaece3', 'white on blue'),
+];
+const U1970: KitPalette[] = [
+  pal(1970, '#eeeeee', '#2a60b0', 'blue on white'),
+  pal(1971, '#2463a5', '#e8ece5', 'white on blue'),
+  pal(1972, '#eeeee5', '#b6352d', 'red on white'),
+  pal(1973, '#e8eae4', '#222426', 'black on white'),
+];
+const utilityPhoto = (file: string, title: string) => ({title: `BCpl8s · ${title}`, url: `https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/${file}`});
+const UTILITY_ANNUAL_REFERENCES = [
+  '1955-33672', '1956-22375', '1957-40845', '1958-45689', '1959-31771',
+  '1960-29686', '1961-23550', '1962-55386', '1963-35732', '1964-70601',
+  '1965-74299', '1966-77906', '1967-78928', '1968-90003', '1969-86408',
+].map(name => utilityPhoto(`${name}.jpg`, `Utility trailer ${name} · Ron Garay Collection`));
+/** Inspected M/C TRAILER renewals, not the same-year passenger decal palette. */
+const UTILITY_1974_DECALS: readonly BcDecal[] = [
+  {year: 1975, variant: 'utility', style: 'annual', background: '#126332', ink: '#d9b328', serialInk: '#171717', digits: 7,
+    colours: 'green / yellow · M/C TRAILER · portrait', image: utilityPhoto('1974-230354(XL).jpg', '').url,
+    specimen: {system: 'utility-annual', aspect: .85, crop: [840, 70, 1125, 405], month: null, control: '3206035',
+      reviewNote: 'Portrait green/yellow label: BRITISH / COLUMBIA, full-width yellow control strip, M/C TRAILER, full 1975 below. Bounds are a viewing crop; dimensions, clean edges and print outlines remain approximate.',
+      photoInspected: true, reviewedOn: '2026-11-28', sourceSha256: '4fa10cf4adae1f475a5ead0d3a928d016ee4ec1dc4ce80801ecb5c260d429bdd', sourcePixels: [2000, 1321], barcodeDecoded: false,
+      thumbnail: utilityPhoto('1974-230354.jpg', '').url}},
+  {year: 1976, variant: 'utility', style: 'annual', background: '#242a29', ink: '#dfdfc6', serialInk: '#171717', digits: 6,
+    colours: 'dark / cream · M/C-TRAILER', image: utilityPhoto('1976-434954(XL).jpg', '').url,
+    specimen: {system: 'utility-annual', aspect: 1.55, crop: [645, 135, 885, 292], month: null, control: '334871',
+      reviewNote: 'BRITISH / COLUMBIA upper left, pale dogwood upper right, 76 M/C-TRAILER across the middle, six-digit control on pale panel. This source is worn and retains an older decal beneath it.',
+      photoInspected: true, reviewedOn: '2026-11-28', sourceSha256: '27004c01d958e7910e96c0b1c10f751b443b80ac7628490c09eecc9d10075663', sourcePixels: [1500, 1002], barcodeDecoded: false,
+      thumbnail: utilityPhoto('1976-434954.jpg', '').url}},
+  {year: 1977, variant: 'utility', style: 'annual', background: '#9f2939', ink: '#e9e3d6', serialInk: '#171717', digits: 7,
+    colours: 'red / cream · M/C-TRAILER', image: utilityPhoto('1977-C01800(XL).jpg', '').url,
+    specimen: {system: 'utility-annual', aspect: 1.58, crop: [645, 75, 895, 255], month: null, control: '4055437',
+      reviewNote: 'Stacked BC upper left, 77 centrally, dogwood upper right, M/C-TRAILER above the pale seven-digit control panel. Colour and font candidates remain approximate.',
+      photoInspected: true, reviewedOn: '2026-11-28', sourceSha256: '1efe48b37110ca519b072675eb2d84fa9db5694998c8d271ac096224f27334a6', sourcePixels: [1500, 990], barcodeDecoded: false,
+      thumbnail: utilityPhoto('1977-C01800.jpg', '').url}},
+  {year: 1978, variant: 'utility', style: 'annual', background: '#315c3c', ink: '#d6b137', serialInk: '#25271e', digits: 7,
+    colours: 'green / yellow · MC / TRLR side columns', image: utilityPhoto('1978-499485(XL).jpg', '').url,
+    specimen: {system: 'utility-annual', aspect: 1.9, crop: [355, 93, 641, 269], month: null, control: '3205043',
+      reviewNote: 'Green upper field, yellow 78 and stacked BC, MC at left and TRLR at right; yellow full-width control strip below. A second specimen, 262683/control 3297253, confirms this layout.',
+      photoInspected: true, reviewedOn: '2026-11-28', sourceSha256: '191211c394f03eccc335b11ae719c694579ca62e83b184e4f8529eff87bd29ca', sourcePixels: [1500, 971], barcodeDecoded: false,
+      thumbnail: utilityPhoto('1978-499485.jpg', '').url}},
+];
 const TR_GREEN = { bg: '#f0f4f0', ink: '#2a9a60' };
 const S_NOZ = 'ABCDEFGHJKLMNPRSTVWXY';
 const trailerSmall = (w: number, h: number, p: KitPalette): Look => lookOf(w, h, p);
@@ -435,6 +495,20 @@ function utility1955(id: string, b: Look, stacked: boolean): KitRecipe {
     serial: SER(b, stacked ? 0.45 : 0.5, 0.7, 0.37, stacked ? 0.76 : 0.86, stacked ? 'bc-oakalla-1955' : 'bc-oakalla-1970'),
   });
 }
+/** A photographed one-off error; do not infer a full unrecorded over-run range. */
+const utility1968Error = utility1955('trailer-utility-1968-error', trailerSmall(UTIL.w, UTIL.h, U1955[13]), false);
+utility1968Error.label = '1968 utility trailer error · 101105';
+utility1968Error.legends = utility1968Error.legends.filter(t => t.role !== 'trailer');
+utility1968Error.serial = {...utility1968Error.serial, die: 'bc-utility-1968-error-narrow', specimenRuns: {
+  '101105': [...'101105'].map((text, index) => ({text, x: [30, 59, 88, 118, 148, 178][index], baseline: 83.4, cap: 43.7,
+    die: index === 3 ? 'bc-utility-1968-error-wide-one' : 'bc-utility-1968-error-narrow', role: `serial-occurrence-${index}`})),
+}};
+utility1968Error.note = 'Source-specific 1968 over-run/error specimen 101105: six figures, top-right 68 and no TRAILER legend. The first and third characters use a narrow shouldered 1; the fourth uses a wider horizontal-head 1. These independently reconstructed occurrences remain research candidates from a small photograph, not recovered dies or a general mixed-die rule. The extra allotment and precise manufacturing sequence are inferred by BCpl8s, not an official complete serial range.';
+
+/** UYM is the separate Olympic utility type, never an ordinary U-series output. */
+const utilityUGrammar = (): SerialGrammar => g('UAA-00A onward (UYM belongs to the Olympic utility type)',
+  ['U{first}{s}-99{s}', 'UY{second}-99{s}'],
+  {s: S_NOZ, first: S_NOZ.replace('Y', ''), second: S_NOZ.replace('M', '')});
 /** Small 1974 / 1979 bases shared by motorcycles and utility trailers: B.C. at top left, class word along the bottom. */
 function small1974(id: string, label: string, b: Look, source: Source, bottom: string, date: string, extra: Partial<KitRecipe> = {}): KitRecipe {
   return recipe(id, label, b, source, {
@@ -524,33 +598,60 @@ const trailers: Spec[] = [
     description: 'Later commercial trailer plates with separate day and month/year wells (0071-5J, 2018, carrying the NON-EXP decal).' },
   { id: 'trailer-utility-1955', label: 'Utility trailer 1955–69', family: 'trailer', era: 'trailer-annual', period: [1955, 1969],
     recipe: utility1955('trailer-utility-1955', trailerSmall(UTIL.w, UTIL.h, U1955[0]), true), palettes: U1955, grammar: numericGrammar([[1, 99999]], false),
-    description: 'B.C. UTILITY above the number, TRAILER below and the year stacked at right; 5 × 8 in, the documented standard trailer size. Numbers without prefix (1967: 20,001–99,000). Palettes are the photographed years.' },
+    references: UTILITY_ANNUAL_REFERENCES,
+    description: 'Five-digit B.C. UTILITY / TRAILER plates with the date stacked at right. All fifteen 1955–69 year/colour choices have photographed utility-trailer references, including the 1969 Type I. The 1968 error and 1969 six-digit Type II have separate presets. This shared layout retains approximate tooling and fixing geometry; early round-hole and later slot details are not certified by a palette change. Nominal 5 × 8 in; validation checks the supported format, not a year-specific allocation.' },
+  { id: 'trailer-utility-1968-error', label: 'Utility trailer 1968 · error specimen 101105', family: 'trailer', era: 'trailer-annual', period: [1968, 1968],
+    recipe: utility1968Error, palettes: [U1955[13]],
+    grammar: {blocks: [], hint: '101105 (the photographed error specimen)', custom: {generate: () => '101105', test: serial => serial === '101105'}},
+    references: [utilityPhoto('1968-101105(mid).jpg', '1968 utility trailer 101105 · missing TRAILER legend and mixed numeral dies')],
+    description: 'The photographed 1968 over-run/error plate 101105 has six digits, 68 at top right and no TRAILER legend. The first and third characters have narrow shouldered 1s; the fourth has a wider horizontal-head 1. These source-specific occurrences are separate research reconstructions. No complete error-plate range, original tooling identity or precise manufacture sequence is asserted.' },
+  { id: 'trailer-utility-1969-six-digit', label: 'Utility trailer 1969 · six-digit Type II', family: 'trailer', era: 'trailer-annual', period: [1969, 1969],
+    recipe: {...utility1955('trailer-utility-1969-six-digit', trailerSmall(UTIL.w, UTIL.h, U1955[14]), false), label: '1969 utility trailer · six-digit Type II'},
+    palettes: [U1955[14]], grammar: numericGrammar([[100000, 151000]], false),
+    references: [utilityPhoto('1969-109413(mid).jpg', '1969 utility trailer 109413 · six-digit Type II · Ron Garay Collection'), utilityPhoto('1969-85505(mid).jpg', '1969 utility trailer 85505 · stacked-date Type I · Ron Garay Collection')],
+    description: 'The six-digit 1969 Type II (109413) moves 69 to the top right, alongside B.C. UTILITY; TRAILER remains below. It overlaps the five-digit stacked-date Type I. The source page mentions both 1969 and 1970 for the layout transition, so this observed 1969 form is retained explicitly. The listed 1969 allotment ends at 151000; no precise serial boundary between tooling batches is asserted.' },
   { id: 'trailer-utility-1970', label: 'Utility trailer 1970–73', family: 'trailer', era: 'trailer-annual', period: [1970, 1973],
-    recipe: utility1955('trailer-utility-1970', trailerSmall(UTIL.w, UTIL.h, pal(1970, '#eeeeee', '#2a60b0', '')), false),
-    palettes: [pal(1970, '#eeeeee', '#2a60b0', 'blue on white')], grammar: numericGrammar([[1, 99999]], false),
-    description: 'From 1970 the date moved to the top right corner (B.C. UTILITY 70 / 99896 / TRAILER). 5 × 8 in.' },
+    recipe: utility1955('trailer-utility-1970', trailerSmall(UTIL.w, UTIL.h, U1970[0]), false),
+    palettes: U1970, grammar: numericGrammar([[25001, 240000], [300001, 467000]], false),
+    references: ['1970-99896', '1971-224402', '1972-446888', '1973-412510'].map(name => utilityPhoto(`${name}.jpg`, `Utility trailer ${name} · Ron Garay Collection`)),
+    description: 'Top-right two-digit year, B.C. UTILITY above and TRAILER below. Photographed palettes cover 1970 blue/white, 1971 white/blue, 1972 red/white and 1973 black/white. Both five- and six-digit numbers are supported. Published blocks are 25001–159000 (1970), 100001–240000 (1971), 300001–460000 (1972) and 300001–467000 (1973); validation uses their union, not an actual registration or a guarantee for the selected year. The same arrangement is already photographed in 1969 Type II. Nominal 5 × 8 in.' },
   { id: 'trailer-utility-1974', label: 'Utility trailer 1974 base', family: 'trailer', era: 'trailer-decal', period: [1974, 1978],
-    recipe: small1974('trailer-utility-1974', 'Utility trailer 1974 base', { ...UTIL, bg: '#f2f2f2', ink: '#e8742a' }, SRC.utility, 'TRAILER', '74'),
-    grammar: { ...numericGrammar([[100000, 999999]], false), blocks: [{ pattern: '[BC]99-999' }], hint: '999999, later B99-999 and C99-999' },
-    description: 'UTILITY was dropped and the plate took the orange-on-white scheme: B.C. and 74 at top, TRAILER below (230354; later C01-800 with a dot). Decals went top centre, with no box. 5 × 8 in.' },
+    recipe: small1974('trailer-utility-1974', 'Utility trailer 1974 base', { ...UTIL, bg: '#f2f2f2', ink: '#e8742a' }, SRC.utility, 'TRAILER', '74',
+      {decal: {...box({...UTIL, bg: '', ink: ''}, 0.415, 0.035, 0.585, 0.3), frame: false}}), decalChoices: UTILITY_1974_DECALS,
+    grammar: { ...numericGrammar([[40001, 80000], [100000, 999999]], false), blocks: [{ pattern: '[BC]99-999' }], hint: '40001–80000, six-digit numbers, later B99-999 and C99-999' },
+    references: [utilityPhoto('1974-230354(XL).jpg', '1974 utility base 230354 · 1975 renewal at top centre'), utilityPhoto('1978-62872.jpg', '1974 utility base 62872 · 1978 renewal · Tom Lindner Collection'), utilityPhoto('1976-434954(XL).jpg', '1974 utility base 434954 · six-digit 1976 renewal control'), utilityPhoto('1977-C01800(XL).jpg', '1974 utility base C01-800 · 1977 renewal · Ron Garay Collection'), utilityPhoto('1978-499485(XL).jpg', '1974 utility base 499485 · green/yellow 1978 renewal · Ron Garay Collection')],
+    description: 'UTILITY was dropped: orange-on-white B.C. / 74 / TRAILER base. Includes six-digit plates, the published 1976 five-digit block 40001–80000 (62872 photographed with a 1978 decal), and B/C letter runs. Photographed 1975–78 M/C TRAILER renewals occupy the top centre without an embossed box; the stamped base year remains 74. These renewals have their own colours, layout and control-digit counts, distinct from the passenger choices. Source filename and renewal year do not establish the plate manufacture date. Nominal 5 × 8 in.' },
   { id: 'trailer-utility-1979', label: 'Utility trailer 1979 base', family: 'trailer', era: 'trailer-decal', period: [1979, 1986],
-    recipe: small1979('trailer-utility-1979', 'Utility trailer 1979 base', { ...UTIL, bg: '#f4f4f4', ink: '#2a9a60' }, SRC.utility, 'TRAILER'), dies: ACME, decals: [1980, 1985],
-    grammar: g('999-999', ['[1-9]99-999']),
-    description: 'Green on white: B.C. at top left, a decal box at top right and TRAILER below (566-474). 5 × 8 in.' },
+    recipe: small1979('trailer-utility-1979', 'Utility trailer 1979 base', { ...UTIL, bg: '#f4f4f4', ink: '#2a9a60' }, SRC.utility, 'TRAILER'), dies: ACME, decals: [1980, 1986],
+    grammar: g('999-999; later E00-000–E25-999', ['[1-9]99-999', 'E[01]9-999', 'E2[0-5]-999']),
+    references: [utilityPhoto('1985-E01846.jpg', 'E01-846 utility trailer · 1985 renewal · Pierre Delacote Collection'), utilityPhoto('1986-E00950.jpg', 'E00-950 utility trailer · 1986 renewal · Ron Garay Collection'), utilityPhoto('1986-E23584.jpg', 'E23-584 utility trailer · 1986 renewal · Ron Garay Collection')],
+    description: 'Green-on-white B.C. / TRAILER base, with the upper decal box and numeric 566-474-type serials. The later E-prefix overflow is supported through E25-999, including E00-950, E01-846 and E23-584. Choose the later Hi-Signs die for those E-series references. BCpl8s lists E00-000–E10-999 in 1983 and leaves the later E11-000–E25-999 allotment undated. Nominal 5 × 8 in.' },
   { id: 'trailer-utility-flag', label: 'Utility trailer flag · 999-999', family: 'trailer', era: 'trailer-flag', period: [1985, 2000],
     recipe: smallFlag('trailer-utility-flag', 'Utility trailer flag base', SRC.utility, UTIL, 'single', (b) => [slogan(b)]), dies: FLAG_DIES, decals: [1985, 2000],
     grammar: g('999-999', ['999-999']),
     description: 'Small (5 × 8 in) flag plate with the slogan and the flag between two groups of three figures (354-650), one bottom-centre decal well.' },
-  { id: 'trailer-utility-flag-2000', label: 'Utility trailer flag · AAA-99A', family: 'trailer', era: 'trailer-flag', period: [2000, 2016],
-    recipe: smallFlag('trailer-utility-flag-2000', 'Utility trailer flag base · AAA-99A', SRC.utility, UTIL, 'dual', (b) => [slogan(b)]), dies: WALDALE, decals: [2000, 2016],
-    grammar: g('UAA-00A onward', ['U{s}{s}-99{s}'], { s: S_NOZ }, (s) => s.startsWith('UYM')),
-    description: 'About 2000 ICBC introduced letters in an AAA-00A format starting at UAA-00A (UES-03W, with day and month wells). UYM went to the Olympic base (not drawn).' },
-  { id: 'trailer-utility-2016', label: 'Utility trailer · TRAILER, WAA-00A', family: 'trailer', era: 'trailer-flag', period: [2016, 2025],
+  { id: 'trailer-utility-flag-2000-astro', label: 'Utility trailer U-series · Astrographic, one well', family: 'trailer', era: 'trailer-flag', period: [2000, 2004],
+    recipe: smallFlag('trailer-utility-flag-2000-astro', 'Utility U-series · Astrographic, single well', SRC.utility, UTIL, 'single', b => [slogan(b)]),
+    dies: [{id: 'bc-astro-3', label: 'Astrographic · non-passenger reconstruction'}], decals: [2000, 2023], grammar: utilityUGrammar(),
+    references: [utilityPhoto('2001-UAN14H.jpg', 'UAN-14H · Astrographic · single bottom well'), utilityPhoto('2004-UCR21H.jpg', 'UCR-21H · Astrographic · single bottom well')],
+    description: 'The source groups the first lettered utility series under Astrographics, 2000–04. UAN-14H and UCR-21H show a single bottom-centre month/year well; their day stickers sit near the flag, not in a second embossed well. The reused Astrographic alphabet is an approximate family reconstruction, not proof of identical small-plate tooling. Source-caption spans overlap Waldale 2002–16, and renewal dates do not date manufacture. UYM is reserved here for the separate Olympic utility preset.' },
+  { id: 'trailer-utility-flag-waldale-single', label: 'Utility trailer U-series · Waldale, one well', family: 'trailer', era: 'trailer-flag', period: [2002, 2016],
+    recipe: smallFlag('trailer-utility-flag-waldale-single', 'Utility U-series · Waldale, single well', SRC.utility, UTIL, 'single', b => [slogan(b)]),
+    dies: WALDALE, decals: [2002, 2023], grammar: utilityUGrammar(),
+    references: [utilityPhoto('2004-UCK18L.jpg', 'UCK-18L · Waldale · single bottom well'), utilityPhoto('2004-UDX26Y.jpg', 'UDX-26Y · Waldale · single bottom well')],
+    description: 'UCK-18L and UDX-26Y have Waldale lettering but retain one bottom-centre renewal well, with the day sticker near the flag. This distinct shell must not be replaced by the later dual-well form. The 2002–16 span is the source chapter’s overlapping Waldale caption, not a measured manufacturing interval for single-well plates; the changeover serial/date remains unconfirmed. UYM is the separately implemented Olympic utility type.' },
+  { id: 'trailer-utility-flag-2000', label: 'Utility trailer U-series · Waldale, two wells', family: 'trailer', era: 'trailer-flag', period: [2002, 2016],
+    recipe: smallFlag('trailer-utility-flag-2000', 'Utility U-series · Waldale, dual wells', SRC.utility, UTIL, 'dual', b => [slogan(b)]), dies: WALDALE, decals: [2002, 2023],
+    grammar: utilityUGrammar(),
+    references: [utilityPhoto('2006-UES03W.jpg', 'UES-03W · Waldale · separate day and month/year wells'), utilityPhoto('2015-UWT90D.jpg', 'UWT-90D · Waldale · dual renewal wells'), {title: 'PlateForge · Olympic utility trailer (UYM)', url: 'https://projects.ahmadjalil.com/plateforge/#/ca-bc/olympic-utility'}],
+    description: 'The later Waldale U-series shell has separate bottom day and month/year wells (UES-03W, UWT-90D). The legacy format ID is retained; its date span now follows the source’s 2002–16 Waldale caption. Single-well Waldale and Astrographic versions have their own presets because a decal year cannot establish the shell changeover. UYM is implemented separately as Olympic · utility trailer (olympic-utility).' },
+  { id: 'trailer-utility-2016', label: 'Utility trailer 2015– · TRAILER, WAA-00A', family: 'trailer', era: 'trailer-flag', period: [2015, 2026],
     recipe: smallFlag('trailer-utility-2016', 'Utility trailer flag base · TRAILER', SRC.utility, UTIL, 'dual', (b) => [
       F(b, 'TRAILER', 0.5, 0.215, 0.11, 'class-legend', { color: FLAG_INK, width: b.w * 0.36 }),
       F(b, 'British', 0.14, 0.8, 0.075, 'province-left', { color: FLAG_INK }), F(b, 'Columbia', 0.86, 0.8, 0.075, 'province-right', { color: FLAG_INK })]),
-    dies: WALDALE, decals: [2016, 2023], grammar: g('WAA-00A onward', ['W{s}{s}-99{s}'], { s: S_NOZ }),
-    description: 'The WAA-00A series (about 2016) dropped the slogan for TRAILER along the top, with small British and Columbia either side of the two decal wells (WDL-87A). 5 × 8 in.' },
+    dies: WALDALE, decals: [2015, 2023], grammar: g('WAA-00A onward', ['W{s}{s}-99{s}'], { s: S_NOZ }),
+    references: [utilityPhoto('2016-WAC07B.jpg', 'WAC-07B · TRAILER heading and two wells; 2016 renewal'), utilityPhoto('2018-WDL87A.jpg', 'WDL-87A · TRAILER heading and two wells')],
+    description: 'The source dates the WAA-00A / TRAILER redesign to 2015. It replaces Beautiful British Columbia with TRAILER above and small British / Columbia beside the dual wells. WAC-07B carries a 2016 renewal; that decal does not move the base introduction to 2016. The legacy trailer-utility-2016 ID remains compatible. Nominal 5 × 8 in; current period extends through this review year.' },
   { id: 'trailer-floater-1974', label: 'Trailer floater 1974 base', family: 'trailer', era: 'trailer-decal', period: [1974, 1978],
     recipe: recipe('trailer-floater-1974', 'Trailer floater 1974 base', floaterLook, SRC.floater, {
       legends: [T(floaterLook, 'TRAILER', 0.5, 0.22, 0.12, 'bc-legend-1973', 'class-legend', 0.42, { spread: true }), ...column(floaterLook, 'BC', 0.075, [0.5, 0.76], 0.17, 'bc-legend-1973', 'bc'),
@@ -687,4 +788,6 @@ export const BC_VEHICLE_ERAS: PlateEra[] = [
 export const BC_VEHICLE_FORMATS: PlateFormat[] = [...commercial, ...farm, ...trailers, ...motorcycles].map((s) => kitFormat({
   id: s.id, label: s.label, family: s.family, era: s.era, period: s.period, recipe: s.recipe, grammar: s.grammar, description: s.description,
   ...(s.palettes ? { palettes: s.palettes } : {}), ...(s.dies ? { dies: s.dies } : {}), ...(s.decals ? { decals: s.decals } : {}), ...(s.status ? { status: s.status } : {}),
+  ...(s.decalChoices ? {decalChoices: s.decalChoices} : {}),
+  ...(s.references ? {references: s.references} : {}),
 }));

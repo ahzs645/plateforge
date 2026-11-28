@@ -42,6 +42,21 @@ export interface FieldDef {
 /** Design values are template-specific; each template exports its own type. */
 export type Design = Record<string, unknown>;
 
+/** A photographed object, separate from the editable reconstruction of its format. */
+export interface PlateSpecimen {
+  id: string;
+  title: string;
+  /** Source image URL, resolved by the owning library so hosts do not copy the asset. */
+  image: string;
+  imageAlt: string;
+  parts: Parts;
+  provenance: string;
+  observations: string;
+  limitations: string;
+  sources?: readonly {title: string; url: string}[];
+  issuer?: {id: string; name: string; url: string};
+}
+
 export interface PlateFormat {
   id: string;
   label: string;
@@ -66,6 +81,12 @@ export interface PlateFormat {
   era?: string;
   /** Plate family within the region (passenger, motorcycle, …); defaults to the region's first family. */
   family?: string;
+  /** Additional discovery paths; the canonical family and format identity remain unchanged. */
+  relatedFamilies?: readonly string[];
+  /** More specific vehicle/use class, declared by the region. */
+  subtype?: string;
+  /** Actual photographed objects used to assess this reconstruction. */
+  specimens?: readonly PlateSpecimen[];
   /** Issue status; anything other than `issued` is shown with a badge. */
   status?: PlateStatus;
 }
@@ -76,6 +97,12 @@ export type PlateStatus = 'issued' | 'official-sample' | 'prototype' | 'proposal
 
 /** A group of related formats with its own timeline, e.g. passenger or motorcycle plates. */
 export interface PlateFamily {
+  id: string;
+  label: string;
+  summary?: string;
+}
+
+export interface PlateSubtype {
   id: string;
   label: string;
   summary?: string;
@@ -118,6 +145,7 @@ export interface Region {
   formats: PlateFormat[];
   /** Plate families; each gets its own timeline. The first is the default. */
   families?: readonly PlateFamily[];
+  subtypes?: readonly PlateSubtype[];
   /** Chronological eras; together with format periods these drive the timeline. */
   eras?: readonly PlateEra[];
   /** Documented but unbuilt periods, placed on the timeline as placeholders. */

@@ -1,0 +1,2261 @@
+{
+  "specimenId": "bc-carrier-1972-2-816",
+  "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+  "sha256": "1d74f7259acf7d841fe93616d965a6ea28f351773bfdc99b5e0ae8c21f497e49",
+  "originalPixels": [
+    1588,
+    1042
+  ],
+  "sourceAttribution": "User supplied photograph; authorization in this task to archive and implement comparisons. No broad redistribution licence inferred.",
+  "normalization": {
+    "physicalDimensionEvidence": "unmeasured",
+    "drawingUnits": [
+      200,
+      130
+    ],
+    "canvasPixels": [
+      1500,
+      975
+    ],
+    "physicalShellEdgeIntersectionsApproximate": [
+      [
+        18,
+        44
+      ],
+      [
+        1512,
+        28
+      ],
+      [
+        1554,
+        1031
+      ],
+      [
+        29,
+        1008
+      ]
+    ],
+    "homography": [
+      [
+        1.0454583466979968,
+        -0.011929503956097468,
+        -18.293352066495657
+      ],
+      [
+        0.011058314116684443,
+        1.0325700806454088,
+        -45.6321332024983
+      ],
+      [
+        2.7011195636496152e-05,
+        2.0101198250748377e-05,
+        1.0
+      ]
+    ],
+    "warning": "Provisional aspect ratio from the visible shell; not calibrated physical dimensions. Corners, wear and bending limit precision."
+  },
+  "runs": [
+    {
+      "role": "province",
+      "text": "BRITISHCOLUMBIA",
+      "roi": [
+        175,
+        115,
+        1350,
+        235
+      ],
+      "paintBounds": [
+        215,
+        134,
+        1325,
+        221
+      ]
+    },
+    {
+      "role": "class-year",
+      "text": "MOTORCARRIER1972",
+      "roi": [
+        90,
+        245,
+        1400,
+        420
+      ],
+      "paintBounds": [
+        116,
+        258,
+        1391,
+        410
+      ]
+    },
+    {
+      "role": "serial",
+      "text": "2-816",
+      "roi": [
+        440,
+        455,
+        1160,
+        695
+      ],
+      "paintBounds": [
+        479,
+        473,
+        1129,
+        675
+      ]
+    },
+    {
+      "role": "commission",
+      "text": "PUBLICUTILITIESCOMMISSION",
+      "roi": [
+        65,
+        730,
+        1430,
+        870
+      ],
+      "paintBounds": [
+        95,
+        751,
+        1408,
+        852
+      ]
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "1972-2816-province-00-B",
+      "role": "province",
+      "runIndex": 0,
+      "character": "B",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        215,
+        138,
+        63,
+        83
+      ],
+      "sourcePlanePolygon": [
+        [
+          227.16000366210938,
+          176.6999969482422
+        ],
+        [
+          288.44000244140625,
+          176.27000427246094
+        ],
+        [
+          289.80999755859375,
+          257.8999938964844
+        ],
+        [
+          228.42999267578125,
+          258.2099914550781
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-province-1972",
+      "widthAtCap100": 75.904,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-province-01-R",
+      "role": "province",
+      "runIndex": 1,
+      "character": "R",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        297,
+        135,
+        63,
+        85
+      ],
+      "sourcePlanePolygon": [
+        [
+          306.8999938964844,
+          173.19000244140625
+        ],
+        [
+          368.44000244140625,
+          172.74000549316406
+        ],
+        [
+          369.989990234375,
+          256.5199890136719
+        ],
+        [
+          308.3500061035156,
+          256.8299865722656
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-province-1972",
+      "widthAtCap100": 74.118,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-province-02-I",
+      "role": "province",
+      "runIndex": 2,
+      "character": "I",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        380,
+        136,
+        15,
+        84
+      ],
+      "sourcePlanePolygon": [
+        [
+          388.0299987792969,
+          173.58999633789062
+        ],
+        [
+          402.7300109863281,
+          173.47999572753906
+        ],
+        [
+          404.32000732421875,
+          256.3500061035156
+        ],
+        [
+          389.6000061035156,
+          256.4200134277344
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-province-1972",
+      "widthAtCap100": 17.857,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-province-03-T",
+      "role": "province",
+      "runIndex": 3,
+      "character": "T",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        409,
+        135,
+        63,
+        84
+      ],
+      "sourcePlanePolygon": [
+        [
+          416.44000244140625,
+          172.39999389648438
+        ],
+        [
+          478.3299865722656,
+          171.9499969482422
+        ],
+        [
+          480.04998779296875,
+          254.97999572753906
+        ],
+        [
+          418.04998779296875,
+          255.2899932861328
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-province-1972",
+      "widthAtCap100": 75.0,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-province-04-I",
+      "role": "province",
+      "runIndex": 4,
+      "character": "I",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        487,
+        136,
+        14,
+        83
+      ],
+      "sourcePlanePolygon": [
+        [
+          493.1199951171875,
+          172.8300018310547
+        ],
+        [
+          506.9100036621094,
+          172.72999572753906
+        ],
+        [
+          508.6600036621094,
+          254.83999633789062
+        ],
+        [
+          494.8399963378906,
+          254.91000366210938
+        ]
+      ],
+      "selectedForMaster": false,
+      "masterProfile": "bc-carrier-province-1972",
+      "widthAtCap100": 16.867,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-province-05-S",
+      "role": "province",
+      "runIndex": 5,
+      "character": "S",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        520,
+        135,
+        60,
+        85
+      ],
+      "sourcePlanePolygon": [
+        [
+          525.6199951171875,
+          171.61000061035156
+        ],
+        [
+          584.9099731445312,
+          171.19000244140625
+        ],
+        [
+          586.8400268554688,
+          255.44000244140625
+        ],
+        [
+          527.4500122070312,
+          255.74000549316406
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-province-1972",
+      "widthAtCap100": 70.588,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-province-06-H",
+      "role": "province",
+      "runIndex": 6,
+      "character": "H",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        600,
+        136,
+        63,
+        83
+      ],
+      "sourcePlanePolygon": [
+        [
+          604.72998046875,
+          172.02999877929688
+        ],
+        [
+          667.239990234375,
+          171.58999633789062
+        ],
+        [
+          669.27001953125,
+          254.02999877929688
+        ],
+        [
+          606.6500244140625,
+          254.35000610351562
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-province-1972",
+      "widthAtCap100": 75.904,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-province-07-C",
+      "role": "province",
+      "runIndex": 7,
+      "character": "C",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        725,
+        137,
+        61,
+        84
+      ],
+      "sourcePlanePolygon": [
+        [
+          728.989990234375,
+          172.13999938964844
+        ],
+        [
+          789.9199829101562,
+          171.6999969482422
+        ],
+        [
+          792.1799926757812,
+          255.4199981689453
+        ],
+        [
+          731.1500244140625,
+          255.72000122070312
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-province-1972",
+      "widthAtCap100": 72.619,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-province-08-O",
+      "role": "province",
+      "runIndex": 8,
+      "character": "O",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        807,
+        136,
+        59,
+        83
+      ],
+      "sourcePlanePolygon": [
+        [
+          810.9099731445312,
+          170.55999755859375
+        ],
+        [
+          870.0800170898438,
+          170.1300048828125
+        ],
+        [
+          872.4600219726562,
+          253.02000427246094
+        ],
+        [
+          813.1799926757812,
+          253.30999755859375
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-province-1972",
+      "widthAtCap100": 71.084,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-province-09-L",
+      "role": "province",
+      "runIndex": 9,
+      "character": "L",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        887,
+        136,
+        53,
+        83
+      ],
+      "sourcePlanePolygon": [
+        [
+          891.1900024414062,
+          169.97999572753906
+        ],
+        [
+          944.5700073242188,
+          169.60000610351562
+        ],
+        [
+          947.0800170898438,
+          252.63999938964844
+        ],
+        [
+          893.6099853515625,
+          252.91000366210938
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-province-1972",
+      "widthAtCap100": 63.855,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-province-10-U",
+      "role": "province",
+      "runIndex": 10,
+      "character": "U",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        958,
+        136,
+        60,
+        82
+      ],
+      "sourcePlanePolygon": [
+        [
+          962.72998046875,
+          169.47000122070312
+        ],
+        [
+          1023.3900146484375,
+          169.02999877929688
+        ],
+        [
+          1026.0,
+          251.25
+        ],
+        [
+          965.239990234375,
+          251.5500030517578
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-province-1972",
+      "widthAtCap100": 73.171,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-province-11-M",
+      "role": "province",
+      "runIndex": 11,
+      "character": "M",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        1042,
+        134,
+        81,
+        82
+      ],
+      "sourcePlanePolygon": [
+        [
+          1047.6400146484375,
+          166.85000610351562
+        ],
+        [
+          1129.93994140625,
+          166.25999450683594
+        ],
+        [
+          1132.739990234375,
+          248.69000244140625
+        ],
+        [
+          1050.300048828125,
+          249.11000061035156
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-province-1972",
+      "widthAtCap100": 98.78,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-province-12-B",
+      "role": "province",
+      "runIndex": 12,
+      "character": "B",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        1146,
+        134,
+        59,
+        81
+      ],
+      "sourcePlanePolygon": [
+        [
+          1153.3699951171875,
+          166.08999633789062
+        ],
+        [
+          1213.6099853515625,
+          165.66000366210938
+        ],
+        [
+          1216.530029296875,
+          247.25999450683594
+        ],
+        [
+          1156.1800537109375,
+          247.57000732421875
+        ]
+      ],
+      "selectedForMaster": false,
+      "masterProfile": "bc-carrier-province-1972",
+      "widthAtCap100": 72.84,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-province-13-I",
+      "role": "province",
+      "runIndex": 13,
+      "character": "I",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        1226,
+        135,
+        11,
+        81
+      ],
+      "sourcePlanePolygon": [
+        [
+          1235.1400146484375,
+          166.50999450683594
+        ],
+        [
+          1246.4000244140625,
+          166.42999267578125
+        ],
+        [
+          1249.3699951171875,
+          248.10000610351562
+        ],
+        [
+          1238.0899658203125,
+          248.16000366210938
+        ]
+      ],
+      "selectedForMaster": false,
+      "masterProfile": "bc-carrier-province-1972",
+      "widthAtCap100": 13.58,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-province-14-A",
+      "role": "province",
+      "runIndex": 14,
+      "character": "A",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        1258,
+        135,
+        67,
+        80
+      ],
+      "sourcePlanePolygon": [
+        [
+          1267.9300537109375,
+          166.27000427246094
+        ],
+        [
+          1336.760009765625,
+          165.77000427246094
+        ],
+        [
+          1339.8499755859375,
+          246.6300048828125
+        ],
+        [
+          1270.9000244140625,
+          246.97999572753906
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-province-1972",
+      "widthAtCap100": 83.75,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-class-00-M",
+      "role": "class",
+      "runIndex": 0,
+      "character": "M",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        116,
+        271,
+        93,
+        139
+      ],
+      "sourcePlanePolygon": [
+        [
+          133.0500030517578,
+          307.7900085449219
+        ],
+        [
+          223.36000061035156,
+          307.4599914550781
+        ],
+        [
+          225.49000549316406,
+          444.80999755859375
+        ],
+        [
+          134.92999267578125,
+          444.80999755859375
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-motor-1972",
+      "widthAtCap100": 66.906,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-class-01-O",
+      "role": "class",
+      "runIndex": 1,
+      "character": "O",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        217,
+        269,
+        76,
+        141
+      ],
+      "sourcePlanePolygon": [
+        [
+          231.1199951171875,
+          305.4599914550781
+        ],
+        [
+          305.2699890136719,
+          305.17999267578125
+        ],
+        [
+          307.6700134277344,
+          444.82000732421875
+        ],
+        [
+          233.3000030517578,
+          444.80999755859375
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-motor-1972",
+      "widthAtCap100": 53.901,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-class-02-T",
+      "role": "class",
+      "runIndex": 2,
+      "character": "T",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        299,
+        267,
+        62,
+        140
+      ],
+      "sourcePlanePolygon": [
+        [
+          311.1000061035156,
+          303.19000244140625
+        ],
+        [
+          371.8299865722656,
+          302.9599914550781
+        ],
+        [
+          374.3999938964844,
+          441.8299865722656
+        ],
+        [
+          313.5,
+          441.8399963378906
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-motor-1972",
+      "widthAtCap100": 44.286,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-class-03-O",
+      "role": "class",
+      "runIndex": 3,
+      "character": "O",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        366,
+        266,
+        74,
+        140
+      ],
+      "sourcePlanePolygon": [
+        [
+          376.7200012207031,
+          301.95001220703125
+        ],
+        [
+          449.4700012207031,
+          301.67999267578125
+        ],
+        [
+          452.2699890136719,
+          440.8299865722656
+        ],
+        [
+          379.29998779296875,
+          440.8399963378906
+        ]
+      ],
+      "selectedForMaster": false,
+      "masterProfile": "bc-carrier-motor-1972",
+      "widthAtCap100": 52.857,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-class-04-R",
+      "role": "class",
+      "runIndex": 4,
+      "character": "R",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        453,
+        266,
+        78,
+        139
+      ],
+      "sourcePlanePolygon": [
+        [
+          462.2799987792969,
+          301.6300048828125
+        ],
+        [
+          539.3200073242188,
+          301.3399963378906
+        ],
+        [
+          542.3599853515625,
+          439.82000732421875
+        ],
+        [
+          465.0899963378906,
+          439.8299865722656
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-motor-1972",
+      "widthAtCap100": 56.115,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-class-05-C",
+      "role": "class",
+      "runIndex": 5,
+      "character": "C",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        607,
+        267,
+        69,
+        136
+      ],
+      "sourcePlanePolygon": [
+        [
+          614.719970703125,
+          302.04998779296875
+        ],
+        [
+          683.4099731445312,
+          301.7900085449219
+        ],
+        [
+          686.7899780273438,
+          437.79998779296875
+        ],
+        [
+          617.9000244140625,
+          437.80999755859375
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-class-1972",
+      "widthAtCap100": 50.735,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-class-06-A",
+      "role": "class",
+      "runIndex": 6,
+      "character": "A",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        683,
+        268,
+        69,
+        134
+      ],
+      "sourcePlanePolygon": [
+        [
+          690.4099731445312,
+          302.7699890136719
+        ],
+        [
+          759.3800048828125,
+          302.510009765625
+        ],
+        [
+          762.9199829101562,
+          436.7799987792969
+        ],
+        [
+          693.760009765625,
+          436.79998779296875
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-class-1972",
+      "widthAtCap100": 51.493,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-class-07-R",
+      "role": "class",
+      "runIndex": 7,
+      "character": "R",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        769,
+        263,
+        60,
+        135
+      ],
+      "sourcePlanePolygon": [
+        [
+          776.280029296875,
+          297.45001220703125
+        ],
+        [
+          836.5,
+          297.2200012207031
+        ],
+        [
+          840.280029296875,
+          432.739990234375
+        ],
+        [
+          779.8900146484375,
+          432.760009765625
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-class-1972",
+      "widthAtCap100": 44.444,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-class-08-R",
+      "role": "class",
+      "runIndex": 8,
+      "character": "R",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        843,
+        262,
+        55,
+        135
+      ],
+      "sourcePlanePolygon": [
+        [
+          850.5499877929688,
+          296.1600036621094
+        ],
+        [
+          905.9600219726562,
+          295.94000244140625
+        ],
+        [
+          909.9400024414062,
+          431.7099914550781
+        ],
+        [
+          854.3800048828125,
+          431.7300109863281
+        ]
+      ],
+      "selectedForMaster": false,
+      "masterProfile": "bc-carrier-class-1972",
+      "widthAtCap100": 40.741,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-class-09-I",
+      "role": "class",
+      "runIndex": 9,
+      "character": "I",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        916,
+        266,
+        23,
+        133
+      ],
+      "sourcePlanePolygon": [
+        [
+          924.25,
+          299.8900146484375
+        ],
+        [
+          947.489990234375,
+          299.79998779296875
+        ],
+        [
+          951.530029296875,
+          433.7200012207031
+        ],
+        [
+          928.219970703125,
+          433.7200012207031
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-class-1972",
+      "widthAtCap100": 17.293,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-class-10-E",
+      "role": "class",
+      "runIndex": 10,
+      "character": "E",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        949,
+        264,
+        48,
+        135
+      ],
+      "sourcePlanePolygon": [
+        [
+          957.5399780273438,
+          297.75
+        ],
+        [
+          1006.1599731445312,
+          297.57000732421875
+        ],
+        [
+          1010.4400024414062,
+          433.70001220703125
+        ],
+        [
+          961.6799926757812,
+          433.7099914550781
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-class-1972",
+      "widthAtCap100": 35.556,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-class-11-R",
+      "role": "class",
+      "runIndex": 11,
+      "character": "R",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        1016,
+        262,
+        67,
+        136
+      ],
+      "sourcePlanePolygon": [
+        [
+          1025.3800048828125,
+          295.4800109863281
+        ],
+        [
+          1093.52001953125,
+          295.2200012207031
+        ],
+        [
+          1098.0799560546875,
+          432.6600036621094
+        ],
+        [
+          1029.739990234375,
+          432.67999267578125
+        ]
+      ],
+      "selectedForMaster": false,
+      "masterProfile": "bc-carrier-class-1972",
+      "widthAtCap100": 49.265,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-year-12-1",
+      "role": "year",
+      "runIndex": 12,
+      "character": "1",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        1133,
+        260,
+        33,
+        136
+      ],
+      "sourcePlanePolygon": [
+        [
+          1144.4599609375,
+          293.0
+        ],
+        [
+          1178.199951171875,
+          292.8699951171875
+        ],
+        [
+          1183.0,
+          430.6099853515625
+        ],
+        [
+          1149.1700439453125,
+          430.6199951171875
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-class-1972",
+      "widthAtCap100": 24.265,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-year-13-9",
+      "role": "year",
+      "runIndex": 13,
+      "character": "9",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        1183,
+        260,
+        68,
+        139
+      ],
+      "sourcePlanePolygon": [
+        [
+          1195.5999755859375,
+          292.79998779296875
+        ],
+        [
+          1265.3800048828125,
+          292.5299987792969
+        ],
+        [
+          1270.550048828125,
+          433.6300048828125
+        ],
+        [
+          1200.5699462890625,
+          433.6499938964844
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-class-1972",
+      "widthAtCap100": 48.921,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-year-14-7",
+      "role": "year",
+      "runIndex": 14,
+      "character": "7",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        1262,
+        258,
+        54,
+        138
+      ],
+      "sourcePlanePolygon": [
+        [
+          1276.6099853515625,
+          290.4599914550781
+        ],
+        [
+          1332.22998046875,
+          290.239990234375
+        ],
+        [
+          1337.56005859375,
+          430.54998779296875
+        ],
+        [
+          1281.780029296875,
+          430.57000732421875
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-class-1972",
+      "widthAtCap100": 39.13,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-year-15-2",
+      "role": "year",
+      "runIndex": 15,
+      "character": "2",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        1327,
+        260,
+        64,
+        139
+      ],
+      "sourcePlanePolygon": [
+        [
+          1343.6600341796875,
+          292.2200012207031
+        ],
+        [
+          1409.8199462890625,
+          291.9599914550781
+        ],
+        [
+          1415.4300537109375,
+          433.5899963378906
+        ],
+        [
+          1349.06005859375,
+          433.6099853515625
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-class-1972",
+      "widthAtCap100": 46.043,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-serial-00-2",
+      "role": "serial",
+      "runIndex": 0,
+      "character": "2",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        479,
+        484,
+        115,
+        191
+      ],
+      "sourcePlanePolygon": [
+        [
+          492.4599914550781,
+          518.780029296875
+        ],
+        [
+          606.8300170898438,
+          519.0
+        ],
+        [
+          611.2999877929688,
+          711.5
+        ],
+        [
+          496.4700012207031,
+          710.6900024414062
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-serial-1972",
+      "widthAtCap100": 60.209,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-serial-01--",
+      "role": "serial",
+      "runIndex": 1,
+      "character": "-",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        625,
+        555,
+        77,
+        30
+      ],
+      "sourcePlanePolygon": [
+        [
+          639.47998046875,
+          590.5
+        ],
+        [
+          716.6900024414062,
+          590.7999877929688
+        ],
+        [
+          717.4600219726562,
+          621.1099853515625
+        ],
+        [
+          640.2000122070312,
+          620.75
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-serial-1972",
+      "widthAtCap100": 40.314,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-serial-02-8",
+      "role": "serial",
+      "runIndex": 2,
+      "character": "8",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        729,
+        478,
+        112,
+        191
+      ],
+      "sourcePlanePolygon": [
+        [
+          741.8200073242188,
+          513.219970703125
+        ],
+        [
+          854.6599731445312,
+          513.4299926757812
+        ],
+        [
+          860.1199951171875,
+          707.1400146484375
+        ],
+        [
+          746.8300170898438,
+          706.3599853515625
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-serial-1972",
+      "widthAtCap100": 58.639,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-serial-03-1",
+      "role": "serial",
+      "runIndex": 3,
+      "character": "1",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        866,
+        477,
+        121,
+        191
+      ],
+      "sourcePlanePolygon": [
+        [
+          879.9099731445312,
+          512.4600219726562
+        ],
+        [
+          1002.72998046875,
+          512.6799926757812
+        ],
+        [
+          1008.7999877929688,
+          707.1400146484375
+        ],
+        [
+          885.469970703125,
+          706.2999877929688
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-serial-1972",
+      "widthAtCap100": 63.351,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-serial-04-6",
+      "role": "serial",
+      "runIndex": 4,
+      "character": "6",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        1012,
+        473,
+        117,
+        193
+      ],
+      "sourcePlanePolygon": [
+        [
+          1028.0799560546875,
+          508.6700134277344
+        ],
+        [
+          1147.739990234375,
+          508.8699951171875
+        ],
+        [
+          1154.469970703125,
+          706.0900268554688
+        ],
+        [
+          1034.31005859375,
+          705.27001953125
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-serial-1972",
+      "widthAtCap100": 60.622,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-commission-00-P",
+      "role": "commission",
+      "runIndex": 0,
+      "character": "P",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        95,
+        764,
+        39,
+        82
+      ],
+      "sourcePlanePolygon": [
+        [
+          119.20999908447266,
+          797.0499877929688
+        ],
+        [
+          157.3699951171875,
+          797.4099731445312
+        ],
+        [
+          158.52999877929688,
+          879.8099975585938
+        ],
+        [
+          120.30000305175781,
+          879.3599853515625
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-commission-1972",
+      "widthAtCap100": 47.561,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-commission-01-U",
+      "role": "commission",
+      "runIndex": 1,
+      "character": "U",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        147,
+        764,
+        45,
+        85
+      ],
+      "sourcePlanePolygon": [
+        [
+          170.11000061035156,
+          797.530029296875
+        ],
+        [
+          214.25999450683594,
+          797.9500122070312
+        ],
+        [
+          215.55999755859375,
+          883.489990234375
+        ],
+        [
+          171.3300018310547,
+          882.97998046875
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-commission-1972",
+      "widthAtCap100": 52.941,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-commission-02-B",
+      "role": "commission",
+      "runIndex": 2,
+      "character": "B",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        203,
+        764,
+        46,
+        87
+      ],
+      "sourcePlanePolygon": [
+        [
+          225.07000732421875,
+          798.0499877929688
+        ],
+        [
+          270.3399963378906,
+          798.47998046875
+        ],
+        [
+          271.7699890136719,
+          886.1699829101562
+        ],
+        [
+          226.4199981689453,
+          885.6400146484375
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-commission-1972",
+      "widthAtCap100": 52.874,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-commission-03-L",
+      "role": "commission",
+      "runIndex": 3,
+      "character": "L",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        256,
+        763,
+        45,
+        87
+      ],
+      "sourcePlanePolygon": [
+        [
+          277.2300109863281,
+          797.5399780273438
+        ],
+        [
+          321.6300048828125,
+          797.9500122070312
+        ],
+        [
+          323.1600036621094,
+          885.760009765625
+        ],
+        [
+          278.6700134277344,
+          885.239990234375
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-commission-1972",
+      "widthAtCap100": 51.724,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-commission-04-I",
+      "role": "commission",
+      "runIndex": 4,
+      "character": "I",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        313,
+        763,
+        18,
+        85
+      ],
+      "sourcePlanePolygon": [
+        [
+          333.489990234375,
+          798.0599975585938
+        ],
+        [
+          351.29998779296875,
+          798.22998046875
+        ],
+        [
+          352.8399963378906,
+          884.0900268554688
+        ],
+        [
+          335.0,
+          883.8800048828125
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-commission-1972",
+      "widthAtCap100": 21.176,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-commission-05-C",
+      "role": "commission",
+      "runIndex": 5,
+      "character": "C",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        339,
+        763,
+        46,
+        89
+      ],
+      "sourcePlanePolygon": [
+        [
+          359.2200012207031,
+          798.3099975585938
+        ],
+        [
+          404.80999755859375,
+          798.72998046875
+        ],
+        [
+          406.5199890136719,
+          888.77001953125
+        ],
+        [
+          360.8399963378906,
+          888.22998046875
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-commission-1972",
+      "widthAtCap100": 51.685,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-commission-06-U",
+      "role": "commission",
+      "runIndex": 6,
+      "character": "U",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        435,
+        758,
+        46,
+        88
+      ],
+      "sourcePlanePolygon": [
+        [
+          454.3900146484375,
+          794.1500244140625
+        ],
+        [
+          500.2099914550781,
+          794.5700073242188
+        ],
+        [
+          502.0799865722656,
+          883.7999877929688
+        ],
+        [
+          456.17999267578125,
+          883.260009765625
+        ]
+      ],
+      "selectedForMaster": false,
+      "masterProfile": "bc-carrier-commission-1972",
+      "widthAtCap100": 52.273,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-commission-07-T",
+      "role": "commission",
+      "runIndex": 7,
+      "character": "T",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        490,
+        760,
+        45,
+        86
+      ],
+      "sourcePlanePolygon": [
+        [
+          509.239990234375,
+          796.6799926757812
+        ],
+        [
+          554.1900024414062,
+          797.0999755859375
+        ],
+        [
+          556.1099853515625,
+          884.4199829101562
+        ],
+        [
+          511.0799865722656,
+          883.9000244140625
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-commission-1972",
+      "widthAtCap100": 52.326,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-commission-08-I",
+      "role": "commission",
+      "runIndex": 8,
+      "character": "I",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        540,
+        760,
+        19,
+        86
+      ],
+      "sourcePlanePolygon": [
+        [
+          559.1900024414062,
+          797.1400146484375
+        ],
+        [
+          578.2100219726562,
+          797.3200073242188
+        ],
+        [
+          580.1699829101562,
+          884.7000122070312
+        ],
+        [
+          561.1199951171875,
+          884.47998046875
+        ]
+      ],
+      "selectedForMaster": false,
+      "masterProfile": "bc-carrier-commission-1972",
+      "widthAtCap100": 22.093,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-commission-09-L",
+      "role": "commission",
+      "runIndex": 9,
+      "character": "L",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        574,
+        758,
+        44,
+        88
+      ],
+      "sourcePlanePolygon": [
+        [
+          593.1900024414062,
+          795.4299926757812
+        ],
+        [
+          637.3400268554688,
+          795.8400268554688
+        ],
+        [
+          639.4600219726562,
+          885.3900146484375
+        ],
+        [
+          595.22998046875,
+          884.8800048828125
+        ]
+      ],
+      "selectedForMaster": false,
+      "masterProfile": "bc-carrier-commission-1972",
+      "widthAtCap100": 50.0,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-commission-10-I",
+      "role": "commission",
+      "runIndex": 10,
+      "character": "I",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        619,
+        758,
+        18,
+        88
+      ],
+      "sourcePlanePolygon": [
+        [
+          638.3400268554688,
+          795.8499755859375
+        ],
+        [
+          656.4400024414062,
+          796.02001953125
+        ],
+        [
+          658.5900268554688,
+          885.6099853515625
+        ],
+        [
+          640.469970703125,
+          885.4000244140625
+        ]
+      ],
+      "selectedForMaster": false,
+      "masterProfile": "bc-carrier-commission-1972",
+      "widthAtCap100": 20.455,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-commission-11-T",
+      "role": "commission",
+      "runIndex": 11,
+      "character": "T",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        650,
+        756,
+        45,
+        89
+      ],
+      "sourcePlanePolygon": [
+        [
+          669.4600219726562,
+          794.0999755859375
+        ],
+        [
+          714.7999877929688,
+          794.52001953125
+        ],
+        [
+          717.0900268554688,
+          885.27001953125
+        ],
+        [
+          671.6699829101562,
+          884.75
+        ]
+      ],
+      "selectedForMaster": false,
+      "masterProfile": "bc-carrier-commission-1972",
+      "widthAtCap100": 50.562,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-commission-12-I",
+      "role": "commission",
+      "runIndex": 12,
+      "character": "I",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        700,
+        756,
+        18,
+        89
+      ],
+      "sourcePlanePolygon": [
+        [
+          719.8400268554688,
+          794.5700073242188
+        ],
+        [
+          738.010009765625,
+          794.72998046875
+        ],
+        [
+          740.3400268554688,
+          885.5399780273438
+        ],
+        [
+          722.1400146484375,
+          885.3300170898438
+        ]
+      ],
+      "selectedForMaster": false,
+      "masterProfile": "bc-carrier-commission-1972",
+      "widthAtCap100": 20.225,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-commission-13-E",
+      "role": "commission",
+      "runIndex": 13,
+      "character": "E",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        729,
+        756,
+        42,
+        89
+      ],
+      "sourcePlanePolygon": [
+        [
+          749.1199951171875,
+          794.8400268554688
+        ],
+        [
+          791.6099853515625,
+          795.22998046875
+        ],
+        [
+          794.0399780273438,
+          886.1599731445312
+        ],
+        [
+          751.469970703125,
+          885.6699829101562
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-commission-1972",
+      "widthAtCap100": 47.191,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-commission-14-S",
+      "role": "commission",
+      "runIndex": 14,
+      "character": "S",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        782,
+        754,
+        47,
+        91
+      ],
+      "sourcePlanePolygon": [
+        [
+          802.6900024414062,
+          793.2899780273438
+        ],
+        [
+          850.3699951171875,
+          793.72998046875
+        ],
+        [
+          852.97998046875,
+          886.8499755859375
+        ],
+        [
+          805.2000122070312,
+          886.2899780273438
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-commission-1972",
+      "widthAtCap100": 51.648,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-commission-15-C",
+      "role": "commission",
+      "runIndex": 15,
+      "character": "C",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        873,
+        755,
+        46,
+        89
+      ],
+      "sourcePlanePolygon": [
+        [
+          895.1500244140625,
+          795.1599731445312
+        ],
+        [
+          942.0399780273438,
+          795.5900268554688
+        ],
+        [
+          944.760009765625,
+          886.8800048828125
+        ],
+        [
+          897.780029296875,
+          886.3400268554688
+        ]
+      ],
+      "selectedForMaster": false,
+      "masterProfile": "bc-carrier-commission-1972",
+      "widthAtCap100": 51.685,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-commission-16-O",
+      "role": "commission",
+      "runIndex": 16,
+      "character": "O",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        920,
+        756,
+        46,
+        88
+      ],
+      "sourcePlanePolygon": [
+        [
+          943.0900268554688,
+          796.6199951171875
+        ],
+        [
+          990.0999755859375,
+          797.0499877929688
+        ],
+        [
+          992.8800048828125,
+          887.4400024414062
+        ],
+        [
+          945.780029296875,
+          886.9000244140625
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-commission-1972",
+      "widthAtCap100": 52.273,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-commission-17-M",
+      "role": "commission",
+      "runIndex": 17,
+      "character": "M",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        979,
+        757,
+        59,
+        85
+      ],
+      "sourcePlanePolygon": [
+        [
+          1003.4400024414062,
+          798.2000122070312
+        ],
+        [
+          1063.949951171875,
+          798.760009765625
+        ],
+        [
+          1066.77001953125,
+          886.22998046875
+        ],
+        [
+          1006.1500244140625,
+          885.5399780273438
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-commission-1972",
+      "widthAtCap100": 69.412,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-commission-18-M",
+      "role": "commission",
+      "runIndex": 18,
+      "character": "M",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        1055,
+        755,
+        58,
+        86
+      ],
+      "sourcePlanePolygon": [
+        [
+          1081.3599853515625,
+          796.8699951171875
+        ],
+        [
+          1141.0799560546875,
+          797.4099731445312
+        ],
+        [
+          1144.0799560546875,
+          886.0900268554688
+        ],
+        [
+          1084.239990234375,
+          885.4000244140625
+        ]
+      ],
+      "selectedForMaster": false,
+      "masterProfile": "bc-carrier-commission-1972",
+      "widthAtCap100": 67.442,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-commission-19-I",
+      "role": "commission",
+      "runIndex": 19,
+      "character": "I",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        1134,
+        754,
+        12,
+        88
+      ],
+      "sourcePlanePolygon": [
+        [
+          1162.7099609375,
+          796.5800170898438
+        ],
+        [
+          1175.1099853515625,
+          796.7000122070312
+        ],
+        [
+          1178.239990234375,
+          887.510009765625
+        ],
+        [
+          1165.8199462890625,
+          887.3699951171875
+        ]
+      ],
+      "selectedForMaster": false,
+      "masterProfile": "bc-carrier-commission-1972",
+      "widthAtCap100": 13.636,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-commission-20-S",
+      "role": "commission",
+      "runIndex": 20,
+      "character": "S",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        1157,
+        753,
+        47,
+        90
+      ],
+      "sourcePlanePolygon": [
+        [
+          1186.43994140625,
+          795.77001953125
+        ],
+        [
+          1235.0799560546875,
+          796.2100219726562
+        ],
+        [
+          1238.4000244140625,
+          889.239990234375
+        ],
+        [
+          1189.6600341796875,
+          888.6799926757812
+        ]
+      ],
+      "selectedForMaster": false,
+      "masterProfile": "bc-carrier-commission-1972",
+      "widthAtCap100": 52.222,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-commission-21-S",
+      "role": "commission",
+      "runIndex": 21,
+      "character": "S",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        1216,
+        752,
+        46,
+        91
+      ],
+      "sourcePlanePolygon": [
+        [
+          1247.489990234375,
+          795.2999877929688
+        ],
+        [
+          1295.239990234375,
+          795.72998046875
+        ],
+        [
+          1298.719970703125,
+          889.9400024414062
+        ],
+        [
+          1250.8699951171875,
+          889.3900146484375
+        ]
+      ],
+      "selectedForMaster": false,
+      "masterProfile": "bc-carrier-commission-1972",
+      "widthAtCap100": 50.549,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-commission-22-I",
+      "role": "commission",
+      "runIndex": 22,
+      "character": "I",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        1275,
+        752,
+        13,
+        87
+      ],
+      "sourcePlanePolygon": [
+        [
+          1308.760009765625,
+          795.8499755859375
+        ],
+        [
+          1322.2900390625,
+          795.97998046875
+        ],
+        [
+          1325.6600341796875,
+          886.0999755859375
+        ],
+        [
+          1312.1099853515625,
+          885.9400024414062
+        ]
+      ],
+      "selectedForMaster": false,
+      "masterProfile": "bc-carrier-commission-1972",
+      "widthAtCap100": 14.943,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-commission-23-O",
+      "role": "commission",
+      "runIndex": 23,
+      "character": "O",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        1302,
+        752,
+        42,
+        86
+      ],
+      "sourcePlanePolygon": [
+        [
+          1336.8699951171875,
+          796.1099853515625
+        ],
+        [
+          1380.6700439453125,
+          796.510009765625
+        ],
+        [
+          1384.1199951171875,
+          885.72998046875
+        ],
+        [
+          1340.22998046875,
+          885.22998046875
+        ]
+      ],
+      "selectedForMaster": false,
+      "masterProfile": "bc-carrier-commission-1972",
+      "widthAtCap100": 48.837,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    },
+    {
+      "id": "1972-2816-commission-24-N",
+      "role": "commission",
+      "runIndex": 24,
+      "character": "N",
+      "source": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "normalizedCrop": [
+        1363,
+        751,
+        45,
+        81
+      ],
+      "sourcePlanePolygon": [
+        [
+          1400.47998046875,
+          795.6500244140625
+        ],
+        [
+          1447.5699462890625,
+          796.0800170898438
+        ],
+        [
+          1450.9300537109375,
+          880.25
+        ],
+        [
+          1403.760009765625,
+          879.719970703125
+        ]
+      ],
+      "selectedForMaster": true,
+      "masterProfile": "bc-carrier-commission-1972",
+      "widthAtCap100": 55.556,
+      "evidence": "photographed occurrence; pale face-paint segmentation; embossing and wear remain uncertain"
+    }
+  ],
+  "masterMethod": "First legible occurrence per role/character; pale face paint threshold, morphological closing, small-chip exclusion, contour simplification and mild corner rounding. Separate serial, province, class/year and commission profiles. Not a recovered punch or a photographic average."
+}

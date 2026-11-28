@@ -1,0 +1,183 @@
+{
+  "reviewDate": "2026-11-28",
+  "scope": "Seven single-plate photographs, 1970\u201374; not an exhaustive Motor Carrier catalogue",
+  "items": [
+    {
+      "sourceUrl": "https://www.bcpl8s.ca/images/MotorCarrier/1970-7667.jpg",
+      "sourcePage": "https://www.bcpl8s.ca/MotorCarrier.htm",
+      "sourceCaptionYear": 1970,
+      "printedYear": "1970",
+      "serial": "7-667",
+      "palette": "white on blue",
+      "intendedPreset": "carrier-mc-1970",
+      "captionCredit": "Ron Garay Collection",
+      "pixelDimensions": [
+        154,
+        100
+      ],
+      "sha256OfInspectedDownload": "788dc368d8e01ebcc76a98e96d46f339bcc86a970f773347b257b955dccbf196",
+      "platesInImage": 1,
+      "layoutEvidence": "Year before MOTOR CARRIER",
+      "manufactureDate": "not established separately",
+      "typographyEvidence": "Low-resolution arrangement and broad letterform comparison; not sufficient for precise contours or full alphabet verification",
+      "duplicateDecision": "Distinct photographed object; shared arrangement does not imply a separate format",
+      "repositoryCopy": "No original raster copied; source remains at credited website",
+      "licence": "No redistribution licence asserted"
+    },
+    {
+      "sourceUrl": "https://www.bcpl8s.ca/images/MotorCarrier/1971-3389.jpg",
+      "sourcePage": "https://www.bcpl8s.ca/MotorCarrier.htm",
+      "sourceCaptionYear": 1971,
+      "printedYear": "1971",
+      "serial": "3389",
+      "palette": "blue on white",
+      "intendedPreset": "carrier-mc-1970",
+      "captionCredit": "Ron Garay Collection",
+      "pixelDimensions": [
+        152,
+        100
+      ],
+      "sha256OfInspectedDownload": "3dbd654e913418635f2e4b7de9acf423fb4a2df8d42b0bccad18e7a844bf006d",
+      "platesInImage": 1,
+      "layoutEvidence": "Undashed serial; year before MOTOR CARRIER",
+      "manufactureDate": "not established separately",
+      "typographyEvidence": "Low-resolution arrangement and broad letterform comparison; not sufficient for precise contours or full alphabet verification",
+      "duplicateDecision": "Distinct photographed object; shared arrangement does not imply a separate format",
+      "repositoryCopy": "No original raster copied; source remains at credited website",
+      "licence": "No redistribution licence asserted"
+    },
+    {
+      "specimenId": "bc-carrier-1972-2-816",
+      "source": "User supplied in this task",
+      "repositoryAsset": "src/assets/reference-specimens/bc-carrier/1972-2-816-original.png",
+      "printedYear": "1972",
+      "serial": "2-816",
+      "palette": "white/ivory on blue; uncalibrated",
+      "intendedPreset": "carrier-mc-1972",
+      "pixelDimensions": [
+        1588,
+        1042
+      ],
+      "sha256": "1d74f7259acf7d841fe93616d965a6ea28f351773bfdc99b5e0ae8c21f497e49",
+      "platesInImage": 1,
+      "occurrenceCount": 61,
+      "licence": "User authorized repository archiving and comparison work; no general open-content licence inferred",
+      "manufactureDate": "not established separately from issue inscription",
+      "physicalDimensions": "unmeasured",
+      "manufacturer": "unverified",
+      "registeredOwnerAndVehicle": "not established",
+      "duplicateDecision": "Primary supplied specimen; 13-990 separately supports the same 1972 arrangement"
+    },
+    {
+      "sourceUrl": "https://www.bcpl8s.ca/images/MotorCarrier/1972-13990.jpg",
+      "sourcePage": "https://www.bcpl8s.ca/MotorCarrier.htm",
+      "sourceCaptionYear": 1972,
+      "printedYear": "1972",
+      "serial": "13-990",
+      "palette": "white on blue",
+      "intendedPreset": "carrier-mc-1972",
+      "captionCredit": "Ron Garay Collection",
+      "pixelDimensions": [
+        151,
+        100
+      ],
+      "sha256OfInspectedDownload": "efedea0a4a96bbee80e61718167279c3c2cad41403e7d071a3535124a1955a69",
+      "platesInImage": 1,
+      "layoutEvidence": "MOTOR CARRIER followed by year; five numeric digits",
+      "manufactureDate": "not established separately",
+      "typographyEvidence": "Low-resolution arrangement and broad letterform comparison; not sufficient for precise contours or full alphabet verification",
+      "duplicateDecision": "Distinct photographed object; shared arrangement does not imply a separate format",
+      "repositoryCopy": "No original raster copied; source remains at credited website",
+      "licence": "No redistribution licence asserted"
+    },
+    {
+      "sourceUrl": "https://www.bcpl8s.ca/images/MotorCarrier/1973-259.jpg",
+      "sourcePage": "https://www.bcpl8s.ca/MotorCarrier.htm",
+      "sourceCaptionYear": 1973,
+      "printedYear": "1973",
+      "serial": "259",
+      "palette": "blue on white",
+      "intendedPreset": "carrier-mc-1972",
+      "captionCredit": "Ron Garay Collection",
+      "pixelDimensions": [
+        155,
+        100
+      ],
+      "sha256OfInspectedDownload": "5c22d535b732140150a8d33a0102edf3027c904aea95d4d0ff131104db7ffb9f",
+      "platesInImage": 1,
+      "layoutEvidence": "MOTOR CARRIER followed by year",
+      "manufactureDate": "not established separately",
+      "typographyEvidence": "Low-resolution arrangement and broad letterform comparison; not sufficient for precise contours or full alphabet verification",
+      "duplicateDecision": "Distinct photographed object; shared arrangement does not imply a separate format",
+      "repositoryCopy": "No original raster copied; source remains at credited website",
+      "licence": "No redistribution licence asserted"
+    },
+    {
+      "sourceUrl": "https://www.bcpl8s.ca/images/MotorCarrier/1974-13878.jpg",
+      "sourcePage": "https://www.bcpl8s.ca/MotorCarrier.htm",
+      "sourceCaptionYear": 1974,
+      "printedYear": "1974",
+      "serial": "13-878",
+      "palette": "white on blue",
+      "intendedPreset": "carrier-mc-1974",
+      "captionCredit": "Ron Garay Collection",
+      "pixelDimensions": [
+        155,
+        78
+      ],
+      "sha256OfInspectedDownload": "3bbec1134d4abc74c57fb3940e38c2a85bb34a8095fcc90b293629840b956706",
+      "platesInImage": 1,
+      "layoutEvidence": "Cut-down old shell; upper province legend; lower strip omitted",
+      "manufactureDate": "not established separately",
+      "typographyEvidence": "Low-resolution arrangement and broad letterform comparison; not sufficient for precise contours or full alphabet verification",
+      "duplicateDecision": "Distinct photographed object; shared arrangement does not imply a separate format",
+      "repositoryCopy": "No original raster copied; source remains at credited website",
+      "licence": "No redistribution licence asserted"
+    },
+    {
+      "sourceUrl": "https://www.bcpl8s.ca/images/MotorCarrier/1974-19435(mid).jpg",
+      "sourcePage": "https://www.bcpl8s.ca/MotorCarrier.htm",
+      "sourceCaptionYear": 1974,
+      "printedYear": "1974",
+      "serial": "19-435",
+      "palette": "white on blue",
+      "intendedPreset": "carrier-mc-1974-overrun",
+      "captionCredit": "Dave Hollins Collection",
+      "pixelDimensions": [
+        300,
+        195
+      ],
+      "sha256OfInspectedDownload": "3503301338fffec4d1157fe5a616dc2cc21b554c6376941b01707ed3664dfb7a",
+      "platesInImage": 1,
+      "layoutEvidence": "Full shell; large lighter serial; province below",
+      "manufactureDate": "not established separately",
+      "typographyEvidence": "Low-resolution arrangement and broad letterform comparison; not sufficient for precise contours or full alphabet verification",
+      "duplicateDecision": "Distinct photographed object; shared arrangement does not imply a separate format",
+      "repositoryCopy": "No original raster copied; source remains at credited website",
+      "licence": "No redistribution licence asserted"
+    }
+  ],
+  "exclusions": [
+    {
+      "sourcePage": "https://www.bcpl8s.ca/Trailer-Utility.htm",
+      "reason": "Utility-trailer registration is a different plate purpose; handled by the utility review. PUBLIC UTILITIES COMMISSION is an agency inscription."
+    }
+  ],
+  "sourceLinks": [
+    {
+      "title": "1967 Motor Carrier Act and Regulations",
+      "url": "https://www.bcpl8s.ca/PDFs/Legislation/MotorCarrierAct/1967.pdf",
+      "locator": "Act s2 and s65; regulations5.31\u20135.32, printedpp42\u201343"
+    },
+    {
+      "title": "Energy Act1973",
+      "url": "https://free.bcpublications.ca/civix/document/id/hstats/hstats/305612376",
+      "locator": "ss174\u2013175"
+    },
+    {
+      "title": "1995\u201396 Ministry of Transportation and Highways annualreport",
+      "url": "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/reports-and-reference/reports-and-studies/planning-strategy-economy/transportation-reporting/annual-reports/1995-96_ar.pdf",
+      "locator": "Appendix10, printedp74"
+    }
+  ]
+}

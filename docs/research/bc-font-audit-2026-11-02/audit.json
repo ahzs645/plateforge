@@ -11,24 +11,24 @@
   "inputs": {
     "sourceTree": {
       "algorithm": "SHA-256 of JSON [relative path, file SHA-256] pairs sorted by path traversal",
-      "files": 458,
-      "sha256": "64a7a5992b9fa5dec5da054a60a3761b2fc485b78cd10ad859068c3cd4f1dc00"
+      "files": 467,
+      "sha256": "4ce5baec50d722e09a38262ff55610d3a6ad3a69a296cd3f6940798e9bd73bb5"
     },
     "registrySha256": "3929f31db1a126911f58e943960c36286935b0a5442f03142b140bf531793743",
     "scriptSha256": "ddbe758fdae9fada6ff5ab36a044467bd4b0b5a1d9a5b85511196024ff37172a",
     "sourceLedgerSha256": "4fc669ea69147d7e9f46a4897456a8f8cc3f5d932b3897bebecc51d8c4d1f2f2"
   },
   "summary": {
-    "formats": 447,
-    "defaultCases": 447,
+    "formats": 453,
+    "defaultCases": 453,
     "explicitDieCases": 193,
     "focusCases": 13,
-    "totalCases": 653,
-    "sampledGlyphOccurrences": 13286,
-    "sampledNonWhitespace": 12960,
-    "research": 10354,
-    "profileOverride": 1315,
-    "constructed": 1291,
+    "totalCases": 659,
+    "sampledGlyphOccurrences": 13448,
+    "sampledNonWhitespace": 13118,
+    "research": 10263,
+    "profileOverride": 1503,
+    "constructed": 1352,
     "unlabelled": 0,
     "separateArtworkCharacters": 125,
     "structuralErrors": 0,
@@ -192,10 +192,18 @@
       "trailer-1927",
       "trailer-1931",
       "trailer-1936",
+      "trailer-utility-1968-error",
+      "trailer-utility-1969-six-digit",
+      "trailer-utility-flag-2000-astro",
+      "trailer-utility-flag-waldale-single",
       "industrial-logging-pf-1938",
       "carrier-pwd-1928",
       "carrier-pc-1934",
       "carrier-cl-1936",
+      "carrier-mc-1970",
+      "carrier-mc-1972",
+      "carrier-mc-1974",
+      "carrier-mc-1974-overrun",
       "memorial-passenger",
       "memorial-truck",
       "memorial-keepsake",
@@ -264,7 +272,11 @@
       "farm-truck-1979",
       "trailer-1936",
       "trailer-comm-1979",
+      "trailer-utility-1968-error",
+      "trailer-utility-1969-six-digit",
       "trailer-utility-1979",
+      "trailer-utility-flag-2000-astro",
+      "trailer-utility-flag-waldale-single",
       "trailer-utility-flag-2000",
       "trailer-utility-2016",
       "trailer-floater-1979",
@@ -296,7 +308,10 @@
       "carrier-cl-1936",
       "carrier-cl-1946",
       "carrier-cl-1951",
+      "carrier-mc-1970",
+      "carrier-mc-1972",
       "carrier-mc-1974",
+      "carrier-mc-1974-overrun",
       "carrier-mc-1982",
       "carrier-fuel-1961",
       "carrier-fuel-1969",
@@ -499,6 +514,8 @@
       "trailer-utility-flag/bc-astro-3",
       "trailer-utility-flag/bc-astro-4",
       "trailer-utility-flag/bc-waldale",
+      "trailer-utility-flag-2000-astro/default",
+      "trailer-utility-flag-waldale-single/default",
       "trailer-utility-flag-2000/default",
       "trailer-utility-2016/default",
       "trailer-floater-flag/default",
@@ -1348,23 +1365,11 @@
       "reviewReady": true,
       "glyphs": "4578"
     },
-    "refinement-oakalla-extended-carrier-mc-1974-class": {
-      "title": "B.C. source-specific carrier-mc-1974-class / 1974",
-      "role": "legend",
-      "reviewReady": true,
-      "glyphs": "ACEIMORT"
-    },
     "refinement-oakalla-extended-carrier-mc-1974-class-date": {
       "title": "B.C. source-specific carrier-mc-1974-class-date / 1974",
       "role": "date",
       "reviewReady": true,
       "glyphs": "1479"
-    },
-    "refinement-oakalla-extended-carrier-mc-1974-province": {
-      "title": "B.C. source-specific carrier-mc-1974-province / 1974",
-      "role": "legend",
-      "reviewReady": true,
-      "glyphs": "ABCHILMORSTU"
     },
     "refinement-oakalla-extended-carrier-mc-1974-serial": {
       "title": "B.C. source-specific carrier-mc-1974-serial / 1974",
@@ -1959,18 +1964,6 @@
       "role": "date",
       "reviewReady": true,
       "glyphs": "67"
-    },
-    "refinement-oakalla-residual-carrier-1970-class": {
-      "title": "B.C. source-specific carrier-1970-class / 1970",
-      "role": "legend",
-      "reviewReady": true,
-      "glyphs": "0179ACEIMORT"
-    },
-    "refinement-oakalla-residual-carrier-1970-commission": {
-      "title": "B.C. source-specific carrier-1970-commission / 1970",
-      "role": "legend",
-      "reviewReady": true,
-      "glyphs": "BCEILMNOPSTU"
     },
     "refinement-oakalla-residual-carrier-1970-province": {
       "title": "B.C. source-specific carrier-1970-province / 1970",
@@ -4714,12 +4707,6 @@
       "reviewReady": true,
       "glyphs": "02346G"
     },
-    "research-later-class-farm-truck-waldale": {
-      "title": "Observed farm-truck-waldale / G2 2233",
-      "role": "serial",
-      "reviewReady": true,
-      "glyphs": "23G"
-    },
     "research-later-class-industrial-x-later": {
       "title": "Observed industrial-x-later / X6 0457",
       "role": "serial",
@@ -6532,6 +6519,110 @@
         "notes": "Embossed block numerals from Washington-derived dies with a based 1 (1918 12741, 1920 25085)."
       }
     },
+    "bc-carrier-class-1972": {
+      "label": "Motor Carrier · narrow CARRIER / year letters (1972 specimen)",
+      "maker": null,
+      "evidence": {
+        "status": "legend-approximation",
+        "specimens": [
+          {
+            "title": "User-supplied 1972 B.C. Motor Carrier 2-816 · source and occurrence ledger",
+            "url": "https://github.com/ahzs645/plateforge/blob/main/docs/research/bc-trailer-carrier-2026-11-28/carrier-source-ledger.json"
+          },
+          {
+            "title": "BCpl8s · Motor Carrier photograph gallery",
+            "url": "https://www.bcpl8s.ca/MotorCarrier.htm"
+          }
+        ],
+        "notes": "Role-specific pale face-paint outlines from the supplied 1972 2-816 photograph, with small chips removed, contour simplification and mild corner rounding. Each repeated occurrence remains in the comparison ledger. These approximate the photographed lettering, not recovered die punches. Provisional perspective normalization is not dimensional measurement. Adjacent-year reuse is visually supported at layout level only; no maker is assigned. Unobserved glyphs remain constructed. See docs/research/bc-trailer-carrier-2026-11-28/carrier-README.md. The CARRIER R has a narrower advance than the MOTOR R; its own photographed form is retained."
+      }
+    },
+    "bc-carrier-commission-1972": {
+      "label": "Motor Carrier · Public Utilities Commission letters (1972 specimen)",
+      "maker": null,
+      "evidence": {
+        "status": "legend-approximation",
+        "specimens": [
+          {
+            "title": "User-supplied 1972 B.C. Motor Carrier 2-816 · source and occurrence ledger",
+            "url": "https://github.com/ahzs645/plateforge/blob/main/docs/research/bc-trailer-carrier-2026-11-28/carrier-source-ledger.json"
+          },
+          {
+            "title": "BCpl8s · Motor Carrier photograph gallery",
+            "url": "https://www.bcpl8s.ca/MotorCarrier.htm"
+          }
+        ],
+        "notes": "Role-specific pale face-paint outlines from the supplied 1972 2-816 photograph, with small chips removed, contour simplification and mild corner rounding. Each repeated occurrence remains in the comparison ledger. These approximate the photographed lettering, not recovered die punches. Provisional perspective normalization is not dimensional measurement. Adjacent-year reuse is visually supported at layout level only; no maker is assigned. Unobserved glyphs remain constructed. See docs/research/bc-trailer-carrier-2026-11-28/carrier-README.md. The LI and CO paint bridges are explicitly separated at visible inter-letter valleys in the analysis script."
+      }
+    },
+    "bc-carrier-motor-1972": {
+      "label": "Motor Carrier · MOTOR word letters (1972 specimen)",
+      "maker": null,
+      "evidence": {
+        "status": "legend-approximation",
+        "specimens": [
+          {
+            "title": "User-supplied 1972 B.C. Motor Carrier 2-816 · source and occurrence ledger",
+            "url": "https://github.com/ahzs645/plateforge/blob/main/docs/research/bc-trailer-carrier-2026-11-28/carrier-source-ledger.json"
+          },
+          {
+            "title": "BCpl8s · Motor Carrier photograph gallery",
+            "url": "https://www.bcpl8s.ca/MotorCarrier.htm"
+          }
+        ],
+        "notes": "Role-specific pale face-paint outlines from the supplied 1972 2-816 photograph, with small chips removed, contour simplification and mild corner rounding. Each repeated occurrence remains in the comparison ledger. These approximate the photographed lettering, not recovered die punches. Provisional perspective normalization is not dimensional measurement. Adjacent-year reuse is visually supported at layout level only; no maker is assigned. Unobserved glyphs remain constructed. See docs/research/bc-trailer-carrier-2026-11-28/carrier-README.md. MOTOR is positioned separately so its wider R is not forced onto the three narrower CARRIER R occurrences."
+      }
+    },
+    "bc-carrier-overrun-1974": {
+      "label": "Motor Carrier · 1974 overrun large serial (approximation)",
+      "maker": null,
+      "evidence": {
+        "status": "legend-approximation",
+        "specimens": [
+          {
+            "title": "BCpl8s · 1974 overrun 19-435 (Dave Hollins Collection)",
+            "url": "https://www.bcpl8s.ca/images/MotorCarrier/1974-19435(mid).jpg"
+          }
+        ],
+        "notes": "Geometric approximation of the large, lighter serial on the full-size 1974 overrun layout. The photographed 19-435 establishes arrangement and relative scale; all glyphs remain constructed, without a recovered alphabet, exact contour, measured physical size or manufacturer attribution. This does not reuse the small heavy 1972 serial as if it were the same tooling."
+      }
+    },
+    "bc-carrier-province-1972": {
+      "label": "Motor Carrier · wide province letters (1972 specimen)",
+      "maker": null,
+      "evidence": {
+        "status": "legend-approximation",
+        "specimens": [
+          {
+            "title": "User-supplied 1972 B.C. Motor Carrier 2-816 · source and occurrence ledger",
+            "url": "https://github.com/ahzs645/plateforge/blob/main/docs/research/bc-trailer-carrier-2026-11-28/carrier-source-ledger.json"
+          },
+          {
+            "title": "BCpl8s · Motor Carrier photograph gallery",
+            "url": "https://www.bcpl8s.ca/MotorCarrier.htm"
+          }
+        ],
+        "notes": "Role-specific pale face-paint outlines from the supplied 1972 2-816 photograph, with small chips removed, contour simplification and mild corner rounding. Each repeated occurrence remains in the comparison ledger. These approximate the photographed lettering, not recovered die punches. Provisional perspective normalization is not dimensional measurement. Adjacent-year reuse is visually supported at layout level only; no maker is assigned. Unobserved glyphs remain constructed. See docs/research/bc-trailer-carrier-2026-11-28/carrier-README.md."
+      }
+    },
+    "bc-carrier-serial-1972": {
+      "label": "Motor Carrier · small serial (1972 2-816 reconstruction)",
+      "maker": null,
+      "evidence": {
+        "status": "specimen-matched",
+        "specimens": [
+          {
+            "title": "User-supplied 1972 B.C. Motor Carrier 2-816 · source and occurrence ledger",
+            "url": "https://github.com/ahzs645/plateforge/blob/main/docs/research/bc-trailer-carrier-2026-11-28/carrier-source-ledger.json"
+          },
+          {
+            "title": "BCpl8s · Motor Carrier photograph gallery",
+            "url": "https://www.bcpl8s.ca/MotorCarrier.htm"
+          }
+        ],
+        "notes": "Only large 1, 2, 6, 8 and the dash are independently reconstructed from the supplied 2-816. Their dimensions are normalized to cap height, without a physical-size or manufacturer attribution. Clean filled outlines preserve the flat flag/base 1, open curved 2, rounded box counters and short high dash while omitting glare, chips and embossing shoulders. Large 0, 3, 4, 5, 7 and 9 are constructed fallbacks; year digits are a different role and do not validate those large serial glyphs. Reuse for nearby 1970–74 examples remains approximate. The full 1974 overrun has a much larger serial and is represented separately."
+      }
+    },
     "bc-commercial-1952-legend": {
       "label": "Commercial 1952 · broad rounded legend",
       "maker": null,
@@ -7710,6 +7801,34 @@
           }
         ],
         "notes": "Upright narrow rounded trailer lettering checked across photographed 1923–48 plates. BC is a separate large abbreviation, not the small passenger province legend. T/TR use a separate smaller stamp. Smooth shared-stroke reconstruction excludes embossed shoulders, rust and paint spread. Similar visible construction supports comparison, not confirmed identical physical tooling or a complete measured alphabet."
+      }
+    },
+    "bc-utility-1968-error-narrow": {
+      "label": "1968 utility error · narrow shouldered 1",
+      "maker": null,
+      "evidence": {
+        "status": "research-candidate",
+        "specimens": [
+          {
+            "title": "BCpl8s · 1968 utility trailer error 101105",
+            "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1968-101105(mid).jpg"
+          }
+        ],
+        "notes": "Source-specific reconstruction of the three observed digits on utility error 101105. The first and third characters have narrow, shouldered 1s; the fourth has a wider horizontal-head 1. Positions and strokes were read from the 350 × 229 photograph, without physical measurement or subpixel contour certification. No maker, general mixed-die rule or unobserved alphabet is inferred."
+      }
+    },
+    "bc-utility-1968-error-wide-one": {
+      "label": "1968 utility error · wider horizontal-head 1",
+      "maker": null,
+      "evidence": {
+        "status": "research-candidate",
+        "specimens": [
+          {
+            "title": "BCpl8s · 1968 utility trailer error 101105",
+            "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1968-101105(mid).jpg"
+          }
+        ],
+        "notes": "Source-specific reconstruction of the three observed digits on utility error 101105. The first and third characters have narrow, shouldered 1s; the fourth has a wider horizontal-head 1. Positions and strokes were read from the 350 × 229 photograph, without physical measurement or subpixel contour certification. No maker, general mixed-die rule or unobserved alphabet is inferred."
       }
     },
     "bc-waldale": {
@@ -53223,6 +53342,588 @@
         {
           "title": "BCpl8s · Utility Trailer",
           "url": "https://www.bcpl8s.ca/Trailer-Utility.htm"
+        },
+        {
+          "title": "BCpl8s · Utility trailer 1955-33672 · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1955-33672.jpg"
+        },
+        {
+          "title": "BCpl8s · Utility trailer 1956-22375 · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1956-22375.jpg"
+        },
+        {
+          "title": "BCpl8s · Utility trailer 1957-40845 · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1957-40845.jpg"
+        },
+        {
+          "title": "BCpl8s · Utility trailer 1958-45689 · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1958-45689.jpg"
+        },
+        {
+          "title": "BCpl8s · Utility trailer 1959-31771 · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1959-31771.jpg"
+        },
+        {
+          "title": "BCpl8s · Utility trailer 1960-29686 · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1960-29686.jpg"
+        },
+        {
+          "title": "BCpl8s · Utility trailer 1961-23550 · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1961-23550.jpg"
+        },
+        {
+          "title": "BCpl8s · Utility trailer 1962-55386 · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1962-55386.jpg"
+        },
+        {
+          "title": "BCpl8s · Utility trailer 1963-35732 · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1963-35732.jpg"
+        },
+        {
+          "title": "BCpl8s · Utility trailer 1964-70601 · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1964-70601.jpg"
+        },
+        {
+          "title": "BCpl8s · Utility trailer 1965-74299 · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1965-74299.jpg"
+        },
+        {
+          "title": "BCpl8s · Utility trailer 1966-77906 · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1966-77906.jpg"
+        },
+        {
+          "title": "BCpl8s · Utility trailer 1967-78928 · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1967-78928.jpg"
+        },
+        {
+          "title": "BCpl8s · Utility trailer 1968-90003 · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1968-90003.jpg"
+        },
+        {
+          "title": "BCpl8s · Utility trailer 1969-86408 · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1969-86408.jpg"
+        }
+      ]
+    },
+    {
+      "id": "trailer-utility-1968-error/default",
+      "format": "trailer-utility-1968-error",
+      "label": "Utility trailer 1968 · error specimen 101105",
+      "family": "trailer",
+      "kind": "default",
+      "selectedDie": null,
+      "selectionLabel": null,
+      "selectionCheck": "not-explicitly-selected",
+      "parts": {
+        "serial": "101105",
+        "finish": "flat"
+      },
+      "validationError": null,
+      "serialDies": [
+        "bc-utility-1968-error-narrow",
+        "bc-utility-1968-error-wide-one"
+      ],
+      "counts": {
+        "research": 0,
+        "profileOverride": 6,
+        "constructed": 13,
+        "unlabelled": 0,
+        "whitespace": 1
+      },
+      "runs": [
+        {
+          "role": "class-legend",
+          "serial": false,
+          "die": "bc-legend-1964",
+          "text": "B.C. UTILITY",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "B",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "845a3462c4012bf8eca744c522f53be7f2f7f290b2436304311f05497a8d7cfa",
+              "index": 0
+            },
+            {
+              "character": ".",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "7702aabd503e0523ae664a9608c5362128be95ac40243312673b0c9aa7232c16",
+              "index": 1
+            },
+            {
+              "character": "C",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "35f613ea57053ecf879dcb910dca0655d91dbb7a2edd5415020766742f4ba66a",
+              "index": 2
+            },
+            {
+              "character": ".",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "7702aabd503e0523ae664a9608c5362128be95ac40243312673b0c9aa7232c16",
+              "index": 3
+            },
+            {
+              "character": " ",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "index": 4
+            },
+            {
+              "character": "U",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "8c2137f9aeb92dae822a2c1fff852245ad282b28ad1e202dab2ecf29cdddd8c9",
+              "index": 5
+            },
+            {
+              "character": "T",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "8aea8ca6c27039cfaa9d13eb44a52f79e2a2bb28d560e9fad5396e0dcaaa832b",
+              "index": 6
+            },
+            {
+              "character": "I",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "4cc642bf9b802292238be9b130b99ce83b3076114b139c72ee041e91f43c6055",
+              "index": 7
+            },
+            {
+              "character": "L",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "c49ecaad65a5d13d4d2f5082bf8f40c79378f20aeb5c3f849f31176986c2fb9c",
+              "index": 8
+            },
+            {
+              "character": "I",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "4cc642bf9b802292238be9b130b99ce83b3076114b139c72ee041e91f43c6055",
+              "index": 9
+            },
+            {
+              "character": "T",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "8aea8ca6c27039cfaa9d13eb44a52f79e2a2bb28d560e9fad5396e0dcaaa832b",
+              "index": 10
+            },
+            {
+              "character": "Y",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "beddad4cc875c74183bc67bba6042188bb178293d60357d12fba3c914f77139c",
+              "index": 11
+            }
+          ]
+        },
+        {
+          "role": "year",
+          "serial": false,
+          "die": "bc-legend-1964",
+          "text": "68",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "6",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "98bc7eef5bcb3a66c4c5fc9916789c7f07a3591dc067aeb20202df26443a4eb5",
+              "index": 0
+            },
+            {
+              "character": "8",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "26233229614c65cc3d239e2b41155f91e363f595b2763a10390dd12391c4ef2b",
+              "index": 1
+            }
+          ]
+        },
+        {
+          "role": "serial-occurrence-0",
+          "serial": true,
+          "die": "bc-utility-1968-error-narrow",
+          "text": "1",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "1",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "49847e8c9b7d1256b3b4af6c7142c959bfdbe3028e94fc3af99fdf28dce64b3f",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "role": "serial-occurrence-1",
+          "serial": true,
+          "die": "bc-utility-1968-error-narrow",
+          "text": "0",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "0",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "05aff20d8d8147fd7192ea0e65f9a49ba3e7e84b5672343632e8a65beb66a20e",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "role": "serial-occurrence-2",
+          "serial": true,
+          "die": "bc-utility-1968-error-narrow",
+          "text": "1",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "1",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "49847e8c9b7d1256b3b4af6c7142c959bfdbe3028e94fc3af99fdf28dce64b3f",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "role": "serial-occurrence-3",
+          "serial": true,
+          "die": "bc-utility-1968-error-wide-one",
+          "text": "1",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "1",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "13d35864f31b991c514e3ef50c15aab7424233ca551962f9948de9115b45a984",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "role": "serial-occurrence-4",
+          "serial": true,
+          "die": "bc-utility-1968-error-narrow",
+          "text": "0",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "0",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "05aff20d8d8147fd7192ea0e65f9a49ba3e7e84b5672343632e8a65beb66a20e",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "role": "serial-occurrence-5",
+          "serial": true,
+          "die": "bc-utility-1968-error-narrow",
+          "text": "5",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "5",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ccf923a898a2eeb5bdbdc47b311f54b370f5fac1648eaccd8646fa5190e6cf08",
+              "index": 0
+            }
+          ]
+        }
+      ],
+      "textRuns": [],
+      "artworkCharacters": [],
+      "errors": [],
+      "sources": [
+        {
+          "title": "BCpl8s · Utility Trailer",
+          "url": "https://www.bcpl8s.ca/Trailer-Utility.htm"
+        },
+        {
+          "title": "BCpl8s · 1968 utility trailer 101105 · missing TRAILER legend and mixed numeral dies",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1968-101105(mid).jpg"
+        }
+      ]
+    },
+    {
+      "id": "trailer-utility-1969-six-digit/default",
+      "format": "trailer-utility-1969-six-digit",
+      "label": "Utility trailer 1969 · six-digit Type II",
+      "family": "trailer",
+      "kind": "default",
+      "selectedDie": null,
+      "selectionLabel": null,
+      "selectionCheck": "not-explicitly-selected",
+      "parts": {
+        "serial": "150908",
+        "finish": "flat"
+      },
+      "validationError": null,
+      "serialDies": [
+        "bc-oakalla-1970"
+      ],
+      "counts": {
+        "research": 0,
+        "profileOverride": 0,
+        "constructed": 26,
+        "unlabelled": 0,
+        "whitespace": 1
+      },
+      "runs": [
+        {
+          "role": "class-legend",
+          "serial": false,
+          "die": "bc-legend-1964",
+          "text": "B.C. UTILITY",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "B",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "845a3462c4012bf8eca744c522f53be7f2f7f290b2436304311f05497a8d7cfa",
+              "index": 0
+            },
+            {
+              "character": ".",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "7702aabd503e0523ae664a9608c5362128be95ac40243312673b0c9aa7232c16",
+              "index": 1
+            },
+            {
+              "character": "C",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "35f613ea57053ecf879dcb910dca0655d91dbb7a2edd5415020766742f4ba66a",
+              "index": 2
+            },
+            {
+              "character": ".",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "7702aabd503e0523ae664a9608c5362128be95ac40243312673b0c9aa7232c16",
+              "index": 3
+            },
+            {
+              "character": " ",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "index": 4
+            },
+            {
+              "character": "U",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "8c2137f9aeb92dae822a2c1fff852245ad282b28ad1e202dab2ecf29cdddd8c9",
+              "index": 5
+            },
+            {
+              "character": "T",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "8aea8ca6c27039cfaa9d13eb44a52f79e2a2bb28d560e9fad5396e0dcaaa832b",
+              "index": 6
+            },
+            {
+              "character": "I",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "4cc642bf9b802292238be9b130b99ce83b3076114b139c72ee041e91f43c6055",
+              "index": 7
+            },
+            {
+              "character": "L",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "c49ecaad65a5d13d4d2f5082bf8f40c79378f20aeb5c3f849f31176986c2fb9c",
+              "index": 8
+            },
+            {
+              "character": "I",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "4cc642bf9b802292238be9b130b99ce83b3076114b139c72ee041e91f43c6055",
+              "index": 9
+            },
+            {
+              "character": "T",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "8aea8ca6c27039cfaa9d13eb44a52f79e2a2bb28d560e9fad5396e0dcaaa832b",
+              "index": 10
+            },
+            {
+              "character": "Y",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "beddad4cc875c74183bc67bba6042188bb178293d60357d12fba3c914f77139c",
+              "index": 11
+            }
+          ]
+        },
+        {
+          "role": "year",
+          "serial": false,
+          "die": "bc-legend-1964",
+          "text": "69",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "6",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "98bc7eef5bcb3a66c4c5fc9916789c7f07a3591dc067aeb20202df26443a4eb5",
+              "index": 0
+            },
+            {
+              "character": "9",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "297970a0494bf14a10553a03112e21481bdcb5c8e48912a590038e2a727b3c36",
+              "index": 1
+            }
+          ]
+        },
+        {
+          "role": "trailer",
+          "serial": false,
+          "die": "bc-legend-1964",
+          "text": "TRAILER",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "T",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "8aea8ca6c27039cfaa9d13eb44a52f79e2a2bb28d560e9fad5396e0dcaaa832b",
+              "index": 0
+            },
+            {
+              "character": "R",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "2b8053e23c2d50b7e86d2e308ae597933cd2cf9d4bcb7cb7b19ad607ffc6d3b3",
+              "index": 1
+            },
+            {
+              "character": "A",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "a13cb5c634460bc8d97c552eef0e473a395b37f22c48381a7d01eaeb50b14be7",
+              "index": 2
+            },
+            {
+              "character": "I",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "4cc642bf9b802292238be9b130b99ce83b3076114b139c72ee041e91f43c6055",
+              "index": 3
+            },
+            {
+              "character": "L",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "c49ecaad65a5d13d4d2f5082bf8f40c79378f20aeb5c3f849f31176986c2fb9c",
+              "index": 4
+            },
+            {
+              "character": "E",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "831985f14751714d1f6d2e65c0bd391652670c242784e6f6f5da3d0550f9f729",
+              "index": 5
+            },
+            {
+              "character": "R",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "2b8053e23c2d50b7e86d2e308ae597933cd2cf9d4bcb7cb7b19ad607ffc6d3b3",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "role": "serial",
+          "serial": true,
+          "die": "bc-oakalla-1970",
+          "text": "150908",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "1",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "b162d82979915017d75eaf8bf2807ae40ace818939ed474f2d8c92551bf37714",
+              "index": 0
+            },
+            {
+              "character": "5",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "ebd62d607420bb7a734cfd082fc1765c11f70f224959dfabefa35c2fe2b2297d",
+              "index": 1
+            },
+            {
+              "character": "0",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "c213dee47322076f41b6829779ff74c42ae19fcdb049c350ba45443134780fe4",
+              "index": 2
+            },
+            {
+              "character": "9",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "db3eb64163338d8cfc8b13f4474be0aa4dc92830f15fbdb64260847f0f96ed91",
+              "index": 3
+            },
+            {
+              "character": "0",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "c213dee47322076f41b6829779ff74c42ae19fcdb049c350ba45443134780fe4",
+              "index": 4
+            },
+            {
+              "character": "8",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "b8615d2890d5a1e3cd3b0a71aafd695b35d6b0f53b9a61985f95cc4881d8a551",
+              "index": 5
+            }
+          ]
+        }
+      ],
+      "textRuns": [],
+      "artworkCharacters": [],
+      "errors": [],
+      "sources": [
+        {
+          "title": "BCpl8s · Utility Trailer",
+          "url": "https://www.bcpl8s.ca/Trailer-Utility.htm"
+        },
+        {
+          "title": "BCpl8s · 1969 utility trailer 109413 · six-digit Type II · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1969-109413(mid).jpg"
+        },
+        {
+          "title": "BCpl8s · 1969 utility trailer 85505 · stacked-date Type I · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1969-85505(mid).jpg"
         }
       ]
     },
@@ -53236,7 +53937,8 @@
       "selectionLabel": null,
       "selectionCheck": "not-explicitly-selected",
       "parts": {
-        "serial": "23083",
+        "serial": "338549",
+        "palette": "1970",
         "finish": "flat"
       },
       "validationError": null,
@@ -53244,7 +53946,7 @@
         "bc-oakalla-1970"
       ],
       "counts": {
-        "research": 25,
+        "research": 26,
         "profileOverride": 0,
         "constructed": 0,
         "unlabelled": 0,
@@ -53449,14 +54151,14 @@
           "role": "serial",
           "serial": true,
           "die": "bc-oakalla-1970",
-          "text": "23083",
+          "text": "338549",
           "fit": "natural",
           "glyphs": [
             {
-              "character": "2",
+              "character": "3",
               "provenance": "research-candidate",
               "unit": "refinement-oakalla-serial-1970",
-              "outlineSha256": "d1c30d0711eed0e00589e799747f71255213597c97a794e26aef1b307e8d606a",
+              "outlineSha256": "f446d79c65ffe92397a26b04d69cb5195354ffb7df152841e58affe4e85bb6ff",
               "matchesRegistryOutline": true,
               "index": 0
             },
@@ -53469,28 +54171,36 @@
               "index": 1
             },
             {
-              "character": "0",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-serial-1970",
-              "outlineSha256": "f30f2ff4531b1e42eceb0650576db0b5192fdb0a1440956bc7a1cda48836e44d",
-              "matchesRegistryOutline": true,
-              "index": 2
-            },
-            {
               "character": "8",
               "provenance": "research-candidate",
               "unit": "refinement-oakalla-serial-1970",
               "outlineSha256": "f7bf5aa231726cee7a4498d44ecf9e4f301f1f531b984906a82e0bfa75792df5",
               "matchesRegistryOutline": true,
+              "index": 2
+            },
+            {
+              "character": "5",
+              "provenance": "research-candidate",
+              "unit": "refinement-oakalla-serial-1970",
+              "outlineSha256": "0fc4c13957102618bcff360fd9927586daa3c02ceab8b2d1c207598995d3256e",
+              "matchesRegistryOutline": true,
               "index": 3
             },
             {
-              "character": "3",
+              "character": "4",
               "provenance": "research-candidate",
               "unit": "refinement-oakalla-serial-1970",
-              "outlineSha256": "f446d79c65ffe92397a26b04d69cb5195354ffb7df152841e58affe4e85bb6ff",
+              "outlineSha256": "94d32da371ac4e4a5688402a402c9d6a7f8c91bf389d2d5b23e68a481b2855e7",
               "matchesRegistryOutline": true,
               "index": 4
+            },
+            {
+              "character": "9",
+              "provenance": "research-candidate",
+              "unit": "refinement-oakalla-serial-1970",
+              "outlineSha256": "93583bca2b1607c258ef37c440239d1fee5a8ff277650c195fe164715e6fca4f",
+              "matchesRegistryOutline": true,
+              "index": 5
             }
           ]
         }
@@ -53502,6 +54212,22 @@
         {
           "title": "BCpl8s · Utility Trailer",
           "url": "https://www.bcpl8s.ca/Trailer-Utility.htm"
+        },
+        {
+          "title": "BCpl8s · Utility trailer 1970-99896 · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1970-99896.jpg"
+        },
+        {
+          "title": "BCpl8s · Utility trailer 1971-224402 · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1971-224402.jpg"
+        },
+        {
+          "title": "BCpl8s · Utility trailer 1972-446888 · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1972-446888.jpg"
+        },
+        {
+          "title": "BCpl8s · Utility trailer 1973-412510 · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1973-412510.jpg"
         }
       ]
     },
@@ -53516,6 +54242,8 @@
       "selectionCheck": "not-explicitly-selected",
       "parts": {
         "serial": "B80-808",
+        "decal": "blank",
+        "decalSerial": "",
         "finish": "flat"
       },
       "validationError": null,
@@ -53734,6 +54462,26 @@
         {
           "title": "BCpl8s · Utility Trailer",
           "url": "https://www.bcpl8s.ca/Trailer-Utility.htm"
+        },
+        {
+          "title": "BCpl8s · 1974 utility base 230354 · 1975 renewal at top centre",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1974-230354(XL).jpg"
+        },
+        {
+          "title": "BCpl8s · 1974 utility base 62872 · 1978 renewal · Tom Lindner Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1978-62872.jpg"
+        },
+        {
+          "title": "BCpl8s · 1974 utility base 434954 · six-digit 1976 renewal control",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1976-434954(XL).jpg"
+        },
+        {
+          "title": "BCpl8s · 1974 utility base C01-800 · 1977 renewal · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1977-C01800(XL).jpg"
+        },
+        {
+          "title": "BCpl8s · 1974 utility base 499485 · green/yellow 1978 renewal · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1978-499485(XL).jpg"
         }
       ]
     },
@@ -53747,7 +54495,7 @@
       "selectionLabel": null,
       "selectionCheck": "selected-die-rendered",
       "parts": {
-        "serial": "538-837",
+        "serial": "E13-883",
         "die": "bc-acme-1979",
         "decal": "blank",
         "decalSerial": "",
@@ -53876,30 +54624,29 @@
           "role": "serial",
           "serial": true,
           "die": "bc-acme-1979",
-          "text": "538-837",
+          "text": "E13-883",
           "fit": "natural",
           "glyphs": [
             {
-              "character": "5",
+              "character": "E",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "b4d6101c4dbbdf1b70d3619ac3733e3211368df3e722e666ab4eae3e66338cf7",
+              "index": 0
+            },
+            {
+              "character": "1",
               "provenance": "research-candidate",
               "unit": "research-bc-residual-trailer-utility--serial",
-              "outlineSha256": "b8dbf2ba6424603fe69d2ff8be9817ca2895d3ad6248bdb4ab414e1e208637d4",
+              "outlineSha256": "34bfed7b557e22fccb519e2debaa1fa7b5b8eaf0e5b9f7671b7b05b71e2da8e3",
               "matchesRegistryOutline": true,
-              "index": 0
+              "index": 1
             },
             {
               "character": "3",
               "provenance": "research-candidate",
               "unit": "research-bc-residual-trailer-utility--serial",
               "outlineSha256": "fe45f7defe0f9bf0bae142a9a2e79c66f039cf10ac4d172c2dcadfc790b244cc",
-              "matchesRegistryOutline": true,
-              "index": 1
-            },
-            {
-              "character": "8",
-              "provenance": "research-candidate",
-              "unit": "research-bc-residual-trailer-utility--serial",
-              "outlineSha256": "b7e096842a67df5872a23da0d02531d8d23145a53485e061ccbd6868ef6976ee",
               "matchesRegistryOutline": true,
               "index": 2
             },
@@ -53920,18 +54667,19 @@
               "index": 4
             },
             {
+              "character": "8",
+              "provenance": "research-candidate",
+              "unit": "research-bc-residual-trailer-utility--serial",
+              "outlineSha256": "b7e096842a67df5872a23da0d02531d8d23145a53485e061ccbd6868ef6976ee",
+              "matchesRegistryOutline": true,
+              "index": 5
+            },
+            {
               "character": "3",
               "provenance": "research-candidate",
               "unit": "research-bc-residual-trailer-utility--serial",
               "outlineSha256": "fe45f7defe0f9bf0bae142a9a2e79c66f039cf10ac4d172c2dcadfc790b244cc",
               "matchesRegistryOutline": true,
-              "index": 5
-            },
-            {
-              "character": "7",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "0230d71b7a58675efb0da061fc986c5e87dc2624f8be781401f12c445ed0be4f",
               "index": 6
             }
           ]
@@ -53944,6 +54692,18 @@
         {
           "title": "BCpl8s · Utility Trailer",
           "url": "https://www.bcpl8s.ca/Trailer-Utility.htm"
+        },
+        {
+          "title": "BCpl8s · E01-846 utility trailer · 1985 renewal · Pierre Delacote Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1985-E01846.jpg"
+        },
+        {
+          "title": "BCpl8s · E00-950 utility trailer · 1986 renewal · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1986-E00950.jpg"
+        },
+        {
+          "title": "BCpl8s · E23-584 utility trailer · 1986 renewal · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1986-E23584.jpg"
         }
       ]
     },
@@ -53957,7 +54717,7 @@
       "selectionLabel": "ACME (1979 base)",
       "selectionCheck": "selected-die-rendered",
       "parts": {
-        "serial": "538-837",
+        "serial": "E13-883",
         "die": "bc-acme-1979",
         "decal": "blank",
         "decalSerial": "",
@@ -54086,30 +54846,29 @@
           "role": "serial",
           "serial": true,
           "die": "bc-acme-1979",
-          "text": "538-837",
+          "text": "E13-883",
           "fit": "natural",
           "glyphs": [
             {
-              "character": "5",
+              "character": "E",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "b4d6101c4dbbdf1b70d3619ac3733e3211368df3e722e666ab4eae3e66338cf7",
+              "index": 0
+            },
+            {
+              "character": "1",
               "provenance": "research-candidate",
               "unit": "research-bc-residual-trailer-utility--serial",
-              "outlineSha256": "b8dbf2ba6424603fe69d2ff8be9817ca2895d3ad6248bdb4ab414e1e208637d4",
+              "outlineSha256": "34bfed7b557e22fccb519e2debaa1fa7b5b8eaf0e5b9f7671b7b05b71e2da8e3",
               "matchesRegistryOutline": true,
-              "index": 0
+              "index": 1
             },
             {
               "character": "3",
               "provenance": "research-candidate",
               "unit": "research-bc-residual-trailer-utility--serial",
               "outlineSha256": "fe45f7defe0f9bf0bae142a9a2e79c66f039cf10ac4d172c2dcadfc790b244cc",
-              "matchesRegistryOutline": true,
-              "index": 1
-            },
-            {
-              "character": "8",
-              "provenance": "research-candidate",
-              "unit": "research-bc-residual-trailer-utility--serial",
-              "outlineSha256": "b7e096842a67df5872a23da0d02531d8d23145a53485e061ccbd6868ef6976ee",
               "matchesRegistryOutline": true,
               "index": 2
             },
@@ -54130,18 +54889,19 @@
               "index": 4
             },
             {
+              "character": "8",
+              "provenance": "research-candidate",
+              "unit": "research-bc-residual-trailer-utility--serial",
+              "outlineSha256": "b7e096842a67df5872a23da0d02531d8d23145a53485e061ccbd6868ef6976ee",
+              "matchesRegistryOutline": true,
+              "index": 5
+            },
+            {
               "character": "3",
               "provenance": "research-candidate",
               "unit": "research-bc-residual-trailer-utility--serial",
               "outlineSha256": "fe45f7defe0f9bf0bae142a9a2e79c66f039cf10ac4d172c2dcadfc790b244cc",
               "matchesRegistryOutline": true,
-              "index": 5
-            },
-            {
-              "character": "7",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "0230d71b7a58675efb0da061fc986c5e87dc2624f8be781401f12c445ed0be4f",
               "index": 6
             }
           ]
@@ -54154,6 +54914,18 @@
         {
           "title": "BCpl8s · Utility Trailer",
           "url": "https://www.bcpl8s.ca/Trailer-Utility.htm"
+        },
+        {
+          "title": "BCpl8s · E01-846 utility trailer · 1985 renewal · Pierre Delacote Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1985-E01846.jpg"
+        },
+        {
+          "title": "BCpl8s · E00-950 utility trailer · 1986 renewal · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1986-E00950.jpg"
+        },
+        {
+          "title": "BCpl8s · E23-584 utility trailer · 1986 renewal · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1986-E23584.jpg"
         }
       ]
     },
@@ -54167,7 +54939,7 @@
       "selectionLabel": "Hi-Signs (from 1982)",
       "selectionCheck": "selected-die-rendered",
       "parts": {
-        "serial": "538-837",
+        "serial": "E13-883",
         "die": "bc-hisigns-1982",
         "decal": "blank",
         "decalSerial": "",
@@ -54296,30 +55068,29 @@
           "role": "serial",
           "serial": true,
           "die": "bc-hisigns-1982",
-          "text": "538-837",
+          "text": "E13-883",
           "fit": "natural",
           "glyphs": [
             {
-              "character": "5",
+              "character": "E",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "afeed9f30a222b3d8be57291efa564987ba4e62d87bcffa2fc72d767c232214d",
+              "index": 0
+            },
+            {
+              "character": "1",
               "provenance": "research-candidate",
               "unit": "research-bc-residual-trailer-utility--serial",
-              "outlineSha256": "b8dbf2ba6424603fe69d2ff8be9817ca2895d3ad6248bdb4ab414e1e208637d4",
+              "outlineSha256": "34bfed7b557e22fccb519e2debaa1fa7b5b8eaf0e5b9f7671b7b05b71e2da8e3",
               "matchesRegistryOutline": true,
-              "index": 0
+              "index": 1
             },
             {
               "character": "3",
               "provenance": "research-candidate",
               "unit": "research-bc-residual-trailer-utility--serial",
               "outlineSha256": "fe45f7defe0f9bf0bae142a9a2e79c66f039cf10ac4d172c2dcadfc790b244cc",
-              "matchesRegistryOutline": true,
-              "index": 1
-            },
-            {
-              "character": "8",
-              "provenance": "research-candidate",
-              "unit": "research-bc-residual-trailer-utility--serial",
-              "outlineSha256": "b7e096842a67df5872a23da0d02531d8d23145a53485e061ccbd6868ef6976ee",
               "matchesRegistryOutline": true,
               "index": 2
             },
@@ -54340,18 +55111,19 @@
               "index": 4
             },
             {
+              "character": "8",
+              "provenance": "research-candidate",
+              "unit": "research-bc-residual-trailer-utility--serial",
+              "outlineSha256": "b7e096842a67df5872a23da0d02531d8d23145a53485e061ccbd6868ef6976ee",
+              "matchesRegistryOutline": true,
+              "index": 5
+            },
+            {
               "character": "3",
               "provenance": "research-candidate",
               "unit": "research-bc-residual-trailer-utility--serial",
               "outlineSha256": "fe45f7defe0f9bf0bae142a9a2e79c66f039cf10ac4d172c2dcadfc790b244cc",
               "matchesRegistryOutline": true,
-              "index": 5
-            },
-            {
-              "character": "7",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "1a9c11f63d2355ea5431417aedcfd4f306a75de0e16ac7a394613f8bdd6900ae",
               "index": 6
             }
           ]
@@ -54364,6 +55136,18 @@
         {
           "title": "BCpl8s · Utility Trailer",
           "url": "https://www.bcpl8s.ca/Trailer-Utility.htm"
+        },
+        {
+          "title": "BCpl8s · E01-846 utility trailer · 1985 renewal · Pierre Delacote Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1985-E01846.jpg"
+        },
+        {
+          "title": "BCpl8s · E00-950 utility trailer · 1986 renewal · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1986-E00950.jpg"
+        },
+        {
+          "title": "BCpl8s · E23-584 utility trailer · 1986 renewal · Ron Garay Collection",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1986-E23584.jpg"
         }
       ]
     },
@@ -54824,16 +55608,246 @@
       ]
     },
     {
-      "id": "trailer-utility-flag-2000/default",
-      "format": "trailer-utility-flag-2000",
-      "label": "Utility trailer flag · AAA-99A",
+      "id": "trailer-utility-flag-2000-astro/default",
+      "format": "trailer-utility-flag-2000-astro",
+      "label": "Utility trailer U-series · Astrographic, one well",
       "family": "trailer",
       "kind": "default",
       "selectedDie": null,
       "selectionLabel": null,
       "selectionCheck": "not-explicitly-selected",
       "parts": {
-        "serial": "UET-93Y",
+        "serial": "UYE-87G",
+        "decal": "blank",
+        "decalSerial": "",
+        "decalMonth": "JAN",
+        "finish": "flat"
+      },
+      "validationError": null,
+      "serialDies": [
+        "bc-astro-3"
+      ],
+      "counts": {
+        "research": 0,
+        "profileOverride": 0,
+        "constructed": 6,
+        "unlabelled": 0,
+        "whitespace": 0
+      },
+      "runs": [
+        {
+          "role": "serial-left",
+          "serial": true,
+          "die": "bc-astro-3",
+          "text": "UYE",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "U",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "a9e556ae4550d605fbe8a3d6d52348cdf3f3eeb60f4aa0a85d805e47fa978eca",
+              "index": 0
+            },
+            {
+              "character": "Y",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "681a192fca0885f958786804448751c8dc02fdd58f22b37ddc082f41e59e855a",
+              "index": 1
+            },
+            {
+              "character": "E",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "e40fc3f1fa82aae5d1797a35d790021fc1e1dcd6a0ab07f21fc49d92685ec43f",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "role": "serial-right",
+          "serial": true,
+          "die": "bc-astro-3",
+          "text": "87G",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "8",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "052db45af0da1c9e33af5b1223b65ca8e8a6db49bdfd28a6aa975d259a28695c",
+              "index": 0
+            },
+            {
+              "character": "7",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "8d5308b41b36efdf53685d880f9297e3ecd6bb839effdd0e2681d07c4aa4550c",
+              "index": 1
+            },
+            {
+              "character": "G",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "37b09ca0d36841422dd5e721c4bc4f0913b431f806d85d0c1c5f141df13a3e1a",
+              "index": 2
+            }
+          ]
+        }
+      ],
+      "textRuns": [
+        {
+          "role": "slogan",
+          "serial": false,
+          "text": "Beautiful British Columbia",
+          "family": "\"Noto Serif\", serif",
+          "status": "portable-substitute"
+        }
+      ],
+      "artworkCharacters": [],
+      "errors": [],
+      "sources": [
+        {
+          "title": "BCpl8s · Utility Trailer",
+          "url": "https://www.bcpl8s.ca/Trailer-Utility.htm"
+        },
+        {
+          "title": "BCpl8s · UAN-14H · Astrographic · single bottom well",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/2001-UAN14H.jpg"
+        },
+        {
+          "title": "BCpl8s · UCR-21H · Astrographic · single bottom well",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/2004-UCR21H.jpg"
+        }
+      ]
+    },
+    {
+      "id": "trailer-utility-flag-waldale-single/default",
+      "format": "trailer-utility-flag-waldale-single",
+      "label": "Utility trailer U-series · Waldale, one well",
+      "family": "trailer",
+      "kind": "default",
+      "selectedDie": null,
+      "selectionLabel": null,
+      "selectionCheck": "not-explicitly-selected",
+      "parts": {
+        "serial": "UYK-11N",
+        "decal": "blank",
+        "decalSerial": "",
+        "decalMonth": "JAN",
+        "finish": "flat"
+      },
+      "validationError": null,
+      "serialDies": [
+        "bc-waldale"
+      ],
+      "counts": {
+        "research": 0,
+        "profileOverride": 0,
+        "constructed": 6,
+        "unlabelled": 0,
+        "whitespace": 0
+      },
+      "runs": [
+        {
+          "role": "serial-left",
+          "serial": true,
+          "die": "bc-waldale",
+          "text": "UYK",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "U",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "7e464007a48f5cf392b021105bcc8ecc6647b30d8ebb42b37f2d7a388c2f2790",
+              "index": 0
+            },
+            {
+              "character": "Y",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "5492bc83d035238e5ddc1a3ccef9b6d63af6dc8e2510569ca019a06bbc0e6eb8",
+              "index": 1
+            },
+            {
+              "character": "K",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "a8f9e2033a979657afcc376ce356beaf464bc97fba1aeaea1fc6a594bdc33f09",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "role": "serial-right",
+          "serial": true,
+          "die": "bc-waldale",
+          "text": "11N",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "1",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "15e0293712deca0eebd3c730bc3e20c9b118d3757c0b01c8dd700144cfa84871",
+              "index": 0
+            },
+            {
+              "character": "1",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "15e0293712deca0eebd3c730bc3e20c9b118d3757c0b01c8dd700144cfa84871",
+              "index": 1
+            },
+            {
+              "character": "N",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "2cbebf3f978e8d60ed1c17f3ff6f22fae652e0bdc275253519cb228319018e9f",
+              "index": 2
+            }
+          ]
+        }
+      ],
+      "textRuns": [
+        {
+          "role": "slogan",
+          "serial": false,
+          "text": "Beautiful British Columbia",
+          "family": "\"Noto Serif\", serif",
+          "status": "portable-substitute"
+        }
+      ],
+      "artworkCharacters": [],
+      "errors": [],
+      "sources": [
+        {
+          "title": "BCpl8s · Utility Trailer",
+          "url": "https://www.bcpl8s.ca/Trailer-Utility.htm"
+        },
+        {
+          "title": "BCpl8s · UCK-18L · Waldale · single bottom well",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/2004-UCK18L.jpg"
+        },
+        {
+          "title": "BCpl8s · UDX-26Y · Waldale · single bottom well",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/2004-UDX26Y.jpg"
+        }
+      ]
+    },
+    {
+      "id": "trailer-utility-flag-2000/default",
+      "format": "trailer-utility-flag-2000",
+      "label": "Utility trailer U-series · Waldale, two wells",
+      "family": "trailer",
+      "kind": "default",
+      "selectedDie": null,
+      "selectionLabel": null,
+      "selectionCheck": "not-explicitly-selected",
+      "parts": {
+        "serial": "UYD-79G",
         "decal": "blank",
         "decalSerial": "",
         "decalMonth": "JAN",
@@ -54855,7 +55869,7 @@
           "role": "serial-left",
           "serial": true,
           "die": "bc-waldale",
-          "text": "UET",
+          "text": "UYD",
           "fit": "natural",
           "glyphs": [
             {
@@ -54866,18 +55880,18 @@
               "index": 0
             },
             {
-              "character": "E",
+              "character": "Y",
               "provenance": "research-candidate",
-              "unit": "research-later-class-sample-type1",
-              "outlineSha256": "541726f12092c47c98a79c5315ec42e519de5b38d2ef55a8e82e5a68032c0653",
+              "unit": "research-later-class-trailer-comm-early",
+              "outlineSha256": "1533d8d66d67a58f0f75014fed5eab69b9fb432ae260ce25a993bfd12fbf5143",
               "matchesRegistryOutline": true,
               "index": 1
             },
             {
-              "character": "T",
+              "character": "D",
               "provenance": "constructed",
               "unit": null,
-              "outlineSha256": "7f0bb0112547632f7a5d1713e1eb7a420024f863f0f661bfddccbb06217f3208",
+              "outlineSha256": "0e9968b68719aaaa3916627ea0702ac5694bfd18c2bac70cba67ede73de66a76",
               "index": 2
             }
           ]
@@ -54886,30 +55900,30 @@
           "role": "serial-right",
           "serial": true,
           "die": "bc-waldale",
-          "text": "93Y",
+          "text": "79G",
           "fit": "natural",
           "glyphs": [
+            {
+              "character": "7",
+              "provenance": "research-candidate",
+              "unit": "research-later-class-trailer-comm-dual",
+              "outlineSha256": "519e5bb2416430b8aec7cf75de299c947ba24cf9fedc6feac0f1c72dd714ee19",
+              "matchesRegistryOutline": true,
+              "index": 0
+            },
             {
               "character": "9",
               "provenance": "research-candidate",
               "unit": "research-later-class-trailer-comm-early",
               "outlineSha256": "4cdd2fc8ec775d7aa255a1ee8fef64b241577ab02453a00bed9091c8d32a4a72",
               "matchesRegistryOutline": true,
-              "index": 0
-            },
-            {
-              "character": "3",
-              "provenance": "research-candidate",
-              "unit": "research-later-class-farm-truck-waldale",
-              "outlineSha256": "4384a5f6013d63d1e8b746a09576795979a69bf7efb56cbfe86f6fda7c9817e2",
-              "matchesRegistryOutline": true,
               "index": 1
             },
             {
-              "character": "Y",
+              "character": "G",
               "provenance": "research-candidate",
-              "unit": "research-later-class-trailer-comm-early",
-              "outlineSha256": "1533d8d66d67a58f0f75014fed5eab69b9fb432ae260ce25a993bfd12fbf5143",
+              "unit": "research-later-class-truck-waldale",
+              "outlineSha256": "9dbdeefb93c369f55d84750d80c7f371cf585958b8fd44eb7a645496440d6a46",
               "matchesRegistryOutline": true,
               "index": 2
             }
@@ -54931,13 +55945,25 @@
         {
           "title": "BCpl8s · Utility Trailer",
           "url": "https://www.bcpl8s.ca/Trailer-Utility.htm"
+        },
+        {
+          "title": "BCpl8s · UES-03W · Waldale · separate day and month/year wells",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/2006-UES03W.jpg"
+        },
+        {
+          "title": "BCpl8s · UWT-90D · Waldale · dual renewal wells",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/2015-UWT90D.jpg"
+        },
+        {
+          "title": "PlateForge · Olympic utility trailer (UYM)",
+          "url": "https://projects.ahmadjalil.com/plateforge/#/ca-bc/olympic-utility"
         }
       ]
     },
     {
       "id": "trailer-utility-2016/default",
       "format": "trailer-utility-2016",
-      "label": "Utility trailer · TRAILER, WAA-00A",
+      "label": "Utility trailer 2015– · TRAILER, WAA-00A",
       "family": "trailer",
       "kind": "default",
       "selectedDie": null,
@@ -55054,6 +56080,14 @@
         {
           "title": "BCpl8s · Utility Trailer",
           "url": "https://www.bcpl8s.ca/Trailer-Utility.htm"
+        },
+        {
+          "title": "BCpl8s · WAC-07B · TRAILER heading and two wells; 2016 renewal",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/2016-WAC07B.jpg"
+        },
+        {
+          "title": "BCpl8s · WDL-87A · TRAILER heading and two wells",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/2018-WDL87A.jpg"
         }
       ]
     },
@@ -90186,7 +91220,7 @@
     {
       "id": "carrier-mc-1970/default",
       "format": "carrier-mc-1970",
-      "label": "1970–73 Motor Carrier · P.U.C.",
+      "label": "1970–71 Motor Carrier · year before class",
       "family": "carrier",
       "kind": "default",
       "selectedDie": null,
@@ -90194,603 +91228,17 @@
       "selectionCheck": "not-explicitly-selected",
       "parts": {
         "serial": "1961",
+        "palette": "1970",
         "finish": "flat"
       },
       "validationError": null,
       "serialDies": [
-        "bc-oakalla-1970"
+        "bc-carrier-serial-1972"
       ],
       "counts": {
-        "research": 60,
-        "profileOverride": 0,
-        "constructed": 0,
-        "unlabelled": 0,
-        "whitespace": 5
-      },
-      "runs": [
-        {
-          "role": "province",
-          "serial": false,
-          "die": "bc-legend-1964",
-          "text": "BRITISH COLUMBIA",
-          "fit": "reduced",
-          "glyphs": [
-            {
-              "character": "B",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-province",
-              "outlineSha256": "5173c524c9a4806e5a97eff5aa12566068aff5438dbda2324d92da5569cd3f4e",
-              "matchesRegistryOutline": true,
-              "index": 0
-            },
-            {
-              "character": "R",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-province",
-              "outlineSha256": "4dc2955c08c11b8287f734415bf1284d8e859a0074394b37a9e6b259d4be0a68",
-              "matchesRegistryOutline": true,
-              "index": 1
-            },
-            {
-              "character": "I",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-province",
-              "outlineSha256": "95d50e6fcbb707aeb29c6a8148ba14ac5a9ef8e8e271e6c836e56c05b975652e",
-              "matchesRegistryOutline": true,
-              "index": 2
-            },
-            {
-              "character": "T",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-province",
-              "outlineSha256": "4bbf20c6c7562c44afadeaf499e09285e52b151d1c5ec982ccb4780df864ea0a",
-              "matchesRegistryOutline": true,
-              "index": 3
-            },
-            {
-              "character": "I",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-province",
-              "outlineSha256": "95d50e6fcbb707aeb29c6a8148ba14ac5a9ef8e8e271e6c836e56c05b975652e",
-              "matchesRegistryOutline": true,
-              "index": 4
-            },
-            {
-              "character": "S",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-province",
-              "outlineSha256": "b7b353b4250c02c2248d15fd62c85ac2e24de6ec166c93922d80f704e8ebd7bc",
-              "matchesRegistryOutline": true,
-              "index": 5
-            },
-            {
-              "character": "H",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-province",
-              "outlineSha256": "8efb965e511080ff8a4efcfbc9bbf8710c3eed0cfcc789e319af2eebf791626d",
-              "matchesRegistryOutline": true,
-              "index": 6
-            },
-            {
-              "character": " ",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-              "index": 7
-            },
-            {
-              "character": "C",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-province",
-              "outlineSha256": "075c31382055e5f1bc4b1fbcc059b004aa4ef1530a7a97abf060d502802c6006",
-              "matchesRegistryOutline": true,
-              "index": 8
-            },
-            {
-              "character": "O",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-province",
-              "outlineSha256": "c30af376240497b4762fcc430f24573ab6105f7082ea13025c3fdfd379b88edf",
-              "matchesRegistryOutline": true,
-              "index": 9
-            },
-            {
-              "character": "L",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-province",
-              "outlineSha256": "1221d3d1477d1a935392a0877284d21c369e72831de4c9f34fffedbc616c26a3",
-              "matchesRegistryOutline": true,
-              "index": 10
-            },
-            {
-              "character": "U",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-province",
-              "outlineSha256": "0708a8c6cd4a3001d9a2ace146888fd335661d8bc7e08354f1f5246475c42ee8",
-              "matchesRegistryOutline": true,
-              "index": 11
-            },
-            {
-              "character": "M",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-province",
-              "outlineSha256": "e9bbb9de7a8d2bcdc1e9e67508f24026f34df04fbdc56789a54201921e85c422",
-              "matchesRegistryOutline": true,
-              "index": 12
-            },
-            {
-              "character": "B",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-province",
-              "outlineSha256": "5173c524c9a4806e5a97eff5aa12566068aff5438dbda2324d92da5569cd3f4e",
-              "matchesRegistryOutline": true,
-              "index": 13
-            },
-            {
-              "character": "I",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-province",
-              "outlineSha256": "95d50e6fcbb707aeb29c6a8148ba14ac5a9ef8e8e271e6c836e56c05b975652e",
-              "matchesRegistryOutline": true,
-              "index": 14
-            },
-            {
-              "character": "A",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-province",
-              "outlineSha256": "8cac810203d21272084d5b15c108275ee6f09926645f5c6de18e844243eeb078",
-              "matchesRegistryOutline": true,
-              "index": 15
-            }
-          ]
-        },
-        {
-          "role": "class",
-          "serial": false,
-          "die": "bc-legend-1964",
-          "text": "1971 MOTOR CARRIER",
-          "fit": "natural",
-          "glyphs": [
-            {
-              "character": "1",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-class",
-              "outlineSha256": "c9d3bfbea9eb54e8654a0c897bdb65833da7bcadc05605e6fe4a752e07005312",
-              "matchesRegistryOutline": true,
-              "index": 0
-            },
-            {
-              "character": "9",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-class",
-              "outlineSha256": "851c6b38c449c81e0f9599da4961aa7a94276bf8d7658f4dbe288bbb8096fe97",
-              "matchesRegistryOutline": true,
-              "index": 1
-            },
-            {
-              "character": "7",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-class",
-              "outlineSha256": "37b10feb70ce1547ed36fd22dffc4a0a2c221bca12124671283e0941160772d8",
-              "matchesRegistryOutline": true,
-              "index": 2
-            },
-            {
-              "character": "1",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-class",
-              "outlineSha256": "c9d3bfbea9eb54e8654a0c897bdb65833da7bcadc05605e6fe4a752e07005312",
-              "matchesRegistryOutline": true,
-              "index": 3
-            },
-            {
-              "character": " ",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-              "index": 4
-            },
-            {
-              "character": "M",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-class",
-              "outlineSha256": "68c2882ca43aa2dc2ecd37ddcd7c8a8c9aba0616431df41a1f456ff035223f2b",
-              "matchesRegistryOutline": true,
-              "index": 5
-            },
-            {
-              "character": "O",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-class",
-              "outlineSha256": "203b62faf31c371c55c9e1f1115805f9938095b5ceeb0ccf1e51683215ccc506",
-              "matchesRegistryOutline": true,
-              "index": 6
-            },
-            {
-              "character": "T",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-class",
-              "outlineSha256": "3c27ab327de8af0e9ec8493ef9a5412f37c6f1c34a2a5fba3f0745a25524d6c2",
-              "matchesRegistryOutline": true,
-              "index": 7
-            },
-            {
-              "character": "O",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-class",
-              "outlineSha256": "203b62faf31c371c55c9e1f1115805f9938095b5ceeb0ccf1e51683215ccc506",
-              "matchesRegistryOutline": true,
-              "index": 8
-            },
-            {
-              "character": "R",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-class",
-              "outlineSha256": "0e6ae60ede5a764e5987b3e90223de479452a52db487777665b2549b95f13ebb",
-              "matchesRegistryOutline": true,
-              "index": 9
-            },
-            {
-              "character": " ",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-              "index": 10
-            },
-            {
-              "character": "C",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-class",
-              "outlineSha256": "465eab2282a9ef88d80396f36915224da817009b3912d886859a086073da5d38",
-              "matchesRegistryOutline": true,
-              "index": 11
-            },
-            {
-              "character": "A",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-class",
-              "outlineSha256": "cc6c9a186acb2ff876a63f6f64dde1c109b2059d19442af3fb619715463f12cf",
-              "matchesRegistryOutline": true,
-              "index": 12
-            },
-            {
-              "character": "R",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-class",
-              "outlineSha256": "0e6ae60ede5a764e5987b3e90223de479452a52db487777665b2549b95f13ebb",
-              "matchesRegistryOutline": true,
-              "index": 13
-            },
-            {
-              "character": "R",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-class",
-              "outlineSha256": "0e6ae60ede5a764e5987b3e90223de479452a52db487777665b2549b95f13ebb",
-              "matchesRegistryOutline": true,
-              "index": 14
-            },
-            {
-              "character": "I",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-class",
-              "outlineSha256": "e126dfd04bd97d933f51d8f660a76fffd216ff59ba770c670099b02d40f3e822",
-              "matchesRegistryOutline": true,
-              "index": 15
-            },
-            {
-              "character": "E",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-class",
-              "outlineSha256": "9ec3bb249f374ca8fcc2a51f87006a95e8cc5d45db4b0ab547218a746502920e",
-              "matchesRegistryOutline": true,
-              "index": 16
-            },
-            {
-              "character": "R",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-class",
-              "outlineSha256": "0e6ae60ede5a764e5987b3e90223de479452a52db487777665b2549b95f13ebb",
-              "matchesRegistryOutline": true,
-              "index": 17
-            }
-          ]
-        },
-        {
-          "role": "commission",
-          "serial": false,
-          "die": "bc-legend-1964",
-          "text": "PUBLIC UTILITIES COMMISSION",
-          "fit": "reduced",
-          "glyphs": [
-            {
-              "character": "P",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-commission",
-              "outlineSha256": "84d02a72e98ff94ea15dcb05db2b40881e68f4a79bf17a08daf940b98a4069b9",
-              "matchesRegistryOutline": true,
-              "index": 0
-            },
-            {
-              "character": "U",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-commission",
-              "outlineSha256": "09d6b0710eef12b63222b695f870c6addb5b71556d1514a72bcd329b33510aef",
-              "matchesRegistryOutline": true,
-              "index": 1
-            },
-            {
-              "character": "B",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-commission",
-              "outlineSha256": "24215295a4f328d8902db2045ccc7c2e314f52d4258e1ae8004721cb4b4227f4",
-              "matchesRegistryOutline": true,
-              "index": 2
-            },
-            {
-              "character": "L",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-commission",
-              "outlineSha256": "da3a690885cfce9c1a554aeab80d6a7b84f0a62f2604df9e788f14c0d9921999",
-              "matchesRegistryOutline": true,
-              "index": 3
-            },
-            {
-              "character": "I",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-commission",
-              "outlineSha256": "135a40c66948a1730e53edad671f81d82407f42abdf25369592fd090ef5b6d87",
-              "matchesRegistryOutline": true,
-              "index": 4
-            },
-            {
-              "character": "C",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-commission",
-              "outlineSha256": "251433abc3383066b557ab43724221aab28b1f627d5f0cb2f216cb5c5dfc6884",
-              "matchesRegistryOutline": true,
-              "index": 5
-            },
-            {
-              "character": " ",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-              "index": 6
-            },
-            {
-              "character": "U",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-commission",
-              "outlineSha256": "09d6b0710eef12b63222b695f870c6addb5b71556d1514a72bcd329b33510aef",
-              "matchesRegistryOutline": true,
-              "index": 7
-            },
-            {
-              "character": "T",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-commission",
-              "outlineSha256": "cfe9c99ee97163bf7a3335ce67256e44b247ab68f522bbb5edbe41baec3cd697",
-              "matchesRegistryOutline": true,
-              "index": 8
-            },
-            {
-              "character": "I",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-commission",
-              "outlineSha256": "135a40c66948a1730e53edad671f81d82407f42abdf25369592fd090ef5b6d87",
-              "matchesRegistryOutline": true,
-              "index": 9
-            },
-            {
-              "character": "L",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-commission",
-              "outlineSha256": "da3a690885cfce9c1a554aeab80d6a7b84f0a62f2604df9e788f14c0d9921999",
-              "matchesRegistryOutline": true,
-              "index": 10
-            },
-            {
-              "character": "I",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-commission",
-              "outlineSha256": "135a40c66948a1730e53edad671f81d82407f42abdf25369592fd090ef5b6d87",
-              "matchesRegistryOutline": true,
-              "index": 11
-            },
-            {
-              "character": "T",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-commission",
-              "outlineSha256": "cfe9c99ee97163bf7a3335ce67256e44b247ab68f522bbb5edbe41baec3cd697",
-              "matchesRegistryOutline": true,
-              "index": 12
-            },
-            {
-              "character": "I",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-commission",
-              "outlineSha256": "135a40c66948a1730e53edad671f81d82407f42abdf25369592fd090ef5b6d87",
-              "matchesRegistryOutline": true,
-              "index": 13
-            },
-            {
-              "character": "E",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-commission",
-              "outlineSha256": "a7569a4e02b3f20057df515c9a8178ab18c5d3f059f54a830ecdcc34f0814bc7",
-              "matchesRegistryOutline": true,
-              "index": 14
-            },
-            {
-              "character": "S",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-commission",
-              "outlineSha256": "0a496255a2e554721bb587e9beb0d692a552c53ad6dcdd0a85c63fc7e8f9da02",
-              "matchesRegistryOutline": true,
-              "index": 15
-            },
-            {
-              "character": " ",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-              "index": 16
-            },
-            {
-              "character": "C",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-commission",
-              "outlineSha256": "251433abc3383066b557ab43724221aab28b1f627d5f0cb2f216cb5c5dfc6884",
-              "matchesRegistryOutline": true,
-              "index": 17
-            },
-            {
-              "character": "O",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-commission",
-              "outlineSha256": "47877677f7ccc907936f60d2dde979633c70fd3ff0398b4863fb88767022a176",
-              "matchesRegistryOutline": true,
-              "index": 18
-            },
-            {
-              "character": "M",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-commission",
-              "outlineSha256": "e5edad57269ba6e8a3212c553af629042df380be4f30423c05c47e48adb2e58b",
-              "matchesRegistryOutline": true,
-              "index": 19
-            },
-            {
-              "character": "M",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-commission",
-              "outlineSha256": "e5edad57269ba6e8a3212c553af629042df380be4f30423c05c47e48adb2e58b",
-              "matchesRegistryOutline": true,
-              "index": 20
-            },
-            {
-              "character": "I",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-commission",
-              "outlineSha256": "135a40c66948a1730e53edad671f81d82407f42abdf25369592fd090ef5b6d87",
-              "matchesRegistryOutline": true,
-              "index": 21
-            },
-            {
-              "character": "S",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-commission",
-              "outlineSha256": "0a496255a2e554721bb587e9beb0d692a552c53ad6dcdd0a85c63fc7e8f9da02",
-              "matchesRegistryOutline": true,
-              "index": 22
-            },
-            {
-              "character": "S",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-commission",
-              "outlineSha256": "0a496255a2e554721bb587e9beb0d692a552c53ad6dcdd0a85c63fc7e8f9da02",
-              "matchesRegistryOutline": true,
-              "index": 23
-            },
-            {
-              "character": "I",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-commission",
-              "outlineSha256": "135a40c66948a1730e53edad671f81d82407f42abdf25369592fd090ef5b6d87",
-              "matchesRegistryOutline": true,
-              "index": 24
-            },
-            {
-              "character": "O",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-commission",
-              "outlineSha256": "47877677f7ccc907936f60d2dde979633c70fd3ff0398b4863fb88767022a176",
-              "matchesRegistryOutline": true,
-              "index": 25
-            },
-            {
-              "character": "N",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-residual-carrier-1970-commission",
-              "outlineSha256": "6f8016bec6b4424b1fcd4bb43f1de01ee6f6aafe59cbee44e9d83024d17873a5",
-              "matchesRegistryOutline": true,
-              "index": 26
-            }
-          ]
-        },
-        {
-          "role": "serial",
-          "serial": true,
-          "die": "bc-oakalla-1970",
-          "text": "1961",
-          "fit": "natural",
-          "glyphs": [
-            {
-              "character": "1",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-serial-1970",
-              "outlineSha256": "3f62d9d25e8a3afbd9fbf7a7505dd524f7f89c8c9a39f4ba3e7ac431156198e7",
-              "matchesRegistryOutline": true,
-              "index": 0
-            },
-            {
-              "character": "9",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-serial-1970",
-              "outlineSha256": "93583bca2b1607c258ef37c440239d1fee5a8ff277650c195fe164715e6fca4f",
-              "matchesRegistryOutline": true,
-              "index": 1
-            },
-            {
-              "character": "6",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-serial-1970",
-              "outlineSha256": "e546b781e6ff009dd555825cd5bf611a93ef8cb60c4f123d1de588e9317e5130",
-              "matchesRegistryOutline": true,
-              "index": 2
-            },
-            {
-              "character": "1",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-serial-1970",
-              "outlineSha256": "3f62d9d25e8a3afbd9fbf7a7505dd524f7f89c8c9a39f4ba3e7ac431156198e7",
-              "matchesRegistryOutline": true,
-              "index": 3
-            }
-          ]
-        }
-      ],
-      "textRuns": [],
-      "artworkCharacters": [],
-      "errors": [],
-      "sources": [
-        {
-          "title": "BCpl8s · Motor Carrier",
-          "url": "https://www.bcpl8s.ca/MotorCarrier.htm"
-        }
-      ]
-    },
-    {
-      "id": "carrier-mc-1974/default",
-      "format": "carrier-mc-1974",
-      "label": "1974 Motor Carrier",
-      "family": "carrier",
-      "kind": "default",
-      "selectedDie": null,
-      "selectionLabel": null,
-      "selectionCheck": "not-explicitly-selected",
-      "parts": {
-        "serial": "3-617",
-        "finish": "flat"
-      },
-      "validationError": null,
-      "serialDies": [
-        "bc-oakalla-1973"
-      ],
-      "counts": {
-        "research": 32,
-        "profileOverride": 0,
-        "constructed": 4,
+        "research": 0,
+        "profileOverride": 58,
+        "constructed": 2,
         "unlabelled": 0,
         "whitespace": 3
       },
@@ -90798,332 +91246,495 @@
         {
           "role": "province",
           "serial": false,
-          "die": "bc-legend-1973",
+          "die": "bc-carrier-province-1972",
           "text": "BRITISH COLUMBIA",
-          "fit": "reduced",
+          "fit": "natural",
           "glyphs": [
             {
               "character": "B",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-province",
-              "outlineSha256": "634749c47ea64db8cf77f802b1a7c2b3bb6748034a3284b54cb133ba326abb14",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "c2058f030ae3a27102c6e6ae6ab73a6a158958f05ff6f1989a747793e5261ee9",
               "index": 0
             },
             {
               "character": "R",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-province",
-              "outlineSha256": "9a471418cf8b8b417e0d8af6341bcff5969e4fbfdb135c170cea0787515a741a",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "7b07ec4f11510ce26d01478fdde64c3dca0faa9d397446fd197af850500672e5",
               "index": 1
             },
             {
               "character": "I",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-province",
-              "outlineSha256": "e126dfd04bd97d933f51d8f660a76fffd216ff59ba770c670099b02d40f3e822",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ce5535cec479d1b239d6d387cf7b6ec75487c2e2337f8c0068438f6c26bf9b35",
               "index": 2
             },
             {
               "character": "T",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-province",
-              "outlineSha256": "81eeb304eb6e2e4e4b5dc8e4086d55cdf3f13b481220effaf4bd89c16abefd77",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "1d3b29d460a913bfbb36851f26e72587aaaa9cc7ae98e0781e593b89c11388f7",
               "index": 3
             },
             {
               "character": "I",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-province",
-              "outlineSha256": "e126dfd04bd97d933f51d8f660a76fffd216ff59ba770c670099b02d40f3e822",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ce5535cec479d1b239d6d387cf7b6ec75487c2e2337f8c0068438f6c26bf9b35",
               "index": 4
             },
             {
               "character": "S",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-province",
-              "outlineSha256": "b7b353b4250c02c2248d15fd62c85ac2e24de6ec166c93922d80f704e8ebd7bc",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "5a4e36cc786e15157dbb11581dd97559c6292a6dad9509c10258620116def116",
               "index": 5
             },
             {
               "character": "H",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-province",
-              "outlineSha256": "c4f020ce0ea5688388a6bab5fce273929eec8a6ee9e0d425f4516f24f1266ed7",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "feb5c044a43e3849893834c98625cec4f9b6ef0dae6681d34c2fbba77ffc9db8",
               "index": 6
             },
             {
               "character": " ",
-              "provenance": "constructed",
+              "provenance": "profile-override",
               "unit": null,
               "outlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
               "index": 7
             },
             {
               "character": "C",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-province",
-              "outlineSha256": "caa4cc476f860183f826cc3848c1331597271fe692778018769e0455fcd6456c",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "686889e9d9da14825836038d236accf514ebd6c117d67dac44fc2631a4871469",
               "index": 8
             },
             {
               "character": "O",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-province",
-              "outlineSha256": "c67d9438106ba650bdaa57c41a6b0447c89fcad9a9f9979893af3f03cbad0764",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "8b0c635cdaadf40e19c41cc9beb5bde50a602b38cc0415dd4efcc294b94925af",
               "index": 9
             },
             {
               "character": "L",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-province",
-              "outlineSha256": "43ad158d3a5f50b59302574d53ddfeb01b9e0cdc1e06e4af1a410b9ee0f40ce5",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "a79945b725ed71823f23560c286325847bd036d98fb04046aaf861b759f9e60f",
               "index": 10
             },
             {
               "character": "U",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-province",
-              "outlineSha256": "fd4a582204846f27247cf39a6a36cef54eda29501a207825da5d941f9ea1752d",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "b0ba002e1fec8cce277493d698a6c90eb42962cd336c29ab16d9900c35a863a7",
               "index": 11
             },
             {
               "character": "M",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-province",
-              "outlineSha256": "653b8b71f06ea2c1e1fb076900550b7c57952289eaa368e2298ab06f7bf79bc6",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "cd35284b72e559795603572131ee51cb9309f93381a154833a54203f72c54bd0",
               "index": 12
             },
             {
               "character": "B",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-province",
-              "outlineSha256": "634749c47ea64db8cf77f802b1a7c2b3bb6748034a3284b54cb133ba326abb14",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "c2058f030ae3a27102c6e6ae6ab73a6a158958f05ff6f1989a747793e5261ee9",
               "index": 13
             },
             {
               "character": "I",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-province",
-              "outlineSha256": "e126dfd04bd97d933f51d8f660a76fffd216ff59ba770c670099b02d40f3e822",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ce5535cec479d1b239d6d387cf7b6ec75487c2e2337f8c0068438f6c26bf9b35",
               "index": 14
             },
             {
               "character": "A",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-province",
-              "outlineSha256": "622da845660c82845a0eba1d10449e4c644f9e87805987082f41e7798cd34918",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "98223eaadbd418d39dbe497020fed89b9184377d3783419ac6ec8439f7260f56",
               "index": 15
             }
           ]
         },
         {
-          "role": "class",
+          "role": "year",
           "serial": false,
-          "die": "bc-legend-1973",
-          "text": "MOTOR CARRIER 1974",
-          "fit": "reduced",
+          "die": "bc-carrier-class-1972",
+          "text": "1970",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "1",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "9c8a6314a86429e040bc01a6fad261870a9441389725be4c4a6de5e7431b2fae",
+              "index": 0
+            },
+            {
+              "character": "9",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "49738e60b78ef3556e73e95a77d1ead9cd3100c0ed809006752ac8a28f103a6c",
+              "index": 1
+            },
+            {
+              "character": "7",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "5216ef2508209e2c063331fd72304968ed8625f44e753d4a9c0ee501a42c5b63",
+              "index": 2
+            },
+            {
+              "character": "0",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "ea7a3bd958240a4ed4815f209180114c64750f09c970a2b3cfe3bcd6fa906a95",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "role": "class-motor",
+          "serial": false,
+          "die": "bc-carrier-motor-1972",
+          "text": "MOTOR",
+          "fit": "natural",
           "glyphs": [
             {
               "character": "M",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-province",
-              "outlineSha256": "653b8b71f06ea2c1e1fb076900550b7c57952289eaa368e2298ab06f7bf79bc6",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "18757c2f84c568c106cf14dd8496eb3479d5c4f36e50ec8d6834b85c9083f15e",
               "index": 0
             },
             {
               "character": "O",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-province",
-              "outlineSha256": "c67d9438106ba650bdaa57c41a6b0447c89fcad9a9f9979893af3f03cbad0764",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "6cbfa8bed5a21f074a70991f63717d0c587bc508d4e47d128633f6a317c816e4",
               "index": 1
             },
             {
               "character": "T",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-province",
-              "outlineSha256": "81eeb304eb6e2e4e4b5dc8e4086d55cdf3f13b481220effaf4bd89c16abefd77",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "963bd0529f417e5fb32cbf01bf867c7f1eb7bf2010d0ad7ad76af6b17175c5ff",
               "index": 2
             },
             {
               "character": "O",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-province",
-              "outlineSha256": "c67d9438106ba650bdaa57c41a6b0447c89fcad9a9f9979893af3f03cbad0764",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "6cbfa8bed5a21f074a70991f63717d0c587bc508d4e47d128633f6a317c816e4",
               "index": 3
             },
             {
               "character": "R",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-province",
-              "outlineSha256": "9a471418cf8b8b417e0d8af6341bcff5969e4fbfdb135c170cea0787515a741a",
-              "matchesRegistryOutline": true,
-              "index": 4
-            },
-            {
-              "character": " ",
-              "provenance": "constructed",
+              "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-              "index": 5
-            },
+              "outlineSha256": "47facdb915d65bfed352f5dd8c5d180b5b2dad2ff64a15b3796938f9195acad4",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "role": "class-carrier",
+          "serial": false,
+          "die": "bc-carrier-class-1972",
+          "text": "CARRIER",
+          "fit": "natural",
+          "glyphs": [
             {
               "character": "C",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-province",
-              "outlineSha256": "caa4cc476f860183f826cc3848c1331597271fe692778018769e0455fcd6456c",
-              "matchesRegistryOutline": true,
-              "index": 6
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "7e34d79fe7470e636589cbb9abb13803c8489eefdf27755d31637eb172f49e88",
+              "index": 0
             },
             {
               "character": "A",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-province",
-              "outlineSha256": "622da845660c82845a0eba1d10449e4c644f9e87805987082f41e7798cd34918",
-              "matchesRegistryOutline": true,
-              "index": 7
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "211a2b782f973642a5bd41e957f9ac3e263ca0b16d18fc54fef34b1bbb110245",
+              "index": 1
             },
             {
               "character": "R",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-province",
-              "outlineSha256": "9a471418cf8b8b417e0d8af6341bcff5969e4fbfdb135c170cea0787515a741a",
-              "matchesRegistryOutline": true,
-              "index": 8
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "52c874c6bbe656ec53978a7ca1582d215dba0b0d27b1261eb07cd8c8f30457c7",
+              "index": 2
             },
             {
               "character": "R",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-province",
-              "outlineSha256": "9a471418cf8b8b417e0d8af6341bcff5969e4fbfdb135c170cea0787515a741a",
-              "matchesRegistryOutline": true,
-              "index": 9
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "52c874c6bbe656ec53978a7ca1582d215dba0b0d27b1261eb07cd8c8f30457c7",
+              "index": 3
             },
             {
               "character": "I",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-province",
-              "outlineSha256": "e126dfd04bd97d933f51d8f660a76fffd216ff59ba770c670099b02d40f3e822",
-              "matchesRegistryOutline": true,
-              "index": 10
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "6a52d82225838110218790ec7f440f8a821a510a79545f77fa07d4a66713db77",
+              "index": 4
             },
             {
               "character": "E",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-class",
-              "outlineSha256": "9ec3bb249f374ca8fcc2a51f87006a95e8cc5d45db4b0ab547218a746502920e",
-              "matchesRegistryOutline": true,
-              "index": 11
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "25624b63cd67d84d8da1f556859b0403bd0721337c58af87b4b8f7ecf53966c2",
+              "index": 5
             },
             {
               "character": "R",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-province",
-              "outlineSha256": "9a471418cf8b8b417e0d8af6341bcff5969e4fbfdb135c170cea0787515a741a",
-              "matchesRegistryOutline": true,
-              "index": 12
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "52c874c6bbe656ec53978a7ca1582d215dba0b0d27b1261eb07cd8c8f30457c7",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "role": "commission",
+          "serial": false,
+          "die": "bc-carrier-commission-1972",
+          "text": "PUBLIC UTILITIES COMMISSION",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "P",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "976f089b292d6eec4b8b34ce588eb0b6cde822a76864bece92fb9fcd275d152e",
+              "index": 0
+            },
+            {
+              "character": "U",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "f63b0bfe419416bcc82416a5fe2dadc4d0af6783a1feebb4a20be0e3814801b4",
+              "index": 1
+            },
+            {
+              "character": "B",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "4a2edc80c5ae6b0b9d3f0f0725bd9272795624915a88888eef81dd2367894866",
+              "index": 2
+            },
+            {
+              "character": "L",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "935bb7a70b14b64fc308bc88c610f12273fecc78b063fd26f67eccd9bebf4ab0",
+              "index": 3
+            },
+            {
+              "character": "I",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "c11fa1ae15e03eb11d3045d9a1ac79f6a0489dd16fafdd62643f9c96452b68a9",
+              "index": 4
+            },
+            {
+              "character": "C",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "3158f05b1b0bb86dd0a631dc4ea83c084042b712dc3d81852d3235db61b5dfc0",
+              "index": 5
             },
             {
               "character": " ",
-              "provenance": "constructed",
+              "provenance": "profile-override",
               "unit": null,
               "outlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "index": 6
+            },
+            {
+              "character": "U",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "f63b0bfe419416bcc82416a5fe2dadc4d0af6783a1feebb4a20be0e3814801b4",
+              "index": 7
+            },
+            {
+              "character": "T",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ce1aa7880be454701660899bc4c27981e06eeada7f5de5867e2569748512bd63",
+              "index": 8
+            },
+            {
+              "character": "I",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "c11fa1ae15e03eb11d3045d9a1ac79f6a0489dd16fafdd62643f9c96452b68a9",
+              "index": 9
+            },
+            {
+              "character": "L",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "935bb7a70b14b64fc308bc88c610f12273fecc78b063fd26f67eccd9bebf4ab0",
+              "index": 10
+            },
+            {
+              "character": "I",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "c11fa1ae15e03eb11d3045d9a1ac79f6a0489dd16fafdd62643f9c96452b68a9",
+              "index": 11
+            },
+            {
+              "character": "T",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ce1aa7880be454701660899bc4c27981e06eeada7f5de5867e2569748512bd63",
+              "index": 12
+            },
+            {
+              "character": "I",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "c11fa1ae15e03eb11d3045d9a1ac79f6a0489dd16fafdd62643f9c96452b68a9",
               "index": 13
             },
             {
-              "character": "1",
-              "provenance": "constructed",
+              "character": "E",
+              "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "5191fb11fefa3b3f2817ee88027fa915ca963e790e2cc8675ae9b5d143f759f8",
+              "outlineSha256": "37159083c1fdba99dffec6fa37f2f7c3640b8a35934c2d0175b842ff3ef6c02f",
               "index": 14
             },
             {
-              "character": "9",
-              "provenance": "constructed",
+              "character": "S",
+              "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "57f497a88caee8aaaaaec612527f26d537ed38b8493bf6ec9f75ef961728ae6a",
+              "outlineSha256": "828084d11303ffeda207bc258b5debe9191aef7592639847fba7647a5a9104fa",
               "index": 15
             },
             {
-              "character": "7",
-              "provenance": "constructed",
+              "character": " ",
+              "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "3b639f19d945c298cf1a5a17886395e6a45ada6418525c4c09b6b7b1dcf28d62",
+              "outlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
               "index": 16
             },
             {
-              "character": "4",
-              "provenance": "constructed",
+              "character": "C",
+              "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "587d0a3b136bdb15566d9412938a368f0d29d0b22507631a0750bee023753031",
+              "outlineSha256": "3158f05b1b0bb86dd0a631dc4ea83c084042b712dc3d81852d3235db61b5dfc0",
               "index": 17
+            },
+            {
+              "character": "O",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "f200bd93c0e8366f99fdb2e4cbb79fb7311136328a2ca12f39fdbdd57f4c8933",
+              "index": 18
+            },
+            {
+              "character": "M",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "34c71260e1d4f3799b74561204c02e6253b088fb269c55b25bf3b072828a5346",
+              "index": 19
+            },
+            {
+              "character": "M",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "34c71260e1d4f3799b74561204c02e6253b088fb269c55b25bf3b072828a5346",
+              "index": 20
+            },
+            {
+              "character": "I",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "c11fa1ae15e03eb11d3045d9a1ac79f6a0489dd16fafdd62643f9c96452b68a9",
+              "index": 21
+            },
+            {
+              "character": "S",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "828084d11303ffeda207bc258b5debe9191aef7592639847fba7647a5a9104fa",
+              "index": 22
+            },
+            {
+              "character": "S",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "828084d11303ffeda207bc258b5debe9191aef7592639847fba7647a5a9104fa",
+              "index": 23
+            },
+            {
+              "character": "I",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "c11fa1ae15e03eb11d3045d9a1ac79f6a0489dd16fafdd62643f9c96452b68a9",
+              "index": 24
+            },
+            {
+              "character": "O",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "f200bd93c0e8366f99fdb2e4cbb79fb7311136328a2ca12f39fdbdd57f4c8933",
+              "index": 25
+            },
+            {
+              "character": "N",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "dc3d1d1da92e544d633a3b11f0a8979ff8986a5ad924e61aa18dabfe0cf81e72",
+              "index": 26
             }
           ]
         },
         {
           "role": "serial",
           "serial": true,
-          "die": "bc-oakalla-1973",
-          "text": "3-617",
+          "die": "bc-carrier-serial-1972",
+          "text": "1961",
           "fit": "natural",
           "glyphs": [
             {
-              "character": "3",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-serial",
-              "outlineSha256": "b0352ba471169d6e6f10d6bbd8d32ef32cc002a5cbc74e8c0a8cc2ce0eac4af1",
-              "matchesRegistryOutline": true,
+              "character": "1",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "2fd25fbe56d7988a7f86cb47151a294a9e9294bdd7fee94f1aa2bc8f3b30c2bf",
               "index": 0
             },
             {
-              "character": "-",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-serial",
-              "outlineSha256": "f818d76c68991e0e5edd8f2222da39acad7f8d30847d5b5ce2893e51f19e32b8",
-              "matchesRegistryOutline": true,
+              "character": "9",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "84ece2a87d28c1d45f6724f20e01cdbd70c38b1b39d1b23b7dfff3f468732d43",
               "index": 1
             },
             {
               "character": "6",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-serial-1973",
-              "outlineSha256": "e546b781e6ff009dd555825cd5bf611a93ef8cb60c4f123d1de588e9317e5130",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "86328dbccf7a92e2522b2220316557d3e5db4a355b089e6b28fcdf8310260017",
               "index": 2
             },
             {
               "character": "1",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-serial",
-              "outlineSha256": "3166577f7b30fb43825d9a085badf67c50369c64a18103596a30e484833bd200",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "2fd25fbe56d7988a7f86cb47151a294a9e9294bdd7fee94f1aa2bc8f3b30c2bf",
               "index": 3
-            },
-            {
-              "character": "7",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-carrier-mc-1974-serial",
-              "outlineSha256": "c9832d4dbed186c1e6de9b7aab945a91f3f382073ded32d31fd1f8cf08c84210",
-              "matchesRegistryOutline": true,
-              "index": 4
             }
           ]
         }
@@ -91135,6 +91746,1274 @@
         {
           "title": "BCpl8s · Motor Carrier",
           "url": "https://www.bcpl8s.ca/MotorCarrier.htm"
+        },
+        {
+          "title": "1970 7-667 · Ron Garay Collection via BCpl8s",
+          "url": "https://www.bcpl8s.ca/images/MotorCarrier/1970-7667.jpg"
+        },
+        {
+          "title": "1971 3389 · Ron Garay Collection via BCpl8s",
+          "url": "https://www.bcpl8s.ca/images/MotorCarrier/1971-3389.jpg"
+        }
+      ]
+    },
+    {
+      "id": "carrier-mc-1972/default",
+      "format": "carrier-mc-1972",
+      "label": "1972–73 Motor Carrier · P.U.C.",
+      "family": "carrier",
+      "kind": "default",
+      "selectedDie": null,
+      "selectionLabel": null,
+      "selectionCheck": "not-explicitly-selected",
+      "parts": {
+        "serial": "26-190",
+        "palette": "1972",
+        "finish": "flat"
+      },
+      "validationError": null,
+      "serialDies": [
+        "bc-carrier-serial-1972"
+      ],
+      "counts": {
+        "research": 0,
+        "profileOverride": 60,
+        "constructed": 2,
+        "unlabelled": 0,
+        "whitespace": 3
+      },
+      "runs": [
+        {
+          "role": "province",
+          "serial": false,
+          "die": "bc-carrier-province-1972",
+          "text": "BRITISH COLUMBIA",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "B",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "c2058f030ae3a27102c6e6ae6ab73a6a158958f05ff6f1989a747793e5261ee9",
+              "index": 0
+            },
+            {
+              "character": "R",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "7b07ec4f11510ce26d01478fdde64c3dca0faa9d397446fd197af850500672e5",
+              "index": 1
+            },
+            {
+              "character": "I",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ce5535cec479d1b239d6d387cf7b6ec75487c2e2337f8c0068438f6c26bf9b35",
+              "index": 2
+            },
+            {
+              "character": "T",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "1d3b29d460a913bfbb36851f26e72587aaaa9cc7ae98e0781e593b89c11388f7",
+              "index": 3
+            },
+            {
+              "character": "I",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ce5535cec479d1b239d6d387cf7b6ec75487c2e2337f8c0068438f6c26bf9b35",
+              "index": 4
+            },
+            {
+              "character": "S",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "5a4e36cc786e15157dbb11581dd97559c6292a6dad9509c10258620116def116",
+              "index": 5
+            },
+            {
+              "character": "H",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "feb5c044a43e3849893834c98625cec4f9b6ef0dae6681d34c2fbba77ffc9db8",
+              "index": 6
+            },
+            {
+              "character": " ",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "index": 7
+            },
+            {
+              "character": "C",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "686889e9d9da14825836038d236accf514ebd6c117d67dac44fc2631a4871469",
+              "index": 8
+            },
+            {
+              "character": "O",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "8b0c635cdaadf40e19c41cc9beb5bde50a602b38cc0415dd4efcc294b94925af",
+              "index": 9
+            },
+            {
+              "character": "L",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "a79945b725ed71823f23560c286325847bd036d98fb04046aaf861b759f9e60f",
+              "index": 10
+            },
+            {
+              "character": "U",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "b0ba002e1fec8cce277493d698a6c90eb42962cd336c29ab16d9900c35a863a7",
+              "index": 11
+            },
+            {
+              "character": "M",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "cd35284b72e559795603572131ee51cb9309f93381a154833a54203f72c54bd0",
+              "index": 12
+            },
+            {
+              "character": "B",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "c2058f030ae3a27102c6e6ae6ab73a6a158958f05ff6f1989a747793e5261ee9",
+              "index": 13
+            },
+            {
+              "character": "I",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ce5535cec479d1b239d6d387cf7b6ec75487c2e2337f8c0068438f6c26bf9b35",
+              "index": 14
+            },
+            {
+              "character": "A",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "98223eaadbd418d39dbe497020fed89b9184377d3783419ac6ec8439f7260f56",
+              "index": 15
+            }
+          ]
+        },
+        {
+          "role": "class-motor",
+          "serial": false,
+          "die": "bc-carrier-motor-1972",
+          "text": "MOTOR",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "M",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "18757c2f84c568c106cf14dd8496eb3479d5c4f36e50ec8d6834b85c9083f15e",
+              "index": 0
+            },
+            {
+              "character": "O",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "6cbfa8bed5a21f074a70991f63717d0c587bc508d4e47d128633f6a317c816e4",
+              "index": 1
+            },
+            {
+              "character": "T",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "963bd0529f417e5fb32cbf01bf867c7f1eb7bf2010d0ad7ad76af6b17175c5ff",
+              "index": 2
+            },
+            {
+              "character": "O",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "6cbfa8bed5a21f074a70991f63717d0c587bc508d4e47d128633f6a317c816e4",
+              "index": 3
+            },
+            {
+              "character": "R",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "47facdb915d65bfed352f5dd8c5d180b5b2dad2ff64a15b3796938f9195acad4",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "role": "class-carrier",
+          "serial": false,
+          "die": "bc-carrier-class-1972",
+          "text": "CARRIER",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "C",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "7e34d79fe7470e636589cbb9abb13803c8489eefdf27755d31637eb172f49e88",
+              "index": 0
+            },
+            {
+              "character": "A",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "211a2b782f973642a5bd41e957f9ac3e263ca0b16d18fc54fef34b1bbb110245",
+              "index": 1
+            },
+            {
+              "character": "R",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "52c874c6bbe656ec53978a7ca1582d215dba0b0d27b1261eb07cd8c8f30457c7",
+              "index": 2
+            },
+            {
+              "character": "R",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "52c874c6bbe656ec53978a7ca1582d215dba0b0d27b1261eb07cd8c8f30457c7",
+              "index": 3
+            },
+            {
+              "character": "I",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "6a52d82225838110218790ec7f440f8a821a510a79545f77fa07d4a66713db77",
+              "index": 4
+            },
+            {
+              "character": "E",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "25624b63cd67d84d8da1f556859b0403bd0721337c58af87b4b8f7ecf53966c2",
+              "index": 5
+            },
+            {
+              "character": "R",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "52c874c6bbe656ec53978a7ca1582d215dba0b0d27b1261eb07cd8c8f30457c7",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "role": "year",
+          "serial": false,
+          "die": "bc-carrier-class-1972",
+          "text": "1972",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "1",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "9c8a6314a86429e040bc01a6fad261870a9441389725be4c4a6de5e7431b2fae",
+              "index": 0
+            },
+            {
+              "character": "9",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "49738e60b78ef3556e73e95a77d1ead9cd3100c0ed809006752ac8a28f103a6c",
+              "index": 1
+            },
+            {
+              "character": "7",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "5216ef2508209e2c063331fd72304968ed8625f44e753d4a9c0ee501a42c5b63",
+              "index": 2
+            },
+            {
+              "character": "2",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "690c142025598b6ed82defa7c06b600818c45553507eacb7636e50ba7da3050b",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "role": "commission",
+          "serial": false,
+          "die": "bc-carrier-commission-1972",
+          "text": "PUBLIC UTILITIES COMMISSION",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "P",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "976f089b292d6eec4b8b34ce588eb0b6cde822a76864bece92fb9fcd275d152e",
+              "index": 0
+            },
+            {
+              "character": "U",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "f63b0bfe419416bcc82416a5fe2dadc4d0af6783a1feebb4a20be0e3814801b4",
+              "index": 1
+            },
+            {
+              "character": "B",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "4a2edc80c5ae6b0b9d3f0f0725bd9272795624915a88888eef81dd2367894866",
+              "index": 2
+            },
+            {
+              "character": "L",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "935bb7a70b14b64fc308bc88c610f12273fecc78b063fd26f67eccd9bebf4ab0",
+              "index": 3
+            },
+            {
+              "character": "I",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "c11fa1ae15e03eb11d3045d9a1ac79f6a0489dd16fafdd62643f9c96452b68a9",
+              "index": 4
+            },
+            {
+              "character": "C",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "3158f05b1b0bb86dd0a631dc4ea83c084042b712dc3d81852d3235db61b5dfc0",
+              "index": 5
+            },
+            {
+              "character": " ",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "index": 6
+            },
+            {
+              "character": "U",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "f63b0bfe419416bcc82416a5fe2dadc4d0af6783a1feebb4a20be0e3814801b4",
+              "index": 7
+            },
+            {
+              "character": "T",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ce1aa7880be454701660899bc4c27981e06eeada7f5de5867e2569748512bd63",
+              "index": 8
+            },
+            {
+              "character": "I",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "c11fa1ae15e03eb11d3045d9a1ac79f6a0489dd16fafdd62643f9c96452b68a9",
+              "index": 9
+            },
+            {
+              "character": "L",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "935bb7a70b14b64fc308bc88c610f12273fecc78b063fd26f67eccd9bebf4ab0",
+              "index": 10
+            },
+            {
+              "character": "I",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "c11fa1ae15e03eb11d3045d9a1ac79f6a0489dd16fafdd62643f9c96452b68a9",
+              "index": 11
+            },
+            {
+              "character": "T",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ce1aa7880be454701660899bc4c27981e06eeada7f5de5867e2569748512bd63",
+              "index": 12
+            },
+            {
+              "character": "I",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "c11fa1ae15e03eb11d3045d9a1ac79f6a0489dd16fafdd62643f9c96452b68a9",
+              "index": 13
+            },
+            {
+              "character": "E",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "37159083c1fdba99dffec6fa37f2f7c3640b8a35934c2d0175b842ff3ef6c02f",
+              "index": 14
+            },
+            {
+              "character": "S",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "828084d11303ffeda207bc258b5debe9191aef7592639847fba7647a5a9104fa",
+              "index": 15
+            },
+            {
+              "character": " ",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "index": 16
+            },
+            {
+              "character": "C",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "3158f05b1b0bb86dd0a631dc4ea83c084042b712dc3d81852d3235db61b5dfc0",
+              "index": 17
+            },
+            {
+              "character": "O",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "f200bd93c0e8366f99fdb2e4cbb79fb7311136328a2ca12f39fdbdd57f4c8933",
+              "index": 18
+            },
+            {
+              "character": "M",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "34c71260e1d4f3799b74561204c02e6253b088fb269c55b25bf3b072828a5346",
+              "index": 19
+            },
+            {
+              "character": "M",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "34c71260e1d4f3799b74561204c02e6253b088fb269c55b25bf3b072828a5346",
+              "index": 20
+            },
+            {
+              "character": "I",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "c11fa1ae15e03eb11d3045d9a1ac79f6a0489dd16fafdd62643f9c96452b68a9",
+              "index": 21
+            },
+            {
+              "character": "S",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "828084d11303ffeda207bc258b5debe9191aef7592639847fba7647a5a9104fa",
+              "index": 22
+            },
+            {
+              "character": "S",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "828084d11303ffeda207bc258b5debe9191aef7592639847fba7647a5a9104fa",
+              "index": 23
+            },
+            {
+              "character": "I",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "c11fa1ae15e03eb11d3045d9a1ac79f6a0489dd16fafdd62643f9c96452b68a9",
+              "index": 24
+            },
+            {
+              "character": "O",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "f200bd93c0e8366f99fdb2e4cbb79fb7311136328a2ca12f39fdbdd57f4c8933",
+              "index": 25
+            },
+            {
+              "character": "N",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "dc3d1d1da92e544d633a3b11f0a8979ff8986a5ad924e61aa18dabfe0cf81e72",
+              "index": 26
+            }
+          ]
+        },
+        {
+          "role": "serial",
+          "serial": true,
+          "die": "bc-carrier-serial-1972",
+          "text": "26-190",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "2",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "0f5b6b087f7cc9429ef2530a884a92aa8530df88a944f668377ceb76195404a9",
+              "index": 0
+            },
+            {
+              "character": "6",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "86328dbccf7a92e2522b2220316557d3e5db4a355b089e6b28fcdf8310260017",
+              "index": 1
+            },
+            {
+              "character": "-",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "f585be6c2ed2aa108a8a50fc1356e0dc77f6535f15d8734d8a3656ac51904d49",
+              "index": 2
+            },
+            {
+              "character": "1",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "2fd25fbe56d7988a7f86cb47151a294a9e9294bdd7fee94f1aa2bc8f3b30c2bf",
+              "index": 3
+            },
+            {
+              "character": "9",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "84ece2a87d28c1d45f6724f20e01cdbd70c38b1b39d1b23b7dfff3f468732d43",
+              "index": 4
+            },
+            {
+              "character": "0",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "4b72ba1c86994f2bda3a84ae58da66b114ffafe517398e4d94788c14949b2151",
+              "index": 5
+            }
+          ]
+        }
+      ],
+      "textRuns": [],
+      "artworkCharacters": [],
+      "errors": [],
+      "sources": [
+        {
+          "title": "BCpl8s · Motor Carrier",
+          "url": "https://www.bcpl8s.ca/MotorCarrier.htm"
+        },
+        {
+          "title": "1972 13-990 · Ron Garay Collection via BCpl8s",
+          "url": "https://www.bcpl8s.ca/images/MotorCarrier/1972-13990.jpg"
+        },
+        {
+          "title": "1973 259 · Ron Garay Collection via BCpl8s",
+          "url": "https://www.bcpl8s.ca/images/MotorCarrier/1973-259.jpg"
+        },
+        {
+          "title": "1967 Motor Carrier Act and Regulations · government facsimile, regulations 5.31–5.32",
+          "url": "https://www.bcpl8s.ca/PDFs/Legislation/MotorCarrierAct/1967.pdf"
+        }
+      ]
+    },
+    {
+      "id": "carrier-mc-1974/default",
+      "format": "carrier-mc-1974",
+      "label": "1974 Motor Carrier · cut-down shell",
+      "family": "carrier",
+      "kind": "default",
+      "selectedDie": null,
+      "selectionLabel": null,
+      "selectionCheck": "not-explicitly-selected",
+      "parts": {
+        "serial": "18-084",
+        "finish": "flat"
+      },
+      "validationError": null,
+      "serialDies": [
+        "bc-carrier-serial-1972"
+      ],
+      "counts": {
+        "research": 0,
+        "profileOverride": 34,
+        "constructed": 3,
+        "unlabelled": 0,
+        "whitespace": 1
+      },
+      "runs": [
+        {
+          "role": "province",
+          "serial": false,
+          "die": "bc-carrier-province-1972",
+          "text": "BRITISH COLUMBIA",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "B",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "c2058f030ae3a27102c6e6ae6ab73a6a158958f05ff6f1989a747793e5261ee9",
+              "index": 0
+            },
+            {
+              "character": "R",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "7b07ec4f11510ce26d01478fdde64c3dca0faa9d397446fd197af850500672e5",
+              "index": 1
+            },
+            {
+              "character": "I",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ce5535cec479d1b239d6d387cf7b6ec75487c2e2337f8c0068438f6c26bf9b35",
+              "index": 2
+            },
+            {
+              "character": "T",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "1d3b29d460a913bfbb36851f26e72587aaaa9cc7ae98e0781e593b89c11388f7",
+              "index": 3
+            },
+            {
+              "character": "I",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ce5535cec479d1b239d6d387cf7b6ec75487c2e2337f8c0068438f6c26bf9b35",
+              "index": 4
+            },
+            {
+              "character": "S",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "5a4e36cc786e15157dbb11581dd97559c6292a6dad9509c10258620116def116",
+              "index": 5
+            },
+            {
+              "character": "H",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "feb5c044a43e3849893834c98625cec4f9b6ef0dae6681d34c2fbba77ffc9db8",
+              "index": 6
+            },
+            {
+              "character": " ",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "index": 7
+            },
+            {
+              "character": "C",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "686889e9d9da14825836038d236accf514ebd6c117d67dac44fc2631a4871469",
+              "index": 8
+            },
+            {
+              "character": "O",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "8b0c635cdaadf40e19c41cc9beb5bde50a602b38cc0415dd4efcc294b94925af",
+              "index": 9
+            },
+            {
+              "character": "L",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "a79945b725ed71823f23560c286325847bd036d98fb04046aaf861b759f9e60f",
+              "index": 10
+            },
+            {
+              "character": "U",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "b0ba002e1fec8cce277493d698a6c90eb42962cd336c29ab16d9900c35a863a7",
+              "index": 11
+            },
+            {
+              "character": "M",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "cd35284b72e559795603572131ee51cb9309f93381a154833a54203f72c54bd0",
+              "index": 12
+            },
+            {
+              "character": "B",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "c2058f030ae3a27102c6e6ae6ab73a6a158958f05ff6f1989a747793e5261ee9",
+              "index": 13
+            },
+            {
+              "character": "I",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ce5535cec479d1b239d6d387cf7b6ec75487c2e2337f8c0068438f6c26bf9b35",
+              "index": 14
+            },
+            {
+              "character": "A",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "98223eaadbd418d39dbe497020fed89b9184377d3783419ac6ec8439f7260f56",
+              "index": 15
+            }
+          ]
+        },
+        {
+          "role": "class-motor",
+          "serial": false,
+          "die": "bc-carrier-motor-1972",
+          "text": "MOTOR",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "M",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "18757c2f84c568c106cf14dd8496eb3479d5c4f36e50ec8d6834b85c9083f15e",
+              "index": 0
+            },
+            {
+              "character": "O",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "6cbfa8bed5a21f074a70991f63717d0c587bc508d4e47d128633f6a317c816e4",
+              "index": 1
+            },
+            {
+              "character": "T",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "963bd0529f417e5fb32cbf01bf867c7f1eb7bf2010d0ad7ad76af6b17175c5ff",
+              "index": 2
+            },
+            {
+              "character": "O",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "6cbfa8bed5a21f074a70991f63717d0c587bc508d4e47d128633f6a317c816e4",
+              "index": 3
+            },
+            {
+              "character": "R",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "47facdb915d65bfed352f5dd8c5d180b5b2dad2ff64a15b3796938f9195acad4",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "role": "class-carrier",
+          "serial": false,
+          "die": "bc-carrier-class-1972",
+          "text": "CARRIER",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "C",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "7e34d79fe7470e636589cbb9abb13803c8489eefdf27755d31637eb172f49e88",
+              "index": 0
+            },
+            {
+              "character": "A",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "211a2b782f973642a5bd41e957f9ac3e263ca0b16d18fc54fef34b1bbb110245",
+              "index": 1
+            },
+            {
+              "character": "R",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "52c874c6bbe656ec53978a7ca1582d215dba0b0d27b1261eb07cd8c8f30457c7",
+              "index": 2
+            },
+            {
+              "character": "R",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "52c874c6bbe656ec53978a7ca1582d215dba0b0d27b1261eb07cd8c8f30457c7",
+              "index": 3
+            },
+            {
+              "character": "I",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "6a52d82225838110218790ec7f440f8a821a510a79545f77fa07d4a66713db77",
+              "index": 4
+            },
+            {
+              "character": "E",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "25624b63cd67d84d8da1f556859b0403bd0721337c58af87b4b8f7ecf53966c2",
+              "index": 5
+            },
+            {
+              "character": "R",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "52c874c6bbe656ec53978a7ca1582d215dba0b0d27b1261eb07cd8c8f30457c7",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "role": "year",
+          "serial": false,
+          "die": "bc-carrier-class-1972",
+          "text": "1974",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "1",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "9c8a6314a86429e040bc01a6fad261870a9441389725be4c4a6de5e7431b2fae",
+              "index": 0
+            },
+            {
+              "character": "9",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "49738e60b78ef3556e73e95a77d1ead9cd3100c0ed809006752ac8a28f103a6c",
+              "index": 1
+            },
+            {
+              "character": "7",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "5216ef2508209e2c063331fd72304968ed8625f44e753d4a9c0ee501a42c5b63",
+              "index": 2
+            },
+            {
+              "character": "4",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "b01fd93b41e5dc55875ace8ba490281551a5b0fa4b27800b77ef000f1e861e64",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "role": "serial",
+          "serial": true,
+          "die": "bc-carrier-serial-1972",
+          "text": "18-084",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "1",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "2fd25fbe56d7988a7f86cb47151a294a9e9294bdd7fee94f1aa2bc8f3b30c2bf",
+              "index": 0
+            },
+            {
+              "character": "8",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "85598b1b237bfef7fcfc83a95e8bf99c889d87458242b85b417f8b859dc5bfbd",
+              "index": 1
+            },
+            {
+              "character": "-",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "f585be6c2ed2aa108a8a50fc1356e0dc77f6535f15d8734d8a3656ac51904d49",
+              "index": 2
+            },
+            {
+              "character": "0",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "4b72ba1c86994f2bda3a84ae58da66b114ffafe517398e4d94788c14949b2151",
+              "index": 3
+            },
+            {
+              "character": "8",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "85598b1b237bfef7fcfc83a95e8bf99c889d87458242b85b417f8b859dc5bfbd",
+              "index": 4
+            },
+            {
+              "character": "4",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "909414411eabcd88653b761a34e573ec6a3f887d3890e138636e0431a256a827",
+              "index": 5
+            }
+          ]
+        }
+      ],
+      "textRuns": [],
+      "artworkCharacters": [],
+      "errors": [],
+      "sources": [
+        {
+          "title": "BCpl8s · Motor Carrier",
+          "url": "https://www.bcpl8s.ca/MotorCarrier.htm"
+        },
+        {
+          "title": "1974 13-878 · Ron Garay Collection via BCpl8s",
+          "url": "https://www.bcpl8s.ca/images/MotorCarrier/1974-13878.jpg"
+        },
+        {
+          "title": "Energy Act 1973, sections 174–175 · Motor Carrier Commission transition",
+          "url": "https://free.bcpublications.ca/civix/document/id/hstats/hstats/305612376"
+        }
+      ]
+    },
+    {
+      "id": "carrier-mc-1974-overrun/default",
+      "format": "carrier-mc-1974-overrun",
+      "label": "1974 Motor Carrier · full-shell overrun",
+      "family": "carrier",
+      "kind": "default",
+      "selectedDie": null,
+      "selectionLabel": null,
+      "selectionCheck": "not-explicitly-selected",
+      "parts": {
+        "serial": "49-087",
+        "finish": "flat"
+      },
+      "validationError": null,
+      "serialDies": [
+        "bc-carrier-overrun-1974"
+      ],
+      "counts": {
+        "research": 0,
+        "profileOverride": 30,
+        "constructed": 7,
+        "unlabelled": 0,
+        "whitespace": 3
+      },
+      "runs": [
+        {
+          "role": "class-year",
+          "serial": false,
+          "die": "bc-carrier-class-1972",
+          "text": "MOTOR CARRIER 1974",
+          "fit": "natural",
+          "glyphs": [
+            {
+              "character": "M",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "18757c2f84c568c106cf14dd8496eb3479d5c4f36e50ec8d6834b85c9083f15e",
+              "index": 0
+            },
+            {
+              "character": "O",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "6cbfa8bed5a21f074a70991f63717d0c587bc508d4e47d128633f6a317c816e4",
+              "index": 1
+            },
+            {
+              "character": "T",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "963bd0529f417e5fb32cbf01bf867c7f1eb7bf2010d0ad7ad76af6b17175c5ff",
+              "index": 2
+            },
+            {
+              "character": "O",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "6cbfa8bed5a21f074a70991f63717d0c587bc508d4e47d128633f6a317c816e4",
+              "index": 3
+            },
+            {
+              "character": "R",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "52c874c6bbe656ec53978a7ca1582d215dba0b0d27b1261eb07cd8c8f30457c7",
+              "index": 4
+            },
+            {
+              "character": " ",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "index": 5
+            },
+            {
+              "character": "C",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "7e34d79fe7470e636589cbb9abb13803c8489eefdf27755d31637eb172f49e88",
+              "index": 6
+            },
+            {
+              "character": "A",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "211a2b782f973642a5bd41e957f9ac3e263ca0b16d18fc54fef34b1bbb110245",
+              "index": 7
+            },
+            {
+              "character": "R",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "52c874c6bbe656ec53978a7ca1582d215dba0b0d27b1261eb07cd8c8f30457c7",
+              "index": 8
+            },
+            {
+              "character": "R",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "52c874c6bbe656ec53978a7ca1582d215dba0b0d27b1261eb07cd8c8f30457c7",
+              "index": 9
+            },
+            {
+              "character": "I",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "6a52d82225838110218790ec7f440f8a821a510a79545f77fa07d4a66713db77",
+              "index": 10
+            },
+            {
+              "character": "E",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "25624b63cd67d84d8da1f556859b0403bd0721337c58af87b4b8f7ecf53966c2",
+              "index": 11
+            },
+            {
+              "character": "R",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "52c874c6bbe656ec53978a7ca1582d215dba0b0d27b1261eb07cd8c8f30457c7",
+              "index": 12
+            },
+            {
+              "character": " ",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "index": 13
+            },
+            {
+              "character": "1",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "9c8a6314a86429e040bc01a6fad261870a9441389725be4c4a6de5e7431b2fae",
+              "index": 14
+            },
+            {
+              "character": "9",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "49738e60b78ef3556e73e95a77d1ead9cd3100c0ed809006752ac8a28f103a6c",
+              "index": 15
+            },
+            {
+              "character": "7",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "5216ef2508209e2c063331fd72304968ed8625f44e753d4a9c0ee501a42c5b63",
+              "index": 16
+            },
+            {
+              "character": "4",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "b01fd93b41e5dc55875ace8ba490281551a5b0fa4b27800b77ef000f1e861e64",
+              "index": 17
+            }
+          ]
+        },
+        {
+          "role": "province",
+          "serial": false,
+          "die": "bc-carrier-province-1972",
+          "text": "BRITISH COLUMBIA",
+          "fit": "reduced",
+          "glyphs": [
+            {
+              "character": "B",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "c2058f030ae3a27102c6e6ae6ab73a6a158958f05ff6f1989a747793e5261ee9",
+              "index": 0
+            },
+            {
+              "character": "R",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "7b07ec4f11510ce26d01478fdde64c3dca0faa9d397446fd197af850500672e5",
+              "index": 1
+            },
+            {
+              "character": "I",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ce5535cec479d1b239d6d387cf7b6ec75487c2e2337f8c0068438f6c26bf9b35",
+              "index": 2
+            },
+            {
+              "character": "T",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "1d3b29d460a913bfbb36851f26e72587aaaa9cc7ae98e0781e593b89c11388f7",
+              "index": 3
+            },
+            {
+              "character": "I",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ce5535cec479d1b239d6d387cf7b6ec75487c2e2337f8c0068438f6c26bf9b35",
+              "index": 4
+            },
+            {
+              "character": "S",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "5a4e36cc786e15157dbb11581dd97559c6292a6dad9509c10258620116def116",
+              "index": 5
+            },
+            {
+              "character": "H",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "feb5c044a43e3849893834c98625cec4f9b6ef0dae6681d34c2fbba77ffc9db8",
+              "index": 6
+            },
+            {
+              "character": " ",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "index": 7
+            },
+            {
+              "character": "C",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "686889e9d9da14825836038d236accf514ebd6c117d67dac44fc2631a4871469",
+              "index": 8
+            },
+            {
+              "character": "O",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "8b0c635cdaadf40e19c41cc9beb5bde50a602b38cc0415dd4efcc294b94925af",
+              "index": 9
+            },
+            {
+              "character": "L",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "a79945b725ed71823f23560c286325847bd036d98fb04046aaf861b759f9e60f",
+              "index": 10
+            },
+            {
+              "character": "U",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "b0ba002e1fec8cce277493d698a6c90eb42962cd336c29ab16d9900c35a863a7",
+              "index": 11
+            },
+            {
+              "character": "M",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "cd35284b72e559795603572131ee51cb9309f93381a154833a54203f72c54bd0",
+              "index": 12
+            },
+            {
+              "character": "B",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "c2058f030ae3a27102c6e6ae6ab73a6a158958f05ff6f1989a747793e5261ee9",
+              "index": 13
+            },
+            {
+              "character": "I",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ce5535cec479d1b239d6d387cf7b6ec75487c2e2337f8c0068438f6c26bf9b35",
+              "index": 14
+            },
+            {
+              "character": "A",
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "98223eaadbd418d39dbe497020fed89b9184377d3783419ac6ec8439f7260f56",
+              "index": 15
+            }
+          ]
+        },
+        {
+          "role": "serial",
+          "serial": true,
+          "die": "bc-carrier-overrun-1974",
+          "text": "49-087",
+          "fit": "reduced",
+          "glyphs": [
+            {
+              "character": "4",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "68ac659029c9007d6e1b8872d5f9e80dcae198257ec247588180f398228b50c2",
+              "index": 0
+            },
+            {
+              "character": "9",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "7e7825df933d13118ebb534e423a9e9f3c98bce2ecd33a497eb973b0e1cb79d6",
+              "index": 1
+            },
+            {
+              "character": "-",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "80c24251d662135954e068cb81fa0bba896fe73adc085ec396965a118c370f72",
+              "index": 2
+            },
+            {
+              "character": "0",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "deb037cfbd8dc975625f80c6aca460f54a3f6daddc3abd77746a972e0b0218a4",
+              "index": 3
+            },
+            {
+              "character": "8",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "cacf77b4ad28c257cf4e8dd89b732dce0cc63ad91f38f5ddc32e1e773bf30e15",
+              "index": 4
+            },
+            {
+              "character": "7",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "35e6919c9cf2576d821475039f8d960d08b2bc3bb0c732f9619668bb402750d3",
+              "index": 5
+            }
+          ]
+        }
+      ],
+      "textRuns": [],
+      "artworkCharacters": [],
+      "errors": [],
+      "sources": [
+        {
+          "title": "BCpl8s · Motor Carrier",
+          "url": "https://www.bcpl8s.ca/MotorCarrier.htm"
+        },
+        {
+          "title": "1974 19-435 · Dave Hollins Collection via BCpl8s",
+          "url": "https://www.bcpl8s.ca/images/MotorCarrier/1974-19435(mid).jpg"
         }
       ]
     },
@@ -162945,7 +164824,7 @@
     {
       "id": "focus/12/trailer-utility-2016",
       "format": "trailer-utility-2016",
-      "label": "Utility trailer · TRAILER, WAA-00A",
+      "label": "Utility trailer 2015– · TRAILER, WAA-00A",
       "family": "trailer",
       "kind": "focus",
       "selectedDie": null,
@@ -163062,6 +164941,14 @@
         {
           "title": "BCpl8s · Utility Trailer",
           "url": "https://www.bcpl8s.ca/Trailer-Utility.htm"
+        },
+        {
+          "title": "BCpl8s · WAC-07B · TRAILER heading and two wells; 2016 renewal",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/2016-WAC07B.jpg"
+        },
+        {
+          "title": "BCpl8s · WDL-87A · TRAILER heading and two wells",
+          "url": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/2018-WDL87A.jpg"
         }
       ]
     }
