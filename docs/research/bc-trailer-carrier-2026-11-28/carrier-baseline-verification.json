@@ -1,0 +1,14 @@
+[
+  {
+    "id": "carrier-mc-1970",
+    "palette": "1972",
+    "serial": "2-816",
+    "researchOnEqualsOff": true,
+    "validation": "Supported serials: 1–9999. This checks the documented format, not a real registration.",
+    "drawingUnits": {
+      "width": 203,
+      "height": 127
+    },
+    "dimensionEvidence": "not yet declared"
+  }
+]

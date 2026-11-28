@@ -48,7 +48,7 @@ describe('Canadian federal plates', () => {
     expect(canada.regions).toContain(canadaFederal);expect(canada.regions).toHaveLength(14);
     expect(canadaFederal.formats).toHaveLength(36);
     expect(britishColumbia.formats.some(f=>f.id==='official-defence-1968')).toBe(true);
-    expect(britishColumbia.formats).toHaveLength(447);
+    expect(britishColumbia.formats).toHaveLength(453);
     expect(new Set(canadaFederal.formats.map(f=>f.id)).size).toBe(canadaFederal.formats.length);
   });
   it.each(canadaFederal.formats.slice(0,3))('$id shares its national recipe with the historical B.C. source route', format => {

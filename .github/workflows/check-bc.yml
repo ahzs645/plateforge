@@ -40,6 +40,8 @@ jobs:
         run: node scripts/lettering-smoke.mjs
       - name: Check reference library and source-to-editor navigation
         run: node scripts/reference-library-smoke.mjs
+      - name: Check photographed trailers, carrier specimen and subtype discovery
+        run: node scripts/trailer-carrier-smoke.mjs
       - name: Check Iraq and Iran font comparisons, including offline use
         run: node scripts/typography-review-smoke.mjs
       - name: Retain application screenshots for visual review
@@ -47,7 +49,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: reference-library-screenshots
-          path: test-results/reference-library/*.png
+          path: |
+            test-results/reference-library/*.png
+            test-results/trailer-carrier/*.png
           if-no-files-found: ignore
           retention-days: 7
       - name: Retain typography report and browser screenshots

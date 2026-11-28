@@ -1,0 +1,490 @@
+[
+  {
+    "occurrence": "1972-2816-province-00-B",
+    "role": "province",
+    "character": "B",
+    "sourceWidthOverHeight": 0.759,
+    "renderWidthOverHeight": 0.7576,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-province-01-R",
+    "role": "province",
+    "character": "R",
+    "sourceWidthOverHeight": 0.7412,
+    "renderWidthOverHeight": 0.7424,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-province-02-I",
+    "role": "province",
+    "character": "I",
+    "sourceWidthOverHeight": 0.1786,
+    "renderWidthOverHeight": 0.1667,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-province-03-T",
+    "role": "province",
+    "character": "T",
+    "sourceWidthOverHeight": 0.75,
+    "renderWidthOverHeight": 0.7424,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-province-04-I",
+    "role": "province",
+    "character": "I",
+    "sourceWidthOverHeight": 0.1687,
+    "renderWidthOverHeight": 0.1667,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-province-05-S",
+    "role": "province",
+    "character": "S",
+    "sourceWidthOverHeight": 0.7059,
+    "renderWidthOverHeight": 0.697,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-province-06-H",
+    "role": "province",
+    "character": "H",
+    "sourceWidthOverHeight": 0.759,
+    "renderWidthOverHeight": 0.7576,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-province-07-C",
+    "role": "province",
+    "character": "C",
+    "sourceWidthOverHeight": 0.7262,
+    "renderWidthOverHeight": 0.7273,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-province-08-O",
+    "role": "province",
+    "character": "O",
+    "sourceWidthOverHeight": 0.7108,
+    "renderWidthOverHeight": 0.7121,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-province-09-L",
+    "role": "province",
+    "character": "L",
+    "sourceWidthOverHeight": 0.6386,
+    "renderWidthOverHeight": 0.6364,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-province-10-U",
+    "role": "province",
+    "character": "U",
+    "sourceWidthOverHeight": 0.7317,
+    "renderWidthOverHeight": 0.7273,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-province-11-M",
+    "role": "province",
+    "character": "M",
+    "sourceWidthOverHeight": 0.9878,
+    "renderWidthOverHeight": 0.9848,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-province-12-B",
+    "role": "province",
+    "character": "B",
+    "sourceWidthOverHeight": 0.7284,
+    "renderWidthOverHeight": 0.7576,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-province-13-I",
+    "role": "province",
+    "character": "I",
+    "sourceWidthOverHeight": 0.1358,
+    "renderWidthOverHeight": 0.1667,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-province-14-A",
+    "role": "province",
+    "character": "A",
+    "sourceWidthOverHeight": 0.8375,
+    "renderWidthOverHeight": 0.8333,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-class-00-M",
+    "role": "class",
+    "character": "M",
+    "sourceWidthOverHeight": 0.6691,
+    "renderWidthOverHeight": 0.6667,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-class-01-O",
+    "role": "class",
+    "character": "O",
+    "sourceWidthOverHeight": 0.539,
+    "renderWidthOverHeight": 0.5303,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-class-02-T",
+    "role": "class",
+    "character": "T",
+    "sourceWidthOverHeight": 0.4429,
+    "renderWidthOverHeight": 0.4394,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-class-03-O",
+    "role": "class",
+    "character": "O",
+    "sourceWidthOverHeight": 0.5286,
+    "renderWidthOverHeight": 0.5303,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-class-04-R",
+    "role": "class",
+    "character": "R",
+    "sourceWidthOverHeight": 0.5612,
+    "renderWidthOverHeight": 0.5606,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-class-05-C",
+    "role": "class",
+    "character": "C",
+    "sourceWidthOverHeight": 0.5074,
+    "renderWidthOverHeight": 0.5,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-class-06-A",
+    "role": "class",
+    "character": "A",
+    "sourceWidthOverHeight": 0.5149,
+    "renderWidthOverHeight": 0.5152,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-class-07-R",
+    "role": "class",
+    "character": "R",
+    "sourceWidthOverHeight": 0.4444,
+    "renderWidthOverHeight": 0.4394,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-class-08-R",
+    "role": "class",
+    "character": "R",
+    "sourceWidthOverHeight": 0.4074,
+    "renderWidthOverHeight": 0.4394,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-class-09-I",
+    "role": "class",
+    "character": "I",
+    "sourceWidthOverHeight": 0.1729,
+    "renderWidthOverHeight": 0.1667,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-class-10-E",
+    "role": "class",
+    "character": "E",
+    "sourceWidthOverHeight": 0.3556,
+    "renderWidthOverHeight": 0.3485,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-class-11-R",
+    "role": "class",
+    "character": "R",
+    "sourceWidthOverHeight": 0.4926,
+    "renderWidthOverHeight": 0.4394,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-year-12-1",
+    "role": "year",
+    "character": "1",
+    "sourceWidthOverHeight": 0.2426,
+    "renderWidthOverHeight": 0.2424,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-year-13-9",
+    "role": "year",
+    "character": "9",
+    "sourceWidthOverHeight": 0.4892,
+    "renderWidthOverHeight": 0.4848,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-year-14-7",
+    "role": "year",
+    "character": "7",
+    "sourceWidthOverHeight": 0.3913,
+    "renderWidthOverHeight": 0.3788,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-year-15-2",
+    "role": "year",
+    "character": "2",
+    "sourceWidthOverHeight": 0.4604,
+    "renderWidthOverHeight": 0.4545,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-serial-00-2",
+    "role": "serial",
+    "character": "2",
+    "sourceWidthOverHeight": 0.6021,
+    "renderWidthOverHeight": 0.6061,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-serial-01--",
+    "role": "serial",
+    "character": "-",
+    "sourceWidthOverHeight": 2.5667,
+    "renderWidthOverHeight": 2.5833,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-serial-02-8",
+    "role": "serial",
+    "character": "8",
+    "sourceWidthOverHeight": 0.5864,
+    "renderWidthOverHeight": 0.5909,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-serial-03-1",
+    "role": "serial",
+    "character": "1",
+    "sourceWidthOverHeight": 0.6335,
+    "renderWidthOverHeight": 0.6061,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-serial-04-6",
+    "role": "serial",
+    "character": "6",
+    "sourceWidthOverHeight": 0.6062,
+    "renderWidthOverHeight": 0.6061,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-commission-00-P",
+    "role": "commission",
+    "character": "P",
+    "sourceWidthOverHeight": 0.4756,
+    "renderWidthOverHeight": 0.4697,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-commission-01-U",
+    "role": "commission",
+    "character": "U",
+    "sourceWidthOverHeight": 0.5294,
+    "renderWidthOverHeight": 0.5303,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-commission-02-B",
+    "role": "commission",
+    "character": "B",
+    "sourceWidthOverHeight": 0.5287,
+    "renderWidthOverHeight": 0.5152,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-commission-03-L",
+    "role": "commission",
+    "character": "L",
+    "sourceWidthOverHeight": 0.5172,
+    "renderWidthOverHeight": 0.5152,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-commission-04-I",
+    "role": "commission",
+    "character": "I",
+    "sourceWidthOverHeight": 0.2118,
+    "renderWidthOverHeight": 0.197,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-commission-05-C",
+    "role": "commission",
+    "character": "C",
+    "sourceWidthOverHeight": 0.5169,
+    "renderWidthOverHeight": 0.5152,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-commission-06-U",
+    "role": "commission",
+    "character": "U",
+    "sourceWidthOverHeight": 0.5227,
+    "renderWidthOverHeight": 0.5303,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-commission-07-T",
+    "role": "commission",
+    "character": "T",
+    "sourceWidthOverHeight": 0.5233,
+    "renderWidthOverHeight": 0.5152,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-commission-08-I",
+    "role": "commission",
+    "character": "I",
+    "sourceWidthOverHeight": 0.2209,
+    "renderWidthOverHeight": 0.197,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-commission-09-L",
+    "role": "commission",
+    "character": "L",
+    "sourceWidthOverHeight": 0.5,
+    "renderWidthOverHeight": 0.5152,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-commission-10-I",
+    "role": "commission",
+    "character": "I",
+    "sourceWidthOverHeight": 0.2045,
+    "renderWidthOverHeight": 0.197,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-commission-11-T",
+    "role": "commission",
+    "character": "T",
+    "sourceWidthOverHeight": 0.5056,
+    "renderWidthOverHeight": 0.5152,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-commission-12-I",
+    "role": "commission",
+    "character": "I",
+    "sourceWidthOverHeight": 0.2022,
+    "renderWidthOverHeight": 0.197,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-commission-13-E",
+    "role": "commission",
+    "character": "E",
+    "sourceWidthOverHeight": 0.4719,
+    "renderWidthOverHeight": 0.4697,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-commission-14-S",
+    "role": "commission",
+    "character": "S",
+    "sourceWidthOverHeight": 0.5165,
+    "renderWidthOverHeight": 0.5152,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-commission-15-C",
+    "role": "commission",
+    "character": "C",
+    "sourceWidthOverHeight": 0.5169,
+    "renderWidthOverHeight": 0.5152,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-commission-16-O",
+    "role": "commission",
+    "character": "O",
+    "sourceWidthOverHeight": 0.5227,
+    "renderWidthOverHeight": 0.5152,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-commission-17-M",
+    "role": "commission",
+    "character": "M",
+    "sourceWidthOverHeight": 0.6941,
+    "renderWidthOverHeight": 0.697,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-commission-18-M",
+    "role": "commission",
+    "character": "M",
+    "sourceWidthOverHeight": 0.6744,
+    "renderWidthOverHeight": 0.697,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-commission-19-I",
+    "role": "commission",
+    "character": "I",
+    "sourceWidthOverHeight": 0.1364,
+    "renderWidthOverHeight": 0.197,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-commission-20-S",
+    "role": "commission",
+    "character": "S",
+    "sourceWidthOverHeight": 0.5222,
+    "renderWidthOverHeight": 0.5152,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-commission-21-S",
+    "role": "commission",
+    "character": "S",
+    "sourceWidthOverHeight": 0.5055,
+    "renderWidthOverHeight": 0.5152,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-commission-22-I",
+    "role": "commission",
+    "character": "I",
+    "sourceWidthOverHeight": 0.1494,
+    "renderWidthOverHeight": 0.197,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-commission-23-O",
+    "role": "commission",
+    "character": "O",
+    "sourceWidthOverHeight": 0.4884,
+    "renderWidthOverHeight": 0.5152,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  },
+  {
+    "occurrence": "1972-2816-commission-24-N",
+    "role": "commission",
+    "character": "N",
+    "sourceWidthOverHeight": 0.5556,
+    "renderWidthOverHeight": 0.5455,
+    "scaling": "uniform height match; never independent horizontal fitting"
+  }
+]

@@ -14,7 +14,7 @@ describe('embed', () => {
   it('lays every B.C. design out once, family by family', () => {
     const families = regionFamilies(BRITISH_COLUMBIA);
     expect(families.length).toBeGreaterThan(10);
-    const ids = families.flatMap((family) => regionSections(BRITISH_COLUMBIA, { family: family.id }).flatMap((section) => section.cards.map((card) => card.format.id)));
+    const ids = families.flatMap((family) => regionSections(BRITISH_COLUMBIA, { family: family.id, includeRelated: false }).flatMap((section) => section.cards.map((card) => card.format.id)));
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids.sort()).toEqual(BRITISH_COLUMBIA.formats.map((format) => format.id).sort());
     expect(regionSections(BRITISH_COLUMBIA, { query: '1953' }).every((section) => section.cards.length > 0)).toBe(true);

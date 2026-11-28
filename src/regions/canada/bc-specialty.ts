@@ -151,7 +151,7 @@ const OLYMPIC: OlympicSpec[] = [
   { id: 'olympic-motorcycle', label: 'Olympic · motorcycle', size: SMALL, grammar: { hint: 'V2-0000 to V2-9999', blocks: blocks('V2-9999') },
     text: 'Motorcycle series V2-0000 (a block of 10,000 thought reserved), about 4,989 sets; very large serial with the emblem after V2.' },
   { id: 'olympic-utility', label: 'Olympic · utility trailer', size: SMALL, grammar: { hint: 'UYM-00A onward', blocks: blocks('UYM-99{s}') },
-    text: 'Utility trailer series from UYM-00A, thought the rarest Olympic type (the page gives both 227 and 557 as the count). Small 5 × 8 in trailer plate.' },
+    text: 'Olympic utility trailer series from UYM-00A, on the small 5 × 8 in shell. This editable UYM design is also listed under Trailers → Utility trailer. Published production counts are not used to validate individual registrations.' },
 ];
 const olympic: PlateFormat[] = OLYMPIC.map((o) => kitFormat({
   id: o.id, label: o.label, family: 'specialty', period: [2007, 2010], era: 'specialty-olympic',

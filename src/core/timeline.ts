@@ -2,7 +2,7 @@
  * Region organisation helpers: country/continent grouping and the
  * chronological timeline built from format periods and region eras.
  */
-import type { PlateEra, PlateFamily, PlateFormat, PlateGap, Region } from './types';
+import type { PlateEra, PlateFamily, PlateFormat, PlateGap, PlateSubtype, Region } from './types';
 
 export const countryOf = (region: Region): string => region.country ?? region.name;
 
@@ -48,6 +48,20 @@ export function regionFamilies(region: Region): FamilySummary[] {
   return (region.families ?? []).map((f) => ({ ...f, formats: region.formats.filter((fmt) => familyOf(region, fmt) === f.id) }))
     .filter((f) => f.formats.length);
 }
+
+export interface FormatFilter { subtype?: string; includeRelated?: boolean }
+/** Explicit family browsing also finds cross-listed formats. Each format occurs only once. */
+export function formatsForFamily(region: Region, family?: string, {subtype = '', includeRelated = true}: FormatFilter = {}): PlateFormat[] {
+  return region.formats.filter(format => (!family || familyOf(region, format) === family
+    || (includeRelated && format.relatedFamilies?.includes(family))) && (!subtype || format.subtype === subtype));
+}
+
+export interface SubtypeSummary extends PlateSubtype { formats: PlateFormat[] }
+export function regionSubtypes(region: Region, family?: string): SubtypeSummary[] {
+  const formats = formatsForFamily(region, family);
+  return (region.subtypes ?? []).map(subtype => ({...subtype, formats: formats.filter(format => format.subtype === subtype.id)}))
+    .filter(subtype => subtype.formats.length);
+}
 export const gapsFor = (region: Region, family?: string): PlateGap[] => (region.gaps ?? []).filter((g) => inFamily(region, family, g.family));
 
 export interface TimelineEntry {
@@ -74,10 +88,12 @@ const byPeriod = (a: TimelineEntry, b: TimelineEntry) => a.period[0] - b.period[
  * assigned to their declared era, else the era whose range contains their
  * start year; anything left over lands in a synthetic per-decade era.
  */
-export function buildTimeline(region: Region, family?: string): Timeline | null {
-  const dated = region.formats.filter((f): f is PlateFormat & { period: readonly [number, number] } => !!f.period && inFamily(region, family, f.family));
+export function buildTimeline(region: Region, family?: string, options: FormatFilter = {}): Timeline | null {
+  const dated = formatsForFamily(region, family, {...options, includeRelated: options.includeRelated ?? false})
+    .filter((f): f is PlateFormat & { period: readonly [number, number] } => !!f.period);
   if (dated.length < 2) return null;
-  const eras = new Map<string, TimelineEra>((region.eras ?? []).filter((era) => inFamily(region, family, era.family)).map((era) => [era.id, { ...era, entries: [] }]));
+  const eras = new Map<string, TimelineEra>((region.eras ?? []).filter((era) => inFamily(region, family, era.family)
+    || (options.includeRelated && dated.some(format => format.era === era.id))).map((era) => [era.id, { ...era, entries: [] }]));
   for (const format of dated) {
     const entry = { format, period: format.period };
     const era = (format.era && eras.get(format.era))
