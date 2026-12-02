@@ -23,12 +23,15 @@ SOURCE = 'https://www.bcpl8s.ca/images/IndustrialVehicles/'
 INVENTORY = ROOT / 'src/regions/canada/bc-industrial-specimens.json'
 
 
-def rectify(row, photo):
+def shell_points(photo, corners):
     height, width = photo.shape[:2]
-    quad = np.float32(row['corners']).reshape(4, 2) * [width / 300, height / 150]
-    transform = cv2.getPerspectiveTransform(quad.astype(np.float32),
-                                            np.float32([[0, 0], [1200, 0], [1200, 600], [0, 600]]))
-    return cv2.warpPerspective(photo, transform, (1200, 600))
+    return (np.float32(corners).reshape(4, 2) * [width / 300, height / 150]).astype(np.float32)
+
+
+def rectify(photo, corners, width, height):
+    target = np.float32([[0, 0], [width, 0], [width, height], [0, height]])
+    transform = cv2.getPerspectiveTransform(shell_points(photo, corners), target)
+    return cv2.warpPerspective(photo, transform, (width, height))
 
 
 def serial_signal(image, row):
@@ -55,7 +58,10 @@ def serial_signal(image, row):
 
 def faces(image, row):
     signal, (top, bottom) = serial_signal(image, row)
-    band = signal[top * 4:bottom * 4, 32:1168]
+    height, width = signal.shape
+    sx, sy = width/300, height/150
+    left, top = round(8*sx), round(top*sy)
+    band = signal[top:round(bottom*sy), left:round(292*sx)]
     lo, hi = np.percentile(band, [3, 97])
     scaled = np.uint8(np.clip(255 * (band-lo) / max(hi-lo, 1), 0, 255))
     _, mask = cv2.threshold(scaled, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
@@ -63,8 +69,8 @@ def faces(image, row):
     _, labels, stats, _ = cv2.connectedComponentsWithStats(mask)
     result = []
     for k, (x, y, w, h, area) in enumerate(stats[1:], 1):
-        if 7 * 4 <= w < 50 * 4 and 48 * 4 <= h < 85 * 4 and area > 1800:
-            result.append(([x+32, y+top*4, w, h], labels[y:y+h, x:x+w] == k))
+        if 7*sx <= w < 50*sx and 48*sy <= h < 90*sy and area > 112.5*sx*sy:
+            result.append(([x+left, y+top, w, h], labels[y:y+h, x:x+w] == k))
     return sorted(result, key=lambda face: face[0][0])
 
 
@@ -84,23 +90,24 @@ def metrics(photo, render, row):
     observed, model = faces(photo, row), faces(render, row)
     if len(observed) != len(chars) or len(model) != len(chars):
         return {'measured': False, 'reason': 'Could not isolate every full-size letter and digit in both images.'}
+    unit = photo.shape[1]/300  # One unit is 1/300 of the physical plate width on both axes.
     records = []
     for i, (char, (a, face), (b, drawing)) in enumerate(zip(chars, observed, model)):
         obs, fitted = normalized(face), normalized(drawing)
-        dx = (b[0] + b[2]/2 - a[0] - a[2]/2)/4
-        dy = (b[1] + b[3]/2 - a[1] - a[3]/2)/4
-        records.append({'index': i, 'char': char, 'sourceBox': [round(int(v)/4, 2) for v in a],
-                        'renderBox': [round(int(v)/4, 2) for v in b], 'centerOffset': [round(dx,2),round(dy,2)],
+        dx = (b[0] + b[2]/2 - a[0] - a[2]/2)/unit
+        dy = (b[1] + b[3]/2 - a[1] - a[3]/2)/unit
+        records.append({'index': i, 'char': char, 'sourceBox': [round(int(v)/unit, 2) for v in a],
+                        'renderBox': [round(int(v)/unit, 2) for v in b], 'centerOffset': [round(dx,2),round(dy,2)],
                         'heightMatchedIoU': round(np.count_nonzero(obs & fitted)/np.count_nonzero(obs | fitted),3)})
     return {'measured': True, 'occurrences': records}
 
 
 def draw_plate(pdf, image, x, y, width):
     rgb = Image.fromarray(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
-    rgb.thumbnail((540, 270), Image.Resampling.LANCZOS)
+    rgb.thumbnail((540, 470), Image.Resampling.LANCZOS)
     data = io.BytesIO()
     rgb.save(data, 'JPEG', quality=88)
-    pdf.drawImage(ImageReader(io.BytesIO(data.getvalue())), x, y, width, width/2)
+    pdf.drawImage(ImageReader(io.BytesIO(data.getvalue())), x, y, width, 108, preserveAspectRatio=True)
 
 
 def make_report(args):
@@ -108,7 +115,7 @@ def make_report(args):
     renders = json.loads((args.renders / 'index.json').read_text())
     # Store native JPEG streams directly in the PDF.
     rl_config.useA85 = 0
-    pdf = Canvas(str(args.pdf), pagesize=(720, 805), invariant=1)
+    pdf = Canvas(str(args.pdf), pagesize=(940, 805), invariant=1)
     pdf.setTitle('British Columbia Industrial Vehicle plates | photo comparison')
     seen, ledger = {}, []
     # Put the in-service photograph with the other flag-base examples.
@@ -121,7 +128,7 @@ def make_report(args):
                 image.write_bytes(response.read())
         if hashlib.sha256(image.read_bytes()).hexdigest() != row['sha256']:
             raise ValueError('Reference bytes changed: ' + str(image))
-        photo = rectify(row, cv2.imread(str(image)))
+        original = cv2.imread(str(image))
         key = (row['format'], serial)
         ordinal = seen.get(key, 0)
         seen[key] = ordinal + 1
@@ -130,7 +137,11 @@ def make_report(args):
         raster = svg.with_suffix('.png')
         subprocess.run(['inkscape', str(svg), '-w', '1200', '-b', '#ffffff', '-y', '1',
                         '-o', str(raster)], capture_output=True, check=True)
-        render = cv2.resize(cv2.imread(str(raster)), (1200,600))
+        render = cv2.imread(str(raster))
+        height, width = render.shape[:2]
+        photo = rectify(original, row['corners'], width, height)
+        points = np.rint(shell_points(original, row['corners'])).astype('int32')
+        cv2.polylines(original, [points], True, (158, 11, 225), max(1, round(original.shape[1]/250)), cv2.LINE_AA)
         measurement = metrics(photo, render, row)
         if serial == 'X5-4650':
             measurement = {'measured': False, 'reason': 'In-service plate is too small and oblique for contour metrics.'}
@@ -140,13 +151,12 @@ def make_report(args):
             pdf.setFont('Helvetica-Bold', 20)
             pdf.drawString(22, 774, 'Industrial Vehicle plates')
             pdf.setFont('Helvetica', 10)
-            pdf.drawRightString(696, 776, f'BCpl8s / PlateForge     {number//5 + 1} of {(len(rows)+4)//5}')
-            pdf.drawString(22, 752, 'Source photograph')
-            pdf.drawString(253, 752, 'Reconstruction')
-            pdf.drawString(480, 752, '50% overlay')
+            pdf.drawRightString(917, 776, f'BCpl8s / PlateForge     {number//5 + 1} of {(len(rows)+4)//5}')
+            for j, label in enumerate(['Original and shell corners', 'Rectified photograph', 'PlateForge reconstruction', '50% overlay']):
+                pdf.drawString(22+228*j, 752, label)
         y = 616 - slot * 146
-        for panel, x in [(photo,22), (render,250), (cv2.addWeighted(photo,.5,render,.5,0),478)]:
-            draw_plate(pdf, panel, x, y, 219)
+        for j, panel in enumerate([original, photo, render, cv2.addWeighted(photo,.5,render,.5,0)]):
+            draw_plate(pdf, panel, 22+228*j, y, 215)
         pdf.setFont('Helvetica-Bold', 11)
         pdf.drawString(22, y+114, item['title'].replace('·', ' / '))
         pdf.setFont('Helvetica', 8)

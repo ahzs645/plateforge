@@ -21,13 +21,16 @@ ledger = json.loads((review.ROOT/'docs/research/bc-industrial/glyph-sources.json
 # Independent measured advances, in cap-height units. Numeral 1 retains its slot.
 advances = {'early':49, 'annual':48, 'acme':43, 'highSigns':50, 'flagEarly':47, 'flagMiddle':47, 'flagLate':52}
 registered = {}
+# These crops describe the historical 1200 x 600 tracing workspace. Keep that
+# mapping with its master boxes when the display photograph is re-registered.
+trace_corners = json.loads((review.ROOT/'docs/research/bc-industrial/trace-registrations.json').read_text())
 
 
 def photo(row):
     path = cache/Path(row['source']).name
     if hashlib.sha256(path.read_bytes()).hexdigest() != row['sha256']:
         raise ValueError(f'Unexpected source image: {path}')
-    return review.rectify(row, cv2.imread(str(path)))
+    return review.rectify(cv2.imread(str(path)), trace_corners[row['source']], 1200, 600)
 
 
 def outlines(mask, scale, dx=0, dy=0, smooth=0):

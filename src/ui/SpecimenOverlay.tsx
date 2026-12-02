@@ -19,7 +19,7 @@ function photoTransform(corners: readonly number[], width: number, height: numbe
   ]).inverse().toString();
 }
 
-export function SpecimenOverlay({region, format, specimen}: {region: Region; format: PlateFormat; specimen: PlateSpecimen}) {
+export function SpecimenOverlay({region, format, specimen, compare}: {region: Region; format: PlateFormat; specimen: PlateSpecimen; compare: boolean}) {
   const frame = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [opacity, setOpacity] = useState(50);
@@ -35,15 +35,15 @@ export function SpecimenOverlay({region, format, specimen}: {region: Region; for
   const ratio = size.width / size.height;
   return <>
     <div className="specimen-overlay" ref={frame} style={{aspectRatio: ratio}}>
-      <img src={specimen.image} alt={specimen.imageAlt}
+      <img src={specimen.image} alt={'Rectified photograph · ' + specimen.imageAlt}
         onLoad={() => setLoaded(true)} onError={() => setFailed(true)}
         style={{transform: width ? photoTransform(specimen.corners!, width, width / ratio) : undefined}}/>
-      <div className="specimen-overlay__render" style={{opacity: failed ? 1 : opacity / 100}}>
+      {compare && <div className="specimen-overlay__render" style={{opacity: failed ? 1 : opacity / 100}}>
         <PlateView plate={plate}/>
-      </div>
+      </div>}
     </div>
     {failed ? <p role="status">The source photograph could not be loaded.</p> :
-      <label className="specimen-blend">Reconstruction opacity · {opacity}%
+      compare && <label className="specimen-blend">Reconstruction opacity · {opacity}%
         <input type="range" min="0" max="100" value={opacity} disabled={!loaded}
           onChange={event => setOpacity(Number(event.target.value))}/>
       </label>}

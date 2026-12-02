@@ -51,7 +51,7 @@ def register(img, corners, height):
     source = np.float32(corners).reshape(4, 2) * [w/300, h/150]
     target = np.float32([[0, 0], [WIDTH, 0], [WIDTH, height], [0, height]])
     return cv2.warpPerspective(img, cv2.getPerspectiveTransform(source.astype(np.float32), target),
-                               (WIDTH, height), borderMode=cv2.BORDER_REPLICATE)
+                               (WIDTH, height), borderMode=cv2.BORDER_CONSTANT, borderValue=(221, 221, 221))
 
 
 def serial_layer(svg):

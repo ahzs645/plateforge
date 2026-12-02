@@ -8,6 +8,7 @@ import { dieProfile } from '../dies/profiles';
 import { buildDecal, decalBox } from './decal';
 import { BC_DECALS, decalId } from '../../regions/canada/bc-decals';
 import { decalArt } from '../../regions/canada/bc-kit';
+import { applyPhotographedRenewal } from '../../regions/canada/bc-renewal-placements';
 const FAMILY = '"Barlow Condensed", "Arial Narrow", sans-serif';
 function proxyText(value: string, x: number, y: number, size: number, width: number, ink: string, role: string, stretch = false): SvgNode {
   const estimate = [...value].reduce((v, c) => v + (c === ' ' ? .22 : /[·-]/.test(c) ? .20 : c === '1' ? .28 : .45), 0) * size;
@@ -35,8 +36,12 @@ export function buildBcLaterScene(design: Record<string, unknown>, parts: Parts,
     : (dies && dieLabel(dies.serial, serial.replace('-', parts.separator === 'gap' ? ' ' : dies.separator), w / 2, 112, 112, w - 28, ink, 'serial')) || proxyText(visibleSerial, w / 2, 112, 112, w - 28, ink, 'serial'));
   const decal = BC_DECALS.find((d) => decalId(d) === parts.decal);
   const art = decal ? decalArt(decal, parts) : null;
-  const box = (x: number, y: number, width: number, height: number) => n('g', {}, n('rect', { x, y, width, height, rx: 2, fill: 'none', stroke: ink, strokeWidth: 1, 'data-role': 'blank-renewal-box' }),
-    ...(art ? [buildDecal(art, decalBox(art, { x, y, width, height }, 1.2))] : []));
+  if (art) applyPhotographedRenewal(r, {...parts, serial: serial.replace('-', '')}, art);
+  const box = (x: number, y: number, width: number, height: number) => {
+    const well = art?.placement?.well ?? {x, y, width, height};
+    return n('g', {}, n('rect', { ...well, rx: 2, fill: 'none', stroke: ink, strokeWidth: 1, 'data-role': 'blank-renewal-box' }),
+      ...(art ? [buildDecal(art, art.placement?.sticker ?? decalBox(art, well, 1.2))] : []));
+  };
   if (r.layout === 'annual-beautiful') {
     const bottomYear = r.datePosition === 'bottom-right';
     // 1964's short legend die; the long 1955–63 die re-appears at random.

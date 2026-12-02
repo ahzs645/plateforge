@@ -12,7 +12,7 @@ export const CARRIER_1972_SPECIMEN: PlateSpecimen = {
   id: 'bc-carrier-1972-2-816',
   title: '1972 Motor Carrier · 2-816',
   image: new URL('../../assets/reference-specimens/bc-carrier/1972-2-816-original.png', import.meta.url).href,
-  corners: [3, 5, 282, 3, 294, 145, 5, 146],
+  corners: [3, 6, 285, 5, 295, 146, 5, 144],
   imageAlt: 'Blue British Columbia plate with white embossed MOTOR CARRIER 1972, serial 2-816 and PUBLIC UTILITIES COMMISSION.',
   parts: {serial: '2-816', palette: '1972', finish: 'flat'},
   provenance: 'Photograph supplied by the project contributor for this reconstruction, 28 November 2026. Original image retained without retouching; the photograph does not establish the vehicle or registered owner.',

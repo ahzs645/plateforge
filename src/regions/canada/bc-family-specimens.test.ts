@@ -21,6 +21,14 @@ it('loads every recorded B.C. example with the fields its format accepts', () =>
   }
 });
 
+it.each(['bicycle-prince-george-1953', 'bicycle-oak-bay-shield', 'ham-radio-2014-flag'])(
+  'keeps the original photograph for %s when its physical shell cannot be registered', id => {
+    const specimen = britishColumbia.formats.find(format => format.id === id)?.specimens?.[0];
+    expect(specimen?.image).toMatch(/^https:/);
+    expect(specimen?.corners).toBeUndefined();
+  },
+);
+
 it.each([
   ['industrial-logging-1972', '1978', 'T15-335', '31-5-78'],
   ['industrial-logging-1972', '1979', 'T26-443', '31-8-79'],

@@ -13,7 +13,7 @@ for (const item of registrations) {
 
 /** Serial, renewal type and month together identify the photographed application.
  * The source boxes are registered on a 300 × 150 plate plane. */
-export function applyPhotographedRenewal(recipe: KitRecipe, parts: Record<string, string | undefined>, art: DecalArt): void {
+export function applyPhotographedRenewal(recipe: Pick<KitRecipe, 'id' | 'width' | 'height'>, parts: Record<string, string | undefined>, art: DecalArt): void {
   const observed = byRecipe.get(recipe.id)?.get(key(parts.serial ?? '', parts.decal ?? '', art.month ?? ''));
   if (!observed) return;
   if (observed.printing) {
@@ -26,5 +26,9 @@ export function applyPhotographedRenewal(recipe: KitRecipe, parts: Record<string
     x: x * recipe.width / 300, y: y * recipe.height / 150,
     width: w * recipe.width / 300, height: h * recipe.height / 150,
   });
-  art.placement = {sticker: box(observed.box), ...(observed.dayBox ? {day: box(observed.dayBox)} : {})};
+  art.placement = {
+    sticker: box(observed.box),
+    ...(observed.dayBox ? {day: box(observed.dayBox)} : {}),
+    ...(observed.wellBox ? {well: box(observed.wellBox)} : {}),
+  };
 }

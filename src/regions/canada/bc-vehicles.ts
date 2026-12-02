@@ -698,10 +698,14 @@ function motorcycle1949(id: string, label: string, b: Look, source: Source): Kit
   });
 }
 function motorcycle1973(id: string, label: string, b: Look, source: Source): KitRecipe {
+  const photographed = id === 'motorcycle-1973';
   return recipe(id, label, b, source, {
     holeAt: { x: [0.2, 0.8], y: [0.075, 0.925] },
-    legends: [T(b, 'B.C.-73', 0.5, 0.25, 0.13, 'bc-legend-1964', 'bc-year', 0.4, { spacing: 12 }), T(b, 'MOTORCYCLE', 0.5, 0.9, 0.13, 'bc-legend-1964', 'class-legend', 0.7)],
-    serial: id === 'motorcycle-1973'
+    legends: photographed ? [
+      T(b, 'B.C.-73', 0.515, 0.258, 0.119, 'bc-legend-1964', 'bc-year', 0.49, {spacing: 33}),
+      T(b, 'MOTORCYCLE', 0.510, 0.870, 0.14, 'bc-legend-1964', 'class-legend', 0.70, {spacing: -8}),
+    ] : [T(b, 'B.C.-73', 0.5, 0.25, 0.13, 'bc-legend-1964', 'bc-year', 0.4, { spacing: 12 }), T(b, 'MOTORCYCLE', 0.5, 0.9, 0.13, 'bc-legend-1964', 'class-legend', 0.7)],
+    serial: photographed
       ? SER(b, 0.512, 0.668, 0.347, 0.94, 'bc-oakalla-1973', {profiles: photographedFace('bc-oakalla-1973', 'motorcycle-1973', source)})
       : SER(b, 0.5, 0.67, 0.36, 0.9, 'bc-oakalla-1973'),
   });

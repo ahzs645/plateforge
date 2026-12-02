@@ -31,7 +31,7 @@ export interface DecalArt {
   /** Day-of-month sticker (1993 onward), drawn in its own well when the base has one. */
   day?: string;
   /** Observed month and day positions on an individual source plate. */
-  placement?: {sticker: Box; day?: Box};
+  placement?: {sticker: Box; day?: Box; well?: Box};
   /** Width-to-height ratio of the decal, estimated from photos. */
   aspect: number;
   borderRatio?: number;
