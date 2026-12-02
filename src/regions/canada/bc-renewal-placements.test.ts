@@ -24,6 +24,13 @@ describe('photographed B.C. renewals', () => {
     expect(placement.day!.x).toBeGreaterThan(placement.sticker.x + placement.sticker.width);
   });
 
+  it('accepts the DEC 1985 renewal on the dated T94-077 shell', () => {
+    const format = BC_TRADE_FORMATS.find(f => f.id === 'industrial-logging-1984')!;
+    const parts = {serial: 'T94-077', decal: '1985', decalMonth: 'DEC'};
+    expect(format.validate(parts)).toBeNull();
+    expect(format.fields.find(f => f.key === 'decal')?.options?.map(o => o.value)).toContain('1985');
+  });
+
   it('reconstructs the 1988 logging renewals in addition to the printed expiry strip', () => {
     const f = BC_TRADE_FORMATS.find(x => x.id === 'industrial-logging-1985')!;
     for (const [serial, decalMonth] of [['T2-3228', 'MAR'], ['T6-6565', 'SEP']]) {

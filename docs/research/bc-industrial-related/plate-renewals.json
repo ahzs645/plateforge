@@ -1929,5 +1929,19 @@
   "sourceSha256": "c01efd797fa392d2ca60279b90c868ecf6c515c1d3a051ef107aaad5bd2d864b",
   "scope": "additional gallery example",
   "printing": "year-left-trade"
+ },
+ {
+  "family": "industrial",
+  "format": "industrial-logging-1984",
+  "serial": "T94-077",
+  "source": "https://www.bcpl8s.ca/images/Logging/1985-T94077.jpg",
+  "scope": "additional gallery example",
+  "sourceSha256": "6b9c0bc026811020510044c7bd3524f5944597d2374357a6b7f9bc557dab35c3",
+  "status": "visible",
+  "observed": {
+   "decal": "1985",
+   "decalMonth": "DEC"
+  },
+  "note": "Stamped EXP 31.12.84. DEC 85 is a later sticker in the bottom-centre frame."
  }
 ]
