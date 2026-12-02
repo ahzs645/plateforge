@@ -98,10 +98,13 @@ function layout1924(id: string, label: string, b: Look, source: Source): KitReci
 }
 /** 1936–1951: serial with the year stacked at the far right, BRITISH COLUMBIA below (C7-609, C28-129). */
 function layoutStacked(id: string, label: string, b: Look, source: Source, die: string): KitRecipe {
+  const legends = [...stackedYear(b, 0.945, 0.37, 0.61, 0.19, die),
+      T(b, 'BRITISH COLUMBIA', 0.49, 0.87, 0.13, 'bc-legend-1940', 'province', 0.86, { spread: true })];
   return recipe(id, label, b, source, {
-    holeAt: { x: [0.21, 0.77], y: [0.06, 0.94] },
-    legends: [...stackedYear(b, 0.945, 0.37, 0.61, 0.19, die),
-      T(b, 'BRITISH COLUMBIA', 0.49, 0.87, 0.13, 'bc-legend-1940', 'province', 0.86, { spread: true })],
+    holeAt: {x: [0.21, 0.77], y: [0.06, 0.94]}, legends,
+    ...(id === 'commercial-1936' ? {layoutsByYear: {'1936': {legends,
+      serial: SER(b, 0.473, 0.657, 0.482, 0.89, die, {spacing: 9, kerning: {'A-': 24, '-5': 22},
+        displayText: value => value === 'CA-57' ? value : value.replace('-', '·')})}}} : {}),
     serial: SER(b, 0.46, 0.69, 0.5, 0.84, die, { separator: { kind: 'dot' } }),
   });
 }

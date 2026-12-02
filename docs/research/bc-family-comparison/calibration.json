@@ -1,5 +1,18 @@
 [
   {
+    "format": "commercial-1936",
+    "before": {
+      "pairedCharacters": 4,
+      "medianCentreOffset": 26.92,
+      "medianShapeIoU": 0.665
+    },
+    "after": {
+      "pairedCharacters": 4,
+      "medianCentreOffset": 2.76,
+      "medianShapeIoU": 0.691
+    }
+  },
+  {
     "format": "commercial-1979",
     "before": {
       "pairedCharacters": 6,

@@ -32,12 +32,13 @@ Open a family PDF to see every format. Each row shows the source, the exported P
 
 ## Lettering and spacing
 
-Fourteen painted character shapes were traced from motorcycle plates 1542 and 127000 and amateur-radio plate VE7APF. Those faces apply to the matching 1949 motorcycle layout, 1973 motorcycle issue and ACME amateur-radio base. Unobserved characters retain the existing profile. The 1979 commercial reconstruction now shows the two raised dots on 15·17·FB. The Cominco example CL·786 has its photographed centre dot. The logging expiry stamp or printed strip follows the registration block and stays independent of any renewal sticker. [Glyph crop ledger](glyph-crops.json) · [Originals and registration corners](../../../src/regions/canada/bc-family-specimens.json)
+Fourteen painted character shapes were traced from motorcycle plates 1542 and 127000 and amateur-radio plate VE7APF. Those faces apply to the matching 1949 motorcycle layout, 1973 motorcycle issue and ACME amateur-radio base. Unobserved characters retain the existing profile. The 1936 commercial CA-57 uses its wide dash and the extra space on either side visible in the original. The 1979 commercial reconstruction now shows the two raised dots on 15·17·FB. The Cominco example CL·786 has its photographed centre dot. The logging expiry stamp or printed strip follows the registration block and stays independent of any renewal sticker. [Glyph crop ledger](glyph-crops.json) · [Originals and registration corners](../../../src/regions/canada/bc-family-specimens.json)
 
 Offsets below measure the distance between corresponding character centres. One unit is one three-hundredth of the plate width. These are fits to the same source photograph before and after each correction.
 
 | Plate | Before | After |
 | --- | ---: | ---: |
+| Commercial 1936–48 · C · CA-57 | 26.92 | 2.76 |
 | Commercial 1979 · 99-99-AA · 15-17-FB | 18.62 | 6.51 |
 | Trailer 1949–71 · TRAILER · 7366 | 19.1 | 3.33 |
 | Trailer floater 1979 base · 66-358 | 24.17 | 6.63 |
@@ -49,11 +50,11 @@ Offsets below measure the distance between corresponding character centres. One 
 | Chilliwhack · 1955 · black on yellow · 00 | 18.44 | 6.68 |
 | 1979 Special Agreement · CL-786 | 8.63 | 1.68 |
 
-The measurement script paired 1,603 visible characters across 337 representative plates. Median centre displacement across those characters is 6.0 units on a 300-unit plate width. Character shape overlap is measured after centring each mask and normalizing its height. It compares painted outlines separately from letter position. The ledger records signed offsets, bounding boxes and mask intersection-over-union for every accepted pair. [Measurements](measurements.json) · [Calibration results](calibration.json)
+The measurement script paired 1,603 visible characters across 337 representative plates. Median centre displacement across those characters is 5.9 units on a 300-unit plate width. Character shape overlap is measured after centring each mask and normalizing its height. It compares painted outlines separately from letter position. The ledger records signed offsets, bounding boxes and mask intersection-over-union for every accepted pair. [Measurements](measurements.json) · [Calibration results](calibration.json)
 
 ## Limits of the comparison
 
-Registration aligns four estimated shell corners to the drawing’s aspect ratio. Where the original dimensions are unknown, the comparison inherits the catalogue’s proportions. Reflections, borders, perspective, paint loss and contact between a glyph and nearby artwork can move a mask edge. The script keeps a serial only if the count, height and position of its segmented characters agree with the editable registration. An overlap is a visual comparison, not evidence of a particular manufacturer. Colour is uncalibrated.
+Registration aligns four estimated shell corners to the drawing’s aspect ratio. Where the original dimensions are unknown, the comparison inherits the catalogue’s proportions. Reflections, borders, perspective, paint loss and contact between a glyph and nearby artwork can move a mask edge. Quarterly logging strips differ in colour, punctuation and overprinting between runs. The strip model uses the blue variant and the punctuation on the selected March 1987 example. The script keeps a serial only if the count, height and position of its segmented characters agree with the editable registration. An overlap is a visual comparison, not evidence of a particular manufacturer. Colour is uncalibrated.
 
 Five photographs support an identification but lack reliable planar registration. They show a framed farm tractor, a framed farm truck, a carrier vehicle in service, a royal limousine and a curved Trail bicycle tag. Seven formats have no confirmed matching photograph in this review.
 
