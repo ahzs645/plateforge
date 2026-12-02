@@ -30,6 +30,8 @@ export interface DecalArt {
   serial?: string;
   /** Day-of-month sticker (1993 onward), drawn in its own well when the base has one. */
   day?: string;
+  /** Observed month and day positions on an individual source plate. */
+  placement?: {sticker: Box; day?: Box; well?: Box};
   /** Width-to-height ratio of the decal, estimated from photos. */
   aspect: number;
   borderRatio?: number;
@@ -82,7 +84,44 @@ export function buildDecal(art: DecalArt, b: Box): SvgNode {
       run.profile === 'outline-1970' ? 'bc-decal-1970' : `bc-decal-print-${run.profile}`, run.tracking, run.kerning);
   };
 
-  if (art.style === 'annual' && art.system === 'utility-annual') {
+  if (art.system === 'year-left-trade') {
+    const sideLabels = art.year === '84';
+    const topBand = art.year === '82';
+    const band = 'DEMO REPR TRANSP MFGR TRL FLTR';
+    const paper = '#e6e1d1';
+    const dark = '#161811';
+    const colour = art.year === '80' ? paper : art.background;
+    const light = art.year === '80' ? dark : paper;
+    parts.push(n('rect', {x, y, width: w, height: h, fill: paper}));
+    if (sideLabels) {
+      parts.push(n('rect', {x: x+w*.13, y, width: w*.74, height: h, fill: colour}),
+        n('g', {transform: `translate(${x+w*.08} ${y+h*.50}) rotate(-90)`},
+          t('BRITISH', 0, 0, h*.085, h*.85, colour, 'decal-legend'),
+          t('COLUMBIA', 0, h*.11, h*.085, h*.9, colour, 'decal-legend')),
+        ...(art.serial ? [n('g', {transform: `translate(${x+w*.93} ${y+h*.51}) rotate(90)`},
+          t(art.serial, 0, 0, h*.13, h*.88, dark, 'decal-serial'))] : []));
+    } else {
+      parts.push(n('rect', {x, y, width: w, height: h, fill: colour}));
+      if (art.year === '83') parts.push(n('rect', {x: x+w*.35, y, width: w*.30, height:h, fill: paper}));
+      const yBand = topBand ? .14 : .81;
+      parts.push(n('rect', {x, y: y+h*yBand, width: w, height: h*.17, fill: art.year === '80' ? dark : paper}));
+      const centreInk = art.year === '83' || art.year === '80' ? dark : paper;
+      const controlFirst = art.year !== '83';
+      const provinceY = controlFirst ? .63 : .23;
+      parts.push(t('BRITISH', x+w*.50, y+h*provinceY, h*.10, w*.29, centreInk, 'decal-legend'),
+        t('COLUMBIA', x+w*.50, y+h*(provinceY+.14), h*.10, w*.29, centreInk, 'decal-legend'));
+      if (art.serial) {
+        const cy = topBand ? .34 : controlFirst ? .10 : .49;
+        parts.push(n('rect', {x:x+w*.33,y:y+h*cy,width:w*.34,height:h*.22,fill:paper}),
+          t(art.serial,x+w*.5,y+h*(cy+.17),h*.14,w*.32,dark,'decal-serial'));
+      }
+    }
+    const baseline = topBand ? .90 : .72;
+    parts.push(t(art.year,x+w*(sideLabels ? .27 : .17),y+h*baseline,h*.59,w*.25,light,'decal-year'),
+      t(art.month ?? '',x+w*(sideLabels ? .66 : .81),y+h*baseline,h*.59,w*.34,light,'decal-month'),
+      t(band,x+w*.5,y+h*(topBand ? .27 : .95),h*.085,w*(sideLabels ? .71 : .96),
+        art.year === '80' || sideLabels ? paper : colour,'decal-class'));
+  } else if (art.style === 'annual' && art.system === 'utility-annual') {
     // M/C TRAILER renewals have class-specific palettes and printing. These
     // four layouts are inspected on the utility chapter's 1974-base specimens;
     // the shared printed font and dogwood remain visual approximations.
@@ -308,8 +347,8 @@ export function buildDecal(art: DecalArt, b: Box): SvgNode {
 }
 
 /** White day-of-month sticker with a black number. */
-export function buildDaySticker(day: string, b: Box): SvgNode {
+export function buildDaySticker(day: string, b: Box, capRatio = 0.46): SvgNode {
   return n('g', { 'data-role': 'day-decal' },
     n('rect', { x: b.x, y: b.y, width: b.width, height: b.height, rx: 1.5, fill: '#eef3f5', stroke: '#c9cfd4', strokeWidth: 0.4 }),
-    drawText(day, b.x + b.width / 2, b.y + b.height * 0.74, b.height * 0.46, b.width * 0.7, '#111111', 'day-number'));
+    drawText(day, b.x + b.width / 2, b.y + b.height * (0.51 + capRatio / 2), b.height * capRatio, b.width * 0.7, '#111111', 'day-number'));
 }

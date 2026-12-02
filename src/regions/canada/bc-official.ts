@@ -5,6 +5,7 @@
  * geometry and colours, copied here from bc-early.ts, bc-data.ts, scene.ts and
  * later-scene.ts (cited per table). Sources: the BCpl8s pages on each class.
  */
+import {photographedFace} from '../../templates/dies/bc-family-faces';
 import type { PlateEra, PlateFamily, PlateFormat, PlateStatus } from '../../core/types';
 import type { KitDecal, KitFontText, KitRecipe, KitSerial, KitText } from '../../templates/bc/kit';
 import { kitFormat, NO_SERIAL, numericGrammar, type KitPalette, type SerialGrammar } from './bc-kit';
@@ -82,14 +83,14 @@ function base1936(id: string, label: string, b: Size, source: typeof SRC.md, sep
 }
 /** 1940–51 stacked-year base, kept in step with scene.ts's stacked-year layout (measured from BCpl8s photos): slots
  *  ±80 mm from the middle, heavy edge rim, 71 mm serial, 32 mm stacked year, 20.5 mm legend. */
-function base1940(id: string, label: string, source: typeof SRC.md, sep: KitSerial['separator'], w = 290, h = 137): KitRecipe {
+function base1940(id: string, label: string, source: typeof SRC.md, sep: KitSerial['separator'], w = 290, h = 137, serial: Partial<KitSerial> = {}): KitRecipe {
   return recipe(id, label, { w, h }, source, {
     radius: 9, holes: 'slots', holeAt: { x: [(w / 2 - 80) / w, (w / 2 + 80) / w], y: [12.5 / h, 1 - 12.5 / h] }, rim: { inset: 2.8, width: 3.2 }, note: BASE_NOTE,
     legends: [
       ...stackedYear(w - 15, 51.5, 38.5, 32, 'bc-year-1940').map((t) => ({ ...t, maxWidth: 17 })),
       { text: 'BRITISH COLUMBIA', x: (w - 1) / 2, baseline: 120.5, cap: 20.5, maxWidth: w - 29, die: 'bc-legend-1940', role: 'province', spread: true },
     ],
-    serial: { x: (w - 16) / 2, baseline: 90, cap: 71, maxWidth: w - 42, die: 'bc-early-1940', separator: sep },
+    serial: { x: (w - 16) / 2, baseline: 90, cap: 71, maxWidth: w - 42, die: 'bc-early-1940', separator: sep, ...serial },
   });
 }
 /** 1955–63 standard base (scene.ts annual-standard): BRITISH COLUMBIA and the date along the bottom. */
@@ -143,7 +144,8 @@ function decalBase(id: string, label: string, source: typeof SRC.md, w: number, 
           { text: 'COLUMBIA', x: w - (w - boxW) / 4, baseline: 136, cap: 16.1, maxWidth: side, die: legendDie, role: 'province-right', spread: true }]
         : [{ text: 'BRITISH COLUMBIA', x: kind === 'acme' ? w * 0.47 : w / 2, baseline: kind === 'acme' ? 134 : 136, cap: kind === 'acme' ? 14 : 16.1, maxWidth: kind === 'acme' ? w * 0.62 : w - 40, die: legendDie, role: 'province', spread: true }]),
     ],
-    serial: { x: kind === 'acme' ? w * 0.47 : w / 2, baseline: kind === 'acme' ? 108 : 112, cap: kind === 'acme' ? 64 : 78.4, maxWidth: w - 40, die: serialDie, separator: sep },
+    serial: { x: w / 2, baseline: kind === 'acme' ? 109 : 112, cap: kind === 'acme' ? 72 : 78.4, maxWidth: kind === 'acme' ? w - 20 : w - 40, die: serialDie, separator: sep,
+      ...(kind === 'acme' ? {profiles: photographedFace(serialDie, 'ham-radio-1977-acme', source), kerning: {'7A': 7}} : {}) },
   });
 }
 /** Flag base (bc-flag.ts flagRecipe): serif slogan, reflective sheeting; class plates carry the flag bottom-left instead of in the serial. */
@@ -328,7 +330,7 @@ const officialSpecs: Spec[] = [
     grammar: listed('PW1 … PW999 (short numbers may carry a dash)', [1, 999, (n) => `PW${n}`], [1, 99, (n) => `PW-${n}`]),
     description: 'PW1–PW900 (1940–41), –PW850 (1942–43), –PW800 (1944–47), –PW999 (1948); the 1948 plate is thought to be the last. PW-12 (1940) shows the dash.' },
   { id: 'official-government-1948', label: '1948 · government E', family: 'official', era: 'official-prefix-1938', period: [1948, 1948],
-    recipe: base1940('official-gov-1948', '1948 provincial government', SRC.gov, { kind: 'dot' }, 287, 137), palettes: one(1948, '#eaedef', '#953235', 'red on white'),
+    recipe: base1940('official-gov-1948', '1948 provincial government', SRC.gov, {kind: 'dot'}, 287, 137, {maxWidth: 266, kerning: {'E·': 1, ...Object.fromEntries([...'0123456789'].map(d => ['·' + d, 63]))}}), palettes: one(1948, '#eaedef', '#953235', 'red on white'),
     grammar: listed('E-1 … E-999', [1, 999, (n) => `E-${n}`]),
     description: 'In 1948 all provincial government vehicles got special red-on-white plates with an E prefix and a raised dot, on the 287 × 137 mm base. Discontinued after one year; issue numbers unknown.' },
   { id: 'official-defence-1941', label: '1941–48 · National Defence N', family: 'official', era: 'official-prefix-1938', period: [1941, 1948],

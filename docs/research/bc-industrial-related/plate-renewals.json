@@ -1,0 +1,2449 @@
+[
+ {
+  "family": "passenger",
+  "format": "1970-1972",
+  "serial": "BDE981",
+  "source": "https://www.bcpl8s.ca/images/Passenger/1970-1978/1970-BDE981(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1970"
+  },
+  "sourceSha256": "3c6a25446994793291932c3313f89edf6c9b6a1d299e48487913f6df1d3064b1",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "passenger",
+  "format": "1972-overrun",
+  "serial": "KPT830",
+  "source": "https://www.bcpl8s.ca/images/Passenger/1970-1978/1972-KPT830(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1972"
+  },
+  "corners": [
+   1.91,
+   0.92,
+   295.19,
+   2.58,
+   297.81,
+   144.51,
+   0.59,
+   146.5
+  ],
+  "stickerBox": [
+   133.0,
+   123.2,
+   38.2,
+   20.7
+  ],
+  "sourceSha256": "f711c606ac2ffb26e4e74faa4dd967f0178cfef572fd18826a9ea6b4beb909bf",
+  "scope": "catalogue intake",
+  "sourceStickerCorners": [
+   134.4,
+   119.1,
+   172.1,
+   119.9,
+   171.8,
+   139.7,
+   134.0,
+   139.3
+  ],
+  "wellBox": [
+   126.8,
+   117.1,
+   50.6,
+   29.0
+  ]
+ },
+ {
+  "family": "passenger",
+  "format": "1973-1974",
+  "serial": "LAA444",
+  "source": "https://www.bcpl8s.ca/images/Passenger/1970-1978/1973-LAA444(XL).jpg",
+  "status": "no-applied-renewal-visible",
+  "note": "Empty upper right well.",
+  "sourceSha256": "22018edbf46711b0902350d96141d366950bb89719cf8d3e17165e1b340ef6ec",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "passenger",
+  "format": "1975-1977",
+  "serial": "MLA675",
+  "source": "https://www.bcpl8s.ca/images/Passenger/1970-1978/1975-MLA675(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1975",
+   "decalSerial": "4123762"
+  },
+  "sourceSha256": "9f13c9a3a4d9e80af37bc7ef414f649446f8be61d2f749b0354cd5ccea1cd9aa",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "passenger",
+  "format": "1977-1978",
+  "serial": "LMM435",
+  "source": "https://www.bcpl8s.ca/images/Passenger/1970-1978/1977-LMM435(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1977",
+   "decalSerial": "8672758"
+  },
+  "sourceSha256": "37b6425ba861d0780d51d3acdb2dfa64a5bceec14f760a8be07dd5a75b01e460",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "passenger",
+  "format": "1978-acme",
+  "serial": "NNN057",
+  "source": "https://www.bcpl8s.ca/images/Passenger/1970-1978/1978-NNN057(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1978"
+  },
+  "sourceSha256": "e91171a94d998c471c87abbe08d4286bcfa4c880cf7e60e8a60c993f0e8b2e7b",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "passenger",
+  "format": "1979-second",
+  "serial": "HCN134",
+  "source": "https://www.bcpl8s.ca/images/Passenger/1979-1986/1979-HCN134(XL).jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "f6f295c09065226fd71603c6155784a95a2b61cf7991aebd8b02ffd904c43213",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "passenger",
+  "format": "1982-third",
+  "serial": "AWR707",
+  "source": "https://www.bcpl8s.ca/images/Passenger/1979-1986/1985-AWR707(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1985",
+   "decalMonth": "OCT"
+  },
+  "corners": [
+   4.64,
+   1.68,
+   297.5,
+   2.32,
+   298.49,
+   145.09,
+   2.35,
+   147.41
+  ],
+  "stickerBox": [
+   88.2,
+   111.0,
+   98.9,
+   29.1
+  ],
+  "sourceSha256": "9c8de6c2bd47ea34404db130fc30e5534c7335370bb28091c1426b48d5b4c639",
+  "scope": "catalogue intake",
+  "sourceStickerCorners": [
+   90.9,
+   109.0,
+   188.5,
+   108.0,
+   188.4,
+   136.1,
+   90.8,
+   137.4
+  ],
+  "wellBox": [
+   79.8,
+   104.8,
+   115.0,
+   40.7
+  ]
+ },
+ {
+  "family": "passenger",
+  "format": "1985-fourth",
+  "serial": "BRB203",
+  "source": "https://www.bcpl8s.ca/images/Passenger/1979-1986/1985-BRB203(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1985",
+   "decalMonth": "JAN"
+  },
+  "sourceSha256": "a7f7cdff79825a1d357ceaafbb752729ded417edfbd81c8135f37c8e4bfb5f4b",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "passenger",
+  "format": "1985-flag",
+  "serial": "NPN-030",
+  "source": "https://www.bcpl8s.ca/images/Passenger/1985-2001/1989-NPN030(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1989",
+   "decalMonth": "JAN"
+  },
+  "sourceSha256": "e2efd384224edb93a3d9e241ce6c156d83422921e990e71b2796f38156e9b2a6",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "passenger",
+  "format": "2001-flag",
+  "serial": "484-AAE",
+  "source": "https://www.bcpl8s.ca/images/Passenger/2001-2014/2001-484AAE(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "2001",
+   "decalMonth": "OCT",
+   "decalDay": "31"
+  },
+  "dayPosition": "above",
+  "sourceSha256": "82182dad09d7e61e9e69b4154230a55f761242371753f13d4b01fe5f5f354bfe",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "passenger",
+  "format": "2013-flag-dual",
+  "serial": "525-LWX",
+  "source": "https://www.bcpl8s.ca/images/Passenger/2001-2014/2013-525LWX(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "2013",
+   "decalMonth": "JUN",
+   "decalDay": "21"
+  },
+  "dayPosition": "left",
+  "sourceSha256": "42638b57d2ec30809e57b18924039254ef7f5e5962ad7b8c95c09961276eb9c6",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "passenger",
+  "format": "2014-flag",
+  "serial": "AA0-00A",
+  "source": "https://www.bcpl8s.ca/images/Passenger/2014-2023/2014-AA000A.jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "ca8373987c336852070b5d671d4b3b96e7d37e50790b174d6189ce3af0216106",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "commercial",
+  "format": "commercial-1976",
+  "serial": "00·00·AA",
+  "source": "https://www.bcpl8s.ca/images/Commercial/1976/1976-0000AA(XL).jpg",
+  "status": "no-applied-renewal-visible",
+  "note": "The 76 in the lower corner is stamped on the shell.",
+  "sourceSha256": "d296bdf1cbdabdcb5a9c03fbf35a29991561a4b21a0224bda3e92feba6cc1561",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "commercial",
+  "format": "commercial-1979",
+  "serial": "15-17-FB",
+  "source": "https://www.bcpl8s.ca/images/Commercial/1979/1983-1517FB(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1983",
+   "decalMonth": "MAY"
+  },
+  "corners": [
+   4.75,
+   4.41,
+   294.51,
+   5.09,
+   295.5,
+   147.01,
+   3.75,
+   146.99
+  ],
+  "stickerBox": [
+   90.3,
+   109.8,
+   96.6,
+   32.4
+  ],
+  "sourceSha256": "5b0e2c3312799ecac8e8ea623faf5012f2db1682eabebfbdedeeec3de469fa12",
+  "scope": "catalogue intake",
+  "sourceStickerCorners": [
+   91.9,
+   108.0,
+   185.8,
+   109.4,
+   185.8,
+   139.6,
+   91.9,
+   139.6
+  ]
+ },
+ {
+  "family": "commercial",
+  "format": "commercial-flag",
+  "serial": "0000-MB",
+  "source": "https://www.bcpl8s.ca/images/Commercial/1985/1985-0000MB(XL).jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "b84024c1ff8cdde0c124fc636bcad19f5d159314f8c3668fa34996fcca12f348",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "commercial",
+  "format": "commercial-flag-2008-dual",
+  "serial": "AS-1081",
+  "source": "https://www.bcpl8s.ca/images/Commercial/2008/2008-AS1081(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "2008",
+   "decalMonth": "OCT",
+   "decalDay": "19"
+  },
+  "dayPosition": "left",
+  "sourceSha256": "d7f91e376991525a4d8f9154e7c839da8a200c6bfc876b486e9816b3535ab1fc",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "farm",
+  "format": "farm-tractor-1976",
+  "serial": "F00-080",
+  "source": "https://www.bcpl8s.ca/images/Agricultural/F-Plates/1976-F00080(XL).jpg",
+  "status": "no-applied-renewal-visible",
+  "note": "The 76 in the lower corner is stamped on the shell.",
+  "sourceSha256": "b0af63a981a86a8f9f3b4bce563485c3c1c8cc3f4552d4e8a2cb0baa7607c5bb",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "farm",
+  "format": "farm-tractor-1979",
+  "serial": "F60-925",
+  "source": "https://www.bcpl8s.ca/images/Agricultural/F-Plates/1980-F60925(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1980",
+   "decalMonth": "JUN"
+  },
+  "sourceSha256": "c7ab2700e8ebcbeafbe9dfe5c5bd70ad8184ee76d6d78bcf70b6aa9b6ac2b35d",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "farm",
+  "format": "farm-tractor-flag",
+  "serial": "F6-6373",
+  "source": "https://www.bcpl8s.ca/images/Agricultural/F-Plates/1987-F66373(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1987",
+   "decalMonth": "FEB"
+  },
+  "sourceSha256": "f853c8afa35a51f1be782f3106fd0c1f222d9930abab359aa9295b692d8b1de7",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "farm",
+  "format": "farm-tractor-flag-dual",
+  "serial": "F7-1450",
+  "source": "https://www.bcpl8s.ca/images/Agricultural/F-Plates/2020-F71450(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "2020",
+   "decalMonth": "SEP",
+   "decalDay": "21"
+  },
+  "dayPosition": "left",
+  "sourceSha256": "0efec2ea62088b76eb847bd6658d93e878ba31ef113d3879b7d6bc38ab30ba5f",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "farm",
+  "format": "farm-truck-1976",
+  "serial": "A00-314",
+  "source": "https://www.bcpl8s.ca/images/Agricultural/A-Plates/1976-A00314(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1977"
+  },
+  "corners": [
+   0.74,
+   5.5,
+   295.27,
+   4.5,
+   297.23,
+   147.74,
+   0.76,
+   148.76
+  ],
+  "stickerBox": [
+   258.5,
+   5.7,
+   31.5,
+   20.9
+  ],
+  "sourceSha256": "386907775a4bd0f697117d93c7d719ca1f4ae702a3e2652586f75b9ac75af2a5",
+  "scope": "catalogue intake",
+  "sourceStickerCorners": [
+   254.7,
+   10.0,
+   285.6,
+   10.0,
+   285.6,
+   29.9,
+   254.7,
+   29.9
+  ]
+ },
+ {
+  "family": "farm",
+  "format": "farm-truck-1979",
+  "serial": "A25-411",
+  "source": "https://www.bcpl8s.ca/images/Agricultural/A-Plates/1980-A25411(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1980",
+   "decalMonth": "JUN"
+  },
+  "sourceSha256": "7881fe39f770c1258001121b4d7ac8dcd3d774d292188b50c44d7c722c489798",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "farm",
+  "format": "farm-truck-flag",
+  "serial": "G1-3660",
+  "source": "https://www.bcpl8s.ca/images/Agricultural/G-Plates/2004-G13660(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "2004",
+   "decalMonth": "NOV",
+   "decalDay": "15"
+  },
+  "dayPosition": "above",
+  "corners": [
+   4.75,
+   3.66,
+   295.5,
+   1.33,
+   297.48,
+   145.72,
+   5.76,
+   148.76
+  ],
+  "stickerBox": [
+   97.7,
+   118.4,
+   95.5,
+   27.3
+  ],
+  "dayBox": [
+   92.2,
+   45.9,
+   31.9,
+   17.6
+  ],
+  "sourceSha256": "bd146fab86eb4c0fb89b24b01856f14ad411237b7c739b8b486253c134335091",
+  "scope": "catalogue intake",
+  "sourceStickerCorners": [
+   100.9,
+   117.4,
+   193.7,
+   116.0,
+   193.7,
+   142.8,
+   100.9,
+   143.5
+  ],
+  "sourceDayCorners": [
+   94.6,
+   48.0,
+   126.1,
+   46.0,
+   125.6,
+   63.0,
+   95.2,
+   64.9
+  ]
+ },
+ {
+  "family": "farm",
+  "format": "farm-truck-flag-dual",
+  "serial": "G5-9619",
+  "source": "https://www.bcpl8s.ca/images/Agricultural/G-Plates/2017-G59619(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "2017",
+   "decalMonth": "MAR",
+   "decalDay": "17"
+  },
+  "dayPosition": "left",
+  "corners": [
+   3.0,
+   1.75,
+   297.23,
+   1.75,
+   298.26,
+   148.76,
+   3.0,
+   148.74
+  ],
+  "stickerBox": [
+   138.9,
+   115.9,
+   64.7,
+   26.9
+  ],
+  "dayBox": [
+   99.0,
+   115.1,
+   32.5,
+   25.4
+  ],
+  "sourceSha256": "465db3d84cbc717b00c79fb7e4e272d2aa96e9f0688c9ab39be2aeee4d83b890",
+  "scope": "catalogue intake",
+  "sourceStickerCorners": [
+   139.6,
+   115.2,
+   203.2,
+   115.2,
+   203.2,
+   141.6,
+   139.6,
+   141.6
+  ],
+  "sourceDayCorners": [
+   100.0,
+   114.1,
+   132.3,
+   114.8,
+   132.3,
+   139.4,
+   100.7,
+   139.4
+  ]
+ },
+ {
+  "family": "trailer",
+  "format": "trailer-comm-1976",
+  "serial": "013-99V",
+  "source": "https://www.bcpl8s.ca/images/Trailer/1976-01399V(XL).jpg",
+  "status": "no-applied-renewal-visible",
+  "note": "The 76 in the lower corner is stamped on the shell.",
+  "sourceSha256": "996faceeb408808d4eb4b58510953a9ee6e62eeaeedce4a1803b1279f0234c9b",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "trailer",
+  "format": "trailer-comm-1979",
+  "serial": "290-76W",
+  "source": "https://www.bcpl8s.ca/images/Trailer/1980-29076W(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1980",
+   "decalMonth": "NOV"
+  },
+  "corners": [
+   7.64,
+   0.49,
+   296.84,
+   1.5,
+   298.18,
+   149.08,
+   1.36,
+   147.41
+  ],
+  "stickerBox": [
+   89.1,
+   111.1,
+   101.0,
+   29.6
+  ],
+  "sourceSha256": "bbc732f6ff52664ee3800d4dedf002fa4449d0de0241af2cc64b6289b15efb31",
+  "scope": "catalogue intake",
+  "sourceStickerCorners": [
+   90.2,
+   109.2,
+   189.6,
+   109.3,
+   189.2,
+   138.8,
+   89.7,
+   138.9
+  ]
+ },
+ {
+  "family": "trailer",
+  "format": "trailer-comm-flag",
+  "serial": "6400-7Y",
+  "source": "https://www.bcpl8s.ca/images/Trailer/1988-64007Y(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1988",
+   "decalMonth": "MAY"
+  },
+  "sourceSha256": "af1e10f641d0c0c10a5e825280cebf82e993c54047b3f4254c89d48c8c2b59f3",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "trailer",
+  "format": "trailer-comm-flag-dual",
+  "serial": "0071-5J",
+  "source": "https://www.bcpl8s.ca/images/Trailer/2018-00715J(XL).jpg",
+  "status": "visible-unmatched",
+  "note": "A white and blue NON-EXP sticker and day 23 are visible. The annual passenger catalogue cannot represent this printing.",
+  "sourceSha256": "69ebacf99fcf93c90f7f627d97af5e907c2a0ca50333575361c9255dd15eeecf",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "trailer",
+  "format": "trailer-utility-1974",
+  "serial": "62872",
+  "source": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1978-62872.jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1978-utility"
+  },
+  "corners": [
+   1.25,
+   1.5,
+   299.66,
+   1.5,
+   298.34,
+   147.16,
+   1.25,
+   147.84
+  ],
+  "stickerBox": [
+   123.9,
+   11.9,
+   52.3,
+   22.7
+  ],
+  "sourceSha256": "2ef62a31b78dffaffe5409fcfc66ba02cd4eda4939af57fdba0334746b735ea7",
+  "scope": "catalogue intake",
+  "sourceStickerCorners": [
+   125.1,
+   12.9,
+   175.7,
+   13.3,
+   177.6,
+   35.7,
+   124.3,
+   34.8
+  ]
+ },
+ {
+  "family": "trailer",
+  "format": "trailer-utility-1979",
+  "serial": "E01-846",
+  "source": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1985-E01846.jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1985",
+   "decalMonth": "NOV"
+  },
+  "sourceSha256": "a636d806a05a7b371216dd1ccd679b411adaba8cf1c6753e987acf8fa8a1c4ca",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "trailer",
+  "format": "trailer-utility-flag",
+  "serial": "354-650",
+  "source": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1990-354650(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1990",
+   "decalMonth": "JUL",
+   "decalSerial": "36577572"
+  },
+  "sourceSha256": "a3d5c6e1618a9c0a3ec221c27c35049fd61e88a6616d704c7b643cb7348ff319",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "trailer",
+  "format": "trailer-utility-flag-2000-astro",
+  "serial": "UAN-14H",
+  "source": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/2001-UAN14H.jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "2001",
+   "decalMonth": "OCT",
+   "decalDay": "29"
+  },
+  "dayPosition": "above",
+  "corners": [
+   4.76,
+   3.0,
+   294.84,
+   3.0,
+   298.17,
+   147.51,
+   1.75,
+   147.49
+  ],
+  "stickerBox": [
+   81.6,
+   110.8,
+   138.9,
+   31.8
+  ],
+  "dayBox": [
+   135.6,
+   37.7,
+   45.0,
+   24.7
+  ],
+  "sourceSha256": "c93ee4d68e3fd547276d99ce004eb139d6bc4dfaf25af2493dc58040efb0e144",
+  "scope": "catalogue intake",
+  "sourceStickerCorners": [
+   82.6,
+   109.1,
+   219.7,
+   109.1,
+   219.1,
+   139.8,
+   82.6,
+   140.5
+  ],
+  "sourceDayCorners": [
+   135.8,
+   38.7,
+   179.3,
+   38.7,
+   180.0,
+   62.3,
+   135.8,
+   62.3
+  ]
+ },
+ {
+  "family": "trailer",
+  "format": "trailer-utility-flag-waldale-single",
+  "serial": "UCK-18L",
+  "source": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/2004-UCK18L.jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "2004",
+   "decalMonth": "FEB",
+   "decalDay": "29"
+  },
+  "dayPosition": "above",
+  "sourceSha256": "c31d060b0c7e13fad39e1fb0ada90b554d6b1b11efd1c0539fdf8779a30c1eea",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "trailer",
+  "format": "trailer-utility-flag-2000",
+  "serial": "UES-03W",
+  "source": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/2006-UES03W.jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "2006",
+   "decalMonth": "FEB",
+   "decalDay": "2"
+  },
+  "dayPosition": "left",
+  "corners": [
+   7.7,
+   2.24,
+   293.17,
+   2.26,
+   297.85,
+   147.34,
+   5.33,
+   148.67
+  ],
+  "stickerBox": [
+   141.0,
+   109.8,
+   92.9,
+   31.2
+  ],
+  "dayBox": [
+   81.4,
+   109.5,
+   38.0,
+   25.1
+  ],
+  "sourceSha256": "5f46c1dc8464096cf5efd1e87e28f80087fa9b4f2c85f864faf33c8ea5378640",
+  "scope": "catalogue intake",
+  "sourceStickerCorners": [
+   143.3,
+   108.1,
+   233.3,
+   108.1,
+   233.3,
+   138.9,
+   143.3,
+   138.9
+  ],
+  "sourceDayCorners": [
+   85.3,
+   108.1,
+   121.3,
+   108.1,
+   123.2,
+   132.9,
+   85.3,
+   132.9
+  ]
+ },
+ {
+  "family": "trailer",
+  "format": "trailer-utility-2016",
+  "serial": "WDL-87A",
+  "source": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/2018-WDL87A.jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "2018",
+   "decalMonth": "JUL",
+   "decalDay": "9"
+  },
+  "dayPosition": "left",
+  "sourceSha256": "8014076fa02d7375ec3a094c32524f082bfe9e775cd14e20eca983347f9c3cdb",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "trailer",
+  "format": "trailer-floater-1979",
+  "serial": "66-358",
+  "source": "https://www.bcpl8s.ca/images/Trailer/Trailer%20Floater/1979-66358.jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "379e9c34b880618db0ba1aa0971e0e25cb83802b86f456fd9b509a708d5ff44d",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "trailer",
+  "format": "trailer-floater-1983",
+  "serial": "76-039",
+  "source": "https://www.bcpl8s.ca/images/Trailer/Trailer%20Floater/1983-76039.jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "ae3925413f1e93a2f2e5f797ba461a73d5fca9c32abae48f898c28250a8c92da",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "trailer",
+  "format": "trailer-floater-flag",
+  "serial": "TF-1011",
+  "source": "https://www.bcpl8s.ca/images/Trailer/Trailer%20Floater/1985-TF1011(XL).JPG",
+  "status": "visible",
+  "observed": {
+   "decal": "1985",
+   "decalMonth": "DEC"
+  },
+  "sourceSha256": "f05536b7b2a000f0aae52c318b8f9fca6e393fd770cd4fc95839b36abefafc6c",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "motorcycle",
+  "format": "motorcycle-1979",
+  "serial": "M29-909",
+  "source": "https://www.bcpl8s.ca/images/Motorcycle/1979-M29909(XL).jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "86c5c272c0e032f6c2ba8299feb0d6430eab5c539c5cc9d5ec1ebee6d7c734fc",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "motorcycle",
+  "format": "motorcycle-flag",
+  "serial": "H3-5176",
+  "source": "https://www.bcpl8s.ca/images/Motorcycle/1988-H35176(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1988",
+   "decalMonth": "OCT",
+   "decalSerial": "19691518"
+  },
+  "corners": [
+   6.01,
+   3.74,
+   294.04,
+   3.76,
+   296.97,
+   145.41,
+   5.99,
+   147.09
+  ],
+  "stickerBox": [
+   79.8,
+   109.5,
+   145.6,
+   35.7
+  ],
+  "sourceSha256": "067e002509ec0d1c3f06b9e59242f8a01da95a6bc4a543d5f1159518b888695e",
+  "scope": "catalogue intake",
+  "sourceStickerCorners": [
+   83.9,
+   106.5,
+   224.9,
+   108.5,
+   224.9,
+   141.7,
+   83.9,
+   141.7
+  ]
+ },
+ {
+  "family": "motorcycle",
+  "format": "motorcycle-2011",
+  "serial": "S61545",
+  "source": "https://www.bcpl8s.ca/images/Motorcycle/2011-S61545(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "2011",
+   "decalMonth": "OCT",
+   "decalDay": "25",
+   "decalSerial": "29721991"
+  },
+  "dayPosition": "left",
+  "corners": [
+   2.08,
+   1.0,
+   299.51,
+   -0.01,
+   298.5,
+   149.66,
+   0.4,
+   149.34
+  ],
+  "stickerBox": [
+   138.4,
+   109.4,
+   95.6,
+   32.1
+  ],
+  "dayBox": [
+   69.5,
+   114.8,
+   49.4,
+   22.7
+  ],
+  "sourceSha256": "43738772a77e903b5d1eb13cb1d21e11c508f64727f42784b750ee0ea998c9b6",
+  "scope": "catalogue intake",
+  "sourceStickerCorners": [
+   137.7,
+   109.4,
+   232.7,
+   108.8,
+   232.6,
+   140.3,
+   137.2,
+   141.9
+  ],
+  "sourceDayCorners": [
+   69.3,
+   114.6,
+   118.3,
+   114.3,
+   118.0,
+   136.8,
+   69.2,
+   137.2
+  ]
+ },
+ {
+  "family": "motorcycle",
+  "format": "motorcycle-dealer-1979",
+  "serial": "D5-305",
+  "source": "https://www.bcpl8s.ca/images/Dealer-Motorcycle/1984-D5305(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1984",
+   "decalMonth": "OCT",
+   "decalSerial": "41400864"
+  },
+  "note": "Year left, month right on an orange class decal.",
+  "corners": [
+   1.5,
+   0.74,
+   297.99,
+   1.75,
+   296.0,
+   149.66,
+   1.5,
+   148.34
+  ],
+  "stickerBox": [
+   79.8,
+   5.3,
+   141.9,
+   36.3
+  ],
+  "sourceSha256": "be0adb16501b98e18b4282a62ed6beb1740b793201ba2dbd9d4d526ced9ebd88",
+  "scope": "catalogue intake",
+  "printing": "year-left-trade",
+  "sourceStickerCorners": [
+   80.5,
+   6.2,
+   220.6,
+   6.8,
+   219.9,
+   42.8,
+   79.8,
+   42.1
+  ]
+ },
+ {
+  "family": "motorcycle",
+  "format": "motorcycle-dealer-flag",
+  "serial": "DM-0325",
+  "source": "https://www.bcpl8s.ca/images/Dealer-Motorcycle/1989-DM0325(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1989",
+   "decalMonth": "APR",
+   "decalSerial": "33176030"
+  },
+  "sourceSha256": "83a7fb22c6256c8dc29c32936b7cbfa9ecd47fd7943343b5cd23d98d5e3c08ac",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "trade",
+  "format": "trade-dealer-1979",
+  "serial": "D52-496",
+  "source": "https://www.bcpl8s.ca/images/Dealer/1982-D52496(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1982",
+   "decalMonth": "APR",
+   "decalSerial": "20401242"
+  },
+  "corners": [
+   6.52,
+   3.52,
+   297.76,
+   6.51,
+   297.74,
+   147.67,
+   8.48,
+   145.34
+  ],
+  "stickerBox": [
+   87.6,
+   115.5,
+   99.6,
+   26.1
+  ],
+  "sourceSha256": "34bd169b31d64dd7a797eb89f5bbd9b45a1550595459c366e35d59b1e3cc3316",
+  "scope": "catalogue intake",
+  "printing": "year-left-trade",
+  "sourceStickerCorners": [
+   93.0,
+   114.0,
+   189.2,
+   114.0,
+   189.2,
+   138.5,
+   93.0,
+   138.5
+  ]
+ },
+ {
+  "family": "trade",
+  "format": "trade-dealer-flag",
+  "serial": "D0-0000",
+  "source": "https://www.bcpl8s.ca/images/Dealer/1985-D00000(XL).jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "b01aeba3f31d2612f63ce3939503a7425ecded177e345478fe9fb9c9c2a5e4cf",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "trade",
+  "format": "trade-dealer-mc-1979",
+  "serial": "D5-863",
+  "source": "https://www.bcpl8s.ca/images/Dealer-Motorcycle/1983-D5863(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1983",
+   "decalMonth": "JAN"
+  },
+  "sourceSha256": "124c6b1a19c6c539736fdd9feadba1aeb4e0bc531f45083a3f14dbc6acb5626e",
+  "scope": "catalogue intake",
+  "printing": "year-left-trade"
+ },
+ {
+  "family": "trade",
+  "format": "trade-dealer-mc-flag",
+  "serial": "DM-0131",
+  "source": "https://www.bcpl8s.ca/images/Dealer-Motorcycle/1986-DM0131(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1986",
+   "decalMonth": "APR"
+  },
+  "sourceSha256": "c6ac38a6403963de9876f256c75c1508671f25efd695121ac68c3f892428c74e",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "trade",
+  "format": "trade-manufacturer-1979",
+  "serial": "678",
+  "source": "https://www.bcpl8s.ca/images/Manufacturer/1980-678.jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1980",
+   "decalMonth": "NOV"
+  },
+  "note": "Year left, month right on a class decal.",
+  "corners": [
+   2.17,
+   3.5,
+   298.0,
+   2.5,
+   298.0,
+   146.49,
+   5.83,
+   148.49
+  ],
+  "stickerBox": [
+   86.6,
+   109.7,
+   102.7,
+   35.2
+  ],
+  "sourceSha256": "a61435b4b4fbb060d72c07279bd9ed9a2f19216069cdd53d702d486a4ffcef97",
+  "scope": "catalogue intake",
+  "printing": "year-left-trade",
+  "sourceStickerCorners": [
+   90.2,
+   109.0,
+   190.7,
+   109.2,
+   190.1,
+   142.7,
+   90.1,
+   142.7
+  ]
+ },
+ {
+  "family": "trade",
+  "format": "trade-manufacturer-flag",
+  "serial": "MA-0046",
+  "source": "https://www.bcpl8s.ca/images/Manufacturer/1987-MA0046(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1987",
+   "decalMonth": "FEB"
+  },
+  "sourceSha256": "101503ceec709264b35de639f0e7031e7d30f530594833ae369dd2451d5ec747",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "trade",
+  "format": "trade-repairer-1979",
+  "serial": "R11-980",
+  "source": "https://www.bcpl8s.ca/images/Repairer/1980-R11980(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1980",
+   "decalMonth": "NOV",
+   "decalSerial": "01100868"
+  },
+  "note": "Year left, month right on a class decal.",
+  "corners": [
+   3.97,
+   3.49,
+   297.23,
+   6.49,
+   295.26,
+   146.26,
+   2.04,
+   148.24
+  ],
+  "stickerBox": [
+   93.8,
+   111.8,
+   94.1,
+   29.1
+  ],
+  "sourceSha256": "6a256f71a5afaeaa10e914f1f2b5bd9ea6d006dc6fe7003b30e3f90df578d190",
+  "scope": "catalogue intake",
+  "printing": "year-left-trade",
+  "sourceStickerCorners": [
+   95.0,
+   110.7,
+   188.8,
+   111.4,
+   187.9,
+   138.5,
+   97.5,
+   138.8
+  ]
+ },
+ {
+  "family": "trade",
+  "format": "trade-repairer-flag",
+  "serial": "R0-0800",
+  "source": "https://www.bcpl8s.ca/images/Repairer/1985-R00800.jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1985",
+   "decalMonth": "DEC"
+  },
+  "sourceSha256": "8177ba838b1731c0ab534ecf576c52a93c0afd46f65d911bb63b277629ec5b71",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "trade",
+  "format": "trade-transporter-1979",
+  "serial": "5-667",
+  "source": "https://www.bcpl8s.ca/images/Transporter/1979-5667(XL).jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "10935bbc1e667e58f97fc5d7d699a7d9272969445846d76751b3d77d8fd22c42",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "trade",
+  "format": "trade-transporter-flag",
+  "serial": "TR-0826",
+  "source": "https://www.bcpl8s.ca/images/Transporter/1986-TR0826(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1986",
+   "decalMonth": "NOV"
+  },
+  "sourceSha256": "8c2ac2bf692295a53cacc57cba0576492105fadacc98be865046f31d2f4a5720",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "industrial",
+  "format": "industrial-logging-flag",
+  "serial": "T0-1942",
+  "source": "https://www.bcpl8s.ca/images/Logging/1989-T01942.jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1989",
+   "decalMonth": "MAR"
+  },
+  "corners": [
+   2.58,
+   1.75,
+   297.75,
+   1.75,
+   297.75,
+   147.5,
+   0.93,
+   148.5
+  ],
+  "stickerBox": [
+   97.1,
+   117.0,
+   97.0,
+   30.7
+  ],
+  "sourceSha256": "d4381680d8f522e2b9ad4b469cb6842250b7e6a64f5c306cafbe2ded282c792b",
+  "scope": "catalogue intake",
+  "sourceStickerCorners": [
+   97.6,
+   115.7,
+   193.5,
+   115.7,
+   193.5,
+   145.8,
+   97.6,
+   145.8
+  ]
+ },
+ {
+  "family": "industrial",
+  "format": "industrial-restricted",
+  "serial": "AT-0570",
+  "source": "https://www.bcpl8s.ca/images/ATV/1999-AT0570(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1999",
+   "decalMonth": "MAR",
+   "decalSerial": "52238239"
+  },
+  "corners": [
+   0.99,
+   -0.26,
+   297.5,
+   1.75,
+   298.51,
+   147.84,
+   1.99,
+   147.17
+  ],
+  "stickerBox": [
+   79.7,
+   111.4,
+   143.5,
+   34.1
+  ],
+  "sourceSha256": "2570f6a0a923d22aa7cf55dc269d78e5683906d34dc7b1bba885f75b660a2af6",
+  "scope": "catalogue intake",
+  "sourceStickerCorners": [
+   80.1,
+   110.0,
+   223.0,
+   109.4,
+   223.0,
+   143.1,
+   82.2,
+   143.1
+  ]
+ },
+ {
+  "family": "industrial",
+  "format": "industrial-off-road",
+  "serial": "4B1051",
+  "source": "https://www.bcpl8s.ca/images/Off-Road/2014-4B1051(XL).jpg",
+  "status": "context",
+  "note": "Two people holding a numbered ORV sticker and a metal example in the same photograph.",
+  "sourceSha256": "c6654fa2574eb65f8273107d75d1e49bd551e64127e25893bc2f4836911802e0",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "industrial",
+  "format": "industrial-sa-1979",
+  "serial": "CL-786",
+  "source": "https://www.bcpl8s.ca/images/Special-Agreement/1983-CL786(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1983",
+   "decalMonth": "JUN",
+   "decalSerial": "30616946"
+  },
+  "note": "Year left, month right on a DEMO / REPR / TRANSP / MFGR / TRL FLTR renewal.",
+  "corners": [
+   3.51,
+   1.85,
+   297.0,
+   5.16,
+   296.0,
+   147.5,
+   5.49,
+   147.5
+  ],
+  "stickerBox": [
+   90.0,
+   109.3,
+   100.0,
+   30.3
+  ],
+  "sourceSha256": "ed9d9ce2620a84ab7d721c29a6e1a166d3adcebd6284fc3e444955c8ad38cc7b",
+  "scope": "catalogue intake",
+  "printing": "year-left-trade",
+  "sourceStickerCorners": [
+   93.9,
+   108.7,
+   191.0,
+   108.7,
+   191.0,
+   137.3,
+   93.9,
+   138.0
+  ]
+ },
+ {
+  "family": "industrial",
+  "format": "industrial-sa-flag",
+  "serial": "0362-SA",
+  "source": "https://www.bcpl8s.ca/images/Special-Agreement/1987-0362SA(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1987",
+   "decalMonth": "JUN"
+  },
+  "note": "The right year edge is damaged. 1987 is consistent with the intact month block, visible colour and source caption.",
+  "sourceSha256": "cd45e707cb3e057616fd0045e0604380fab19193a3a3f1b6b10356ba093f2007",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "carrier",
+  "format": "carrier-prorate-flag-1989",
+  "serial": "P0-0070",
+  "source": "https://www.bcpl8s.ca/images/Prorated/1989-P00070(XL).jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "55d8af0bd219fad613f9c76192b51dafe1dd4197a30e99e6a224de2cd1de65fa",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "carrier",
+  "format": "carrier-prorate-apportioned",
+  "serial": "1225-5P",
+  "source": "https://www.bcpl8s.ca/images/Prorated/2014-12255P.jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "2014",
+   "decalMonth": "SEP",
+   "decalDay": "30"
+  },
+  "dayPosition": "left",
+  "corners": [
+   1.33,
+   1.83,
+   299.0,
+   1.16,
+   299.0,
+   148.75,
+   0.67,
+   148.75
+  ],
+  "stickerBox": [
+   138.9,
+   119.0,
+   63.0,
+   28.2
+  ],
+  "dayBox": [
+   95.9,
+   116.8,
+   34.5,
+   24.9
+  ],
+  "sourceSha256": "7e28499a8329942cbea5b420b4e7ab7e49bea63b01da37136560b437bafd6c7b",
+  "scope": "catalogue intake",
+  "sourceStickerCorners": [
+   139.2,
+   118.3,
+   201.2,
+   118.3,
+   201.2,
+   146.4,
+   137.8,
+   145.7
+  ],
+  "sourceDayCorners": [
+   95.8,
+   116.1,
+   130.1,
+   116.1,
+   130.1,
+   140.6,
+   95.8,
+   140.6
+  ]
+ },
+ {
+  "family": "specialty",
+  "format": "olympic-passenger",
+  "serial": "005-MAA",
+  "source": "https://www.bcpl8s.ca/images/Olympics/Gallery/MAA-005.jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "c501caeea9d8af790b50679c34ef6674770ab6cc7156c5ddf82ec1560bdce7f7",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "specialty",
+  "format": "olympic-motorcycle",
+  "serial": "V2-5660",
+  "source": "https://www.bcpl8s.ca/images/Motorcycle/2009-V25660(mid).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "2009",
+   "decalMonth": "SEP",
+   "decalDay": "3",
+   "decalSerial": "58205314"
+  },
+  "dayPosition": "left",
+  "corners": [
+   0.5,
+   0.75,
+   296.02,
+   0.75,
+   299.01,
+   148.59,
+   2.5,
+   148.9
+  ],
+  "stickerBox": [
+   135.8,
+   109.2,
+   93.9,
+   32.5
+  ],
+  "dayBox": [
+   69.9,
+   114.2,
+   45.8,
+   23.1
+  ],
+  "sourceSha256": "50ab70915b6765397f46d5e3ef202c95ff143a8658a6f0597ca46223f70e9fe4",
+  "scope": "catalogue intake",
+  "sourceStickerCorners": [
+   136.5,
+   108.4,
+   229.2,
+   108.4,
+   229.2,
+   141.2,
+   136.5,
+   139.8
+  ],
+  "sourceDayCorners": [
+   71.3,
+   113.4,
+   116.6,
+   113.4,
+   116.6,
+   136.3,
+   71.3,
+   136.3
+  ]
+ },
+ {
+  "family": "specialty",
+  "format": "olympic-utility",
+  "serial": "UYM-69C",
+  "source": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/2010-UYM69C(mid).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "2010",
+   "decalMonth": "MAY",
+   "decalDay": "4",
+   "decalSerial": "14585909"
+  },
+  "dayPosition": "left",
+  "corners": [
+   0.75,
+   2.5,
+   299.0,
+   1.5,
+   297.99,
+   148.75,
+   0.75,
+   148.75
+  ],
+  "stickerBox": [
+   134.0,
+   109.7,
+   93.1,
+   31.8
+  ],
+  "dayBox": [
+   70.8,
+   112.8,
+   46.6,
+   24.0
+  ],
+  "sourceSha256": "3b4002f2b35f1a43d8ad055d749d3c965b9deaba0c4ff213b053a188a24bdd2e",
+  "scope": "catalogue intake",
+  "sourceStickerCorners": [
+   133.1,
+   109.4,
+   225.5,
+   109.4,
+   225.5,
+   140.5,
+   133.1,
+   140.5
+  ],
+  "sourceDayCorners": [
+   70.9,
+   112.1,
+   116.6,
+   112.8,
+   116.6,
+   135.8,
+   70.2,
+   135.8
+  ]
+ },
+ {
+  "family": "specialty",
+  "format": "veteran-passenger",
+  "serial": "002VAR",
+  "source": "https://www.bcpl8s.ca/images/Veteran/Gallery/2004-002VAR.jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "f24a13c88a807bfbea6723a3c2f32f8df150adc8526b94e94dc76cb057904379",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "specialty",
+  "format": "veteran-truck",
+  "serial": "6989LV",
+  "source": "https://www.bcpl8s.ca/images/Veteran/Gallery/2004-6989LV.jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "4c09c51395b3323cda0156b35baf1b32bf093df27d6626532714f970866d0098",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "specialty",
+  "format": "veteran-motorcycle",
+  "serial": "V00263",
+  "source": "https://www.bcpl8s.ca/images/Veteran/Gallery/2015-V00263.jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "2015",
+   "decalMonth": "NOV",
+   "decalDay": "1",
+   "decalSerial": "80120375"
+  },
+  "dayPosition": "left",
+  "sourceSha256": "5ce57c0a3e4d5902d14f477d9c2bc2c7d16fe3323da8cf12e32f103c660f1dc3",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "specialty",
+  "format": "memorial-passenger",
+  "serial": "MC000R",
+  "source": "https://www.bcpl8s.ca/images/MemorialCross/2016-MC000R(XL).jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "42c36aa93c5764039dadbdfec2f5e1ee08ce533503f6feaa60b252f123c041e6",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "specialty",
+  "format": "memorial-truck",
+  "serial": "MC1000",
+  "source": "https://www.bcpl8s.ca/images/MemorialCross/2016-MC1000(XL).jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "cf75652752237cc4678d2aa50823b75c00b18328b4a5e6c2668efc763563e9cd",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "specialty",
+  "format": "collector-passenger",
+  "serial": "B00-000",
+  "source": "https://www.bcpl8s.ca/images/Collector/1990-B00000(XL).jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "a876546f987ecebaa67d9505fadac856cc8a9e827b5e4079c5e4cbd1eb3a1e46",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "specialty",
+  "format": "collector-passenger-dual",
+  "serial": "B31-865",
+  "source": "https://www.bcpl8s.ca/images/Collector/2015-B31865(XL).jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "1dec279770d88f7854e34bcd063fbb69ec9b94143be168c2802fd900dc45812c",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "specialty",
+  "format": "collector-multi",
+  "serial": "B6-0565",
+  "source": "https://www.bcpl8s.ca/images/Collector/2017-B60565(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "2017",
+   "decalMonth": "APR",
+   "decalDay": "30"
+  },
+  "dayPosition": "left",
+  "corners": [
+   -0.34,
+   0.15,
+   298.09,
+   1.83,
+   299.41,
+   147.25,
+   0.33,
+   149.25
+  ],
+  "stickerBox": [
+   135.9,
+   119.8,
+   65.8,
+   27.7
+  ],
+  "dayBox": [
+   98.0,
+   122.5,
+   32.2,
+   21.3
+  ],
+  "sourceSha256": "c4b0439e090ee188a6a47822c9869c9d957edccb0bddcef58b99c800f9e915d7",
+  "scope": "catalogue intake",
+  "sourceStickerCorners": [
+   138.0,
+   118.4,
+   203.1,
+   118.5,
+   202.8,
+   145.7,
+   137.1,
+   145.6
+  ],
+  "sourceDayCorners": [
+   99.9,
+   121.4,
+   131.9,
+   121.4,
+   131.8,
+   142.4,
+   99.2,
+   142.4
+  ]
+ },
+ {
+  "family": "specialty",
+  "format": "collector-motorcycle",
+  "serial": "B8-0764",
+  "source": "https://www.bcpl8s.ca/images/Collector/1992-B80764(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1992",
+   "decalMonth": "OCT",
+   "decalSerial": "59629584"
+  },
+  "corners": [
+   1.5,
+   2.68,
+   298.25,
+   0.33,
+   298.25,
+   148.59,
+   0.51,
+   148.91
+  ],
+  "stickerBox": [
+   80.9,
+   113.9,
+   138.7,
+   30.9
+  ],
+  "sourceSha256": "e72a7677594f21002227576124f47da7c4baa14b8c1442c635f39342384af56e",
+  "scope": "catalogue intake",
+  "sourceStickerCorners": [
+   80.1,
+   113.6,
+   217.7,
+   112.9,
+   217.7,
+   143.4,
+   80.1,
+   144.0
+  ]
+ },
+ {
+  "family": "specialty",
+  "format": "collector-motorcycle-multi",
+  "serial": "B7-5024",
+  "source": "https://www.bcpl8s.ca/images/Collector/1994-B75024.jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1994",
+   "decalMonth": "AUG"
+  },
+  "sourceSha256": "a990128ed9d60ec8c7f3e20a4f77793806f3e88068e770fbd44272a22a36cf8e",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "specialty",
+  "format": "personalized-1979",
+  "serial": "A10IAM",
+  "source": "https://www.bcpl8s.ca/images/Personalized/1979-A10IAM.jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "c4af6d61f7f52275092da604f2fc4512c43f5a39df3ab4a805b70f72b6530dc5",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "specialty",
+  "format": "personalized-astro",
+  "serial": "FREE2B",
+  "source": "https://www.bcpl8s.ca/images/Personalized/1985-FREE2B(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1985",
+   "decalMonth": "MAR"
+  },
+  "sourceSha256": "1d65edb5df9f2bd8566d63f3ea7dea9e5c5a9a966386b4db1af32cfad06499d8",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "specialty",
+  "format": "personalized-reversed",
+  "serial": "4U2NVY",
+  "source": "https://www.bcpl8s.ca/images/Personalized/1985-4U2NVY.jpg",
+  "status": "no-applied-renewal-visible",
+  "note": "TRAILER FLOATER is visible at the top of this photographed plate.",
+  "sourceSha256": "bf246cb44ee2ccd1988b5bf27a51a9fe096beb41938f8fe270cb5f8c7a0e5f14",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "specialty",
+  "format": "personalized-waldale",
+  "serial": "BCPL8S",
+  "source": "https://www.bcpl8s.ca/images/Personalized/2003-BCPL8S(mid).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "2003",
+   "decalMonth": "MAY",
+   "decalDay": "8"
+  },
+  "dayPosition": "left-of-serial",
+  "corners": [
+   0.75,
+   3.5,
+   297.26,
+   1.51,
+   299.27,
+   148.42,
+   0.75,
+   149.08
+  ],
+  "stickerBox": [
+   102.2,
+   116.3,
+   94.3,
+   27.1
+  ],
+  "dayBox": [
+   13.0,
+   60.9,
+   30.0,
+   19.8
+  ],
+  "sourceSha256": "728f03a58832edd34bf8e684d41dd8f46962d82ef5db7e59252c7ab46ffe6a86",
+  "scope": "catalogue intake",
+  "sourceStickerCorners": [
+   101.7,
+   116.0,
+   195.8,
+   115.4,
+   195.0,
+   142.0,
+   101.7,
+   142.6
+  ],
+  "sourceDayCorners": [
+   13.5,
+   62.6,
+   43.1,
+   61.9,
+   43.0,
+   81.0,
+   13.6,
+   81.9
+  ]
+ },
+ {
+  "family": "specialty",
+  "format": "personalized-motorcycle",
+  "serial": "ALL4ME",
+  "source": "https://www.bcpl8s.ca/images/Personalized/2022-ALL4ME(XL).jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "1ed461e8ec1bb9d8c3fb0b72db414f44e419f18d7324f19abe9e1eb4e9a8af05",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "consular",
+  "format": "consular-1973",
+  "serial": "500",
+  "source": "https://www.bcpl8s.ca/images/Consular/1973-500(XL).jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "76b30463788db09c2c38e42cd1c636d305b27832a6e045cd6e9d064f61f181ba",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "consular",
+  "format": "consular-1979",
+  "serial": "861",
+  "source": "https://www.bcpl8s.ca/images/Consular/1979-861(XL).jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "91757085f4f7459c6ff3384becb435b176552664340b998b06eca06a2fd73d9e",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "consular",
+  "format": "consular-flag",
+  "serial": "178",
+  "source": "https://www.bcpl8s.ca/images/Consular/1985-178(XL).jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "5784baa0398e2a068d04391db1dbf35f6b38f5ad61a9fd25be5fe6b5c48562ed",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "consular",
+  "format": "consular-red",
+  "serial": "DL-000A",
+  "source": "https://www.bcpl8s.ca/images/Consular/2007-DL000A(XL).jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "a17e25857cfb20adb6e3ca459d4b6dfd47836db850bf906872544061a7240088",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "ham-radio",
+  "format": "ham-radio-1970",
+  "serial": "VE7-AJM",
+  "source": "https://www.bcpl8s.ca/images/Ham/1972-VE7AJM(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1972"
+  },
+  "corners": [
+   7.49,
+   4.66,
+   296.01,
+   3.34,
+   297.01,
+   145.85,
+   5.5,
+   148.15
+  ],
+  "stickerBox": [
+   129.4,
+   118.5,
+   40.2,
+   22.3
+  ],
+  "sourceSha256": "8b7216c780f5d663b69b97410bc9e057b2a4c1f89ce100b411411ebf9223ace6",
+  "scope": "catalogue intake",
+  "sourceStickerCorners": [
+   131.8,
+   116.7,
+   170.8,
+   116.7,
+   170.8,
+   138.1,
+   131.8,
+   138.1
+  ]
+ },
+ {
+  "family": "ham-radio",
+  "format": "ham-radio-1973",
+  "serial": "VE7DDM",
+  "source": "https://www.bcpl8s.ca/images/Ham/1973-VE7DDM(XL).jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "5422ec49d410eaacb2b5dcc58fc295b2e763edd6041adeee953dd81987ee1341",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "ham-radio",
+  "format": "ham-radio-1977-acme",
+  "serial": "VE7APF",
+  "source": "https://www.bcpl8s.ca/images/Ham/1978%20VE7APF(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1978",
+   "decalSerial": "0037578"
+  },
+  "sourceSha256": "55f2f76b0639941805a2bbc975abd5649d9cf8cfbf1a27943a139b003a4dcd17",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "ham-radio",
+  "format": "ham-radio-1979",
+  "serial": "VE7BDY",
+  "source": "https://www.bcpl8s.ca/images/Ham/1986-VE7BDY(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1986",
+   "decalMonth": "FEB"
+  },
+  "sourceSha256": "e58317b90c34d0111142ad5a57498f5c976d2783d53fb266cefc0a49c06b3e99",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "ham-radio",
+  "format": "ham-radio-1986-flag",
+  "serial": "VE7AU",
+  "source": "https://www.bcpl8s.ca/images/Ham/1986-VE7AU(XL).jpg",
+  "status": "visible-unmatched",
+  "note": "Photograph shows the preceding blue 1979 shell with no flag. A FEB 1986 renewal is present.",
+  "sourceSha256": "65aa45cdea31172b788ac664933a36177ee6f30150ece9dacc2bcdd0d7bb0e74",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "ham-radio",
+  "format": "ham-radio-2002-flag",
+  "serial": "VE7QF",
+  "source": "https://www.bcpl8s.ca/images/Ham/2002-VE7QF(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "2002",
+   "decalMonth": "FEB",
+   "decalDay": "24"
+  },
+  "dayPosition": "lower-right",
+  "corners": [
+   5.25,
+   3.82,
+   292.54,
+   1.18,
+   297.48,
+   147.41,
+   5.25,
+   148.09
+  ],
+  "stickerBox": [
+   99.3,
+   118.8,
+   93.5,
+   25.2
+  ],
+  "dayBox": [
+   253.9,
+   114.3,
+   29.3,
+   26.7
+  ],
+  "sourceSha256": "79473bc01b11a2ab71856d6a2b3bed8f19feb89ef688af035739d44f42b5a963",
+  "scope": "catalogue intake",
+  "sourceStickerCorners": [
+   100.9,
+   117.5,
+   191.7,
+   116.8,
+   191.7,
+   141.9,
+   100.9,
+   141.9
+  ],
+  "sourceDayCorners": [
+   251.1,
+   112.6,
+   279.0,
+   111.9,
+   281.4,
+   138.6,
+   251.8,
+   138.6
+  ]
+ },
+ {
+  "family": "ham-radio",
+  "format": "ham-radio-2014-flag",
+  "serial": "VA7ZWZ",
+  "source": "https://www.bcpl8s.ca/images/Ham/2014-VA7ZWZ.jpg",
+  "status": "visible-unmatched",
+  "note": "A green bottom sticker is visible on an oblique mounted front plate. Its year and month are too small to read dependably.",
+  "sourceSha256": "530637c79f3104519d928d635826f0c64f381e7a29e15ded41e65112127871e2",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "samples",
+  "format": "sample-1970-000",
+  "serial": "CGC-000",
+  "source": "https://www.bcpl8s.ca/images/Samples/1970-CGC000(XL).jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "9389206d3ddef051766bb44e6bdf56d2995d92fdfc2b3e2d9c1a47b3872324f7",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "samples",
+  "format": "souvenir-1970-expo",
+  "serial": "1970",
+  "source": "https://www.bcpl8s.ca/images/Samples/1970-1970(mid).jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "9925988869d667a2d3493abbf2b30e75903b39b848dde101b3807ce8f541717e",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "samples",
+  "format": "sample-1973",
+  "serial": "SAM-000",
+  "source": "https://www.bcpl8s.ca/images/Samples/1973-SAM000(mid).jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "1b9d39469185f1256fa6e93764dd53361ddc6c44d960678856683c998f5bac59",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "samples",
+  "format": "souvenir-bc0000",
+  "serial": "BC-0000",
+  "source": "https://www.bcpl8s.ca/images/Samples/1985-BC0000(XL).jpg",
+  "status": "no-applied-renewal-visible",
+  "sourceSha256": "7b6f0376d182217de9b6f8c46df196cb45ce5b80caf2ec6568ca739021bf40bb",
+  "scope": "catalogue intake"
+ },
+ {
+  "family": "industrial",
+  "format": "industrial-restricted",
+  "serial": "AT-0741",
+  "source": "https://www.bcpl8s.ca/images/ATV/2006-AT0741(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "2006",
+   "decalMonth": "OCT",
+   "decalDay": "10",
+   "decalSerial": "29325665"
+  },
+  "corners": [
+   5.02,
+   6.03,
+   293.19,
+   0.03,
+   295.83,
+   150.16,
+   1.01,
+   137.25
+  ],
+  "stickerBox": [
+   77.9,
+   110.8,
+   93.5,
+   32.5
+  ],
+  "sourceSha256": "7aba9fa3dfbc4429eae0809babb81c21f4a9aa555d1375260970aafe0641e504",
+  "dayBox": [
+   176.6,
+   114.5,
+   37.9,
+   24.9
+  ],
+  "dayPosition": "right",
+  "scope": "additional gallery example",
+  "sourceStickerCorners": [
+   71.2,
+   104.0,
+   160.2,
+   106.9,
+   159.2,
+   138.3,
+   69.9,
+   133.5
+  ],
+  "sourceDayCorners": [
+   165.2,
+   110.2,
+   203.7,
+   111.4,
+   203.1,
+   135.1,
+   164.6,
+   134.6
+  ]
+ },
+ {
+  "family": "industrial",
+  "format": "industrial-off-road",
+  "serial": "0B2700",
+  "source": "https://www.bcpl8s.ca/images/Off-Road/2015-0B2700.jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "2015",
+   "decalMonth": "NOV",
+   "decalDay": "17",
+   "decalSerial": "80407249"
+  },
+  "corners": [
+   8.26,
+   2.09,
+   293.77,
+   0.41,
+   292.74,
+   148.09,
+   6.26,
+   146.41
+  ],
+  "stickerBox": [
+   138.4,
+   111.5,
+   95.9,
+   31.4
+  ],
+  "sourceSha256": "2268f387f325bf320c058330c09715c6585f7da4bc500e92c868a783ee969872",
+  "dayBox": [
+   66.8,
+   114.1,
+   50.3,
+   23.5
+  ],
+  "dayPosition": "left",
+  "scope": "additional gallery example",
+  "sourceStickerCorners": [
+   137.0,
+   109.4,
+   229.4,
+   110.1,
+   228.6,
+   140.8,
+   137.0,
+   140.2
+  ],
+  "sourceDayCorners": [
+   69.2,
+   111.3,
+   116.8,
+   112.7,
+   116.8,
+   135.5,
+   69.2,
+   134.1
+  ]
+ },
+ {
+  "family": "industrial",
+  "format": "industrial-logging-1985",
+  "serial": "T2-3228",
+  "source": "https://www.bcpl8s.ca/images/Logging/1988-T23228.jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1988",
+   "decalMonth": "MAR"
+  },
+  "corners": [
+   0.69,
+   2.5,
+   296.11,
+   0.51,
+   298.38,
+   144.19,
+   3.32,
+   148.82
+  ],
+  "stickerBox": [
+   104.5,
+   119.3,
+   95.6,
+   29.5
+  ],
+  "sourceSha256": "a16d987acc25b77d4390852235fb7371a0e7e0a000380c9d7ac7f596e684f29a",
+  "scope": "additional gallery example",
+  "baseParts": {
+   "palette": "1988"
+  },
+  "sourceStickerCorners": [
+   107.0,
+   116.8,
+   201.0,
+   116.8,
+   201.0,
+   145.6,
+   107.0,
+   144.9
+  ]
+ },
+ {
+  "family": "industrial",
+  "format": "industrial-logging-1985",
+  "serial": "T6-6565",
+  "source": "https://www.bcpl8s.ca/images/Logging/1988-T66565.jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1988",
+   "decalMonth": "SEP"
+  },
+  "corners": [
+   2.25,
+   1.5,
+   295.37,
+   2.5,
+   298.65,
+   148.5,
+   2.25,
+   147.5
+  ],
+  "stickerBox": [
+   106.2,
+   116.6,
+   96.3,
+   29.1
+  ],
+  "sourceSha256": "773f3110f629c1456fc34b4220dafe7047800ab3640766998283dccfb8d9471b",
+  "scope": "additional gallery example",
+  "baseParts": {
+   "palette": "1988"
+  },
+  "sourceStickerCorners": [
+   107.0,
+   115.6,
+   202.0,
+   114.9,
+   202.0,
+   143.8,
+   107.0,
+   143.8
+  ]
+ },
+ {
+  "family": "industrial",
+  "format": "industrial-sa-1979",
+  "serial": "GR-485",
+  "source": "https://www.bcpl8s.ca/images/Special-Agreement/1982-GR485(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1982",
+   "decalMonth": "JUN",
+   "decalSerial": "20601014"
+  },
+  "corners": [
+   6.03,
+   0.59,
+   296.99,
+   0.91,
+   296.0,
+   148.66,
+   1.41,
+   149.34
+  ],
+  "stickerBox": [
+   91.1,
+   113.1,
+   99.6,
+   28.4
+  ],
+  "sourceSha256": "ca7f0dcaeb68602255a15b8818a9e286af123992969cf8808679e603c046aa29",
+  "scope": "additional gallery example",
+  "printing": "year-left-trade",
+  "sourceStickerCorners": [
+   91.8,
+   112.2,
+   189.9,
+   112.2,
+   189.1,
+   140.5,
+   91.8,
+   140.5
+  ]
+ },
+ {
+  "family": "industrial",
+  "format": "industrial-sa-1979",
+  "serial": "GR-515",
+  "source": "https://www.bcpl8s.ca/images/Special-Agreement/1984-GR515(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1984",
+   "decalMonth": "JUN",
+   "decalSerial": "40601806"
+  },
+  "corners": [
+   3.91,
+   3.16,
+   294.79,
+   5.84,
+   297.73,
+   144.99,
+   3.59,
+   148.01
+  ],
+  "stickerBox": [
+   84.0,
+   110.7,
+   98.7,
+   28.8
+  ],
+  "sourceSha256": "5013f902b0e906a9949d1ba0e3a424b239d7d1fb0f38c4888722752bf5539b90",
+  "scope": "additional gallery example",
+  "printing": "year-left-trade",
+  "sourceStickerCorners": [
+   88.0,
+   109.0,
+   185.2,
+   109.1,
+   185.4,
+   137.0,
+   88.6,
+   136.1
+  ]
+ },
+ {
+  "family": "industrial",
+  "format": "industrial-sa-1979",
+  "serial": "CL-764",
+  "source": "https://www.bcpl8s.ca/images/Special-Agreement/1981-CL764(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1981",
+   "decalMonth": "JUN",
+   "decalSerial": "10601246"
+  },
+  "corners": [
+   6.46,
+   5.83,
+   293.45,
+   5.16,
+   298.1,
+   145.5,
+   3.49,
+   147.49
+  ],
+  "stickerBox": [
+   87.4,
+   109.8,
+   100.7,
+   30.8
+  ],
+  "sourceSha256": "a29392048d3129351c956e57fe56f7552a062b6098b37c17cd5b899953e466c7",
+  "scope": "additional gallery example",
+  "printing": "year-left-trade",
+  "sourceStickerCorners": [
+   90.0,
+   108.0,
+   187.8,
+   108.0,
+   189.2,
+   137.5,
+   90.0,
+   137.5
+  ]
+ },
+ {
+  "family": "consular",
+  "format": "consular-1979",
+  "serial": "743",
+  "source": "https://www.bcpl8s.ca/images/Consular/1983-743(XL).jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1983",
+   "decalMonth": "FEB"
+  },
+  "corners": [
+   4.0,
+   4.57,
+   297.49,
+   2.93,
+   296.5,
+   149.72,
+   4.0,
+   144.75
+  ],
+  "stickerBox": [
+   89.0,
+   110.3,
+   99.0,
+   30.5
+  ],
+  "sourceSha256": "93e5b35006ce9df708e9d9d121c566aee20fc5f754d335421930b2dbb6f138c6",
+  "scope": "additional gallery example",
+  "sourceStickerCorners": [
+   88.0,
+   109.2,
+   184.2,
+   109.2,
+   184.2,
+   138.6,
+   88.0,
+   137.9
+  ]
+ },
+ {
+  "family": "industrial",
+  "format": "industrial-sa-1979",
+  "serial": "GR-459",
+  "source": "https://www.bcpl8s.ca/images/Special-Agreement/1980-GR459.jpg",
+  "status": "visible",
+  "observed": {
+   "decal": "1980",
+   "decalMonth": "DEC"
+  },
+  "corners": [
+   1.76,
+   2.5,
+   295.51,
+   2.5,
+   296.49,
+   147.5,
+   1.74,
+   147.5
+  ],
+  "stickerBox": [
+   88.0,
+   110.8,
+   98.5,
+   30.1
+  ],
+  "sourceSha256": "c01efd797fa392d2ca60279b90c868ecf6c515c1d3a051ef107aaad5bd2d864b",
+  "scope": "additional gallery example",
+  "printing": "year-left-trade",
+  "sourceStickerCorners": [
+   87.9,
+   109.9,
+   184.6,
+   109.1,
+   185.2,
+   138.1,
+   88.4,
+   139.3
+  ]
+ },
+ {
+  "family": "industrial",
+  "format": "industrial-logging-1984",
+  "serial": "T94-077",
+  "source": "https://www.bcpl8s.ca/images/Logging/1985-T94077.jpg",
+  "scope": "additional gallery example",
+  "sourceSha256": "6b9c0bc026811020510044c7bd3524f5944597d2374357a6b7f9bc557dab35c3",
+  "status": "visible",
+  "observed": {
+   "decal": "1985",
+   "decalMonth": "DEC"
+  },
+  "note": "Stamped EXP 31.12.84. DEC 85 is a later sticker in the bottom-centre frame."
+ }
+]

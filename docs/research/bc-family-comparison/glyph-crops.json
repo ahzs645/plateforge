@@ -1,0 +1,142 @@
+[
+  {
+    "format": "motorcycle-1949",
+    "character": "1",
+    "box": [
+      109.17,
+      90.0,
+      17.5,
+      67.92
+    ]
+  },
+  {
+    "format": "motorcycle-1949",
+    "character": "5",
+    "box": [
+      150.83,
+      88.75,
+      35.0,
+      68.75
+    ]
+  },
+  {
+    "format": "motorcycle-1949",
+    "character": "4",
+    "box": [
+      196.67,
+      89.17,
+      36.25,
+      68.33
+    ]
+  },
+  {
+    "format": "motorcycle-1949",
+    "character": "2",
+    "box": [
+      244.17,
+      89.58,
+      34.58,
+      67.5
+    ]
+  },
+  {
+    "format": "motorcycle-1973",
+    "character": "1",
+    "box": [
+      26.25,
+      62.08,
+      31.25,
+      68.75
+    ]
+  },
+  {
+    "format": "motorcycle-1973",
+    "character": "2",
+    "box": [
+      70.42,
+      62.5,
+      32.08,
+      67.08
+    ]
+  },
+  {
+    "format": "motorcycle-1973",
+    "character": "7",
+    "box": [
+      112.92,
+      62.92,
+      37.5,
+      66.25
+    ]
+  },
+  {
+    "format": "motorcycle-1973",
+    "character": "0",
+    "box": [
+      158.33,
+      62.92,
+      35.0,
+      67.5
+    ]
+  },
+  {
+    "format": "ham-radio-1977-acme",
+    "character": "V",
+    "box": [
+      14.17,
+      35.83,
+      40.83,
+      76.67
+    ]
+  },
+  {
+    "format": "ham-radio-1977-acme",
+    "character": "E",
+    "box": [
+      63.33,
+      35.0,
+      35.42,
+      77.08
+    ]
+  },
+  {
+    "format": "ham-radio-1977-acme",
+    "character": "7",
+    "box": [
+      108.33,
+      35.42,
+      35.83,
+      76.25
+    ]
+  },
+  {
+    "format": "ham-radio-1977-acme",
+    "character": "A",
+    "box": [
+      160.42,
+      34.58,
+      40.42,
+      75.83
+    ]
+  },
+  {
+    "format": "ham-radio-1977-acme",
+    "character": "P",
+    "box": [
+      207.5,
+      34.58,
+      34.58,
+      75.83
+    ]
+  },
+  {
+    "format": "ham-radio-1977-acme",
+    "character": "F",
+    "box": [
+      252.5,
+      34.58,
+      33.33,
+      75.83
+    ]
+  }
+]

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Sampled glyph-outline and provenance comparison for identical generated inputs and selected dies. Signatures include text, die, fit, per-character outline paths and provenance. They exclude run/glyph transforms and inherited paint/stroke, so unchanged does not establish pixel, spacing or full-scene equivalence. Historical photographic accuracy remains unmeasured.",
+  "scope": "Sampled glyph-outline and provenance comparison for identical generated inputs and selected dies. Signatures include text, die, fit, per-character outline paths and provenance. They exclude run/glyph transforms and inherited paint/stroke, so unchanged does not establish pixel, spacing or full-scene equivalence. Separate source-photo comparisons are recorded in the corresponding review ledgers.",
   "baseline": {
     "revision": "17b974f51c687780c5d0b106fd9ae37e4c83ccae",
     "sourceTree": {
@@ -13,8 +13,8 @@
   "current": {
     "sourceTree": {
       "algorithm": "SHA-256 of JSON [relative path, file SHA-256] pairs sorted by path traversal",
-      "files": 467,
-      "sha256": "4ce5baec50d722e09a38262ff55610d3a6ad3a69a296cd3f6940798e9bd73bb5"
+      "files": 484,
+      "sha256": "eb288e3c7b2aee05eb1143252e0796ebad60d91990d87ab6bd8b2a37613f0d1f"
     },
     "registrySha256": "3929f31db1a126911f58e943960c36286935b0a5442f03142b140bf531793743"
   },
@@ -36,16 +36,16 @@
     "invalidSampleCases": 0
   },
   "after": {
-    "formats": 453,
-    "defaultCases": 453,
-    "explicitDieCases": 193,
+    "formats": 455,
+    "defaultCases": 455,
+    "explicitDieCases": 194,
     "focusCases": 13,
-    "totalCases": 659,
-    "sampledGlyphOccurrences": 13448,
-    "sampledNonWhitespace": 13118,
-    "research": 10263,
-    "profileOverride": 1503,
-    "constructed": 1352,
+    "totalCases": 662,
+    "sampledGlyphOccurrences": 13445,
+    "sampledNonWhitespace": 13127,
+    "research": 9779,
+    "profileOverride": 2027,
+    "constructed": 1321,
     "unlabelled": 0,
     "separateArtworkCharacters": 125,
     "structuralErrors": 0,
@@ -54,12 +54,15 @@
   },
   "caseCoverage": {
     "before": 653,
-    "after": 659,
+    "after": 662,
     "added": [
       "trailer-utility-1968-error/default",
       "trailer-utility-1969-six-digit/default",
       "trailer-utility-flag-2000-astro/default",
       "trailer-utility-flag-waldale-single/default",
+      "industrial-x-1974/default",
+      "industrial-x-1975/default",
+      "industrial-x-1979/by-serial-block",
       "carrier-mc-1972/default",
       "carrier-mc-1974-overrun/default"
     ],
@@ -138,6 +141,270 @@
     ],
     "removed": []
   },
+  "additionalReviews": [
+    {
+      "schemaVersion": 1,
+      "id": "bc-trailer-carrier-2026-11-28",
+      "baseRevision": "fa497e4b6278c70206595fc32081e9dcd1ee00fa",
+      "scope": "Additional, explicitly bounded source review after the original 1985 die-selection comparison. Changed generated samples can reflect grammar/field changes as well as lettering; these signatures are not photographic accuracy scores.",
+      "evidence": [
+        "carrier-README.md",
+        "carrier-source-ledger.json",
+        "utility-coverage.md",
+        "utility-render-verification.json"
+      ],
+      "changed": [
+        {
+          "id": "trailer-utility-1970/default",
+          "reason": "Five/six-digit documented allocation union and all four photographed annual palettes."
+        },
+        {
+          "id": "trailer-utility-1974/default",
+          "reason": "Documented five-digit numeric issue and class-specific renewal fields; selected sticker does not imply an embossed frame."
+        },
+        {
+          "id": "trailer-utility-1979/default",
+          "reason": "Documented E-prefix overflow and later renewal coverage alter the generated input."
+        },
+        {
+          "id": "trailer-utility-1979/bc-acme-1979",
+          "reason": "Same changed E-capable input exercised with the existing explicit ACME die."
+        },
+        {
+          "id": "trailer-utility-1979/bc-hisigns-1982",
+          "reason": "Same changed E-capable input exercised with the existing explicit Hi-Signs die."
+        },
+        {
+          "id": "trailer-utility-flag-2000/default",
+          "reason": "U-series grammar excludes the separately implemented Olympic UYM series; legacy preset now identifies Waldale dual-well coverage."
+        },
+        {
+          "id": "carrier-mc-1970/default",
+          "reason": "1970–71 arrangement, both observed annual palettes, dash-preserving and undashed grammar, independent carrier lettering."
+        },
+        {
+          "id": "carrier-mc-1974/default",
+          "reason": "Cut-down 1974 shell preserves upper arrangement with its own carrier serial; full overrun is separate."
+        }
+      ],
+      "added": [
+        {
+          "id": "trailer-utility-1968-error/default",
+          "reason": "Exact photographed 101105 error; separate repeated-one occurrences, missing TRAILER and top-right date."
+        },
+        {
+          "id": "trailer-utility-1969-six-digit/default",
+          "reason": "Photographed Type II 109413 and six-digit coverage."
+        },
+        {
+          "id": "trailer-utility-flag-2000-astro/default",
+          "reason": "Astrographic U-series single renewal well."
+        },
+        {
+          "id": "trailer-utility-flag-waldale-single/default",
+          "reason": "Photographed Waldale U-series single renewal well, distinct from dual-well examples."
+        },
+        {
+          "id": "carrier-mc-1972/default",
+          "reason": "1972–73 wording order and the supplied 2-816 specimen; independent role-specific lettering."
+        },
+        {
+          "id": "carrier-mc-1974-overrun/default",
+          "reason": "Full 1974 overrun arrangement, large serial and province at bottom, evidenced by 19-435."
+        }
+      ],
+      "removed": []
+    },
+    {
+      "schemaVersion": 1,
+      "id": "bc-industrial",
+      "baseRevision": "b3cafc3d391ee5f7e4dd35df9f7eebf101eeb503",
+      "evidence": [
+        "README.md",
+        "glyph-sources.json",
+        "decals.md"
+      ],
+      "changed": [
+        {
+          "id": "industrial-x-1957/default",
+          "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+        },
+        {
+          "id": "industrial-xh-1958/default",
+          "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+        },
+        {
+          "id": "industrial-x-1964/default",
+          "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+        },
+        {
+          "id": "industrial-x-1972/default",
+          "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+        },
+        {
+          "id": "industrial-x-1972/bc-oakalla-1970",
+          "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+        },
+        {
+          "id": "industrial-x-1972/bc-oakalla-1955",
+          "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+        },
+        {
+          "id": "industrial-x-1972/bc-oakalla-1973",
+          "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+        },
+        {
+          "id": "industrial-x-1976/default",
+          "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+        },
+        {
+          "id": "industrial-x-1976/bc-oakalla-1973",
+          "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+        },
+        {
+          "id": "industrial-x-1976/bc-acme-1978",
+          "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+        },
+        {
+          "id": "industrial-x-1979/default",
+          "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+        },
+        {
+          "id": "industrial-x-1979/bc-acme-1979",
+          "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+        },
+        {
+          "id": "industrial-x-1979/bc-hisigns-1982",
+          "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+        },
+        {
+          "id": "industrial-x-flag/default",
+          "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+        },
+        {
+          "id": "industrial-x-flag/bc-astro-3",
+          "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+        },
+        {
+          "id": "industrial-x-flag/bc-astro-4",
+          "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+        },
+        {
+          "id": "industrial-x-flag/bc-waldale",
+          "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+        }
+      ],
+      "added": [
+        {
+          "id": "industrial-x-1974/default",
+          "reason": "Photographed 1974 renewal base."
+        },
+        {
+          "id": "industrial-x-1975/default",
+          "reason": "Photographed 1975 base with continuous figures."
+        },
+        {
+          "id": "industrial-x-1979/by-serial-block",
+          "reason": "Automatic selection for the 1979 and 1983 manufacturing blocks."
+        }
+      ],
+      "removed": []
+    },
+    {
+      "schemaVersion": 1,
+      "id": "bc-family-comparison",
+      "baseRevision": "4d265c34297e4b6e1445a77eb855b2ed67e76b24",
+      "evidence": [
+        "README.md",
+        "glyph-crops.json",
+        "calibration.json"
+      ],
+      "changed": [
+        {
+          "id": "commercial-1979/bc-hisigns-1982",
+          "reason": "The photographed 15·17·FB documents raised separators and wider pair spacing."
+        },
+        {
+          "id": "motorcycle-1949/default",
+          "reason": "Painted serial faces and stamp spacing follow the registered specimen in glyph-crops.json."
+        },
+        {
+          "id": "motorcycle-1973/default",
+          "reason": "Painted serial faces and stamp spacing follow the registered specimen in glyph-crops.json."
+        },
+        {
+          "id": "industrial-logging-1961/default",
+          "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+        },
+        {
+          "id": "industrial-logging-1972/default",
+          "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+        },
+        {
+          "id": "industrial-logging-1972/bc-oakalla-1973",
+          "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+        },
+        {
+          "id": "industrial-logging-1972/bc-acme-1978",
+          "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+        },
+        {
+          "id": "industrial-logging-1972/bc-oakalla-1970",
+          "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+        },
+        {
+          "id": "industrial-logging-1980/default",
+          "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+        },
+        {
+          "id": "industrial-logging-1980/bc-acme-1979",
+          "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+        },
+        {
+          "id": "industrial-logging-1980/bc-hisigns-1982",
+          "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+        },
+        {
+          "id": "industrial-logging-1984/default",
+          "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+        },
+        {
+          "id": "industrial-logging-1984/bc-acme-1979",
+          "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+        },
+        {
+          "id": "industrial-logging-1984/bc-hisigns-1982",
+          "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+        },
+        {
+          "id": "industrial-logging-1985/default",
+          "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+        },
+        {
+          "id": "industrial-logging-1985/bc-astro-3",
+          "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+        },
+        {
+          "id": "industrial-logging-1985/bc-astro-4",
+          "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+        },
+        {
+          "id": "industrial-logging-1985/bc-waldale",
+          "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+        },
+        {
+          "id": "carrier-prorate-1979/bc-hisigns-1982",
+          "reason": "The P13·143 photograph documents the taller and wider serial run."
+        },
+        {
+          "id": "ham-radio-1977-acme/default",
+          "reason": "Painted serial faces and stamp spacing follow the registered specimen in glyph-crops.json."
+        }
+      ],
+      "added": [],
+      "removed": []
+    }
+  ],
   "changedCases": [
     {
       "id": "1985-flag/bc-astro-1",
@@ -166,6 +433,13 @@
       "kind": "explicit-die",
       "serial": "KXS-276",
       "selectedDie": "bc-waldale"
+    },
+    {
+      "id": "commercial-1979/bc-hisigns-1982",
+      "format": "commercial-1979",
+      "kind": "explicit-die",
+      "serial": "97-60-HB",
+      "selectedDie": "bc-hisigns-1982"
     },
     {
       "id": "trailer-utility-1970/default",
@@ -210,6 +484,244 @@
       "selectedDie": null
     },
     {
+      "id": "motorcycle-1949/default",
+      "format": "motorcycle-1949",
+      "kind": "default",
+      "serial": "2714",
+      "selectedDie": null
+    },
+    {
+      "id": "motorcycle-1973/default",
+      "format": "motorcycle-1973",
+      "kind": "default",
+      "serial": "114220",
+      "selectedDie": null
+    },
+    {
+      "id": "industrial-x-1957/default",
+      "format": "industrial-x-1957",
+      "kind": "default",
+      "serial": "X5-693",
+      "selectedDie": null
+    },
+    {
+      "id": "industrial-xh-1958/default",
+      "format": "industrial-xh-1958",
+      "kind": "default",
+      "serial": "XH674",
+      "selectedDie": null
+    },
+    {
+      "id": "industrial-x-1964/default",
+      "format": "industrial-x-1964",
+      "kind": "default",
+      "serial": "X813",
+      "selectedDie": null
+    },
+    {
+      "id": "industrial-x-1972/default",
+      "format": "industrial-x-1972",
+      "kind": "default",
+      "serial": "X41-496",
+      "selectedDie": "bc-oakalla-1970"
+    },
+    {
+      "id": "industrial-x-1972/bc-oakalla-1970",
+      "format": "industrial-x-1972",
+      "kind": "explicit-die",
+      "serial": "X41-496",
+      "selectedDie": "bc-oakalla-1970"
+    },
+    {
+      "id": "industrial-x-1972/bc-oakalla-1955",
+      "format": "industrial-x-1972",
+      "kind": "explicit-die",
+      "serial": "X41-496",
+      "selectedDie": "bc-oakalla-1955"
+    },
+    {
+      "id": "industrial-x-1972/bc-oakalla-1973",
+      "format": "industrial-x-1972",
+      "kind": "explicit-die",
+      "serial": "X41-496",
+      "selectedDie": "bc-oakalla-1973"
+    },
+    {
+      "id": "industrial-x-1976/default",
+      "format": "industrial-x-1976",
+      "kind": "default",
+      "serial": "X00-996",
+      "selectedDie": "bc-oakalla-1973"
+    },
+    {
+      "id": "industrial-x-1976/bc-oakalla-1973",
+      "format": "industrial-x-1976",
+      "kind": "explicit-die",
+      "serial": "X00-996",
+      "selectedDie": "bc-oakalla-1973"
+    },
+    {
+      "id": "industrial-x-1976/bc-acme-1978",
+      "format": "industrial-x-1976",
+      "kind": "explicit-die",
+      "serial": "X00-996",
+      "selectedDie": "bc-acme-1978"
+    },
+    {
+      "id": "industrial-x-1979/default",
+      "format": "industrial-x-1979",
+      "kind": "default",
+      "serial": "X72-691",
+      "selectedDie": ""
+    },
+    {
+      "id": "industrial-x-1979/bc-acme-1979",
+      "format": "industrial-x-1979",
+      "kind": "explicit-die",
+      "serial": "X72-691",
+      "selectedDie": "bc-acme-1979"
+    },
+    {
+      "id": "industrial-x-1979/bc-hisigns-1982",
+      "format": "industrial-x-1979",
+      "kind": "explicit-die",
+      "serial": "X72-691",
+      "selectedDie": "bc-hisigns-1982"
+    },
+    {
+      "id": "industrial-x-flag/default",
+      "format": "industrial-x-flag",
+      "kind": "default",
+      "serial": "X0-8488",
+      "selectedDie": "bc-astro-3"
+    },
+    {
+      "id": "industrial-x-flag/bc-astro-3",
+      "format": "industrial-x-flag",
+      "kind": "explicit-die",
+      "serial": "X0-8488",
+      "selectedDie": "bc-astro-3"
+    },
+    {
+      "id": "industrial-x-flag/bc-astro-4",
+      "format": "industrial-x-flag",
+      "kind": "explicit-die",
+      "serial": "X0-8488",
+      "selectedDie": "bc-astro-4"
+    },
+    {
+      "id": "industrial-x-flag/bc-waldale",
+      "format": "industrial-x-flag",
+      "kind": "explicit-die",
+      "serial": "X0-8488",
+      "selectedDie": "bc-waldale"
+    },
+    {
+      "id": "industrial-logging-1961/default",
+      "format": "industrial-logging-1961",
+      "kind": "default",
+      "serial": "T503",
+      "selectedDie": null
+    },
+    {
+      "id": "industrial-logging-1972/default",
+      "format": "industrial-logging-1972",
+      "kind": "default",
+      "serial": "T33-643",
+      "selectedDie": "bc-oakalla-1973"
+    },
+    {
+      "id": "industrial-logging-1972/bc-oakalla-1973",
+      "format": "industrial-logging-1972",
+      "kind": "explicit-die",
+      "serial": "T33-643",
+      "selectedDie": "bc-oakalla-1973"
+    },
+    {
+      "id": "industrial-logging-1972/bc-acme-1978",
+      "format": "industrial-logging-1972",
+      "kind": "explicit-die",
+      "serial": "T33-643",
+      "selectedDie": "bc-acme-1978"
+    },
+    {
+      "id": "industrial-logging-1972/bc-oakalla-1970",
+      "format": "industrial-logging-1972",
+      "kind": "explicit-die",
+      "serial": "T33-643",
+      "selectedDie": "bc-oakalla-1970"
+    },
+    {
+      "id": "industrial-logging-1980/default",
+      "format": "industrial-logging-1980",
+      "kind": "default",
+      "serial": "T03-909",
+      "selectedDie": "bc-acme-1979"
+    },
+    {
+      "id": "industrial-logging-1980/bc-acme-1979",
+      "format": "industrial-logging-1980",
+      "kind": "explicit-die",
+      "serial": "T03-909",
+      "selectedDie": "bc-acme-1979"
+    },
+    {
+      "id": "industrial-logging-1980/bc-hisigns-1982",
+      "format": "industrial-logging-1980",
+      "kind": "explicit-die",
+      "serial": "T03-909",
+      "selectedDie": "bc-hisigns-1982"
+    },
+    {
+      "id": "industrial-logging-1984/default",
+      "format": "industrial-logging-1984",
+      "kind": "default",
+      "serial": "T49-969",
+      "selectedDie": "bc-acme-1979"
+    },
+    {
+      "id": "industrial-logging-1984/bc-acme-1979",
+      "format": "industrial-logging-1984",
+      "kind": "explicit-die",
+      "serial": "T49-969",
+      "selectedDie": "bc-acme-1979"
+    },
+    {
+      "id": "industrial-logging-1984/bc-hisigns-1982",
+      "format": "industrial-logging-1984",
+      "kind": "explicit-die",
+      "serial": "T49-969",
+      "selectedDie": "bc-hisigns-1982"
+    },
+    {
+      "id": "industrial-logging-1985/default",
+      "format": "industrial-logging-1985",
+      "kind": "default",
+      "serial": "T4-2582",
+      "selectedDie": "bc-astro-3"
+    },
+    {
+      "id": "industrial-logging-1985/bc-astro-3",
+      "format": "industrial-logging-1985",
+      "kind": "explicit-die",
+      "serial": "T4-2582",
+      "selectedDie": "bc-astro-3"
+    },
+    {
+      "id": "industrial-logging-1985/bc-astro-4",
+      "format": "industrial-logging-1985",
+      "kind": "explicit-die",
+      "serial": "T4-2582",
+      "selectedDie": "bc-astro-4"
+    },
+    {
+      "id": "industrial-logging-1985/bc-waldale",
+      "format": "industrial-logging-1985",
+      "kind": "explicit-die",
+      "serial": "T4-2582",
+      "selectedDie": "bc-waldale"
+    },
+    {
       "id": "carrier-mc-1970/default",
       "format": "carrier-mc-1970",
       "kind": "default",
@@ -221,6 +733,20 @@
       "format": "carrier-mc-1974",
       "kind": "default",
       "serial": "18-084",
+      "selectedDie": null
+    },
+    {
+      "id": "carrier-prorate-1979/bc-hisigns-1982",
+      "format": "carrier-prorate-1979",
+      "kind": "explicit-die",
+      "serial": "P18-262",
+      "selectedDie": "bc-hisigns-1982"
+    },
+    {
+      "id": "ham-radio-1977-acme/default",
+      "format": "ham-radio-1977-acme",
+      "kind": "default",
+      "serial": "VE7OQ",
       "selectedDie": null
     },
     {
@@ -253,7 +779,7 @@
     }
   ],
   "unchangedDefaultCasesDefinition": "Identical sampled glyph-outline/provenance signatures, including text and fit; not pixel, spacing or full-scene equivalence.",
-  "unchangedDefaultCases": 441,
+  "unchangedDefaultCases": 426,
   "unexpectedChangedCases": [],
   "focusedChanges": [
     {

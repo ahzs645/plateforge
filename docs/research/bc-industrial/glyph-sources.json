@@ -1,0 +1,1471 @@
+{
+ "early": {
+  "X": {
+   "source": "1959-X865(XL).jpg",
+   "serial": "X865",
+   "glyphIndex": 0,
+   "plateBox": [
+    65.5,
+    23.5,
+    38.75,
+    76.25
+   ]
+  },
+  "8": {
+   "source": "1959-X865(XL).jpg",
+   "serial": "X865",
+   "glyphIndex": 1,
+   "plateBox": [
+    111.0,
+    24.25,
+    36.0,
+    75.5
+   ]
+  },
+  "6": {
+   "source": "1959-X865(XL).jpg",
+   "serial": "X865",
+   "glyphIndex": 2,
+   "plateBox": [
+    155.0,
+    24.0,
+    36.5,
+    75.75
+   ]
+  },
+  "5": {
+   "source": "1959-X865(XL).jpg",
+   "serial": "X865",
+   "glyphIndex": 3,
+   "plateBox": [
+    199.0,
+    23.75,
+    37.25,
+    76.75
+   ]
+  },
+  "H": {
+   "source": "1959-XH646(mid).jpg",
+   "serial": "XH646",
+   "glyphIndex": 1,
+   "plateBox": [
+    87,
+    26,
+    36,
+    76
+   ]
+  },
+  "9": {
+   "source": "1959-XH958(XL).jpg",
+   "serial": "XH958",
+   "glyphIndex": 2,
+   "plateBox": [
+    132,
+    24,
+    37,
+    77
+   ]
+  },
+  "4": {
+   "source": "1959-XH646(mid).jpg",
+   "serial": "XH646",
+   "glyphIndex": 3,
+   "plateBox": [
+    175.25,
+    24.75,
+    36.25,
+    76.5
+   ]
+  },
+  "7": {
+   "source": "1966-X7(XL).jpg",
+   "serial": "X7",
+   "glyphIndex": 1,
+   "plateBox": [
+    157.5,
+    34.75,
+    36.0,
+    75.0
+   ]
+  },
+  "1": {
+   "source": "1957-X1856.jpg",
+   "serial": "X1-856",
+   "glyphIndex": 1,
+   "plateBox": [
+    78.25,
+    22.5,
+    37.75,
+    76.0
+   ]
+  },
+  "0": {
+   "source": "1958-X908.jpg",
+   "serial": "X908",
+   "glyphIndex": 2,
+   "plateBox": [
+    158.5,
+    42.5,
+    36.25,
+    73.75
+   ]
+  },
+  "2": {
+   "source": "1963-X1122.jpg",
+   "serial": "X1-122",
+   "glyphIndex": 3,
+   "plateBox": [
+    195.75,
+    24.25,
+    38.75,
+    77.0
+   ]
+  },
+  "3": {
+   "source": "1967-Industrial-Vehicle-X1348.gif",
+   "serial": "X1-348",
+   "glyphIndex": 2,
+   "plateBox": [
+    138.75,
+    30.75,
+    37.75,
+    78.0
+   ]
+  }
+ },
+ "annual": {
+  "X": {
+   "source": "1973-X36301(XL).jpg",
+   "serial": "X36-301",
+   "glyphIndex": 0,
+   "plateBox": [
+    13.5,
+    32.5,
+    38.25,
+    76.75
+   ]
+  },
+  "3": {
+   "source": "1973-X36301(XL).jpg",
+   "serial": "X36-301",
+   "glyphIndex": 1,
+   "plateBox": [
+    58.25,
+    31.25,
+    36.25,
+    77.5
+   ]
+  },
+  "6": {
+   "source": "1973-X36301(XL).jpg",
+   "serial": "X36-301",
+   "glyphIndex": 2,
+   "plateBox": [
+    103.0,
+    32.75,
+    36.5,
+    77.25
+   ]
+  },
+  "0": {
+   "source": "1973-X36301(XL).jpg",
+   "serial": "X36-301",
+   "glyphIndex": 4,
+   "plateBox": [
+    203.25,
+    31.5,
+    35.5,
+    77.0
+   ]
+  },
+  "1": {
+   "source": "1973-X36301(XL).jpg",
+   "serial": "X36-301",
+   "glyphIndex": 5,
+   "plateBox": [
+    247.0,
+    31.75,
+    34.75,
+    76.0
+   ]
+  },
+  "8": {
+   "source": "1973-X38357(XL).jpg",
+   "serial": "X38-357",
+   "glyphIndex": 2,
+   "plateBox": [
+    102.5,
+    31.5,
+    37.0,
+    76.0
+   ]
+  },
+  "5": {
+   "source": "1973-X38357(XL).jpg",
+   "serial": "X38-357",
+   "glyphIndex": 4,
+   "plateBox": [
+    201.5,
+    33.75,
+    36.25,
+    75.25
+   ]
+  },
+  "7": {
+   "source": "1973-X38357(XL).jpg",
+   "serial": "X38-357",
+   "glyphIndex": 5,
+   "plateBox": [
+    246.5,
+    33.0,
+    36.5,
+    75.0
+   ]
+  },
+  "4": {
+   "source": "1972-X37447(XL).jpg",
+   "serial": "X37-447",
+   "glyphIndex": 3,
+   "plateBox": [
+    161.25,
+    33.75,
+    35.5,
+    75.5
+   ]
+  },
+  "2": {
+   "source": "1974-X40231(XL).jpg",
+   "serial": "X40-231",
+   "glyphIndex": 3,
+   "plateBox": [
+    159.75,
+    33.25,
+    37.5,
+    76.75
+   ]
+  },
+  "9": {
+   "source": "large/1976-X39661(XL).jpg",
+   "serial": "X39-661",
+   "glyphIndex": 2,
+   "plateBox": [
+    105.0,
+    35.0,
+    37.0,
+    75.0
+   ]
+  }
+ },
+ "acme": {
+  "X": {
+   "source": "1986-X68886(XL).jpg",
+   "serial": "X68-886",
+   "glyphIndex": 0,
+   "plateBox": [
+    22.0,
+    24.75,
+    27.0,
+    74.5
+   ]
+  },
+  "6": {
+   "source": "1986-X68886(XL).jpg",
+   "serial": "X68-886",
+   "glyphIndex": 1,
+   "plateBox": [
+    57.5,
+    28.5,
+    28.5,
+    71.5
+   ]
+  },
+  "8": {
+   "source": "1986-X68886(XL).jpg",
+   "serial": "X68-886",
+   "glyphIndex": 2,
+   "plateBox": [
+    99.75,
+    28.0,
+    30.25,
+    71.0
+   ]
+  },
+  "7": {
+   "source": "1985-X67870(XL).jpg",
+   "serial": "X67-870",
+   "glyphIndex": 2,
+   "plateBox": [
+    102.0,
+    27.25,
+    30.75,
+    73.0
+   ]
+  },
+  "0": {
+   "source": "1985-X67870(XL).jpg",
+   "serial": "X67-870",
+   "glyphIndex": 5,
+   "plateBox": [
+    247.75,
+    28.0,
+    29.75,
+    73.75
+   ]
+  },
+  "5": {
+   "source": "1983-X59916(XL).jpg",
+   "serial": "X59-916",
+   "glyphIndex": 1,
+   "plateBox": [
+    63.25,
+    30.25,
+    29.0,
+    71.25
+   ]
+  },
+  "9": {
+   "source": "1983-X59916(XL).jpg",
+   "serial": "X59-916",
+   "glyphIndex": 2,
+   "plateBox": [
+    101.75,
+    30.5,
+    31.5,
+    71.75
+   ]
+  },
+  "1": {
+   "source": "1983-X59916(XL).jpg",
+   "serial": "X59-916",
+   "glyphIndex": 4,
+   "plateBox": [
+    202.25,
+    29.75,
+    21.0,
+    73.25
+   ]
+  },
+  "2": {
+   "source": "1981-X62601(XL).jpg",
+   "serial": "X62-601",
+   "glyphIndex": 2,
+   "plateBox": [
+    100.25,
+    29.75,
+    30.75,
+    74.0
+   ]
+  },
+  "4": {
+   "source": "1980-X54082(XL).jpg",
+   "serial": "X54-082",
+   "glyphIndex": 2,
+   "plateBox": [
+    105.0,
+    28.5,
+    32.75,
+    72.75
+   ]
+  },
+  "3": {
+   "source": "1984-Industrial-Vehicle-X63.gif",
+   "serial": "X63-336",
+   "glyphIndex": 2,
+   "plateBox": [
+    96.5,
+    25.5,
+    30.75,
+    74.75
+   ]
+  }
+ },
+ "highSigns": {
+  "X": {
+   "source": "1985-X70123(XL).jpg",
+   "serial": "X70-123",
+   "glyphIndex": 0,
+   "plateBox": [
+    12.5,
+    30.5,
+    34.5,
+    67.75
+   ]
+  },
+  "7": {
+   "source": "1985-X70123(XL).jpg",
+   "serial": "X70-123",
+   "glyphIndex": 1,
+   "plateBox": [
+    55.0,
+    30.5,
+    34.25,
+    68.25
+   ]
+  },
+  "0": {
+   "source": "1985-X70123(XL).jpg",
+   "serial": "X70-123",
+   "glyphIndex": 2,
+   "plateBox": [
+    96.25,
+    31.5,
+    35.25,
+    67.5
+   ]
+  },
+  "1": {
+   "source": "1985-X70123(XL).jpg",
+   "serial": "X70-123",
+   "glyphIndex": 3,
+   "plateBox": [
+    174.75,
+    31.5,
+    16.0,
+    69.25
+   ]
+  },
+  "2": {
+   "source": "1985-X70123(XL).jpg",
+   "serial": "X70-123",
+   "glyphIndex": 4,
+   "plateBox": [
+    210.75,
+    31.0,
+    34.25,
+    69.5
+   ]
+  },
+  "3": {
+   "source": "1985-X70123(XL).jpg",
+   "serial": "X70-123",
+   "glyphIndex": 5,
+   "plateBox": [
+    252.25,
+    31.75,
+    35.75,
+    68.0
+   ]
+  }
+ },
+ "flagEarly": {
+  "X": {
+   "source": "1986-X00005(XL).jpg",
+   "serial": "X0-0005",
+   "glyphIndex": 0,
+   "plateBox": [
+    10.75,
+    44.25,
+    33.0,
+    64.75
+   ]
+  },
+  "0": {
+   "source": "1986-X00005(XL).jpg",
+   "serial": "X0-0005",
+   "glyphIndex": 1,
+   "plateBox": [
+    52.75,
+    43.75,
+    27.75,
+    64.25
+   ]
+  },
+  "5": {
+   "source": "1986-X00005(XL).jpg",
+   "serial": "X0-0005",
+   "glyphIndex": 5,
+   "plateBox": [
+    257.5,
+    42.75,
+    30.5,
+    62.75
+   ]
+  },
+  "8": {
+   "source": "1989-X00839(XL).jpg",
+   "serial": "X0-0839",
+   "glyphIndex": 3,
+   "plateBox": [
+    183.0,
+    46.0,
+    27.75,
+    63.5
+   ]
+  },
+  "3": {
+   "source": "1989-X00839(XL).jpg",
+   "serial": "X0-0839",
+   "glyphIndex": 4,
+   "plateBox": [
+    220.25,
+    46.75,
+    28.25,
+    62.75
+   ]
+  },
+  "9": {
+   "source": "1989-X00839(XL).jpg",
+   "serial": "X0-0839",
+   "glyphIndex": 5,
+   "plateBox": [
+    257.75,
+    47.0,
+    29.0,
+    62.75
+   ]
+  },
+  "4": {
+   "source": "1988-X04388(XL).jpg",
+   "serial": "X0-4388",
+   "glyphIndex": 2,
+   "plateBox": [
+    142.75,
+    44.5,
+    32.75,
+    63.0
+   ]
+  },
+  "1": {
+   "source": "1992-X11411(XL).jpg",
+   "serial": "X1-1411",
+   "glyphIndex": 1,
+   "plateBox": [
+    55.75,
+    44.75,
+    18.5,
+    64.0
+   ]
+  },
+  "2": {
+   "source": "1991-X10265(XL).jpg",
+   "serial": "X1-0265",
+   "glyphIndex": 3,
+   "plateBox": [
+    180.75,
+    43.0,
+    32.25,
+    66.0
+   ]
+  },
+  "6": {
+   "source": "1991-X10265(XL).jpg",
+   "serial": "X1-0265",
+   "glyphIndex": 4,
+   "plateBox": [
+    221.0,
+    44.0,
+    28.25,
+    64.5
+   ]
+  }
+ },
+ "flagMiddle": {
+  "X": {
+   "source": "2003-X39148(XL).jpg",
+   "serial": "X3-9148",
+   "glyphIndex": 0,
+   "plateBox": [
+    16.25,
+    38.75,
+    30.5,
+    66.0
+   ]
+  },
+  "3": {
+   "source": "2003-X39148(XL).jpg",
+   "serial": "X3-9148",
+   "glyphIndex": 1,
+   "plateBox": [
+    54.25,
+    39.25,
+    31.5,
+    65.25
+   ]
+  },
+  "9": {
+   "source": "2003-X39148(XL).jpg",
+   "serial": "X3-9148",
+   "glyphIndex": 2,
+   "plateBox": [
+    139.25,
+    39.5,
+    32.25,
+    65.25
+   ]
+  },
+  "1": {
+   "source": "2003-X39148(XL).jpg",
+   "serial": "X3-9148",
+   "glyphIndex": 3,
+   "plateBox": [
+    185.75,
+    40.0,
+    11.75,
+    67.5
+   ]
+  },
+  "4": {
+   "source": "2003-X39148(XL).jpg",
+   "serial": "X3-9148",
+   "glyphIndex": 4,
+   "plateBox": [
+    216.25,
+    41.5,
+    30.25,
+    64.0
+   ]
+  },
+  "8": {
+   "source": "2003-X39148(XL).jpg",
+   "serial": "X3-9148",
+   "glyphIndex": 5,
+   "plateBox": [
+    255.0,
+    41.5,
+    30.5,
+    64.5
+   ]
+  },
+  "2": {
+   "source": "1997-X20123(XL).jpg",
+   "serial": "X2-0123",
+   "glyphIndex": 1,
+   "plateBox": [
+    52.0,
+    36.0,
+    31.5,
+    70.25
+   ]
+  },
+  "0": {
+   "source": "1997-X20123(XL).jpg",
+   "serial": "X2-0123",
+   "glyphIndex": 2,
+   "plateBox": [
+    135.75,
+    38.75,
+    32.25,
+    67.25
+   ]
+  },
+  "5": {
+   "source": "1999-X31577.jpg",
+   "serial": "X3-1577",
+   "glyphIndex": 3,
+   "plateBox": [
+    170.0,
+    39.5,
+    32.0,
+    66.25
+   ]
+  },
+  "7": {
+   "source": "1999-X31577.jpg",
+   "serial": "X3-1577",
+   "glyphIndex": 4,
+   "plateBox": [
+    209.75,
+    38.0,
+    31.25,
+    66.0
+   ]
+  }
+ },
+ "flagLate": {
+  "X": {
+   "source": "2011-X53030(XL).jpg",
+   "serial": "X5-3030",
+   "glyphIndex": 0,
+   "plateBox": [
+    13.25,
+    43.5,
+    33.0,
+    65.0
+   ]
+  },
+  "5": {
+   "source": "2011-X53030(XL).jpg",
+   "serial": "X5-3030",
+   "glyphIndex": 1,
+   "plateBox": [
+    51.5,
+    44.0,
+    33.75,
+    65.0
+   ]
+  },
+  "3": {
+   "source": "2011-X53030(XL).jpg",
+   "serial": "X5-3030",
+   "glyphIndex": 2,
+   "plateBox": [
+    131.75,
+    43.75,
+    34.75,
+    65.25
+   ]
+  },
+  "0": {
+   "source": "2011-X53030(XL).jpg",
+   "serial": "X5-3030",
+   "glyphIndex": 3,
+   "plateBox": [
+    174.0,
+    44.25,
+    34.0,
+    65.0
+   ]
+  },
+  "6": {
+   "source": "2015-X60457(XL).jpg",
+   "serial": "X6-0457",
+   "glyphIndex": 1,
+   "plateBox": [
+    53.75,
+    43.75,
+    33.75,
+    64.0
+   ]
+  },
+  "4": {
+   "source": "2015-X60457(XL).jpg",
+   "serial": "X6-0457",
+   "glyphIndex": 3,
+   "plateBox": [
+    172.25,
+    44.25,
+    34.0,
+    64.0
+   ]
+  },
+  "7": {
+   "source": "2015-X60457(XL).jpg",
+   "serial": "X6-0457",
+   "glyphIndex": 5,
+   "plateBox": [
+    251.5,
+    44.75,
+    34.5,
+    64.5
+   ]
+  }
+ },
+ "annualSlogan": {
+  "B": {
+   "source": "1973-X36301(XL).jpg",
+   "run": "BEAUTIFUL",
+   "glyphIndex": 0,
+   "plateBox": [
+    94.5,
+    10.5,
+    12.0,
+    15.5
+   ]
+  },
+  "E": {
+   "source": "1973-X36301(XL).jpg",
+   "run": "BEAUTIFUL",
+   "glyphIndex": 1,
+   "plateBox": [
+    109.5,
+    10.75,
+    10.5,
+    15.0
+   ]
+  },
+  "A": {
+   "source": "1973-X36301(XL).jpg",
+   "run": "BEAUTIFUL",
+   "glyphIndex": 2,
+   "plateBox": [
+    123.25,
+    11.0,
+    11.5,
+    14.25
+   ]
+  },
+  "U": {
+   "source": "1973-X36301(XL).jpg",
+   "run": "BEAUTIFUL",
+   "glyphIndex": 3,
+   "plateBox": [
+    137.25,
+    11.5,
+    11.25,
+    14.5
+   ]
+  },
+  "T": {
+   "source": "1973-X36301(XL).jpg",
+   "run": "BEAUTIFUL",
+   "glyphIndex": 4,
+   "plateBox": [
+    152.0,
+    11.0,
+    9.0,
+    14.75
+   ]
+  },
+  "I": {
+   "source": "1973-X36301(XL).jpg",
+   "run": "BEAUTIFUL",
+   "glyphIndex": 5,
+   "plateBox": [
+    163.5,
+    11.5,
+    2.75,
+    14.0
+   ]
+  },
+  "F": {
+   "source": "1973-X36301(XL).jpg",
+   "run": "BEAUTIFUL",
+   "glyphIndex": 6,
+   "plateBox": [
+    169.75,
+    11.0,
+    9.75,
+    14.5
+   ]
+  },
+  "L": {
+   "source": "1973-X36301(XL).jpg",
+   "run": "BEAUTIFUL",
+   "glyphIndex": 8,
+   "plateBox": [
+    196.5,
+    11.5,
+    10.5,
+    14.5
+   ]
+  }
+ },
+ "annualProvince": {
+  "B": {
+   "source": "1973-X36301(XL).jpg",
+   "run": "BRITISH",
+   "glyphIndex": 0,
+   "plateBox": [
+    45.0,
+    114.0,
+    9.75,
+    13.5
+   ]
+  },
+  "R": {
+   "source": "1973-X36301(XL).jpg",
+   "run": "BRITISH",
+   "glyphIndex": 1,
+   "plateBox": [
+    59.0,
+    114.25,
+    9.25,
+    12.25
+   ]
+  },
+  "I": {
+   "source": "1973-X36301(XL).jpg",
+   "run": "BRITISH",
+   "glyphIndex": 2,
+   "plateBox": [
+    72.75,
+    115.25,
+    1.25,
+    12.0
+   ]
+  },
+  "T": {
+   "source": "1973-X36301(XL).jpg",
+   "run": "BRITISH",
+   "glyphIndex": 3,
+   "plateBox": [
+    78.25,
+    114.25,
+    8.5,
+    13.25
+   ]
+  },
+  "S": {
+   "source": "1973-X36301(XL).jpg",
+   "run": "BRITISH",
+   "glyphIndex": 5,
+   "plateBox": [
+    96.25,
+    114.0,
+    10.0,
+    14.5
+   ]
+  },
+  "H": {
+   "source": "1973-X36301(XL).jpg",
+   "run": "BRITISH",
+   "glyphIndex": 6,
+   "plateBox": [
+    110.0,
+    115.0,
+    10.25,
+    13.0
+   ]
+  },
+  "C": {
+   "source": "1973-X36301(XL).jpg",
+   "run": "COLUMBIA",
+   "glyphIndex": 0,
+   "plateBox": [
+    157.5,
+    114.5,
+    10.75,
+    14.75
+   ]
+  },
+  "O": {
+   "source": "1973-X36301(XL).jpg",
+   "run": "COLUMBIA",
+   "glyphIndex": 1,
+   "plateBox": [
+    171.5,
+    114.5,
+    10.25,
+    14.5
+   ]
+  },
+  "L": {
+   "source": "1973-X36301(XL).jpg",
+   "run": "COLUMBIA",
+   "glyphIndex": 2,
+   "plateBox": [
+    185.0,
+    114.5,
+    9.5,
+    14.5
+   ]
+  },
+  "U": {
+   "source": "1973-X36301(XL).jpg",
+   "run": "COLUMBIA",
+   "glyphIndex": 3,
+   "plateBox": [
+    197.25,
+    114.5,
+    10.5,
+    14.5
+   ]
+  },
+  "M": {
+   "source": "1973-X36301(XL).jpg",
+   "run": "COLUMBIA",
+   "glyphIndex": 4,
+   "plateBox": [
+    211.0,
+    114.25,
+    14.5,
+    14.25
+   ]
+  },
+  "A": {
+   "source": "1973-X36301(XL).jpg",
+   "run": "COLUMBIA",
+   "glyphIndex": 7,
+   "plateBox": [
+    247.5,
+    114.75,
+    11.5,
+    13.0
+   ]
+  }
+ },
+ "greenSlogan": {
+  "B": {
+   "source": "1986-X68886(XL).jpg",
+   "run": "BEAUTIFUL",
+   "glyphIndex": 0,
+   "plateBox": [
+    84.25,
+    7.75,
+    12.5,
+    14.5
+   ]
+  },
+  "E": {
+   "source": "1986-X68886(XL).jpg",
+   "run": "BEAUTIFUL",
+   "glyphIndex": 1,
+   "plateBox": [
+    102.25,
+    7.75,
+    12.0,
+    14.25
+   ]
+  },
+  "A": {
+   "source": "1986-X68886(XL).jpg",
+   "run": "BEAUTIFUL",
+   "glyphIndex": 2,
+   "plateBox": [
+    119.0,
+    7.75,
+    14.25,
+    14.0
+   ]
+  },
+  "U": {
+   "source": "1986-X68886(XL).jpg",
+   "run": "BEAUTIFUL",
+   "glyphIndex": 3,
+   "plateBox": [
+    137.25,
+    8.25,
+    11.25,
+    14.0
+   ]
+  },
+  "T": {
+   "source": "1986-X68886(XL).jpg",
+   "run": "BEAUTIFUL",
+   "glyphIndex": 4,
+   "plateBox": [
+    154.0,
+    7.75,
+    11.5,
+    14.0
+   ]
+  },
+  "I": {
+   "source": "1986-X68886(XL).jpg",
+   "run": "BEAUTIFUL",
+   "glyphIndex": 5,
+   "plateBox": [
+    170.0,
+    8.25,
+    3.0,
+    13.5
+   ]
+  },
+  "F": {
+   "source": "1986-X68886(XL).jpg",
+   "run": "BEAUTIFUL",
+   "glyphIndex": 6,
+   "plateBox": [
+    177.75,
+    8.0,
+    11.75,
+    13.75
+   ]
+  },
+  "L": {
+   "source": "1986-X68886(XL).jpg",
+   "run": "BEAUTIFUL",
+   "glyphIndex": 8,
+   "plateBox": [
+    211.0,
+    8.5,
+    10.0,
+    13.75
+   ]
+  }
+ },
+ "greenProvince": {
+  "B": {
+   "source": "1986-X68886(XL).jpg",
+   "run": "BRITISH",
+   "glyphIndex": 0,
+   "plateBox": [
+    9.75,
+    111.0,
+    9.5,
+    13.75
+   ]
+  },
+  "R": {
+   "source": "1986-X68886(XL).jpg",
+   "run": "BRITISH",
+   "glyphIndex": 1,
+   "plateBox": [
+    22.0,
+    111.0,
+    9.0,
+    14.0
+   ]
+  },
+  "I": {
+   "source": "1986-X68886(XL).jpg",
+   "run": "BRITISH",
+   "glyphIndex": 2,
+   "plateBox": [
+    34.25,
+    111.5,
+    1.75,
+    13.5
+   ]
+  },
+  "T": {
+   "source": "1986-X68886(XL).jpg",
+   "run": "BRITISH",
+   "glyphIndex": 3,
+   "plateBox": [
+    39.0,
+    110.75,
+    6.75,
+    14.25
+   ]
+  },
+  "S": {
+   "source": "1986-X68886(XL).jpg",
+   "run": "BRITISH",
+   "glyphIndex": 5,
+   "plateBox": [
+    54.25,
+    111.25,
+    9.25,
+    14.0
+   ]
+  },
+  "H": {
+   "source": "1986-X68886(XL).jpg",
+   "run": "BRITISH",
+   "glyphIndex": 6,
+   "plateBox": [
+    66.0,
+    111.75,
+    8.75,
+    13.5
+   ]
+  },
+  "C": {
+   "source": "1986-X68886(XL).jpg",
+   "run": "COLUMBIA",
+   "glyphIndex": 0,
+   "plateBox": [
+    201.75,
+    111.0,
+    8.5,
+    14.5
+   ]
+  },
+  "O": {
+   "source": "1986-X68886(XL).jpg",
+   "run": "COLUMBIA",
+   "glyphIndex": 1,
+   "plateBox": [
+    213.0,
+    111.0,
+    8.75,
+    14.75
+   ]
+  },
+  "L": {
+   "source": "1986-X68886(XL).jpg",
+   "run": "COLUMBIA",
+   "glyphIndex": 2,
+   "plateBox": [
+    224.25,
+    111.5,
+    7.25,
+    14.25
+   ]
+  },
+  "U": {
+   "source": "1986-X68886(XL).jpg",
+   "run": "COLUMBIA",
+   "glyphIndex": 3,
+   "plateBox": [
+    234.0,
+    111.5,
+    10.25,
+    14.0
+   ]
+  },
+  "M": {
+   "source": "1986-X68886(XL).jpg",
+   "run": "COLUMBIA",
+   "glyphIndex": 4,
+   "plateBox": [
+    246.5,
+    111.5,
+    12.5,
+    13.75
+   ]
+  },
+  "A": {
+   "source": "1986-X68886(XL).jpg",
+   "run": "COLUMBIA",
+   "glyphIndex": 7,
+   "plateBox": [
+    279.0,
+    111.25,
+    10.5,
+    14.0
+   ]
+  }
+ },
+ "earlyProvince": {
+  "B": {
+   "source": "1959-X865(XL).jpg",
+   "run": "BRITISH COLUMBIA",
+   "glyphIndex": 13,
+   "plateBox": [
+    192,
+    110,
+    12,
+    20
+   ]
+  },
+  "R": {
+   "source": "1959-X865(XL).jpg",
+   "run": "BRITISH COLUMBIA",
+   "glyphIndex": 1,
+   "plateBox": [
+    30,
+    110,
+    12,
+    19
+   ]
+  },
+  "I": {
+   "source": "1959-X865(XL).jpg",
+   "run": "BRITISH COLUMBIA",
+   "glyphIndex": 14,
+   "plateBox": [
+    208,
+    111,
+    4,
+    19
+   ]
+  },
+  "T": {
+   "source": "1959-X865(XL).jpg",
+   "run": "BRITISH COLUMBIA",
+   "glyphIndex": 3,
+   "plateBox": [
+    51,
+    110,
+    11,
+    18
+   ]
+  },
+  "S": {
+   "source": "1959-X865(XL).jpg",
+   "run": "BRITISH COLUMBIA",
+   "glyphIndex": 5,
+   "plateBox": [
+    72,
+    110,
+    12,
+    20
+   ]
+  },
+  "H": {
+   "source": "1959-X865(XL).jpg",
+   "run": "BRITISH COLUMBIA",
+   "glyphIndex": 6,
+   "plateBox": [
+    87,
+    110,
+    12,
+    19
+   ]
+  },
+  "C": {
+   "source": "1959-X865(XL).jpg",
+   "run": "BRITISH COLUMBIA",
+   "glyphIndex": 8,
+   "plateBox": [
+    110,
+    110,
+    12,
+    20
+   ]
+  },
+  "O": {
+   "source": "1959-X865(XL).jpg",
+   "run": "BRITISH COLUMBIA",
+   "glyphIndex": 9,
+   "plateBox": [
+    126,
+    110,
+    13,
+    20
+   ]
+  },
+  "L": {
+   "source": "1959-X865(XL).jpg",
+   "run": "BRITISH COLUMBIA",
+   "glyphIndex": 10,
+   "plateBox": [
+    142,
+    111,
+    11,
+    19
+   ]
+  },
+  "U": {
+   "source": "1959-X865(XL).jpg",
+   "run": "BRITISH COLUMBIA",
+   "glyphIndex": 11,
+   "plateBox": [
+    156,
+    111,
+    12,
+    20
+   ]
+  },
+  "M": {
+   "source": "1959-X865(XL).jpg",
+   "run": "BRITISH COLUMBIA",
+   "glyphIndex": 12,
+   "plateBox": [
+    172,
+    110,
+    17,
+    19
+   ]
+  },
+  "A": {
+   "source": "1959-X865(XL).jpg",
+   "run": "BRITISH COLUMBIA",
+   "glyphIndex": 15,
+   "plateBox": [
+    214,
+    110,
+    12,
+    19
+   ]
+  }
+ },
+ "earlyDate": {
+  "5": {
+   "source": "1959-X865(XL).jpg",
+   "run": "59",
+   "glyphIndex": 0,
+   "plateBox": [
+    251,
+    108,
+    14,
+    24
+   ]
+  },
+  "9": {
+   "source": "1959-X865(XL).jpg",
+   "run": "59",
+   "glyphIndex": 1,
+   "plateBox": [
+    270,
+    108,
+    14,
+    24
+   ]
+  }
+ },
+ "annualDate": {
+  "1": {
+   "source": "1973-X36301(XL).jpg",
+   "run": "19",
+   "glyphIndex": 0,
+   "plateBox": [
+    13,
+    12,
+    13,
+    16
+   ]
+  },
+  "9": {
+   "source": "1973-X36301(XL).jpg",
+   "run": "19",
+   "glyphIndex": 1,
+   "plateBox": [
+    33,
+    11,
+    12,
+    16
+   ]
+  },
+  "7": {
+   "source": "1973-X36301(XL).jpg",
+   "run": "73",
+   "glyphIndex": 0,
+   "plateBox": [
+    256,
+    11,
+    13,
+    16
+   ]
+  },
+  "3": {
+   "source": "1973-X36301(XL).jpg",
+   "run": "73",
+   "glyphIndex": 1,
+   "plateBox": [
+    274,
+    12,
+    13,
+    16
+   ]
+  },
+  "2": {
+   "source": "1972-X35356(XL).jpg",
+   "run": "72",
+   "glyphIndex": 1,
+   "plateBox": [
+    273,
+    13,
+    13,
+    15
+   ]
+  },
+  "4": {
+   "source": "1974-X40231(XL).jpg",
+   "run": "74",
+   "glyphIndex": 1,
+   "plateBox": [
+    272,
+    12,
+    14,
+    15
+   ]
+  },
+  "5": {
+   "source": "large/1975-X46041(XL).jpg",
+   "run": "75",
+   "glyphIndex": 1,
+   "plateBox": [
+    273,
+    11,
+    12,
+    16
+   ]
+  },
+  "6": {
+   "source": "1965-Industrial-Vehicle-X1941.gif",
+   "run": "65",
+   "glyphIndex": 0,
+   "plateBox": [
+    253,
+    9,
+    14,
+    17
+   ]
+  },
+  "8": {
+   "source": "1968-Industrial-Vehicle-X2032.gif",
+   "run": "68",
+   "glyphIndex": 1,
+   "plateBox": [
+    273,
+    9,
+    13,
+    18
+   ]
+  },
+  "0": {
+   "source": "1970-X2781(XL).jpg",
+   "run": "70",
+   "glyphIndex": 1,
+   "plateBox": [
+    276,
+    10,
+    12,
+    16
+   ]
+  }
+ }
+}

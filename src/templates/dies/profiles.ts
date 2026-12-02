@@ -5,6 +5,7 @@
  * reconstructions for illustration, not recovered tooling.
  */
 import type { DieProfile } from './engine';
+import { INDUSTRIAL_LEGENDS } from './bc-industrial';
 import { BC_CARRIER_1970S_PROFILES } from './bc-carrier-1970s';
 import { UTILITY_1968_PROFILES } from './bc-utility-1968';
 import { DECAL_PRINTING_PROFILES } from './decal-printing';
@@ -26,6 +27,7 @@ const lettersNote = 'Letters follow the same construction and were checked again
 
 export const DIE_PROFILES: readonly DieProfile[] = [
   ...BC_CARRIER_1970S_PROFILES,
+  ...INDUSTRIAL_LEGENDS,
   ...UTILITY_1968_PROFILES,
   ...DECAL_PRINTING_PROFILES,
   ...BC_CORRECTION_PRINTING,APEC_MOTORCADE_SERIAL,APEC_MILITARY_SERIAL,...PG_BICYCLE_PROFILES,

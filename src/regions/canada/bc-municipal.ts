@@ -208,7 +208,7 @@ const cities: Spec[] = [
     { ...cornerHoles, hx: [0.04, 0.96], hy: [0.09, 0.91], bg: '#c8212b', ink: '#1c1512', t: [['1952', 0.5, 0.31, 0.19, { mw: 0.45 }], ['BURNABY', 0.5, 0.6, 0.21, { mw: 0.86 }]], serial: [0.5, 0.9, 0.21, 0.45], grammar: half(1, 2999) }),
   city('chilliwack', 'Chilliwhack', 'Township of Chilliwhack', 1955, 1.73, 'black on yellow', 'TOWNSHIP OF CHILLIWHACK (so spelled), the year beside a large number, MOTOR TRUCK below and 1 HALF stacked at the right. The photographed plate is the 00 specimen.',
     { holes: 'none', bg: '#eeb526', ink: '#1d1a14', t: [['TOWNSHIP OF', 0.4, 0.22, 0.12, { mw: 0.58 }], ['CHILLIWHACK', 0.4, 0.42, 0.15, { mw: 0.72 }], ['1955', 0.2, 0.73, 0.2, { mw: 0.26 }], ['MOTOR TRUCK', 0.4, 0.92, 0.14, { mw: 0.68 }], ['1', 0.88, 0.33, 0.2]],
-      stack: [['HALF', 0.88, 0.5, 0.14, 0.11]], serial: [0.54, 0.75, 0.38, 0.3], sdie: OLDSER, grammar: half(1, 999, ['00']) }),
+      stack: [['HALF', 0.88, 0.5, 0.14, 0.11]], serial: [0.6, 0.744, 0.315, 0.3], sdie: OLDSER, grammar: half(1, 999, ['00']) }),
   city('coquitlam', 'Coquitlam', 'District of Coquitlam', 1956, 1.75, 'black on orange', '1956, DIST.COQUITLAM, a white patch reading 1ST beside HALF, and the number small at the bottom (the file is labelled 1959, the plate reads 1956).',
     { ...cornerHoles, bg: '#e2522a', ink: '#1d1512', shapes: [{ kind: 'rect', x: CW * 0.12, y: 103 * 0.53, width: CW * 0.24, height: 103 * 0.18, fill: '#f2f2ee' }],
       t: [['1956', 0.5, 0.25, 0.18, { mw: 0.5, spread: true }], ['DIST.COQUITLAM', 0.5, 0.46, 0.16, { mw: 0.92 }], ['1ST', 0.24, 0.68, 0.12], ['HALF', 0.7, 0.68, 0.13, { mw: 0.3 }]], serial: [0.5, 0.93, 0.16, 0.3], grammar: half() }),

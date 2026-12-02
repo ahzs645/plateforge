@@ -20,7 +20,7 @@
   "earlyPresets": 25,
   "laterPresets": 17,
   "countsUnit": "Inventory topics and presets, NOT distinct historical plate designs",
-  "registeredPresets": 453
+  "registeredPresets": 455
  },
  "registeredPresets": {
   "passenger": [
@@ -240,6 +240,8 @@
    "industrial-xh-1958",
    "industrial-x-1964",
    "industrial-x-1972",
+   "industrial-x-1974",
+   "industrial-x-1975",
    "industrial-x-1976",
    "industrial-x-1979",
    "industrial-x-flag",
@@ -1264,31 +1266,19 @@
    "distinctions": [
     "Historical X-prefix bases; maker changes; new serial configuration announced in 2025."
    ],
-   "nextAction": "Keep industrial separate from restricted and off-road; version serial rules.",
-   "caution": null,
+   "nextAction": "Seek a dated 1960 specimen and independent photographs of missing high-block digit faces.",
+   "caution": "The Industrial Vehicle chapter contains 54 distinct source images. Later renewal dates do not establish when a plate was made.",
    "additionalSources": [],
    "formats": [
     "industrial-x-1957",
     "industrial-xh-1958",
     "industrial-x-1964",
     "industrial-x-1972",
+    "industrial-x-1974",
+    "industrial-x-1975",
     "industrial-x-1976",
     "industrial-x-1979",
-    "industrial-x-flag",
-    "industrial-logging-pf-1938",
-    "industrial-logging-1961",
-    "industrial-logging-1963",
-    "industrial-logging-1972",
-    "industrial-logging-1980",
-    "industrial-logging-1984",
-    "industrial-logging-1985",
-    "industrial-logging-flag",
-    "industrial-restricted",
-    "industrial-off-road",
-    "industrial-sa-1973",
-    "industrial-sa-1976",
-    "industrial-sa-1979",
-    "industrial-sa-flag"
+    "industrial-x-flag"
    ]
   },
   {
@@ -2572,8 +2562,13 @@
    "id": "trailer-carrier-2026-11-28",
    "summary": "Six source-backed trailer/carrier variants, photographed serial regressions, four class-specific utility renewals, shared subtype discovery and one canonical 1972 specimen with authority link. Original family audit remains broader than this focused review.",
    "resolves": "utility-carrier-specimen-gaps"
+  },
+  {
+   "id": "industrial-vehicle-2026-12-02",
+   "summary": "Reviewed the Section 7 gallery, including annual, green and flag X and XH plates, and added the photographed 1974 and 1975 bases.",
+   "resolves": "industrial-vehicle"
   }
  ],
- "implementationReviewDate": "2026-11-28",
- "implementationBaseCommit": "fa497e4b6278c70206595fc32081e9dcd1ee00fa"
+ "implementationReviewDate": "2026-12-02",
+ "implementationBaseCommit": "b3cafc3d391ee5f7e4dd35df9f7eebf101eeb503"
 }

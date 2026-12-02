@@ -25,7 +25,8 @@ const focusedIds = ['focus/0/1985-flag','focus/1/1985-flag','focus/2/1985-flag',
 const reviewedIds = [...focusedIds,...['bc-astro-1','bc-astro-2','bc-astro-3','bc-waldale'].map(id=>'1985-flag/'+id)];
 // Later reviews have their own narrow, source-documented scopes. Preserve the frozen
 // 1985 baseline and its eight checks; do not silently accept all future changes.
-const laterScopeFile = path.join(root, 'docs/research/bc-trailer-carrier-2026-11-28/font-comparison-scope.json');
+const scopeFiles = ['bc-trailer-carrier-2026-11-28', 'bc-industrial', 'bc-family-comparison']
+  .map(folder => path.join(root, 'docs/research', folder, 'font-comparison-scope.json'));
 const args = process.argv.slice(2);
 const check = args.includes('--check');
 const captureIndex = args.indexOf('--capture-baseline');
@@ -75,12 +76,17 @@ if(captureIndex>=0) {
 
 const before=await readJson(snapshotFile);
 assert.equal(before.revision,baselineRevision,'Unexpected comparison baseline');
-const laterScope=await readJson(laterScopeFile);
-assert.equal(laterScope.schemaVersion,1,'Unsupported later review scope');
-const laterChanged=laterScope.changed.map(row=>row.id), laterAdded=laterScope.added.map(row=>row.id);
+const scopes = [];
+for (const file of scopeFiles) {
+  const scope = await readJson(file);
+  assert.equal(scope.schemaVersion, 1, 'Unsupported later review scope');
+  assert(scope.changed.concat(scope.added).every(row => row.reason), 'Every case needs a source-review rationale');
+  for (const name of scope.evidence) await readFile(path.join(path.dirname(file), name));
+  scopes.push(scope);
+}
+const laterChanged = scopes.flatMap(scope => scope.changed.map(row => row.id));
+const laterAdded = scopes.flatMap(scope => scope.added.map(row => row.id));
 assert.equal(new Set([...laterChanged,...laterAdded]).size,laterChanged.length+laterAdded.length,'Duplicate review cases');
-assert(laterScope.changed.concat(laterScope.added).every(row=>row.reason),'Every later case needs its source-review rationale');
-for(const evidence of laterScope.evidence) await readFile(path.join(path.dirname(laterScopeFile),evidence));
 const current=await readJson(path.join(study,'audit.json'));
 const currentHtml=embedded(await readFile(path.join(publicDir,'index.html'),'utf8'));
 assert.equal(current.summary.structuralErrors,0,'Current audit contains rendering errors');
@@ -111,12 +117,12 @@ const controls=current.cases.filter(row=>row.kind==='focus'&&!focusedIds.include
 }));
 const comparison={
   schemaVersion:1,
-  scope:'Sampled glyph-outline and provenance comparison for identical generated inputs and selected dies. Signatures include text, die, fit, per-character outline paths and provenance. They exclude run/glyph transforms and inherited paint/stroke, so unchanged does not establish pixel, spacing or full-scene equivalence. Historical photographic accuracy remains unmeasured.',
+  scope:'Sampled glyph-outline and provenance comparison for identical generated inputs and selected dies. Signatures include text, die, fit, per-character outline paths and provenance. They exclude run/glyph transforms and inherited paint/stroke, so unchanged does not establish pixel, spacing or full-scene equivalence. Separate source-photo comparisons are recorded in the corresponding review ledgers.',
   baseline:{revision:baselineRevision,sourceTree:before.inputs.sourceTree,registrySha256:before.inputs.registrySha256},
   current:{sourceTree:current.inputs.sourceTree,registrySha256:current.inputs.registrySha256},
   before:before.summary,after:current.summary,
   caseCoverage:{before:before.cases.length,after:current.cases.length,added,removed},
-  additionalReview:laterScope,
+  additionalReview:scopes[0], additionalReviews:scopes,
   changedCases:changed.map(row=>({id:row.id,format:row.format,kind:row.kind,serial:row.parts.serial,selectedDie:row.selectedDie})),
   unchangedDefaultCasesDefinition:'Identical sampled glyph-outline/provenance signatures, including text and fit; not pixel, spacing or full-scene equivalence.',
   unchangedDefaultCases:current.cases.filter(row=>row.kind==='default'&&fingerprint(row)===oldCases.get(row.id)?.sha256).length,
@@ -131,7 +137,7 @@ console.log(JSON.stringify({checked:check,changed:changed.length,unchangedDefaul
 // Both scopes are exact: additions, removals and modifications outside either
 // documented review still fail. The original eight 1985 corrections must remain.
 assert.deepEqual([...added].sort(),[...laterAdded].sort(),'New cases need their own documented comparison scope');
-assert.deepEqual([...removed].sort(),[...laterScope.removed].sort(),'Removed cases need their own documented comparison scope');
+assert.deepEqual([...removed].sort(),scopes.flatMap(scope => scope.removed).sort(),'Removed cases need their own documented comparison scope');
 assert.deepEqual(unexpected,[],'A case outside the documented comparison scopes changed');
 assert.deepEqual(changed.filter(row=>reviewedIds.includes(row.id)).map(row=>row.id).sort(),[...reviewedIds].sort(),'The original four selection fixes and four focus cases must remain');
 assert.deepEqual(changed.filter(row=>laterChanged.includes(row.id)).map(row=>row.id).sort(),[...laterChanged].sort(),'Later review scope differs from actual changed cases');
@@ -150,5 +156,5 @@ function buildHtml(result,baseline,afterHtml,afterAudit) {
   }).join('');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>B.C. fonts · before and after</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f2f6f8;color:#193244;font:16px/1.5 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:28px 22px}h1{font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-.03em}h2{font-size:21px;margin:0 0 4px}h3{font-size:15px;color:#486779;margin:0}p{max-width:900px}a{color:#205e8b}.note{padding:14px 18px;border-left:4px solid #c99746;background:#fff5e2}.comparison{background:#fff;border:1px solid #cfdee6;border-radius:10px;padding:20px;margin:22px 0}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.side{min-width:0}.strip svg{display:block;width:100%;max-height:170px}.strip{background:#f9fbfc}.tiles{display:flex;gap:5px;flex-wrap:wrap}.tile{flex:1 1 48px;min-width:43px;max-width:80px;border:1px solid #c7dae5;border-top:4px solid #3c7ba2;border-radius:4px;padding:3px}.tile.production{border-top-color:#c88e38}.tile svg{width:100%;height:auto;display:block}.tile small{font-size:10px;text-align:center;display:block}.units,code{overflow-wrap:anywhere;font-size:12px;color:#526575}.units{margin:12px 0 0}details{margin-top:16px}summary{cursor:pointer}table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:12px}th,td{border-bottom:1px solid #dae3e8;padding:7px;vertical-align:top;text-align:left;overflow-wrap:anywhere}th:first-child,td:first-child{width:70px}.stats{display:flex;flex-wrap:wrap;gap:20px;font-weight:650}@media(max-width:660px){main{padding:20px 14px}.pair{grid-template-columns:1fr;gap:20px}.comparison{padding:14px}.side+ .side{border-top:1px solid #dae3e8;padding-top:14px}}
-</style></head><body><main><a href="index.html">Complete evidence audit</a><h1>The selected B.C. die now controls the lettering</h1><p>Four 1985 passenger choices previously drew research glyphs from a different family or period. These matched-input pairs show the actual emitted serial geometry before and after the selection correction. The unchanged-count checks cover sampled outline paths and provenance, including text and fit; they do not compare pixels, spacing or inherited paint.</p><p class="note"><strong>Digital implementation comparison.</strong> Research contours remain candidates. A changed outline is not an accuracy score; independent source photographs are needed to validate historical shape, size and paint.</p><div class="stats"><span>${result.unchangedDefaultCases} default outline/provenance samples unchanged</span><span>${result.changedCases.length} changed cases across documented scopes</span><span>${result.controls.length} focused controls unchanged</span></div><p>Blue tops identify research candidates. Amber tops identify production overrides or constructed fallbacks. Strips preserve placement and separator gaps; tiles share a 100-unit cap with unchanged relative width.</p>${panels}<h2>Controls and remaining research</h2><p>Astrographic Classic, the modern Waldale passenger examples, the 2014 example and the 2025 U/Y/Z examples retain their sampled outline and provenance signatures. U, Y and Z remain constructed in the current ordinary passenger alphabet. The separate 28 November trailer/carrier review adds six formats and updates the explicitly listed utility/carrier samples. Its source records, glyph comparisons and limitations are recorded in <a href="https://github.com/ahzs645/plateforge/tree/main/docs/research/bc-trailer-carrier-2026-11-28">the trailer/carrier evidence ledger</a>. Changes to generated serials or fields can change signatures without a change to a die outline.</p><p>Run <code>node scripts/compare-bc-font-evidence.mjs --check</code> after the main audit. The comparison checks all ${result.caseCoverage.after} cases against a frozen baseline and rejects changes outside the original four selections and the exact later trailer/carrier scope. It retains the original eight selection/focus checks and checks the six additions separately. Research-registry bytes are unchanged; dedicated source reconstructions are tracked in the production profiles.</p><p class="units">Baseline commit: ${baselineRevision}<br>Baseline source digest: ${result.baseline.sourceTree.sha256}<br>Current source digest: ${result.current.sourceTree.sha256}</p></main></body></html>\n`;
+</style></head><body><main><a href="index.html">Complete evidence audit</a><h1>The selected B.C. die now controls the lettering</h1><p>Four 1985 passenger choices previously drew research glyphs from a different family or period. These matched-input pairs show the actual emitted serial geometry before and after the selection correction. The unchanged-count checks cover sampled outline paths and provenance, including text and fit; they do not compare pixels, spacing or inherited paint.</p><p class="note"><strong>Digital implementation comparison.</strong> Research contours remain candidates. A changed outline is not an accuracy score; independent source photographs are needed to validate historical shape, size and paint.</p><div class="stats"><span>${result.unchangedDefaultCases} default outline/provenance samples unchanged</span><span>${result.changedCases.length} changed cases across documented scopes</span><span>${result.controls.length} focused controls unchanged</span></div><p>Blue tops identify research candidates. Amber tops identify production overrides or constructed fallbacks. Strips preserve placement and separator gaps; tiles share a 100-unit cap with unchanged relative width.</p>${panels}<h2>Controls and remaining research</h2><p>Astrographic Classic, the modern Waldale passenger examples, the 2014 example and the 2025 U/Y/Z examples retain their sampled outline and provenance signatures. U, Y and Z remain constructed in the current ordinary passenger alphabet. The separate 28 November trailer/carrier review adds six formats and updates the explicitly listed utility/carrier samples. Its source records, glyph comparisons and limitations are recorded in <a href="https://github.com/ahzs645/plateforge/tree/main/docs/research/bc-trailer-carrier-2026-11-28">the trailer/carrier evidence ledger</a>. The <a href="https://github.com/ahzs645/plateforge/tree/main/docs/research/bc-industrial">Industrial Vehicle gallery comparison</a> records the industrial source photographs, measured serials and decal placements. Changes to generated serials or fields can change signatures without a change to a die outline.</p><p>Run <code>node scripts/compare-bc-font-evidence.mjs --check</code> after the main audit. The comparison checks all ${result.caseCoverage.after} cases against a frozen baseline and rejects changes outside the original four selections and the listed trailer/carrier and Industrial Vehicle samples. It retains the original eight selection/focus checks and checks each later addition separately. Research-registry bytes are unchanged; dedicated source reconstructions are tracked in the production profiles.</p><p class="units">Baseline commit: ${baselineRevision}<br>Baseline source digest: ${result.baseline.sourceTree.sha256}<br>Current source digest: ${result.current.sourceTree.sha256}</p></main></body></html>\n`;
 }
