@@ -200,7 +200,7 @@ export function Inspector({ region, format, parts, onChange, onExport, onCopyLin
               )}
             </section>
 
-            <SpecimenEvidence format={format} onUse={specimen => onChange({...samplePlate(region, format).parts, ...specimen.parts})} />
+            <SpecimenEvidence key={format.id} region={region} format={format} onUse={specimen => onChange({...samplePlate(region, format).parts, ...specimen.parts})} />
             <TypographyCoverage region={region} format={format} parts={parts} />
             {region.id === 'iraq' && <IraqCoverage format={format} parts={parts} />}
             {region.id === 'iran' && <IranCoverage format={format} parts={parts} />}

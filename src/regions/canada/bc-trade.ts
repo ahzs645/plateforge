@@ -15,6 +15,10 @@ import { registerArtwork } from '../../templates/bc/art';
 import { node as svgNode } from '../../templates/svg-scene';
 import { dieProfile } from '../../templates/dies/profiles';
 import { dieRunWidth } from '../../templates/dies/engine';
+import { industrialFace } from '../../templates/dies/bc-industrial';
+import flagSlogan from '../../templates/bc/industrial-flag-slogan.json';
+import { industrialAnnualRenewals, industrial1979Renewals, industrialFlagRenewals } from './bc-industrial-decals';
+import { industrialSpecimens, industrialOutliers } from './bc-industrial-specimens';
 import { kitFormat, type KitPalette, type SerialGrammar } from './bc-kit';
 
 const page = (name: string, file: string) => ({ title: `BCpl8s · ${name}`, url: `https://www.bcpl8s.ca/${file}` });
@@ -209,7 +213,11 @@ const ANNUAL_DIES_73 = [{ id: 'bc-oakalla-1973', label: 'Oakalla (1973–77)' },
 
 interface Spec { id: string; label: string; family: string; era: string; period: [number, number]; recipe: KitRecipe; grammar: SerialGrammar; description: string; references?: PlateFormat['references'];
   palettes?: KitPalette[]; dies?: { id: string; label?: string }[]; decals?: [number, number]; status?: PlateStatus }
-const fmt = (s: Spec): PlateFormat => kitFormat({ ...s, ...(s.status ? { recipe: { ...s.recipe, status: s.status } } : {}) });
+const fmt = (s: Spec): PlateFormat => {
+  const format = kitFormat({ ...s, ...(s.status ? { recipe: { ...s.recipe, status: s.status } } : {}) });
+  const specimens = industrialSpecimens(s.id);
+  return specimens ? {...format, specimens} : format;
+};
 
 const tradeSpecs: Spec[] = [
   { id: 'trade-dealer-1913', label: '1913 Dealer · porcelain', family: 'trade', era: 'trade-early', period: [1913, 1913], recipe: dealer1913,
@@ -280,30 +288,95 @@ const tradeSpecs: Spec[] = [
 // ════════════════════════════════════════════════════════════════════════════
 // INDUSTRIAL, LOGGING, RESTRICTED, OFF-ROAD, SPECIAL AGREEMENT
 // ════════════════════════════════════════════════════════════════════════════
-const industrial1957 = recipe('industrial-x-1957', '1957 Industrial Vehicle', B302('#e7e8f2', '#1b2650'), SRC.industrial, {
-  legends: [t('BRITISH COLUMBIA', 128, 139, 18, 'bc-legend-1955', { maxWidth: 228, spread: true, role: 'province' }), t('{yy}', 275, 139, 19, 'bc-legend-1955', { role: 'year' })],
-  serial: { x: 151, baseline: 104, cap: 76, maxWidth: 276, die: 'bc-oakalla-1955', separator: DOT },
-});
-const industrial1958 = recipe('industrial-xh-1958', '1958 Industrial · XH centenary', B302('#e4cb42', '#316a32'), SRC.industrial, {
-  legends: [t('BRITISH COLUMBIA', 151, 29, 17, 'bc-legend-1955', { maxWidth: 266, spread: true, role: 'province' }),
-    t('1858', 30, 140, 12, 'bc-legend-1955', { role: 'year-left' }), t('CENTENARY', 151, 140, 13, 'bc-legend-1955', { maxWidth: 150, spread: true, role: 'centenary' }), t('1958', 272, 140, 12, 'bc-legend-1955', { role: 'year-right' })],
-  serial: { x: 151, baseline: 118, cap: 74, maxWidth: 276, die: 'bc-oakalla-1955', separator: DOT },
-});
-const industrial1964 = annual('industrial-x-1964', '1964–71 Industrial Vehicle', B302('#eeeeee', '#3080c0'), SRC.industrial,
-  { top: 'BEAUTIFUL', year: 'bottom-right', bottom: 'whole', serialDie: 'bc-oakalla-1955', legendDie: 'bc-legend-1964' });
-const industrial1972 = annual('industrial-x-1972', '1972–73 Industrial Vehicle', B302('#eeeeee', '#202020'), SRC.industrial,
-  { top: 'BEAUTIFUL', year: 'split-top', bottom: 'split', serialDie: 'bc-oakalla-1973', legendDie: 'bc-legend-1973' });
-const industrial1976: KitRecipe = {
-  ...annual('industrial-x-1976', '1976 base Industrial Vehicle', B302('#f0f0f0', '#e87030'), SRC.industrial,
-    { top: 'BEAUTIFUL', year: 'bottom-right', bottom: 'whole', serialDie: 'bc-oakalla-1973', legendDie: 'bc-legend-1973' }),
-  // L-shaped embossed rules close off a decal box in each top corner.
-  shapes: [{ kind: 'line', x1: 4, y1: 33, x2: 72, y2: 33, strokeWidth: 1.4 }, { kind: 'line', x1: 72, y1: 33, x2: 72, y2: 4, strokeWidth: 1.4 },
-    { kind: 'line', x1: 230, y1: 33, x2: 298, y2: 33, strokeWidth: 1.4 }, { kind: 'line', x1: 230, y1: 33, x2: 230, y2: 4, strokeWidth: 1.4 }],
+const earlyDie = 'bc-oakalla-1955', annualDie = 'bc-oakalla-1973';
+const earlyFace = industrialFace(dieProfile(earlyDie), 'early', 10);
+const annualFace = industrialFace(dieProfile(annualDie), 'annual', 10);
+const annual70Face = industrialFace(dieProfile('bc-oakalla-1970'), 'annual', 10);
+const annualFaces = {[earlyDie]: earlyFace, [annualDie]: annualFace, 'bc-oakalla-1970': annual70Face};
+const stamped = (serial: string) => serial.replace('-', '·');
+// The early three-digit plates could have a dot between the prefix and digits.
+const prefixDot = (serial: string) => /^[A-Z]+\d{3}$/.test(serial) ? serial.replace(/\d/, '·$&') : stamped(serial);
+const earlySerial: KitSerial = {x: 151, baseline: 101, cap: 76, maxWidth: 281, die: earlyDie, profiles: annualFaces, separator: DOT};
+const earlyLegends = [
+  t('BRITISH COLUMBIA', 119, 130, 19, 'bc-industrial-earlyProvince', {maxWidth: 210, spread: true, role: 'province'}),
+  t('{yy}', 267, 131, 23, 'bc-industrial-earlyDate', {maxWidth: 34, spread: true, role: 'year'}),
+];
+const centenary = {
+  legends: [t('BRITISH COLUMBIA', 151, 32, 17, 'bc-industrial-earlyProvince', {maxWidth: 232, spread: true, role: 'province'}),
+    t('1858', 32, 142, 12, 'bc-legend-1955', {maxWidth: 44, spread: true, role: 'year-left'}),
+    t('CENTENARY', 151, 142, 14, 'bc-legend-1955', {maxWidth: 154, spread: true, role: 'centenary'}),
+    t('1958', 272, 142, 12, 'bc-legend-1955', {maxWidth: 44, spread: true, role: 'year-right'})],
+  serial: {...earlySerial, cap: 74, baseline: 117, displayText: prefixDot},
 };
-industrial1976.legends = industrial1976.legends.map((l) => l.role === 'year' ? { ...l, cap: 12, x: 277 } : l);
-const industrial1979 = base1979('industrial-x-1979', '1979 Industrial Vehicle', B300('#eef2ee', '#30a070'), SRC.industrial, 'BEAUTIFUL');
-const industrialFlag = flagBase('industrial-x-flag', 'Flag Industrial Vehicle · X', SRC.industrial);
-
+const industrial1957 = recipe('industrial-x-1957', '1957–63 Industrial Vehicle · X', B302('#f2f0e8', '#192842'), SRC.industrial, {
+  legends: earlyLegends, serial: {...earlySerial, displayText: prefixDot},
+  layoutsByYear: Object.fromEntries(['1958','1959','1961','1962','1963'].map(y =>
+    [y, y === '1958' ? centenary : {legends: earlyLegends, serial: earlySerial}])),
+});
+const industrial1958 = recipe('industrial-xh-1958', '1958–59 Industrial Vehicle · XH', B302('#debf6c', '#577455'), SRC.industrial, {
+  ...centenary, layoutsByYear: {'1959': {legends: earlyLegends, serial: earlySerial}},
+});
+const industrialAnnualSerial: KitSerial = {...earlySerial, cap: 76, baseline: 110, die: annualDie};
+const annualSlogan = t('BEAUTIFUL', 151, 26, 15, 'bc-industrial-annualSlogan', {maxWidth: 112, spread: true, role: 'top-legend'});
+const splitProvince = [
+  t('BRITISH', 83, 130, 14, 'bc-industrial-annualProvince', {maxWidth: 76, spread: true, role: 'province-left'}),
+  t('COLUMBIA', 207, 130, 14, 'bc-industrial-annualProvince', {maxWidth: 104, spread: true, role: 'province-right'}),
+];
+const topYear = t('{yy}', 273, 27, 16, 'bc-industrial-annualDate', {maxWidth: 31, spread: true, role: 'year'});
+const splitDate = [t('19', 29, 27, 16, 'bc-industrial-annualDate', {maxWidth: 32, spread: true, role: 'century'}), annualSlogan, topYear, ...splitProvince];
+const industrial1964 = recipe('industrial-x-1964', '1964–71 Industrial Vehicle', B302('#f2f0e8', '#397fa7'), SRC.industrial, {
+  legends: [{...annualSlogan, maxWidth: 121},
+    t('BRITISH COLUMBIA', 122, 133, 16, 'bc-industrial-annualProvince', {maxWidth: 219, spread: true, role: 'province'}),
+    {...topYear, baseline: 135}], serial: {...earlySerial, baseline: 110},
+  layoutsByYear: Object.fromEntries([1965,1966,1967,1968,1969,1970,1971].map(y =>
+    [y, {legends: y < 1968 ? [annualSlogan, topYear, ...splitProvince] : splitDate,
+      serial: {...industrialAnnualSerial, die: y < 1970 ? earlyDie : 'bc-oakalla-1970'}}])),
+});
+const industrial1972 = recipe('industrial-x-1972', '1972–73 Industrial Vehicle', B302('#f3f1e9', '#bd3828'), SRC.industrial, {
+  legends: splitDate, serial: industrialAnnualSerial,
+});
+const industrial1974 = recipe('industrial-x-1974', '1974 base Industrial Vehicle', B302('#f4f0e7', '#bc582b'), SRC.industrial, {
+  legends: splitDate, serial: industrialAnnualSerial, ...industrialAnnualRenewals(1974),
+});
+const industrial1975 = recipe('industrial-x-1975', '1975 base Industrial Vehicle', B302('#f4f0e7', '#bc582b'), SRC.industrial, {
+  legends: splitDate,
+  serial: {...industrialAnnualSerial, displayText: s => s.replace('-', '').replace(/^X/, 'X ')},
+  ...industrialAnnualRenewals(1975),
+});
+const industrial1976 = recipe('industrial-x-1976', '1976 base Industrial Vehicle', B302('#f3f1e9', '#ce642b'), SRC.industrial, {
+  legends: [{...annualSlogan, maxWidth: 130, baseline: 29},
+    t('BRITISH COLUMBIA', 135, 130, 15, 'bc-industrial-annualProvince', {maxWidth: 226, spread: true, role: 'province'}),
+    {...topYear, baseline: 138, cap: 13}],
+  serial: {...industrialAnnualSerial, baseline: 113, cap: 75,
+    displayText: s => stamped(s).replace(/^X/, 'X ')},
+  shapes: [4, 249].map(x => ({kind: 'rect', x, y: 4, width: 49, height: 25, rx: 2, strokeWidth: 1.6})),
+  ...industrialAnnualRenewals(1976),
+});
+const industrial1979 = recipe('industrial-x-1979', '1979 base Industrial Vehicle', B300('#f1f1e8', '#24704f'), SRC.industrial, {
+  legends: [
+    t('BEAUTIFUL', 152, 23, 15, 'bc-industrial-greenSlogan', {maxWidth: 136, spread: true, role: 'top-legend'}),
+    t('BRITISH', 44, 126, 15, 'bc-industrial-greenProvince', {maxWidth: 66, spread: true, role: 'province-left'}),
+    t('COLUMBIA', 246, 126, 15, 'bc-industrial-greenProvince', {maxWidth: 87, spread: true, role: 'province-right'}),
+  ],
+  rim: {inset: 3.5, width: 1.8}, holeAt: {x: [.21,.79], y: [.09,.91]},
+  serial: {x: 150, baseline: 102, cap: 73, maxWidth: 278, die: 'bc-acme-1979', separator: DOT,
+    dieForSerial: serial => /^X7[0-3]-/.test(serial) ? 'bc-hisigns-1982' : 'bc-acme-1979',
+    profiles: {'bc-acme-1979': industrialFace(dieProfile('bc-acme-1979'), 'acme', 13),
+      'bc-hisigns-1982': industrialFace(dieProfile('bc-hisigns-1982'), 'highSigns', 13)}},
+  ...industrial1979Renewals,
+});
+registerArtwork('industrial-flag-slogan', {viewBox: [flagSlogan.width, flagSlogan.height],
+  draw: () => [svgNode('path', {d: flagSlogan.path, fill: 'currentColor', fillRule: 'evenodd', 'aria-label': 'Beautiful British Columbia'})]});
+const industrialFlag = flagBase('industrial-x-flag', 'Flag Industrial Vehicle · X', SRC.industrial, {extra: {
+  fontLegends: [], art: [{art: 'industrial-flag-slogan', x: 28, y: 19, width: flagSlogan.width, height: flagSlogan.height, color: '#205488', role: 'slogan'}],
+  serial: {x: 150, baseline: 109, cap: 65, maxWidth: 282, die: 'bc-astro-3',
+    profiles: {'bc-astro-3': industrialFace(dieProfile('bc-astro-3'), 'flagEarly', 12),
+      'bc-astro-4': industrialFace(dieProfile('bc-astro-4'), 'flagMiddle', 13),
+      'bc-waldale': industrialFace(dieProfile('bc-waldale'), 'flagLate', 10)},
+    separator: {kind: 'art', gap: 8.5, art: {...FLAG_ART, width: 41, height: 30}}},
+  note: 'Industrial flag base reconstructed from the linked photographs. The screened slogan follows X1-0265. Serial stroke, width and pitch vary between the photographed runs. The gallery does not date each tooling change. Unobserved numerals use the selected reference die as a fallback.',
+  ...industrialFlagRenewals,
+}});
 const b1938 = { w: 286, h: 136 };
 const loggingPF = recipe('industrial-logging-pf-1938', '1938 Forestry Department · PF', { ...b1938, bg: '#4d362f', ink: '#f6ebb0' }, SRC.logging, {
   holeAt: { x: [0.22, 0.77], y: [0.1, 0.9] }, rim: { inset: 3, width: 1.6 },
@@ -355,32 +428,51 @@ const sa1979 = base1979('industrial-sa-1979', '1979 Special Agreement', B300('#e
 const saFlag = flagBase('industrial-sa-flag', 'Flag Special Agreement · SA', SRC.sa);
 const SA_RUNS: Run[] = [{ prefix: 'GR', from: 1, to: 400, fmt: fixed(3) }, { prefix: 'CL', from: 501, to: 800, fmt: fixed(3) }];
 
+const orange = (year: number) => pal(year, '#f4f0e7', '#be5427', 'orange on white');
+const centenaryPalette = pal(1958, '#dfc77d', '#57785d', 'green on gold');
+const maroon1959 = pal(1959, '#533740', '#72b4a5', 'green on maroon');
+
+function includeSpecimens(grammar: SerialGrammar, photographed: ReadonlySet<string>): SerialGrammar {
+  const allocation = grammar.custom!;
+  return {...grammar, custom: {...allocation, test: serial => allocation.test(serial) || photographed.has(serial)}};
+}
+
 const industrialSpecs: Spec[] = [
   { id: 'industrial-x-1957', label: '1957–63 Industrial Vehicle · X', family: 'industrial', era: 'industrial-annual', period: [1957, 1963], recipe: industrial1957,
-    palettes: [pal(1957, '#e7e8f2', '#1b2650', 'dark blue on white')],
-    grammar: runs('X1–X9-999 (raised dot; 1957–63 figures unknown)', { prefix: 'X', from: 1, to: 9999, fmt: dash3 }),
-    description: 'Industrial Vehicle plates are “easily identifiable by their X prefix”; they took the annual colours of other types. 1957: dark blue on white, BRITISH COLUMBIA 57 along the bottom. Size is the documented 302 × 150 mm commercial base of the period.' },
-  { id: 'industrial-xh-1958', label: '1958 Industrial · XH centenary', family: 'industrial', era: 'industrial-annual', period: [1958, 1959], recipe: industrial1958,
-    grammar: runs('XH1–XH999', { prefix: 'XH', from: 1, to: 999, fmt: plain }),
-    description: 'XH plates (dump trucks) are only known for the late 1950s, e.g. XH·896 on the 1958 centenary base with BRITISH COLUMBIA above and 1858 CENTENARY 1958 below. Colours are the 1958 passenger green on yellow.' },
+    palettes: [pal(1957, '#f0efe8', '#1e3048', 'dark blue on white'), centenaryPalette, maroon1959,
+      pal(1961, '#d6a5a0', '#49343c', 'maroon on pink'), pal(1962, '#57363b', '#dfb5a9', 'pink on maroon'),
+      pal(1963, '#365b81', '#eeeae0', 'white on blue')],
+    grammar: runs('X1–X9-999 (one to four digits, issuance totals unknown)', {prefix: 'X', from: 1, to: 9999, fmt: dash3}),
+    description: 'The 1958 X908 carries the centenary inscriptions. The other photographed annuals place the province and two-digit year below the serial. The gallery has no 1960 plate photograph.' },
+  { id: 'industrial-xh-1958', label: '1958–59 Industrial Vehicle · XH', family: 'industrial', era: 'industrial-annual', period: [1958, 1959], recipe: industrial1958,
+    palettes: [centenaryPalette, maroon1959], grammar: runs('XH1–XH999 (three digits photographed)', {prefix:'XH', from:1, to:999, fmt:plain}),
+    description: 'The 1958 XH·896 centenary plate has a dot after the prefix. XH646 and the matched XH958 pair have a continuous serial and a bottom date in 1959.' },
   { id: 'industrial-x-1964', label: '1964–71 Industrial Vehicle', family: 'industrial', era: 'industrial-annual', period: [1964, 1971], recipe: industrial1964,
-    palettes: [pal(1964, '#eeeeee', '#3080c0', 'blue on white'), ...[1965, 1966, 1967, 1968, 1969].map(PASSENGER_196X)],
-    grammar: runs('X1–X4-500 (1964–71)', { prefix: 'X', from: 1, to: 4500, fmt: dash3 }),
-    description: 'BEAUTIFUL across the top, BRITISH COLUMBIA with the year below (X645, 1964). Only 1964 is photographed; the 1965–69 palettes follow the passenger colours, which BCpl8s says every class used until 1971.' },
+    palettes: [pal(1964, '#f2f0e8', '#397fa7', 'blue on white'), ...[1965,1966,1967,1968,1969,1970,1971].map(PASSENGER_196X)],
+    grammar: runs('X1–X4-500 across the 1964–71 allocations', {prefix:'X', from:1, to:4500, fmt:dash3}),
+    description: 'The date moves from bottom right in 1964 to top right in 1965–67. From 1968 the century and year flank BEAUTIFUL above the number; the province is split below.' },
   { id: 'industrial-x-1972', label: '1972–73 Industrial Vehicle', family: 'industrial', era: 'industrial-annual', period: [1972, 1973], recipe: industrial1972,
-    palettes: [pal(1973, '#eeeeee', '#202020', 'black on white')], dies: ANNUAL_DIES_70,
-    grammar: runs('X35-001–X41-700 (1972–73)', { prefix: 'X', from: 35001, to: 41700, fmt: dash3 }),
-    description: '19 BEAUTIFUL 73 across the top and a gap between BRITISH and COLUMBIA (X38·357). X35-001 to X40-000 (1972) and X35-001 to X41-700 (1973).' },
+    palettes: [pal(1973, '#efeee7', '#20201e', 'black on white'), pal(1972, '#f3f1e9', '#c23e32', 'red on white')], dies: ANNUAL_DIES_70,
+    grammar: includeSpecimens(runs('X35-001–X41-700 across both years, plus photographed X42-042', {prefix:'X', from:35001, to:41700, fmt:dash3}), new Set(['X42-042'])),
+    description: 'Both years carry a small raised dot between groups. The published upper limits are X40-000 for 1972 and X41-700 for 1973. The photographed 1973 X42·042 is retained as an individual exception.' },
+  { id: 'industrial-x-1974', label: '1974 base Industrial Vehicle', family: 'industrial', era: 'industrial-decal', period: [1974, 1978], recipe: industrial1974,
+    palettes: [orange(1974)], decals: [1975,1978],
+    grammar: runs('X35-001–X45-000 (1974 base)', {prefix:'X', from:35001, to:45000, fmt:dash3}),
+    description: 'Orange serial and split 1974 date with renewal stickers below. X36·435, X39·661 and X40·231 show three different sticker positions on this base.' },
+  { id: 'industrial-x-1975', label: '1975 base Industrial Vehicle', family: 'industrial', era: 'industrial-decal', period: [1975, 1978], recipe: industrial1975,
+    palettes: [orange(1975)], decals: [1976,1978],
+    grammar: runs('X45-001–X50-000 (1975 base)', {prefix:'X', from:45001, to:50000, fmt:dash3}),
+    description: 'X46041 shows a gap after the X and five consecutive figures. The bottom province is split and the year flanks BEAUTIFUL at the top.' },
   { id: 'industrial-x-1976', label: '1976 base Industrial Vehicle', family: 'industrial', era: 'industrial-decal', period: [1976, 1978], recipe: industrial1976,
-    palettes: [pal(1976, '#f0f0f0', '#e87030', 'orange on white')], dies: ANNUAL_DIES_73,
-    grammar: runs('X00-001–X10-000 (1976)', { prefix: 'X', from: 1, to: 10000, fmt: fixed(5, 3) }),
-    description: 'The 1976 base (used 1976–78): BEAUTIFUL between two L-shaped decal boxes in the top corners, BRITISH COLUMBIA and a small 76 below, orange on white. The 1974 and 1975 bases (X35-001–X50-000) are not photographed and are not drawn.' },
+    palettes: [orange(1976)], dies: ANNUAL_DIES_73, decals: [1977,1978],
+    grammar: runs('X00-001–X10-000 (1976 base)', {prefix:'X', from:1, to:10000, fmt:fixed(5,3)}),
+    description: 'X00·521 has two short top-corner renewal boxes. The small 76 appears at lower right beside the province.' },
   { id: 'industrial-x-1979', label: '1979 Industrial Vehicle', family: 'industrial', era: 'industrial-decal', period: [1979, 1986], recipe: industrial1979, dies: DIES_1979, decals: [1980, 1986],
-    grammar: runs('X50-000–X73-999 (1979 and 1983 blocs)', { prefix: 'X', from: 50000, to: 73999, fmt: fixed(5, 3) }),
-    description: 'Green on white 1979 base with BEAUTIFUL across the top. The first bloc (X50-000 to X69-999) was made by Acme Signalisation of Quebec, the 1983 bloc (X70-000 to X73-999) by High Signs of Alberta.' },
+    grammar: runs('X50-000–X73-999 (1979 and 1983 blocks)', {prefix:'X', from:50000, to:73999, fmt:fixed(5,3)}),
+    description: 'The green 1979 base carries a raised dot, a wide BEAUTIFUL and a renewal frame between the province words. BCpl8s attributes X50-000–X69-999 to ACME and the 1983 X70-000–X73-999 block to High Signs. The default die follows the typed serial.' },
   { id: 'industrial-x-flag', label: 'Flag Industrial Vehicle · X', family: 'industrial', era: 'industrial-flag', period: [1985, 2026], recipe: industrialFlag, dies: DIES_FLAG, decals: [1985, 2023],
-    grammar: runs('X0-0000–X2-9449 (1985–94)', { prefix: 'X', from: 0, to: 29449, fmt: fixed(5, 4) }),
-    description: 'The standard “Beautiful British Columbia” flag base with no class legend; only the X prefix identifies it. X0-0000 to X1-4999 in 1985, reaching X2-9449 in 1994.' },
+    grammar: includeSpecimens(runs('X0-0000–X2-9449 and later photographed serials', {prefix:'X', from:0, to:29449, fmt:fixed(5,4)}), industrialOutliers),
+    description: 'Two characters precede the waving flag and four follow it. The gallery gives allocation bounds through 1994 and photographs later examples through X6-0457. Later examples are accepted individually.' },
   { id: 'industrial-logging-pf-1938', label: '1938 Forestry Department · PF', family: 'industrial', era: 'industrial-annual', period: [1938, 1939], recipe: loggingPF,
     grammar: runs('PF-1–PF-99', { prefix: 'PF-', from: 1, to: 99, fmt: plain }),
     description: 'PF plates were for vehicles belonging to the Forestry Department, stamped on the 1938 base (PF-91). The one known example is rusted; colours are assumed to be the 1938 passenger colours.' },
@@ -762,7 +854,7 @@ export const BC_TRADE_ERAS: PlateEra[] = [
   { id: 'trade-1979', family: 'trade', label: '1979 red class base', period: [1979, 1986], summary: 'Red on white with the class word replacing BEAUTIFUL.' },
   { id: 'trade-flag', family: 'trade', label: 'Flag base class plates', period: [1985, 2026], summary: 'The class word replaces the slogan; small serif British / Columbia flank the well.' },
   { id: 'industrial-annual', family: 'industrial', label: 'Annual plates', period: [1938, 1979], summary: 'X, XH, PF, T and GR/CL prefixes on annual and quarterly plates.' },
-  { id: 'industrial-decal', family: 'industrial', label: '1976 & 1979 bases', period: [1976, 1986], summary: 'Decal bases and dated logging plates.' },
+  { id: 'industrial-decal', family: 'industrial', label: '1974–79 renewal bases', period: [1974, 1986], summary: 'Decal bases and dated logging plates.' },
   { id: 'industrial-flag', family: 'industrial', label: 'Flag base', period: [1985, 2026], summary: 'Standard flag base with no class legend (logging with an expiry strip 1985–88).' },
   { id: 'industrial-small', family: 'industrial', label: 'Restricted & off-road', period: [1998, 2026], summary: 'Small plates with a coloured bar across the top.' },
   { id: 'carrier-early', family: 'carrier', label: 'Permits & C.L. plates', period: [1926, 1969], summary: 'Public Works permits and B.C.-yyyy-C.L. motor-carrier plates.' },

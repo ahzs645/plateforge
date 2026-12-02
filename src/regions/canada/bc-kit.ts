@@ -117,9 +117,17 @@ export function decalArt(decal: BcDecal, parts: Record<string, string | undefine
     ...(decal.year >= 1993 ? { day: String(1 + (Number(derived(seed, 2)) % 28)) } : {}),
   };
 }
+const dayNumber = /^(?:[1-9]|[12]\d|3[01])$/;
+
 export function kitDecal(recipeId: string, parts: Record<string, string | undefined>): DecalArt | null {
-  const decal = (recipes.get(recipeId)?.decalChoices ?? BC_DECALS).find((d) => decalId(d) === parts.decal);
-  return decal ? decalArt(decal, parts) : null;
+  const registered = recipes.get(recipeId);
+  const decal = (registered?.decalChoices ?? BC_DECALS).find((d) => decalId(d) === parts.decal);
+  if (!decal) return null;
+  const art = decalArt(decal, parts);
+  if (registered?.recipe.placeRenewal && art.day && parts.decalDay && dayNumber.test(parts.decalDay)) {
+    art.day = parts.decalDay;
+  }
+  return art;
 }
 
 function compile(grammar: SerialGrammar): CompiledPattern[] {
@@ -138,10 +146,12 @@ export function kitFormat(spec: KitFormatSpec): PlateFormat {
   const blocks = compile(spec.grammar);
   const dies = spec.dies ?? [{ id: spec.recipe.serial.die }];
   const dieOptions: FieldOption[] = dies.map((d) => ({ value: d.id, label: d.label ?? dieProfile(d.id).label }));
+  if (recipe.serial.dieForSerial) dieOptions.unshift({value: '', label: 'From serial block'});
   const decals = spec.recipe.decal ? spec.decalChoices ?? (spec.decals ? decalsBetween(...spec.decals) : []) : [];
   const decalOptions: FieldOption[] = decals.length ? [{ value: 'blank', label: spec.recipe.decal?.frame === false ? 'No decal' : 'Empty well' },
     ...decals.map((d) => ({ value: decalId(d), label: `${d.year}${d.variant ? ` (${d.variant})` : ''} · ${d.colours}` }))] : [];
   const monthField = decals.some((d) => d.year >= 1980);
+  const dayField = spec.recipe.placeRenewal && decals.some(d => d.year >= 1993);
   const numbered = spec.grammar !== NO_SERIAL;
   const fields: FieldDef[] = [
     ...(numbered ? [{ key: 'serial', label: 'Plate serial', maxLength: 9 }] : []),
@@ -150,6 +160,7 @@ export function kitFormat(spec: KitFormatSpec): PlateFormat {
     ...(decalOptions.length ? [{ key: 'decal', label: 'Renewal decal', options: decalOptions, preserveOnGenerate: true }] : []),
     ...(decalOptions.length ? [{key:'decalSerial',label:'Decal control (optional)',maxLength:8,preserveOnGenerate:true}] : []),
     ...(monthField ? [{ key: 'decalMonth', label: 'Decal month', options: MONTHS.map((m) => ({ value: m, label: m })), preserveOnGenerate: true }] : []),
+    ...(dayField ? [{ key: 'decalDay', label: 'Day sticker (1–31, optional)', maxLength: 2, preserveOnGenerate: true }] : []),
     ...(spec.recipe.renewalPanel ? [{key: 'renewal', label: 'Renewal tab', preserveOnGenerate: true, options: [
       {value: 'on-plate', label: 'Mounted over the 1952 base'}, {value: 'base-only', label: 'Show 1952 base only'}, {value: 'loose', label: 'Tab on its own'},
     ]}] : []),
@@ -181,19 +192,21 @@ export function kitFormat(spec: KitFormatSpec): PlateFormat {
       ...(dieOptions.length > 1 ? { die: dieOptions[0].value } : {}),
       ...(decalOptions.length ? { decal: 'blank', decalSerial: '' } : {}),
       ...(monthField ? { decalMonth: 'JAN' } : {}),
+      ...(dayField ? { decalDay: '' } : {}),
       ...(spec.recipe.renewalPanel ? {renewal: 'on-plate'} : {}),
       ...(spec.recipe.embossed ? { finish: 'flat' } : {}),
     }),
     validate: (parts) => {
       const serial = parts.serial ?? '';
       if (!blocks.some((b) => b.test(serial)) && !spec.grammar.custom?.test(serial)) return `Supported serials: ${spec.grammar.hint}. This checks the documented format, not a real registration.`;
-      const die = parts.die ?? dies[0].id;
+      const die = (recipe.serial.dieForSerial && !parts.die) ? recipe.serial.dieForSerial(serial) : parts.die ?? dies[0].id;
       if (!dies.some((d) => d.id === die)) return 'Choose one of the listed dies.';
       if (!spec.recipe.serial.font && !dieSupports(dieProfile(die), serial.replace('-', ''))) return 'This die has no glyph for one of these characters.';
       if (parts.palette !== undefined && paletteOptions.length && !paletteOptions.some((o) => o.value === parts.palette)) return 'Choose a listed year.';
       if (parts.decal !== undefined && !decalOptions.some((o) => o.value === parts.decal)) return 'Choose a listed renewal decal.';
       const chosen = decals.find(decal => decalId(decal) === parts.decal);
       if (parts.decalSerial && chosen && !new RegExp(`^\\d{${chosen.digits}}$`).test(parts.decalSerial)) return 'Enter the selected decal’s control digits, or leave blank.';
+      if (dayField && parts.decalDay && !dayNumber.test(parts.decalDay)) return 'Enter a day from 1 to 31, or leave blank.';
       if (parts.decalMonth !== undefined && !(MONTHS as readonly string[]).includes(parts.decalMonth)) return 'Choose a decal month.';
       if (parts.finish !== undefined && !['flat', 'embossed'].includes(parts.finish)) return 'Choose flat or embossed rendering.';
       if (spec.recipe.renewalPanel && parts.renewal !== undefined && !['on-plate', 'base-only', 'loose'].includes(parts.renewal)) return 'Choose how the renewal tab is shown.';

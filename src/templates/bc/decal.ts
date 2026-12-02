@@ -308,8 +308,8 @@ export function buildDecal(art: DecalArt, b: Box): SvgNode {
 }
 
 /** White day-of-month sticker with a black number. */
-export function buildDaySticker(day: string, b: Box): SvgNode {
+export function buildDaySticker(day: string, b: Box, capRatio = 0.46): SvgNode {
   return n('g', { 'data-role': 'day-decal' },
     n('rect', { x: b.x, y: b.y, width: b.width, height: b.height, rx: 1.5, fill: '#eef3f5', stroke: '#c9cfd4', strokeWidth: 0.4 }),
-    drawText(day, b.x + b.width / 2, b.y + b.height * 0.74, b.height * 0.46, b.width * 0.7, '#111111', 'day-number'));
+    drawText(day, b.x + b.width / 2, b.y + b.height * (0.51 + capRatio / 2), b.height * capRatio, b.width * 0.7, '#111111', 'day-number'));
 }

@@ -11,3 +11,10 @@
 .plate-specimens__use { color: inherit; background: transparent; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); border-radius: .35rem; padding: .6rem .8rem; font: inherit; cursor: pointer; }
 .plate-specimens__use:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
 .plate-specimens__use:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.specimen-select, .specimen-blend { display: grid; gap: .35rem; margin: .6rem 0; font-size: .9em; }
+.specimen-select select { width: 100%; max-width: 100%; font: inherit; }
+.plate-specimens__use + .plate-specimens__use { margin-inline-start: .4rem; }
+.specimen-overlay { position: relative; width: 100%; aspect-ratio: 2; overflow: hidden; background: #ddd; }
+.specimen-overlay > img, .specimen-overlay__render { position: absolute; inset: 0; width: 100%; height: 100%; }
+.specimen-overlay > img { transform-origin: top left; border-radius: 0; object-fit: fill; }
+.specimen-overlay__render > div, .specimen-overlay__render svg { display: block; width: 100%; height: 100%; }
