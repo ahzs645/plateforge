@@ -1,0 +1,1173 @@
+[
+ {
+  "format": "1972-overrun",
+  "serial": "KPT830",
+  "source": "https://www.bcpl8s.ca/images/Passenger/1970-1978/1972-KPT830(XL).jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     131.82,
+     120.37,
+     36.36,
+     19.26
+    ],
+    "intersectionOverUnion": 0.685
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     131.82,
+     120.37,
+     36.36,
+     19.26
+    ],
+    "intersectionOverUnion": 0.685
+   }
+  }
+ },
+ {
+  "format": "1982-third",
+  "serial": "AWR707",
+  "source": "https://www.bcpl8s.ca/images/Passenger/1979-1986/1985-AWR707(XL).jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     119.2,
+     120.67,
+     61.6,
+     18.67
+    ],
+    "intersectionOverUnion": 0.367
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     119.2,
+     120.67,
+     61.6,
+     18.67
+    ],
+    "intersectionOverUnion": 0.367
+   }
+  }
+ },
+ {
+  "format": "commercial-1979",
+  "serial": "15-17-FB",
+  "source": "https://www.bcpl8s.ca/images/Commercial/1979/1983-1517FB(XL).jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     97.49,
+     108.48,
+     105.02,
+     32.04
+    ],
+    "intersectionOverUnion": 0.752
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     92.0,
+     109.66,
+     94.0,
+     28.67
+    ],
+    "intersectionOverUnion": 0.956
+   }
+  }
+ },
+ {
+  "format": "farm-truck-1976",
+  "serial": "A00-314",
+  "source": "https://www.bcpl8s.ca/images/Agricultural/A-Plates/1976-A00314(XL).jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     253.84,
+     7.75,
+     30.82,
+     21.25
+    ],
+    "intersectionOverUnion": 0.741
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     257.0,
+     10.0,
+     29.0,
+     20.0
+    ],
+    "intersectionOverUnion": 1.0
+   }
+  }
+ },
+ {
+  "format": "farm-truck-flag",
+  "serial": "G1-3660",
+  "source": "https://www.bcpl8s.ca/images/Agricultural/G-Plates/2004-G13660(XL).jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     107.85,
+     116.5,
+     85.8,
+     26.0
+    ],
+    "intersectionOverUnion": 0.809
+   },
+   "dayBox": {
+    "rendered": null,
+    "intersectionOverUnion": null
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     102.3,
+     117.0,
+     92.4,
+     28.0
+    ],
+    "intersectionOverUnion": 0.973
+   },
+   "dayBox": {
+    "rendered": [
+     97.0,
+     45.0,
+     32.0,
+     22.0
+    ],
+    "intersectionOverUnion": 1.0
+   }
+  }
+ },
+ {
+  "format": "farm-truck-flag-dual",
+  "serial": "G5-9619",
+  "source": "https://www.bcpl8s.ca/images/Agricultural/G-Plates/2017-G59619(XL).jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     141.85,
+     117.5,
+     59.8,
+     26.0
+    ],
+    "intersectionOverUnion": 0.779
+   },
+   "dayBox": {
+    "rendered": [
+     100.5,
+     118.5,
+     28.5,
+     24.0
+    ],
+    "intersectionOverUnion": 0.736
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     139.0,
+     114.09,
+     64.0,
+     27.83
+    ],
+    "intersectionOverUnion": 0.994
+   },
+   "dayBox": {
+    "rendered": [
+     101.0,
+     117.0,
+     32.0,
+     23.0
+    ],
+    "intersectionOverUnion": 1.0
+   }
+  }
+ },
+ {
+  "format": "trailer-comm-1979",
+  "serial": "290-76W",
+  "source": "https://www.bcpl8s.ca/images/Trailer/1980-29076W(XL).jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     97.49,
+     108.48,
+     105.02,
+     32.04
+    ],
+    "intersectionOverUnion": 0.704
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     90.19,
+     112.0,
+     101.62,
+     31.0
+    ],
+    "intersectionOverUnion": 0.996
+   }
+  }
+ },
+ {
+  "format": "trailer-utility-1974",
+  "serial": "62872",
+  "source": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/1978-62872.jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     126.72,
+     15.33,
+     46.57,
+     19.59
+    ],
+    "intersectionOverUnion": 0.623
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     120.0,
+     10.35,
+     53.0,
+     22.29
+    ],
+    "intersectionOverUnion": 0.969
+   }
+  }
+ },
+ {
+  "format": "trailer-utility-flag-2000-astro",
+  "serial": "UAN-14H",
+  "source": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/2001-UAN14H.jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     87.49,
+     107.52,
+     134.02,
+     32.46
+    ],
+    "intersectionOverUnion": 0.828
+   },
+   "dayBox": {
+    "rendered": null,
+    "intersectionOverUnion": null
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     84.93,
+     110.0,
+     132.13,
+     32.0
+    ],
+    "intersectionOverUnion": 0.972
+   },
+   "dayBox": {
+    "rendered": [
+     135.0,
+     39.0,
+     43.0,
+     22.0
+    ],
+    "intersectionOverUnion": 1.0
+   }
+  }
+ },
+ {
+  "format": "trailer-utility-flag-2000",
+  "serial": "UES-03W",
+  "source": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/2006-UES03W.jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     137.22,
+     109.03,
+     82.57,
+     28.69
+    ],
+    "intersectionOverUnion": 0.729
+   },
+   "dayBox": {
+    "rendered": [
+     91.43,
+     108.7,
+     30.13,
+     29.34
+    ],
+    "intersectionOverUnion": 0.724
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     144.39,
+     109.0,
+     89.21,
+     31.0
+    ],
+    "intersectionOverUnion": 0.991
+   },
+   "dayBox": {
+    "rendered": [
+     84.0,
+     110.0,
+     39.0,
+     27.0
+    ],
+    "intersectionOverUnion": 1.0
+   }
+  }
+ },
+ {
+  "format": "motorcycle-flag",
+  "serial": "H3-5176",
+  "source": "https://www.bcpl8s.ca/images/Motorcycle/1988-H35176(XL).jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     85.15,
+     107.47,
+     138.7,
+     32.56
+    ],
+    "intersectionOverUnion": 0.935
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     84.0,
+     107.33,
+     142.0,
+     33.34
+    ],
+    "intersectionOverUnion": 0.981
+   }
+  }
+ },
+ {
+  "format": "motorcycle-2011",
+  "serial": "S61545",
+  "source": "https://www.bcpl8s.ca/images/Motorcycle/2011-S61545(XL).jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     128.22,
+     108.96,
+     85.57,
+     28.83
+    ],
+    "intersectionOverUnion": 0.573
+   },
+   "dayBox": {
+    "rendered": [
+     82.43,
+     108.61,
+     30.13,
+     29.52
+    ],
+    "intersectionOverUnion": 0.602
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     139.0,
+     111.0,
+     94.99,
+     32.0
+    ],
+    "intersectionOverUnion": 0.979
+   },
+   "dayBox": {
+    "rendered": [
+     72.0,
+     112.0,
+     46.0,
+     26.0
+    ],
+    "intersectionOverUnion": 1.0
+   }
+  }
+ },
+ {
+  "format": "motorcycle-dealer-1979",
+  "serial": "D5-305",
+  "source": "https://www.bcpl8s.ca/images/Dealer-Motorcycle/1984-D5305(XL).jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     79.25,
+     8.47,
+     135.5,
+     31.81
+    ],
+    "intersectionOverUnion": 0.751
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     74.0,
+     6.27,
+     151.0,
+     35.45
+    ],
+    "intersectionOverUnion": 0.933
+   }
+  }
+ },
+ {
+  "format": "trade-dealer-1979",
+  "serial": "D52-496",
+  "source": "https://www.bcpl8s.ca/images/Dealer/1982-D52496(XL).jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     100.5,
+     112.5,
+     99.0,
+     30.0
+    ],
+    "intersectionOverUnion": 0.701
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     99.75,
+     114.0,
+     82.5,
+     25.0
+    ],
+    "intersectionOverUnion": 0.859
+   }
+  }
+ },
+ {
+  "format": "trade-manufacturer-1979",
+  "serial": "678",
+  "source": "https://www.bcpl8s.ca/images/Manufacturer/1980-678.jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     100.5,
+     112.5,
+     99.0,
+     30.0
+    ],
+    "intersectionOverUnion": 0.727
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     89.0,
+     111.5,
+     99.0,
+     30.0
+    ],
+    "intersectionOverUnion": 0.909
+   }
+  }
+ },
+ {
+  "format": "trade-repairer-1979",
+  "serial": "R11-980",
+  "source": "https://www.bcpl8s.ca/images/Repairer/1980-R11980(XL).jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     100.5,
+     112.5,
+     99.0,
+     30.0
+    ],
+    "intersectionOverUnion": 0.764
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     91.0,
+     113.11,
+     95.0,
+     28.79
+    ],
+    "intersectionOverUnion": 0.993
+   }
+  }
+ },
+ {
+  "format": "industrial-logging-flag",
+  "serial": "T0-1942",
+  "source": "https://www.bcpl8s.ca/images/Logging/1989-T01942.jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     107.85,
+     116.5,
+     85.8,
+     26.0
+    ],
+    "intersectionOverUnion": 0.672
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     98.15,
+     119.0,
+     95.7,
+     29.0
+    ],
+    "intersectionOverUnion": 0.997
+   }
+  }
+ },
+ {
+  "format": "industrial-restricted",
+  "serial": "AT-0570",
+  "source": "https://www.bcpl8s.ca/images/ATV/1999-AT0570(XL).jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     97.68,
+     110.43,
+     126.8,
+     30.71
+    ],
+    "intersectionOverUnion": 0.81
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     85.93,
+     111.0,
+     132.13,
+     32.0
+    ],
+    "intersectionOverUnion": 0.93
+   }
+  }
+ },
+ {
+  "format": "industrial-sa-1979",
+  "serial": "CL-786",
+  "source": "https://www.bcpl8s.ca/images/Special-Agreement/1983-CL786(XL).jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     100.5,
+     112.5,
+     99.0,
+     30.0
+    ],
+    "intersectionOverUnion": 0.682
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     94.0,
+     109.45,
+     96.0,
+     29.09
+    ],
+    "intersectionOverUnion": 0.97
+   }
+  }
+ },
+ {
+  "format": "carrier-prorate-apportioned",
+  "serial": "1225-5P",
+  "source": "https://www.bcpl8s.ca/images/Prorated/2014-12255P.jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     120.85,
+     116.5,
+     59.8,
+     26.0
+    ],
+    "intersectionOverUnion": 0.41
+   },
+   "dayBox": {
+    "rendered": null,
+    "intersectionOverUnion": null
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     141.0,
+     119.24,
+     61.0,
+     26.52
+    ],
+    "intersectionOverUnion": 0.982
+   },
+   "dayBox": {
+    "rendered": [
+     97.0,
+     119.0,
+     33.0,
+     26.0
+    ],
+    "intersectionOverUnion": 1.0
+   }
+  }
+ },
+ {
+  "format": "olympic-motorcycle",
+  "serial": "V2-5660",
+  "source": "https://www.bcpl8s.ca/images/Motorcycle/2009-V25660(mid).jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     137.0,
+     110.43,
+     74.78,
+     25.98
+    ],
+    "intersectionOverUnion": 0.626
+   },
+   "dayBox": {
+    "rendered": [
+     94.58,
+     111.61,
+     26.6,
+     23.62
+    ],
+    "intersectionOverUnion": 0.33
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     138.0,
+     110.52,
+     92.0,
+     31.97
+    ],
+    "intersectionOverUnion": 0.969
+   },
+   "dayBox": {
+    "rendered": [
+     71.0,
+     114.0,
+     43.0,
+     24.0
+    ],
+    "intersectionOverUnion": 1.0
+   }
+  }
+ },
+ {
+  "format": "olympic-utility",
+  "serial": "UYM-69C",
+  "source": "https://www.bcpl8s.ca/images/Trailer/Utility%20Trailer/2010-UYM69C(mid).jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     137.0,
+     110.43,
+     74.78,
+     25.98
+    ],
+    "intersectionOverUnion": 0.689
+   },
+   "dayBox": {
+    "rendered": [
+     94.58,
+     111.61,
+     26.6,
+     23.62
+    ],
+    "intersectionOverUnion": 0.368
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     134.89,
+     110.0,
+     89.21,
+     31.0
+    ],
+    "intersectionOverUnion": 0.98
+   },
+   "dayBox": {
+    "rendered": [
+     69.0,
+     113.0,
+     46.0,
+     23.0
+    ],
+    "intersectionOverUnion": 1.0
+   }
+  }
+ },
+ {
+  "format": "collector-multi",
+  "serial": "B6-0565",
+  "source": "https://www.bcpl8s.ca/images/Collector/2017-B60565(XL).jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     140.95,
+     114.5,
+     62.1,
+     27.0
+    ],
+    "intersectionOverUnion": 0.678
+   },
+   "dayBox": {
+    "rendered": [
+     102.0,
+     115.5,
+     30.0,
+     25.0
+    ],
+    "intersectionOverUnion": 0.673
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     139.95,
+     119.0,
+     62.1,
+     27.0
+    ],
+    "intersectionOverUnion": 0.941
+   },
+   "dayBox": {
+    "rendered": [
+     101.0,
+     121.0,
+     32.0,
+     22.0
+    ],
+    "intersectionOverUnion": 1.0
+   }
+  }
+ },
+ {
+  "format": "collector-motorcycle",
+  "serial": "B8-0764",
+  "source": "https://www.bcpl8s.ca/images/Collector/1992-B80764(XL).jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     107.14,
+     110.54,
+     106.4,
+     25.77
+    ],
+    "intersectionOverUnion": 0.543
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     84.5,
+     113.0,
+     128.0,
+     31.0
+    ],
+    "intersectionOverUnion": 0.921
+   }
+  }
+ },
+ {
+  "format": "personalized-waldale",
+  "serial": "BCPL8S",
+  "source": "https://www.bcpl8s.ca/images/Personalized/2003-BCPL8S(mid).jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     140.5,
+     122.56,
+     59.0,
+     17.88
+    ],
+    "intersectionOverUnion": 0.411
+   },
+   "dayBox": {
+    "rendered": [
+     97.0,
+     121.5,
+     26.0,
+     20.0
+    ],
+    "intersectionOverUnion": 0.0
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     107.75,
+     119.0,
+     82.5,
+     25.0
+    ],
+    "intersectionOverUnion": 0.878
+   },
+   "dayBox": {
+    "rendered": [
+     14.0,
+     58.0,
+     24.0,
+     22.0
+    ],
+    "intersectionOverUnion": 1.0
+   }
+  }
+ },
+ {
+  "format": "ham-radio-1970",
+  "serial": "VE7-AJM",
+  "source": "https://www.bcpl8s.ca/images/Ham/1972-VE7AJM(XL).jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     132.12,
+     120.53,
+     35.76,
+     18.95
+    ],
+    "intersectionOverUnion": 0.716
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     132.0,
+     117.17,
+     39.0,
+     20.66
+    ],
+    "intersectionOverUnion": 0.984
+   }
+  }
+ },
+ {
+  "format": "ham-radio-2002-flag",
+  "serial": "VE7QF",
+  "source": "https://www.bcpl8s.ca/images/Ham/2002-VE7QF(XL).jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     107.85,
+     116.5,
+     85.8,
+     26.0
+    ],
+    "intersectionOverUnion": 0.844
+   },
+   "dayBox": {
+    "rendered": null,
+    "intersectionOverUnion": null
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     105.25,
+     118.0,
+     82.5,
+     25.0
+    ],
+    "intersectionOverUnion": 0.907
+   },
+   "dayBox": {
+    "rendered": [
+     252.0,
+     113.0,
+     29.0,
+     23.0
+    ],
+    "intersectionOverUnion": 1.0
+   }
+  }
+ },
+ {
+  "format": "industrial-restricted",
+  "serial": "AT-0741",
+  "source": "https://www.bcpl8s.ca/images/ATV/2006-AT0741(XL).jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     116.9,
+     110.43,
+     88.37,
+     30.71
+    ],
+    "intersectionOverUnion": 0.257
+   },
+   "dayBox": {
+    "rendered": null,
+    "intersectionOverUnion": null
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     69.0,
+     105.19,
+     91.0,
+     31.62
+    ],
+    "intersectionOverUnion": 0.93
+   },
+   "dayBox": {
+    "rendered": [
+     164.0,
+     106.0,
+     38.0,
+     26.0
+    ],
+    "intersectionOverUnion": 1.0
+   }
+  }
+ },
+ {
+  "format": "industrial-off-road",
+  "serial": "0B2700",
+  "source": "https://www.bcpl8s.ca/images/Off-Road/2015-0B2700.jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     127.68,
+     112.8,
+     81.58,
+     28.35
+    ],
+    "intersectionOverUnion": 0.658
+   },
+   "dayBox": {
+    "rendered": [
+     63.55,
+     113.98,
+     38.42,
+     25.98
+    ],
+    "intersectionOverUnion": 0.492
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     140.77,
+     111.0,
+     83.46,
+     29.0
+    ],
+    "intersectionOverUnion": 0.917
+   },
+   "dayBox": {
+    "rendered": [
+     69.0,
+     111.0,
+     46.0,
+     24.0
+    ],
+    "intersectionOverUnion": 1.0
+   }
+  }
+ },
+ {
+  "format": "industrial-logging-1985",
+  "serial": "T2-3228",
+  "source": "https://www.bcpl8s.ca/images/Logging/1988-T23228.jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": null,
+    "intersectionOverUnion": null
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     107.0,
+     115.26,
+     94.0,
+     28.48
+    ],
+    "intersectionOverUnion": 0.982
+   }
+  }
+ },
+ {
+  "format": "industrial-logging-1985",
+  "serial": "T6-6565",
+  "source": "https://www.bcpl8s.ca/images/Logging/1988-T66565.jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": null,
+    "intersectionOverUnion": null
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     107.0,
+     114.11,
+     95.0,
+     28.79
+    ],
+    "intersectionOverUnion": 0.993
+   }
+  }
+ },
+ {
+  "format": "industrial-sa-1979",
+  "serial": "GR-485",
+  "source": "https://www.bcpl8s.ca/images/Special-Agreement/1982-GR485(XL).jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     100.5,
+     112.5,
+     99.0,
+     30.0
+    ],
+    "intersectionOverUnion": 0.741
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     95.45,
+     113.0,
+     89.1,
+     27.0
+    ],
+    "intersectionOverUnion": 0.909
+   }
+  }
+ },
+ {
+  "format": "industrial-sa-1979",
+  "serial": "GR-515",
+  "source": "https://www.bcpl8s.ca/images/Special-Agreement/1984-GR515(XL).jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     100.5,
+     112.5,
+     99.0,
+     30.0
+    ],
+    "intersectionOverUnion": 0.591
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     90.0,
+     107.65,
+     98.0,
+     29.7
+    ],
+    "intersectionOverUnion": 0.958
+   }
+  }
+ },
+ {
+  "format": "industrial-sa-1979",
+  "serial": "CL-764",
+  "source": "https://www.bcpl8s.ca/images/Special-Agreement/1981-CL764(XL).jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     100.5,
+     112.5,
+     99.0,
+     30.0
+    ],
+    "intersectionOverUnion": 0.607
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     90.0,
+     108.15,
+     98.0,
+     29.7
+    ],
+    "intersectionOverUnion": 0.99
+   }
+  }
+ },
+ {
+  "format": "consular-1979",
+  "serial": "743",
+  "source": "https://www.bcpl8s.ca/images/Consular/1983-743(XL).jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     98.15,
+     111.5,
+     95.7,
+     29.0
+    ],
+    "intersectionOverUnion": 0.7
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     88.65,
+     109.0,
+     95.7,
+     29.0
+    ],
+    "intersectionOverUnion": 0.987
+   }
+  }
+ },
+ {
+  "format": "industrial-sa-1979",
+  "serial": "GR-459",
+  "source": "https://www.bcpl8s.ca/images/Special-Agreement/1980-GR459.jpg",
+  "before": {
+   "stickerBox": {
+    "rendered": [
+     100.5,
+     112.5,
+     99.0,
+     30.0
+    ],
+    "intersectionOverUnion": 0.642
+   }
+  },
+  "current": {
+   "stickerBox": {
+    "rendered": [
+     90.0,
+     110.11,
+     95.0,
+     28.79
+    ],
+    "intersectionOverUnion": 0.993
+   }
+  }
+ }
+]
