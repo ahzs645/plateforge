@@ -3,52 +3,48 @@
     "format": "commercial-1936",
     "before": {
       "pairedCharacters": 4,
-      "medianCentreOffset": 26.92,
-      "medianShapeIoU": 0.665
+      "medianCentreOffset": 29.02,
+      "medianShapeIoU": 0.708
     },
     "after": {
       "pairedCharacters": 4,
-      "medianCentreOffset": 2.76,
-      "medianShapeIoU": 0.691
+      "medianCentreOffset": 2.95,
+      "medianShapeIoU": 0.737
     }
   },
   {
     "format": "commercial-1979",
     "before": {
-      "pairedCharacters": 6,
-      "medianCentreOffset": 18.62,
-      "medianShapeIoU": 0.692
+      "pairedCharacters": 0
     },
     "after": {
       "pairedCharacters": 6,
-      "medianCentreOffset": 6.51,
-      "medianShapeIoU": 0.688
+      "medianCentreOffset": 5.79,
+      "medianShapeIoU": 0.703
     }
   },
   {
     "format": "trailer-1949",
     "before": {
-      "pairedCharacters": 4,
-      "medianCentreOffset": 19.1,
-      "medianShapeIoU": 0.663
+      "pairedCharacters": 0
     },
     "after": {
       "pairedCharacters": 4,
-      "medianCentreOffset": 3.33,
-      "medianShapeIoU": 0.681
+      "medianCentreOffset": 4.11,
+      "medianShapeIoU": 0.689
     }
   },
   {
     "format": "trailer-floater-1979",
     "before": {
       "pairedCharacters": 5,
-      "medianCentreOffset": 24.17,
-      "medianShapeIoU": 0.729
+      "medianCentreOffset": 22.14,
+      "medianShapeIoU": 0.734
     },
     "after": {
       "pairedCharacters": 5,
-      "medianCentreOffset": 6.63,
-      "medianShapeIoU": 0.73
+      "medianCentreOffset": 5.61,
+      "medianShapeIoU": 0.726
     }
   },
   {
@@ -68,39 +64,39 @@
     "format": "motorcycle-1973",
     "before": {
       "pairedCharacters": 6,
-      "medianCentreOffset": 8.61,
-      "medianShapeIoU": 0.702
+      "medianCentreOffset": 8.42,
+      "medianShapeIoU": 0.688
     },
     "after": {
       "pairedCharacters": 6,
-      "medianCentreOffset": 0.8,
-      "medianShapeIoU": 0.907
+      "medianCentreOffset": 0.79,
+      "medianShapeIoU": 0.883
     }
   },
   {
     "format": "industrial-logging-1984",
     "before": {
       "pairedCharacters": 6,
-      "medianCentreOffset": 19.51,
-      "medianShapeIoU": 0.608
+      "medianCentreOffset": 20.81,
+      "medianShapeIoU": 0.634
     },
     "after": {
       "pairedCharacters": 6,
-      "medianCentreOffset": 4.2,
-      "medianShapeIoU": 0.616
+      "medianCentreOffset": 3.04,
+      "medianShapeIoU": 0.632
     }
   },
   {
     "format": "carrier-prorate-1979",
     "before": {
       "pairedCharacters": 6,
-      "medianCentreOffset": 18.98,
-      "medianShapeIoU": 0.78
+      "medianCentreOffset": 16.33,
+      "medianShapeIoU": 0.818
     },
     "after": {
       "pairedCharacters": 6,
-      "medianCentreOffset": 8.79,
-      "medianShapeIoU": 0.772
+      "medianCentreOffset": 5.97,
+      "medianShapeIoU": 0.812
     }
   },
   {
@@ -110,47 +106,47 @@
     },
     "after": {
       "pairedCharacters": 6,
-      "medianCentreOffset": 3.14,
-      "medianShapeIoU": 0.921
+      "medianCentreOffset": 2.73,
+      "medianShapeIoU": 0.927
     }
   },
   {
     "format": "official-government-1948",
     "before": {
       "pairedCharacters": 4,
-      "medianCentreOffset": 23.61,
-      "medianShapeIoU": 0.839
+      "medianCentreOffset": 24.49,
+      "medianShapeIoU": 0.846
     },
     "after": {
       "pairedCharacters": 4,
-      "medianCentreOffset": 1.89,
-      "medianShapeIoU": 0.839
+      "medianCentreOffset": 1.19,
+      "medianShapeIoU": 0.846
     }
   },
   {
     "format": "municipal-city-chilliwack",
     "before": {
       "pairedCharacters": 2,
-      "medianCentreOffset": 18.44,
-      "medianShapeIoU": 0.82
+      "medianCentreOffset": 19.4,
+      "medianShapeIoU": 0.825
     },
     "after": {
       "pairedCharacters": 2,
-      "medianCentreOffset": 6.68,
-      "medianShapeIoU": 0.822
+      "medianCentreOffset": 5.84,
+      "medianShapeIoU": 0.818
     }
   },
   {
     "format": "industrial-sa-1979",
     "before": {
       "pairedCharacters": 5,
-      "medianCentreOffset": 8.63,
-      "medianShapeIoU": 0.776
+      "medianCentreOffset": 10.05,
+      "medianShapeIoU": 0.779
     },
     "after": {
       "pairedCharacters": 5,
-      "medianCentreOffset": 1.68,
-      "medianShapeIoU": 0.779
+      "medianCentreOffset": 2.3,
+      "medianShapeIoU": 0.781
     }
   }
 ]

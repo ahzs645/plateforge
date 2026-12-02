@@ -16,106 +16,106 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     35.5,
-     23.0,
-     37.5,
-     76.0
+     35.25,
+     22.75,
+     38.0,
+     77.25
     ],
     "renderBox": [
      37.0,
-     25.0,
+     24.75,
      37.75,
-     75.5
+     75.0
     ],
     "centerOffset": [
      1.62,
-     1.75
+     0.88
     ],
-    "heightMatchedIoU": 0.86
+    "heightMatchedIoU": 0.856
    },
    {
     "index": 1,
     "char": "1",
     "sourceBox": [
-     78.25,
-     22.5,
-     37.75,
-     76.0
+     78.75,
+     22.25,
+     38.25,
+     77.25
     ],
     "renderBox": [
      81.75,
-     25.0,
+     24.75,
      37.0,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     3.12,
-     2.25
+     2.38,
+     1.38
     ],
-    "heightMatchedIoU": 0.944
+    "heightMatchedIoU": 0.955
    },
    {
     "index": 2,
     "char": "8",
     "sourceBox": [
-     136.75,
-     22.25,
-     36.5,
-     76.25
+     137.75,
+     22.0,
+     37.0,
+     77.25
     ],
     "renderBox": [
      137.0,
-     25.0,
+     24.75,
      35.75,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -0.12,
-     2.5
+     -1.38,
+     1.75
     ],
-    "heightMatchedIoU": 0.885
+    "heightMatchedIoU": 0.912
    },
    {
     "index": 3,
     "char": "5",
     "sourceBox": [
-     181.25,
-     22.5,
-     36.75,
-     75.75
+     182.75,
+     22.0,
+     37.25,
+     77.0
     ],
     "renderBox": [
      181.5,
-     25.0,
+     24.75,
      35.75,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -0.25,
-     2.5
+     -2.0,
+     1.88
     ],
-    "heightMatchedIoU": 0.807
+    "heightMatchedIoU": 0.809
    },
    {
     "index": 4,
     "char": "6",
     "sourceBox": [
-     225.5,
-     22.5,
-     37.0,
-     76.5
+     227.75,
+     22.0,
+     37.5,
+     77.75
     ],
     "renderBox": [
      225.75,
-     25.0,
+     24.75,
      36.0,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -0.25,
-     2.12
+     -2.75,
+     1.5
     ],
-    "heightMatchedIoU": 0.938
+    "heightMatchedIoU": 0.93
    }
   ]
  },
@@ -130,84 +130,84 @@
     "char": "X",
     "sourceBox": [
      56.5,
-     41.5,
-     39.0,
-     75.25
+     41.25,
+     39.25,
+     75.0
     ],
     "renderBox": [
      61.75,
-     43.0,
+     42.75,
      36.5,
-     73.5
+     73.0
     ],
     "centerOffset": [
-     4.0,
-     0.62
+     3.88,
+     0.5
     ],
-    "heightMatchedIoU": 0.821
+    "heightMatchedIoU": 0.815
    },
    {
     "index": 1,
     "char": "9",
     "sourceBox": [
-     113.75,
-     42.0,
+     114.0,
+     41.75,
      37.25,
-     74.0
+     73.75
     ],
     "renderBox": [
      115.75,
-     43.0,
+     42.75,
      34.5,
-     73.5
+     73.0
     ],
     "centerOffset": [
-     0.62,
-     0.75
+     0.38,
+     0.62
     ],
-    "heightMatchedIoU": 0.872
+    "heightMatchedIoU": 0.864
    },
    {
     "index": 2,
     "char": "0",
     "sourceBox": [
      158.5,
-     42.5,
-     36.25,
-     73.75
+     42.25,
+     36.75,
+     73.25
     ],
     "renderBox": [
      158.5,
-     43.0,
+     42.75,
      35.75,
-     73.5
+     73.0
     ],
     "centerOffset": [
-     -0.25,
+     -0.5,
      0.38
     ],
-    "heightMatchedIoU": 0.936
+    "heightMatchedIoU": 0.915
    },
    {
     "index": 3,
     "char": "8",
     "sourceBox": [
      201.75,
-     43.25,
-     36.25,
-     72.75
+     43.0,
+     36.75,
+     72.25
     ],
     "renderBox": [
      202.25,
-     43.0,
+     42.75,
      34.75,
-     73.75
+     73.25
     ],
     "centerOffset": [
-     -0.25,
+     -0.5,
      0.25
     ],
-    "heightMatchedIoU": 0.847
+    "heightMatchedIoU": 0.843
    }
   ]
  },
@@ -222,84 +222,84 @@
     "char": "X",
     "sourceBox": [
      65.5,
-     23.5,
-     38.75,
-     76.25
+     24.0,
+     38.5,
+     74.75
     ],
     "renderBox": [
      64.25,
-     25.0,
+     24.75,
      37.5,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     -1.88,
-     1.12
+     -1.75,
+     0.88
     ],
-    "heightMatchedIoU": 0.942
+    "heightMatchedIoU": 0.956
    },
    {
     "index": 1,
     "char": "8",
     "sourceBox": [
-     111.0,
-     24.25,
+     110.5,
+     24.5,
      36.0,
-     75.5
+     74.5
     ],
     "renderBox": [
      109.75,
-     25.0,
+     24.75,
      35.75,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -1.38,
-     0.88
+     -0.88,
+     0.62
     ],
-    "heightMatchedIoU": 0.943
+    "heightMatchedIoU": 0.958
    },
    {
     "index": 2,
     "char": "6",
     "sourceBox": [
-     155.0,
-     24.0,
+     154.25,
+     24.25,
      36.5,
-     75.75
+     74.75
     ],
     "renderBox": [
      154.0,
-     25.0,
+     24.75,
      36.0,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -1.25,
-     1.0
+     -0.5,
+     0.75
     ],
-    "heightMatchedIoU": 0.966
+    "heightMatchedIoU": 0.947
    },
    {
     "index": 3,
     "char": "5",
     "sourceBox": [
-     199.0,
+     198.25,
      23.75,
      37.25,
-     76.75
+     76.0
     ],
     "renderBox": [
      198.75,
-     25.0,
+     24.75,
      35.75,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -1.0,
-     0.75
+     -0.25,
+     0.62
     ],
-    "heightMatchedIoU": 0.927
+    "heightMatchedIoU": 0.945
    }
   ]
  },
@@ -313,85 +313,85 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     55.25,
-     20.25,
-     41.5,
-     81.5
+     53.5,
+     19.0,
+     41.25,
+     83.5
     ],
     "renderBox": [
      57.25,
-     25.0,
+     24.75,
      37.75,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     0.12,
-     1.75
+     2.0,
+     1.5
     ],
-    "heightMatchedIoU": 0.821
+    "heightMatchedIoU": 0.805
    },
    {
     "index": 1,
     "char": "1",
     "sourceBox": [
-     100.25,
-     20.75,
+     97.25,
+     19.75,
      39.25,
-     80.75
+     83.25
     ],
     "renderBox": [
      102.0,
-     25.0,
+     24.75,
      37.0,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     0.62,
-     1.62
+     3.62,
+     0.88
     ],
-    "heightMatchedIoU": 0.805
+    "heightMatchedIoU": 0.81
    },
    {
     "index": 2,
     "char": "1",
     "sourceBox": [
-     145.0,
-     20.25,
-     39.25,
-     81.0
+     142.25,
+     19.0,
+     39.75,
+     84.0
     ],
     "renderBox": [
      146.5,
-     25.0,
+     24.75,
      37.25,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     0.5,
-     2.0
+     3.0,
+     1.25
     ],
-    "heightMatchedIoU": 0.814
+    "heightMatchedIoU": 0.821
    },
    {
     "index": 3,
     "char": "6",
     "sourceBox": [
-     192.25,
-     20.0,
-     40.5,
-     82.75
+     190.5,
+     18.75,
+     42.0,
+     86.5
     ],
     "renderBox": [
      191.75,
-     25.0,
+     24.75,
      35.75,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -2.88,
-     1.5
+     -1.88,
+     0.38
     ],
-    "heightMatchedIoU": 0.785
+    "heightMatchedIoU": 0.771
    }
   ]
  },
@@ -405,85 +405,85 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     68.0,
-     22.5,
-     37.75,
-     75.75
+     68.5,
+     22.0,
+     38.0,
+     76.5
     ],
     "renderBox": [
      68.25,
-     22.0,
+     21.75,
      37.5,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     0.12,
-     -0.62
+     -0.5,
+     -1.0
     ],
-    "heightMatchedIoU": 0.838
+    "heightMatchedIoU": 0.859
    },
    {
     "index": 1,
     "char": "3",
     "sourceBox": [
      113.0,
-     21.75,
-     36.25,
-     75.75
+     20.75,
+     36.5,
+     76.75
     ],
     "renderBox": [
      113.75,
-     22.0,
+     21.75,
      36.0,
-     75.5
+     75.25
     ],
     "centerOffset": [
-     0.62,
-     0.12
+     0.5,
+     0.25
     ],
-    "heightMatchedIoU": 0.886
+    "heightMatchedIoU": 0.885
    },
    {
     "index": 2,
     "char": "2",
     "sourceBox": [
-     157.75,
-     21.5,
+     158.75,
+     20.25,
      36.25,
-     76.25
+     77.0
     ],
     "renderBox": [
      157.0,
-     22.5,
+     22.25,
      38.25,
-     75.0
+     74.75
     ],
     "centerOffset": [
-     0.25,
-     0.38
+     -0.75,
+     0.88
     ],
-    "heightMatchedIoU": 0.859
+    "heightMatchedIoU": 0.838
    },
    {
     "index": 3,
     "char": "6",
     "sourceBox": [
-     203.0,
-     21.25,
-     37.0,
-     76.0
+     204.25,
+     19.25,
+     37.75,
+     77.25
     ],
     "renderBox": [
      202.5,
-     22.0,
+     21.75,
      36.0,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -1.0,
-     0.62
+     -2.62,
+     1.5
     ],
-    "heightMatchedIoU": 0.858
+    "heightMatchedIoU": 0.864
    }
   ]
  },
@@ -497,106 +497,106 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     35.5,
-     21.5,
-     41.0,
-     78.75
+     33.25,
+     19.5,
+     41.5,
+     85.25
     ],
     "renderBox": [
      37.5,
-     24.0,
+     23.75,
      37.5,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     0.25,
-     0.88
+     2.25,
+     -0.88
     ],
-    "heightMatchedIoU": 0.816
+    "heightMatchedIoU": 0.831
    },
    {
     "index": 1,
     "char": "1",
     "sourceBox": [
-     81.0,
-     21.25,
-     38.5,
-     78.5
+     80.0,
+     19.0,
+     39.5,
+     84.75
     ],
     "renderBox": [
      82.0,
-     24.0,
+     23.75,
      37.25,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     0.38,
-     1.25
+     0.88,
+     -0.12
     ],
-    "heightMatchedIoU": 0.782
+    "heightMatchedIoU": 0.777
    },
    {
     "index": 2,
     "char": "1",
     "sourceBox": [
-     151.5,
-     23.25,
-     37.5,
-     77.0
+     152.5,
+     20.5,
+     38.5,
+     83.75
     ],
     "renderBox": [
      151.5,
-     24.0,
+     23.75,
      37.25,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     -0.12,
-     0.0
+     -1.62,
+     -1.12
     ],
-    "heightMatchedIoU": 0.811
+    "heightMatchedIoU": 0.836
    },
    {
     "index": 3,
     "char": "2",
     "sourceBox": [
-     195.75,
-     24.25,
-     38.75,
-     77.0
+     197.75,
+     21.25,
+     39.25,
+     83.5
     ],
     "renderBox": [
      195.75,
-     24.5,
+     24.25,
      38.25,
-     75.0
+     74.75
     ],
     "centerOffset": [
-     -0.25,
-     -0.75
+     -2.5,
+     -1.38
     ],
-    "heightMatchedIoU": 0.948
+    "heightMatchedIoU": 0.903
    },
    {
     "index": 4,
     "char": "2",
     "sourceBox": [
-     239.75,
-     23.0,
-     39.5,
-     77.0
+     243.0,
+     19.5,
+     39.75,
+     83.5
     ],
     "renderBox": [
      240.25,
-     24.5,
+     24.25,
      38.25,
-     75.0
+     74.75
     ],
     "centerOffset": [
-     -0.12,
-     0.5
+     -3.5,
+     0.38
     ],
-    "heightMatchedIoU": 0.886
+    "heightMatchedIoU": 0.857
    }
   ]
  },
@@ -610,106 +610,106 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     34.75,
-     42.25,
+     36.25,
+     41.25,
      38.5,
-     71.75
+     70.5
     ],
     "renderBox": [
      40.0,
-     43.0,
+     42.75,
      36.75,
-     73.5
+     73.0
     ],
     "centerOffset": [
-     4.38,
-     1.62
+     2.88,
+     2.75
     ],
-    "heightMatchedIoU": 0.772
+    "heightMatchedIoU": 0.753
    },
    {
     "index": 1,
     "char": "H",
     "sourceBox": [
-     79.0,
-     42.0,
+     80.25,
+     41.25,
      37.25,
-     71.75
+     70.25
     ],
     "renderBox": [
      84.25,
-     43.25,
+     43.0,
      35.0,
-     73.5
+     73.0
     ],
     "centerOffset": [
-     4.12,
-     2.12
+     2.88,
+     3.12
     ],
-    "heightMatchedIoU": 0.783
+    "heightMatchedIoU": 0.755
    },
    {
     "index": 2,
     "char": "8",
     "sourceBox": [
-     136.75,
+     138.0,
      41.0,
-     37.25,
-     71.5
+     36.75,
+     69.75
     ],
     "renderBox": [
      137.25,
-     43.0,
+     42.75,
      34.75,
-     73.75
+     73.25
     ],
     "centerOffset": [
-     -0.75,
-     3.12
+     -1.75,
+     3.5
     ],
-    "heightMatchedIoU": 0.736
+    "heightMatchedIoU": 0.723
    },
    {
     "index": 3,
     "char": "9",
     "sourceBox": [
-     182.0,
-     41.75,
-     37.5,
-     69.75
+     183.0,
+     42.25,
+     36.5,
+     67.75
     ],
     "renderBox": [
      181.0,
-     43.0,
+     42.75,
      34.5,
-     73.5
+     73.0
     ],
     "centerOffset": [
-     -2.5,
+     -3.0,
      3.12
     ],
-    "heightMatchedIoU": 0.674
+    "heightMatchedIoU": 0.667
    },
    {
     "index": 4,
     "char": "6",
     "sourceBox": [
-     227.75,
-     41.25,
-     37.25,
-     67.25
+     228.25,
+     42.25,
+     35.75,
+     65.0
     ],
     "renderBox": [
      223.75,
-     43.0,
+     42.75,
      35.0,
-     73.75
+     73.25
     ],
     "centerOffset": [
-     -5.12,
-     5.0
+     -4.88,
+     4.62
     ],
-    "heightMatchedIoU": 0.614
+    "heightMatchedIoU": 0.613
    }
   ]
  },
@@ -723,106 +723,106 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     42.75,
-     25.5,
-     37.25,
-     76.5
+     38.5,
+     24.75,
+     38.0,
+     76.0
     ],
     "renderBox": [
      42.0,
-     25.0,
+     24.75,
      37.5,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     -0.62,
-     -1.0
+     3.25,
+     -0.5
     ],
-    "heightMatchedIoU": 0.832
+    "heightMatchedIoU": 0.827
    },
    {
     "index": 1,
     "char": "H",
     "sourceBox": [
-     86.75,
-     25.75,
-     36.5,
-     75.75
+     83.75,
+     25.0,
+     37.25,
+     75.0
     ],
     "renderBox": [
      87.5,
-     25.25,
+     25.0,
      36.0,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     0.5,
-     -0.62
+     3.12,
+     0.0
     ],
-    "heightMatchedIoU": 0.956
+    "heightMatchedIoU": 0.926
    },
    {
     "index": 2,
     "char": "6",
     "sourceBox": [
-     131.0,
-     24.75,
-     37.5,
-     77.25
+     128.75,
+     23.75,
+     38.25,
+     76.25
     ],
     "renderBox": [
      131.75,
-     25.0,
+     24.75,
      36.0,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     0.0,
-     -0.5
+     1.88,
+     0.5
     ],
-    "heightMatchedIoU": 0.884
+    "heightMatchedIoU": 0.875
    },
    {
     "index": 3,
     "char": "4",
     "sourceBox": [
-     175.25,
-     24.75,
-     36.25,
-     76.5
+     174.0,
+     23.75,
+     36.5,
+     75.25
     ],
     "renderBox": [
      176.5,
-     25.0,
+     24.75,
      35.5,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     0.88,
-     -0.25
+     2.0,
+     0.88
     ],
-    "heightMatchedIoU": 0.964
+    "heightMatchedIoU": 0.92
    },
    {
     "index": 4,
     "char": "6",
     "sourceBox": [
-     219.5,
-     25.0,
-     37.0,
-     76.5
+     218.25,
+     23.5,
+     37.5,
+     75.25
     ],
     "renderBox": [
      221.0,
-     25.0,
+     24.75,
      35.75,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     0.88,
-     -0.38
+     1.88,
+     1.25
     ],
-    "heightMatchedIoU": 0.859
+    "heightMatchedIoU": 0.876
    }
   ]
  },
@@ -836,106 +836,106 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     41.0,
-     22.5,
+     40.75,
+     22.25,
      40.75,
      78.5
     ],
     "renderBox": [
      42.0,
-     25.0,
+     24.75,
      37.5,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     -0.62,
-     1.0
+     -0.38,
+     0.75
     ],
-    "heightMatchedIoU": 0.819
+    "heightMatchedIoU": 0.827
    },
    {
     "index": 1,
     "char": "H",
     "sourceBox": [
-     87.25,
-     23.5,
-     38.25,
+     87.0,
+     23.0,
+     38.0,
      77.75
     ],
     "renderBox": [
      87.5,
-     25.25,
+     25.0,
      36.0,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     -0.88,
+     -0.5,
      0.62
     ],
-    "heightMatchedIoU": 0.865
+    "heightMatchedIoU": 0.872
    },
    {
     "index": 2,
     "char": "9",
     "sourceBox": [
-     132.5,
-     24.25,
+     132.25,
+     23.25,
      37.0,
-     76.75
+     77.0
     ],
     "renderBox": [
      132.25,
-     25.0,
+     24.75,
      35.5,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     -1.0,
-     0.12
+     -0.75,
+     0.5
     ],
-    "heightMatchedIoU": 0.923
+    "heightMatchedIoU": 0.925
    },
    {
     "index": 3,
     "char": "5",
     "sourceBox": [
      176.0,
-     24.5,
-     37.5,
-     77.5
+     23.25,
+     37.75,
+     78.0
     ],
     "renderBox": [
      176.5,
-     25.0,
+     24.75,
      35.75,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -0.38,
-     -0.38
+     -0.5,
+     0.12
     ],
-    "heightMatchedIoU": 0.888
+    "heightMatchedIoU": 0.905
    },
    {
     "index": 4,
     "char": "8",
     "sourceBox": [
-     220.5,
-     26.0,
-     36.5,
-     76.25
+     221.25,
+     24.25,
+     37.0,
+     77.25
     ],
     "renderBox": [
      221.0,
-     25.0,
+     24.75,
      35.75,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     0.12,
-     -1.25
+     -0.88,
+     -0.5
     ],
-    "heightMatchedIoU": 0.857
+    "heightMatchedIoU": 0.875
    }
   ]
  },
@@ -949,106 +949,106 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     44.75,
-     23.75,
-     44.25,
-     80.5
+     43.25,
+     23.5,
+     43.5,
+     79.25
     ],
     "renderBox": [
      42.0,
-     25.0,
+     24.75,
      37.5,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     -6.12,
-     -1.25
+     -4.25,
+     -0.88
     ],
-    "heightMatchedIoU": 0.764
+    "heightMatchedIoU": 0.761
    },
    {
     "index": 1,
     "char": "H",
     "sourceBox": [
-     92.0,
-     25.0,
-     41.25,
-     78.0
+     90.25,
+     24.75,
+     41.0,
+     77.5
     ],
     "renderBox": [
      87.5,
-     25.25,
+     25.0,
      36.0,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     -7.12,
+     -5.25,
      -1.0
     ],
-    "heightMatchedIoU": 0.838
+    "heightMatchedIoU": 0.83
    },
    {
     "index": 2,
     "char": "9",
     "sourceBox": [
-     139.0,
-     25.25,
-     38.25,
-     77.0
+     137.0,
+     25.5,
+     38.5,
+     76.5
     ],
     "renderBox": [
      132.25,
-     25.0,
+     24.75,
      35.5,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     -8.12,
-     -1.0
+     -6.25,
+     -1.5
     ],
-    "heightMatchedIoU": 0.867
+    "heightMatchedIoU": 0.873
    },
    {
     "index": 3,
     "char": "5",
     "sourceBox": [
-     183.0,
-     25.75,
-     37.25,
-     77.0
+     181.25,
+     26.0,
+     38.0,
+     76.75
     ],
     "renderBox": [
      176.5,
-     25.0,
+     24.75,
      35.75,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -7.25,
-     -1.38
+     -5.88,
+     -2.0
     ],
-    "heightMatchedIoU": 0.855
+    "heightMatchedIoU": 0.875
    },
    {
     "index": 4,
     "char": "8",
     "sourceBox": [
-     226.75,
-     27.25,
-     35.0,
-     75.0
+     225.5,
+     27.5,
+     36.25,
+     75.25
     ],
     "renderBox": [
      221.0,
-     25.0,
+     24.75,
      35.75,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -5.38,
-     -1.88
+     -4.75,
+     -2.75
     ],
-    "heightMatchedIoU": 0.857
+    "heightMatchedIoU": 0.853
    }
   ]
  },
@@ -1063,84 +1063,84 @@
     "char": "X",
     "sourceBox": [
      60.25,
-     33.5,
-     35.75,
-     76.5
+     33.75,
+     37.25,
+     74.75
     ],
     "renderBox": [
      59.25,
-     34.0,
+     33.75,
      37.75,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     0.0,
-     0.0
+     -0.75,
+     0.12
     ],
-    "heightMatchedIoU": 0.903
+    "heightMatchedIoU": 0.862
    },
    {
     "index": 1,
     "char": "6",
     "sourceBox": [
-     104.25,
-     33.0,
-     36.5,
-     77.0
+     105.5,
+     33.25,
+     36.75,
+     75.0
     ],
     "renderBox": [
      104.5,
-     34.0,
+     33.75,
      36.0,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     0.0,
-     0.38
+     -1.38,
+     0.62
     ],
-    "heightMatchedIoU": 0.872
+    "heightMatchedIoU": 0.858
    },
    {
     "index": 2,
     "char": "4",
     "sourceBox": [
-     149.5,
+     150.5,
      32.25,
      36.25,
-     78.25
+     76.0
     ],
     "renderBox": [
      149.25,
-     34.0,
+     33.75,
      35.5,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     -0.62,
-     0.38
+     -1.62,
+     1.0
     ],
-    "heightMatchedIoU": 0.858
+    "heightMatchedIoU": 0.86
    },
    {
     "index": 3,
     "char": "5",
     "sourceBox": [
-     194.25,
+     195.0,
      33.5,
-     35.75,
-     76.75
+     35.5,
+     74.25
     ],
     "renderBox": [
      194.0,
-     34.0,
+     33.75,
      35.5,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -0.38,
-     0.0
+     -1.0,
+     0.75
     ],
-    "heightMatchedIoU": 0.838
+    "heightMatchedIoU": 0.799
    }
   ]
  },
@@ -1154,22 +1154,22 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     31.25,
+     30.0,
      32.0,
-     38.25,
-     77.5
+     39.25,
+     79.25
     ],
     "renderBox": [
      30.0,
-     34.0,
+     33.75,
      37.75,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     -1.5,
-     1.0
+     -0.75,
+     -0.38
     ],
-    "heightMatchedIoU": 0.844
+    "heightMatchedIoU": 0.816
    },
    {
     "index": 1,
@@ -1177,83 +1177,83 @@
     "sourceBox": [
      75.5,
      32.0,
-     36.0,
-     76.75
+     37.25,
+     79.25
     ],
     "renderBox": [
      74.75,
-     34.0,
+     33.75,
      37.25,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     -0.12,
-     1.38
+     -0.75,
+     -0.38
     ],
-    "heightMatchedIoU": 0.902
+    "heightMatchedIoU": 0.838
    },
    {
     "index": 2,
     "char": "9",
     "sourceBox": [
-     128.75,
+     130.0,
      33.75,
-     35.25,
-     75.25
+     35.75,
+     77.5
     ],
     "renderBox": [
      130.25,
-     34.0,
+     33.75,
      35.5,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     1.62,
-     0.38
+     0.12,
+     -1.25
     ],
-    "heightMatchedIoU": 0.921
+    "heightMatchedIoU": 0.904
    },
    {
     "index": 3,
     "char": "4",
     "sourceBox": [
-     173.5,
-     32.5,
-     35.25,
-     75.75
+     175.5,
+     32.0,
+     35.5,
+     78.0
     ],
     "renderBox": [
      174.5,
-     34.0,
+     33.75,
      35.5,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     1.12,
-     1.38
+     -1.0,
+     0.25
     ],
-    "heightMatchedIoU": 0.87
+    "heightMatchedIoU": 0.872
    },
    {
     "index": 4,
     "char": "1",
     "sourceBox": [
-     217.25,
-     33.0,
-     37.0,
-     76.0
+     219.5,
+     32.75,
+     37.5,
+     78.0
     ],
     "renderBox": [
      218.25,
-     34.0,
+     33.75,
      37.0,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     1.0,
-     0.75
+     -1.5,
+     -0.5
     ],
-    "heightMatchedIoU": 0.902
+    "heightMatchedIoU": 0.938
    }
   ]
  },
@@ -1267,43 +1267,43 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     112.25,
-     35.0,
-     36.5,
-     74.75
+     112.5,
+     33.5,
+     36.25,
+     73.5
     ],
     "renderBox": [
      108.75,
-     34.0,
+     33.75,
      37.75,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     -2.88,
-     -0.62
+     -3.0,
+     1.0
     ],
-    "heightMatchedIoU": 0.851
+    "heightMatchedIoU": 0.862
    },
    {
     "index": 1,
     "char": "7",
     "sourceBox": [
-     157.5,
-     34.75,
+     157.25,
+     33.0,
      36.0,
-     75.0
+     74.25
     ],
     "renderBox": [
      154.75,
-     34.0,
+     33.75,
      35.5,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -3.0,
-     -0.38
+     -2.75,
+     1.25
     ],
-    "heightMatchedIoU": 0.872
+    "heightMatchedIoU": 0.831
    }
   ]
  },
@@ -1317,106 +1317,106 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     36.25,
-     31.75,
-     36.5,
-     77.0
+     30.0,
+     29.75,
+     38.5,
+     79.25
     ],
     "renderBox": [
      37.0,
-     34.0,
+     33.75,
      37.75,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     1.38,
-     1.5
+     6.62,
+     1.88
     ],
-    "heightMatchedIoU": 0.904
+    "heightMatchedIoU": 0.903
    },
    {
     "index": 1,
     "char": "1",
     "sourceBox": [
-     81.5,
-     31.0,
-     36.5,
-     77.25
+     77.75,
+     29.75,
+     38.25,
+     78.75
     ],
     "renderBox": [
      81.75,
-     34.0,
-     37.0,
-     75.5
+     33.75,
+     37.25,
+     75.0
     ],
     "centerOffset": [
-     0.5,
+     3.5,
      2.12
     ],
-    "heightMatchedIoU": 0.867
+    "heightMatchedIoU": 0.847
    },
    {
     "index": 2,
     "char": "5",
     "sourceBox": [
-     134.5,
-     32.0,
-     36.75,
-     76.5
+     133.25,
+     29.75,
+     38.0,
+     78.75
     ],
     "renderBox": [
      137.0,
-     34.0,
+     33.75,
      35.75,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     2.0,
-     1.62
+     2.62,
+     2.25
     ],
-    "heightMatchedIoU": 0.747
+    "heightMatchedIoU": 0.738
    },
    {
     "index": 3,
     "char": "4",
     "sourceBox": [
-     181.0,
-     32.5,
-     34.5,
-     76.25
+     181.75,
+     29.75,
+     35.5,
+     79.0
     ],
     "renderBox": [
      181.5,
-     34.0,
-     35.25,
-     75.5
+     33.75,
+     35.5,
+     75.0
     ],
     "centerOffset": [
-     0.88,
-     1.12
+     -0.25,
+     2.0
     ],
-    "heightMatchedIoU": 0.771
+    "heightMatchedIoU": 0.783
    },
    {
     "index": 4,
     "char": "8",
     "sourceBox": [
-     225.0,
-     33.25,
-     35.5,
-     74.75
+     227.0,
+     29.75,
+     36.75,
+     78.0
     ],
     "renderBox": [
      226.0,
-     34.0,
+     33.75,
      35.75,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     1.12,
-     1.25
+     -1.5,
+     2.62
     ],
-    "heightMatchedIoU": 0.886
+    "heightMatchedIoU": 0.86
    }
   ]
  },
@@ -1430,106 +1430,106 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     38.5,
-     31.75,
      35.75,
-     76.75
+     29.75,
+     35.5,
+     78.5
     ],
     "renderBox": [
      37.0,
-     34.0,
+     33.75,
      37.75,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     -0.5,
-     1.62
+     2.38,
+     2.25
     ],
-    "heightMatchedIoU": 0.883
+    "heightMatchedIoU": 0.87
    },
    {
     "index": 1,
     "char": "1",
     "sourceBox": [
-     83.5,
-     31.0,
-     38.25,
-     77.75
+     80.5,
+     29.75,
+     39.5,
+     78.75
     ],
     "renderBox": [
      81.75,
-     34.0,
-     37.0,
-     75.5
+     33.75,
+     37.25,
+     75.0
     ],
     "centerOffset": [
-     -2.38,
-     1.88
+     0.12,
+     2.12
     ],
-    "heightMatchedIoU": 0.873
+    "heightMatchedIoU": 0.886
    },
    {
     "index": 2,
     "char": "3",
     "sourceBox": [
-     138.75,
-     30.75,
-     37.75,
+     137.25,
+     29.75,
+     38.75,
      78.0
     ],
     "renderBox": [
      137.0,
-     34.0,
+     33.75,
      35.75,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     -2.75,
-     2.0
+     -1.75,
+     2.5
     ],
-    "heightMatchedIoU": 0.919
+    "heightMatchedIoU": 0.848
    },
    {
     "index": 3,
     "char": "4",
     "sourceBox": [
      186.75,
-     32.0,
-     35.75,
-     76.75
+     29.75,
+     37.0,
+     77.75
     ],
     "renderBox": [
      181.5,
-     34.0,
-     35.25,
-     75.5
+     33.75,
+     35.5,
+     75.0
     ],
     "centerOffset": [
-     -5.5,
-     1.38
+     -6.0,
+     2.62
     ],
-    "heightMatchedIoU": 0.827
+    "heightMatchedIoU": 0.781
    },
    {
     "index": 4,
     "char": "8",
     "sourceBox": [
-     233.25,
-     31.5,
-     35.0,
-     77.0
+     235.0,
+     29.75,
+     36.75,
+     77.25
     ],
     "renderBox": [
      226.0,
-     34.0,
+     33.75,
      35.75,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -6.88,
-     1.88
+     -9.5,
+     3.0
     ],
-    "heightMatchedIoU": 0.869
+    "heightMatchedIoU": 0.899
    }
   ]
  },
@@ -1543,106 +1543,106 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     36.0,
-     32.25,
-     36.75,
-     77.5
+     34.75,
+     32.5,
+     38.25,
+     78.75
     ],
     "renderBox": [
      37.0,
-     34.0,
+     33.75,
      37.75,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     1.5,
-     0.75
+     2.0,
+     -0.62
     ],
-    "heightMatchedIoU": 0.9
+    "heightMatchedIoU": 0.898
    },
    {
     "index": 1,
     "char": "2",
     "sourceBox": [
-     80.75,
-     32.5,
-     36.5,
-     77.0
+     81.25,
+     32.75,
+     37.25,
+     78.0
     ],
     "renderBox": [
      81.5,
-     34.5,
+     34.25,
      38.0,
-     75.0
+     74.5
     ],
     "centerOffset": [
-     1.5,
-     1.0
+     0.62,
+     -0.25
     ],
-    "heightMatchedIoU": 0.825
+    "heightMatchedIoU": 0.844
    },
    {
     "index": 2,
     "char": "0",
     "sourceBox": [
-     134.75,
-     32.5,
-     35.5,
-     76.5
+     136.5,
+     32.75,
+     37.0,
+     77.5
     ],
     "renderBox": [
      136.5,
-     34.0,
+     33.75,
      36.5,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     2.25,
-     1.0
+     -0.25,
+     -0.25
     ],
-    "heightMatchedIoU": 0.872
+    "heightMatchedIoU": 0.886
    },
    {
     "index": 3,
     "char": "3",
     "sourceBox": [
-     178.25,
-     32.5,
-     37.0,
-     76.75
+     181.75,
+     32.75,
+     38.0,
+     77.75
     ],
     "renderBox": [
      181.5,
-     34.0,
+     33.75,
      36.0,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     2.75,
-     0.88
+     -1.25,
+     -0.38
     ],
-    "heightMatchedIoU": 0.866
+    "heightMatchedIoU": 0.856
    },
    {
     "index": 4,
     "char": "2",
     "sourceBox": [
-     223.5,
-     32.0,
-     37.0,
-     77.5
+     228.25,
+     32.25,
+     38.0,
+     78.5
     ],
     "renderBox": [
      224.75,
-     34.5,
+     34.25,
      38.25,
-     75.0
+     74.5
     ],
     "centerOffset": [
-     1.88,
-     1.25
+     -3.38,
+     0.0
     ],
-    "heightMatchedIoU": 0.849
+    "heightMatchedIoU": 0.854
    }
   ]
  },
@@ -1656,85 +1656,85 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     59.75,
+     57.0,
      30.5,
-     38.75,
-     79.75
+     40.25,
+     80.75
     ],
     "renderBox": [
      64.25,
-     34.0,
+     33.75,
      37.5,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     3.88,
-     1.38
+     5.88,
+     0.38
     ],
-    "heightMatchedIoU": 0.833
+    "heightMatchedIoU": 0.725
    },
    {
     "index": 1,
     "char": "7",
     "sourceBox": [
-     105.75,
-     31.0,
-     36.5,
-     79.25
+     104.75,
+     30.25,
+     38.0,
+     81.0
     ],
     "renderBox": [
      110.25,
-     34.0,
+     33.75,
      35.25,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     3.88,
-     1.25
+     4.12,
+     0.62
     ],
-    "heightMatchedIoU": 0.817
+    "heightMatchedIoU": 0.821
    },
    {
     "index": 2,
     "char": "1",
     "sourceBox": [
-     149.75,
-     32.0,
-     36.75,
-     78.75
+     150.25,
+     30.25,
+     38.5,
+     81.0
     ],
     "renderBox": [
      153.5,
-     34.0,
+     33.75,
      37.0,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     3.88,
-     0.38
+     2.5,
+     0.5
     ],
-    "heightMatchedIoU": 0.933
+    "heightMatchedIoU": 0.878
    },
    {
     "index": 3,
     "char": "3",
     "sourceBox": [
-     195.5,
-     33.0,
-     37.25,
-     77.0
+     197.75,
+     30.25,
+     37.75,
+     81.0
     ],
     "renderBox": [
      198.75,
-     34.0,
+     33.75,
      36.0,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     2.62,
-     0.25
+     0.12,
+     0.5
     ],
-    "heightMatchedIoU": 0.846
+    "heightMatchedIoU": 0.799
    }
   ]
  },
@@ -1755,106 +1755,106 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     35.5,
-     31.5,
-     39.0,
-     77.75
+     37.0,
+     31.75,
+     38.5,
+     76.5
     ],
     "renderBox": [
      39.25,
-     34.0,
+     33.75,
      36.5,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     2.5,
-     1.38
+     1.25,
+     1.25
     ],
-    "heightMatchedIoU": 0.833
+    "heightMatchedIoU": 0.865
    },
    {
     "index": 1,
     "char": "2",
     "sourceBox": [
-     79.25,
+     80.75,
      31.5,
-     39.5,
-     77.75
+     38.5,
+     76.75
     ],
     "renderBox": [
      83.0,
-     34.0,
+     33.75,
      36.5,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     2.25,
+     1.25,
      1.5
     ],
-    "heightMatchedIoU": 0.846
+    "heightMatchedIoU": 0.85
    },
    {
     "index": 2,
     "char": "7",
     "sourceBox": [
-     135.0,
+     135.25,
      30.75,
-     38.0,
-     78.0
+     37.5,
+     76.75
     ],
     "renderBox": [
      136.5,
-     34.25,
+     34.0,
      36.5,
-     75.5
+     75.0
     ],
     "centerOffset": [
      0.75,
-     2.25
+     2.38
     ],
-    "heightMatchedIoU": 0.873
+    "heightMatchedIoU": 0.795
    },
    {
     "index": 3,
     "char": "8",
     "sourceBox": [
-     180.0,
-     31.75,
-     37.75,
-     77.0
-    ],
-    "renderBox": [
-     180.25,
-     34.0,
+     180.5,
+     31.5,
      36.5,
      75.75
     ],
-    "centerOffset": [
-     -0.38,
-     1.62
+    "renderBox": [
+     180.25,
+     33.75,
+     36.5,
+     75.25
     ],
-    "heightMatchedIoU": 0.886
+    "centerOffset": [
+     -0.25,
+     2.0
+    ],
+    "heightMatchedIoU": 0.866
    },
    {
     "index": 4,
     "char": "1",
     "sourceBox": [
-     225.25,
-     30.75,
-     34.25,
-     78.75
+     224.5,
+     30.25,
+     34.75,
+     77.25
     ],
     "renderBox": [
      225.5,
-     34.0,
      33.75,
-     75.75
+     33.75,
+     75.25
     ],
     "centerOffset": [
-     0.0,
-     1.75
+     0.5,
+     2.5
     ],
-    "heightMatchedIoU": 0.712
+    "heightMatchedIoU": 0.745
    }
   ]
  },
@@ -1868,85 +1868,85 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     58.75,
-     32.25,
-     36.75,
-     76.25
+     55.75,
+     32.75,
+     37.75,
+     77.5
     ],
     "renderBox": [
      66.0,
-     34.0,
+     33.75,
      36.5,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     7.12,
-     1.38
+     9.62,
+     -0.25
     ],
-    "heightMatchedIoU": 0.891
+    "heightMatchedIoU": 0.883
    },
    {
     "index": 1,
     "char": "8",
     "sourceBox": [
-     102.5,
-     32.0,
-     36.75,
-     77.25
+     100.75,
+     32.25,
+     37.75,
+     79.0
     ],
     "renderBox": [
      109.75,
-     34.0,
+     33.75,
      36.5,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     7.12,
-     1.25
+     8.38,
+     -0.38
     ],
-    "heightMatchedIoU": 0.868
+    "heightMatchedIoU": 0.851
    },
    {
     "index": 2,
     "char": "3",
     "sourceBox": [
-     147.0,
-     32.5,
-     36.25,
-     76.0
+     146.5,
+     33.0,
+     37.25,
+     77.5
     ],
     "renderBox": [
      154.25,
-     34.0,
+     33.75,
      34.75,
-     75.75
+     75.25
     ],
     "centerOffset": [
      6.5,
-     1.38
+     -0.38
     ],
-    "heightMatchedIoU": 0.865
+    "heightMatchedIoU": 0.86
    },
    {
     "index": 3,
     "char": "2",
     "sourceBox": [
-     191.5,
-     31.5,
-     38.0,
-     77.75
+     192.0,
+     31.75,
+     39.25,
+     79.5
     ],
     "renderBox": [
      197.5,
-     34.0,
+     33.75,
      36.25,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     5.12,
-     1.5
+     4.0,
+     -0.12
     ],
-    "heightMatchedIoU": 0.865
+    "heightMatchedIoU": 0.87
    }
   ]
  },
@@ -1960,125 +1960,125 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     17.25,
-     35.0,
-     35.0,
-     76.0
+     15.25,
+     35.75,
+     36.5,
+     74.5
     ],
     "renderBox": [
      17.25,
-     34.0,
+     33.75,
      36.75,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     0.88,
-     -1.25
+     2.12,
+     -1.75
     ],
-    "heightMatchedIoU": 0.859
+    "heightMatchedIoU": 0.862
    },
    {
     "index": 1,
     "char": "3",
     "sourceBox": [
-     60.75,
-     34.25,
-     35.75,
-     75.0
+     59.75,
+     35.0,
+     36.5,
+     73.25
     ],
     "renderBox": [
      61.75,
-     34.0,
+     33.75,
      34.75,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     0.5,
-     0.12
+     1.12,
+     -0.25
     ],
-    "heightMatchedIoU": 0.932
+    "heightMatchedIoU": 0.894
    },
    {
     "index": 2,
     "char": "5",
     "sourceBox": [
-     104.5,
-     34.0,
-     36.0,
-     75.75
+     104.0,
+     34.75,
+     36.75,
+     74.0
     ],
     "renderBox": [
      105.0,
-     34.0,
+     33.75,
      36.25,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     0.62,
-     0.0
+     0.75,
+     -0.38
     ],
-    "heightMatchedIoU": 0.86
+    "heightMatchedIoU": 0.831
    },
    {
     "index": 3,
     "char": "3",
     "sourceBox": [
-     161.0,
-     34.75,
-     35.0,
-     74.5
+     161.25,
+     35.25,
+     35.75,
+     72.75
     ],
     "renderBox": [
      159.25,
-     34.0,
+     33.75,
      34.75,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -1.88,
-     -0.12
+     -2.5,
+     -0.25
     ],
-    "heightMatchedIoU": 0.917
+    "heightMatchedIoU": 0.893
    },
    {
     "index": 4,
     "char": "5",
     "sourceBox": [
-     205.5,
-     34.0,
-     33.75,
-     74.5
+     206.5,
+     34.5,
+     34.25,
+     72.5
     ],
     "renderBox": [
      202.5,
-     34.0,
+     33.75,
      36.0,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -1.88,
+     -3.12,
      0.62
     ],
-    "heightMatchedIoU": 0.84
+    "heightMatchedIoU": 0.852
    },
    {
     "index": 5,
     "char": "6",
     "sourceBox": [
-     249.5,
-     35.25,
-     33.0,
-     73.25
+     251.0,
+     35.5,
+     33.5,
+     71.5
     ],
     "renderBox": [
      246.5,
-     34.25,
+     34.0,
      35.5,
-     75.25
+     74.75
     ],
     "centerOffset": [
-     -1.75,
-     0.0
+     -3.5,
+     0.12
     ],
     "heightMatchedIoU": 0.815
    }
@@ -2094,127 +2094,127 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     14.0,
+     15.5,
      34.0,
-     35.25,
-     75.75
+     34.5,
+     75.5
     ],
     "renderBox": [
      17.25,
-     34.0,
+     33.75,
      36.75,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     4.0,
-     -0.12
+     2.88,
+     -0.5
     ],
-    "heightMatchedIoU": 0.901
+    "heightMatchedIoU": 0.906
    },
    {
     "index": 1,
     "char": "3",
     "sourceBox": [
-     58.75,
-     34.25,
+     59.0,
+     34.0,
      35.5,
      74.0
     ],
     "renderBox": [
      61.75,
-     34.0,
+     33.75,
      34.75,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     2.62,
-     0.62
+     2.38,
+     0.38
     ],
-    "heightMatchedIoU": 0.892
+    "heightMatchedIoU": 0.915
    },
    {
     "index": 2,
     "char": "7",
     "sourceBox": [
      103.25,
-     34.25,
-     35.75,
+     33.75,
+     35.5,
      75.0
     ],
     "renderBox": [
      104.75,
-     34.25,
+     34.0,
      36.5,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     1.88,
+     2.0,
      0.25
     ],
-    "heightMatchedIoU": 0.754
+    "heightMatchedIoU": 0.729
    },
    {
     "index": 3,
     "char": "4",
     "sourceBox": [
      161.25,
-     33.75,
-     35.5,
-     75.5
-    ],
-    "renderBox": [
-     159.0,
-     34.0,
+     32.75,
      35.25,
      75.75
     ],
-    "centerOffset": [
-     -2.38,
-     0.38
+    "renderBox": [
+     159.0,
+     33.75,
+     35.25,
+     75.25
     ],
-    "heightMatchedIoU": 0.949
+    "centerOffset": [
+     -2.25,
+     0.75
+    ],
+    "heightMatchedIoU": 0.944
    },
    {
     "index": 4,
     "char": "4",
     "sourceBox": [
-     206.0,
-     33.5,
-     35.0,
-     75.5
-    ],
-    "renderBox": [
-     203.0,
-     34.0,
+     205.75,
+     32.25,
      35.0,
      75.75
     ],
-    "centerOffset": [
-     -3.0,
-     0.62
+    "renderBox": [
+     202.75,
+     33.75,
+     35.25,
+     75.25
     ],
-    "heightMatchedIoU": 0.931
+    "centerOffset": [
+     -2.88,
+     1.25
+    ],
+    "heightMatchedIoU": 0.885
    },
    {
     "index": 5,
     "char": "7",
     "sourceBox": [
      249.0,
-     34.25,
-     35.25,
-     74.5
+     32.75,
+     35.5,
+     74.75
     ],
     "renderBox": [
      246.0,
-     34.25,
+     34.0,
      36.5,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     -2.38,
-     0.5
+     -2.5,
+     1.38
     ],
-    "heightMatchedIoU": 0.82
+    "heightMatchedIoU": 0.8
    }
   ]
  },
@@ -2229,126 +2229,126 @@
     "char": "X",
     "sourceBox": [
      13.5,
-     32.5,
-     38.25,
-     76.75
+     33.75,
+     38.5,
+     76.25
     ],
     "renderBox": [
      17.25,
-     34.0,
+     33.75,
      36.75,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     3.0,
-     0.88
+     2.88,
+     -0.62
     ],
-    "heightMatchedIoU": 0.903
+    "heightMatchedIoU": 0.879
    },
    {
     "index": 1,
     "char": "3",
     "sourceBox": [
-     58.25,
-     31.25,
-     36.25,
-     77.5
+     58.75,
+     32.5,
+     36.75,
+     76.25
     ],
     "renderBox": [
      61.75,
-     34.0,
+     33.75,
      34.75,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     2.75,
-     1.88
+     2.0,
+     0.75
     ],
-    "heightMatchedIoU": 0.927
+    "heightMatchedIoU": 0.925
    },
    {
     "index": 2,
     "char": "6",
     "sourceBox": [
-     103.0,
-     32.75,
-     36.5,
-     77.25
+     104.0,
+     33.5,
+     36.75,
+     76.25
     ],
     "renderBox": [
      105.5,
-     34.25,
+     34.0,
      35.25,
-     75.25
+     74.75
     ],
     "centerOffset": [
-     1.88,
-     0.5
+     0.75,
+     -0.25
     ],
-    "heightMatchedIoU": 0.968
+    "heightMatchedIoU": 0.927
    },
    {
     "index": 3,
     "char": "3",
     "sourceBox": [
-     157.75,
-     32.75,
+     158.75,
+     33.25,
      36.25,
-     77.25
+     75.75
     ],
     "renderBox": [
      159.25,
-     34.0,
+     33.75,
      34.75,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     0.75,
-     0.5
+     -0.25,
+     0.25
     ],
-    "heightMatchedIoU": 0.942
+    "heightMatchedIoU": 0.906
    },
    {
     "index": 4,
     "char": "0",
     "sourceBox": [
-     203.25,
-     31.5,
-     35.5,
-     77.0
+     204.0,
+     31.75,
+     35.0,
+     75.25
     ],
     "renderBox": [
      203.25,
-     34.25,
+     34.0,
      34.5,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     -0.5,
-     2.0
+     -1.0,
+     2.12
     ],
-    "heightMatchedIoU": 0.965
+    "heightMatchedIoU": 0.95
    },
    {
     "index": 5,
     "char": "1",
     "sourceBox": [
-     247.0,
+     247.25,
      31.75,
-     34.75,
-     76.0
+     34.5,
+     74.25
     ],
     "renderBox": [
      247.5,
-     34.0,
-     33.5,
-     75.75
+     33.75,
+     33.75,
+     75.25
     ],
     "centerOffset": [
      -0.12,
-     2.12
+     2.5
     ],
-    "heightMatchedIoU": 0.924
+    "heightMatchedIoU": 0.882
    }
   ]
  },
@@ -2362,127 +2362,127 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     13.25,
-     33.25,
-     38.0,
-     74.5
+     16.5,
+     29.75,
+     34.75,
+     72.25
     ],
     "renderBox": [
      17.25,
-     34.0,
+     33.75,
      36.75,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     3.38,
-     1.25
+     1.75,
+     5.38
     ],
-    "heightMatchedIoU": 0.939
+    "heightMatchedIoU": 0.86
    },
    {
     "index": 1,
     "char": "3",
     "sourceBox": [
-     58.0,
-     32.25,
-     36.25,
-     75.25
+     58.75,
+     29.75,
+     35.25,
+     72.25
     ],
     "renderBox": [
      61.75,
-     34.0,
+     33.75,
      34.75,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     3.0,
-     2.0
+     2.75,
+     5.5
     ],
-    "heightMatchedIoU": 0.905
+    "heightMatchedIoU": 0.721
    },
    {
     "index": 2,
     "char": "8",
     "sourceBox": [
-     102.5,
-     31.5,
-     37.0,
-     76.0
+     102.25,
+     29.75,
+     36.5,
+     73.0
     ],
     "renderBox": [
      104.75,
-     34.0,
+     33.75,
      36.5,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     2.0,
-     2.38
+     2.5,
+     5.12
     ],
-    "heightMatchedIoU": 0.918
+    "heightMatchedIoU": 0.804
    },
    {
     "index": 3,
     "char": "3",
     "sourceBox": [
-     156.25,
-     33.25,
-     36.5,
-     75.25
+     155.0,
+     29.75,
+     36.75,
+     74.5
     ],
     "renderBox": [
      159.25,
-     34.0,
+     33.75,
      34.75,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     2.12,
-     1.0
+     3.25,
+     4.38
     ],
-    "heightMatchedIoU": 0.884
+    "heightMatchedIoU": 0.774
    },
    {
     "index": 4,
     "char": "5",
     "sourceBox": [
-     201.5,
-     33.75,
-     36.25,
+     200.25,
+     29.75,
+     36.75,
      75.25
     ],
     "renderBox": [
      202.5,
-     34.0,
+     33.75,
      36.0,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     0.88,
-     0.5
+     1.88,
+     4.0
     ],
-    "heightMatchedIoU": 0.951
+    "heightMatchedIoU": 0.839
    },
    {
     "index": 5,
     "char": "7",
     "sourceBox": [
-     246.5,
-     33.0,
-     36.5,
-     75.0
+     245.5,
+     29.75,
+     37.25,
+     74.75
     ],
     "renderBox": [
      246.0,
-     34.25,
+     34.0,
      36.5,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     -0.5,
-     1.5
+     0.12,
+     4.38
     ],
-    "heightMatchedIoU": 0.886
+    "heightMatchedIoU": 0.804
    }
   ]
  },
@@ -2496,127 +2496,127 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     17.5,
+     17.0,
      35.5,
-     36.25,
+     37.25,
      74.25
     ],
     "renderBox": [
      17.25,
-     34.0,
+     33.75,
      36.75,
-     75.5
+     75.0
     ],
     "centerOffset": [
      0.0,
-     -0.88
+     -1.38
     ],
-    "heightMatchedIoU": 0.88
+    "heightMatchedIoU": 0.837
    },
    {
     "index": 1,
     "char": "4",
     "sourceBox": [
-     62.75,
-     36.5,
-     34.25,
-     71.5
+     62.5,
+     36.0,
+     34.0,
+     71.75
     ],
     "renderBox": [
      61.75,
-     34.0,
+     33.75,
      35.25,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -0.5,
-     -0.38
+     -0.12,
+     -0.5
     ],
-    "heightMatchedIoU": 0.818
+    "heightMatchedIoU": 0.816
    },
    {
     "index": 2,
     "char": "2",
     "sourceBox": [
-     106.0,
-     36.75,
-     35.0,
-     72.5
+     105.75,
+     36.25,
+     34.5,
+     72.75
     ],
     "renderBox": [
      105.0,
-     34.0,
-     36.25,
-     75.75
+     33.75,
+     36.5,
+     75.25
     ],
     "centerOffset": [
-     -0.38,
-     -1.12
+     0.25,
+     -1.25
     ],
-    "heightMatchedIoU": 0.89
+    "heightMatchedIoU": 0.875
    },
    {
     "index": 3,
     "char": "0",
     "sourceBox": [
-     159.5,
-     37.25,
-     35.0,
-     71.75
+     159.25,
+     36.5,
+     34.5,
+     72.0
     ],
     "renderBox": [
      159.5,
+     34.0,
      34.25,
-     34.25,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     -0.38,
-     -1.12
+     0.12,
+     -1.0
     ],
-    "heightMatchedIoU": 0.8
+    "heightMatchedIoU": 0.854
    },
    {
     "index": 4,
     "char": "4",
     "sourceBox": [
-     204.25,
-     37.25,
+     203.5,
+     36.25,
      34.5,
-     72.25
+     72.5
     ],
     "renderBox": [
-     203.0,
-     34.0,
-     35.0,
-     75.75
+     202.75,
+     33.75,
+     35.25,
+     75.25
     ],
     "centerOffset": [
-     -1.0,
-     -1.5
+     -0.38,
+     -1.12
     ],
-    "heightMatchedIoU": 0.928
+    "heightMatchedIoU": 0.889
    },
    {
     "index": 5,
     "char": "2",
     "sourceBox": [
-     248.25,
-     37.5,
-     35.5,
-     72.5
+     248.0,
+     36.25,
+     35.0,
+     73.0
     ],
     "renderBox": [
      246.25,
-     34.0,
+     33.75,
      36.25,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -1.62,
-     -1.88
+     -1.12,
+     -1.38
     ],
-    "heightMatchedIoU": 0.872
+    "heightMatchedIoU": 0.87
    }
   ]
  },
@@ -2630,127 +2630,127 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     18.75,
-     35.75,
-     34.0,
-     73.75
+     19.0,
+     35.5,
+     35.0,
+     74.0
     ],
     "renderBox": [
      17.25,
-     34.0,
+     33.75,
      36.75,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     -0.12,
-     -0.88
+     -0.88,
+     -1.25
     ],
-    "heightMatchedIoU": 0.888
+    "heightMatchedIoU": 0.908
    },
    {
     "index": 1,
     "char": "3",
     "sourceBox": [
-     62.0,
-     34.75,
+     63.0,
      34.5,
-     72.25
+     35.75,
+     72.5
     ],
     "renderBox": [
      61.75,
-     34.0,
+     33.75,
      34.75,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -0.12,
-     1.0
+     -1.75,
+     0.62
     ],
-    "heightMatchedIoU": 0.91
+    "heightMatchedIoU": 0.887
    },
    {
     "index": 2,
     "char": "6",
     "sourceBox": [
-     105.25,
+     107.25,
      34.25,
-     35.75,
+     36.0,
      73.5
     ],
     "renderBox": [
      105.5,
-     34.25,
+     34.0,
      35.25,
-     75.25
+     74.75
     ],
     "centerOffset": [
-     0.0,
-     0.88
+     -2.12,
+     0.38
     ],
-    "heightMatchedIoU": 0.875
+    "heightMatchedIoU": 0.868
    },
    {
     "index": 3,
     "char": "4",
     "sourceBox": [
-     159.75,
+     161.5,
      34.25,
-     34.75,
-     73.5
+     34.5,
+     73.25
     ],
     "renderBox": [
      159.0,
-     34.0,
+     33.75,
      35.25,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -0.5,
-     0.88
+     -2.12,
+     0.5
     ],
-    "heightMatchedIoU": 0.917
+    "heightMatchedIoU": 0.913
    },
    {
     "index": 4,
     "char": "3",
     "sourceBox": [
-     202.0,
-     33.5,
-     37.0,
-     74.0
+     204.0,
+     33.75,
+     36.75,
+     73.5
     ],
     "renderBox": [
      203.0,
-     34.0,
+     33.75,
      34.75,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -0.12,
-     1.38
+     -2.0,
+     0.88
     ],
-    "heightMatchedIoU": 0.876
+    "heightMatchedIoU": 0.852
    },
    {
     "index": 5,
     "char": "5",
     "sourceBox": [
-     246.25,
-     34.0,
-     37.75,
-     74.0
+     248.5,
+     34.25,
+     37.0,
+     73.25
     ],
     "renderBox": [
      246.25,
-     34.0,
+     33.75,
      36.0,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -0.88,
-     0.88
+     -2.75,
+     0.5
     ],
-    "heightMatchedIoU": 0.854
+    "heightMatchedIoU": 0.907
    }
   ]
  },
@@ -2765,126 +2765,126 @@
     "char": "X",
     "sourceBox": [
      18.25,
-     34.75,
-     35.0,
-     76.0
+     34.5,
+     35.5,
+     75.0
     ],
     "renderBox": [
      17.25,
-     34.0,
+     33.75,
      36.75,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     -0.12,
-     -1.0
+     -0.38,
+     -0.75
     ],
-    "heightMatchedIoU": 0.875
+    "heightMatchedIoU": 0.901
    },
    {
     "index": 1,
     "char": "3",
     "sourceBox": [
-     62.25,
-     34.0,
-     35.25,
-     74.5
+     62.75,
+     33.75,
+     35.5,
+     73.25
     ],
     "renderBox": [
      61.75,
-     34.0,
+     33.75,
      34.75,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -0.75,
-     0.62
+     -1.38,
+     1.0
     ],
-    "heightMatchedIoU": 0.886
+    "heightMatchedIoU": 0.908
    },
    {
     "index": 2,
     "char": "9",
     "sourceBox": [
-     105.0,
-     35.0,
+     105.75,
+     34.5,
      37.0,
-     75.0
+     73.75
     ],
     "renderBox": [
      104.5,
-     34.25,
+     34.0,
      36.75,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     -0.62,
-     -0.5
+     -1.38,
+     0.12
     ],
-    "heightMatchedIoU": 0.961
+    "heightMatchedIoU": 0.919
    },
    {
     "index": 3,
     "char": "6",
     "sourceBox": [
-     158.5,
-     34.5,
+     159.5,
+     34.25,
      36.75,
-     75.5
+     74.0
     ],
     "renderBox": [
      159.0,
-     34.25,
+     34.0,
      35.5,
-     75.25
+     74.75
     ],
     "centerOffset": [
-     -0.12,
-     -0.38
+     -1.12,
+     0.12
     ],
-    "heightMatchedIoU": 0.9
+    "heightMatchedIoU": 0.903
    },
    {
     "index": 4,
     "char": "6",
     "sourceBox": [
-     203.0,
-     34.75,
+     204.0,
+     34.25,
      36.25,
-     75.25
+     73.75
     ],
     "renderBox": [
      202.75,
-     34.25,
+     34.0,
      35.5,
-     75.25
+     74.75
     ],
     "centerOffset": [
-     -0.62,
-     -0.5
+     -1.62,
+     0.25
     ],
-    "heightMatchedIoU": 0.907
+    "heightMatchedIoU": 0.886
    },
    {
     "index": 5,
     "char": "1",
     "sourceBox": [
-     246.5,
-     34.25,
+     247.5,
+     33.75,
      35.75,
-     76.5
+     74.75
     ],
     "renderBox": [
      247.5,
-     34.0,
-     33.5,
-     75.75
+     33.75,
+     33.75,
+     75.25
     ],
     "centerOffset": [
-     -0.12,
-     -0.62
+     -1.0,
+     0.25
     ],
-    "heightMatchedIoU": 0.844
+    "heightMatchedIoU": 0.843
    }
   ]
  },
@@ -2898,127 +2898,127 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     16.5,
-     34.0,
+     17.75,
+     35.5,
      35.0,
-     77.5
+     75.25
     ],
     "renderBox": [
      17.25,
-     34.0,
+     33.75,
      36.75,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     1.62,
-     -1.0
+     0.38,
+     -1.88
     ],
-    "heightMatchedIoU": 0.875
+    "heightMatchedIoU": 0.894
    },
    {
     "index": 1,
     "char": "4",
     "sourceBox": [
-     60.75,
-     32.25,
+     62.0,
+     33.5,
      36.5,
-     77.5
+     75.5
     ],
     "renderBox": [
      61.75,
-     34.0,
+     33.75,
      35.25,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     0.38,
-     0.88
+     -0.88,
+     0.12
     ],
-    "heightMatchedIoU": 0.915
+    "heightMatchedIoU": 0.869
    },
    {
     "index": 2,
     "char": "0",
     "sourceBox": [
-     104.75,
-     32.25,
-     37.75,
-     78.5
+     106.0,
+     33.5,
+     38.0,
+     76.25
     ],
     "renderBox": [
      106.0,
+     34.0,
      34.25,
-     34.25,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     -0.5,
-     0.5
+     -1.88,
+     -0.12
     ],
-    "heightMatchedIoU": 0.837
+    "heightMatchedIoU": 0.828
    },
    {
     "index": 3,
     "char": "2",
     "sourceBox": [
-     159.75,
-     33.25,
-     37.5,
-     76.75
+     161.25,
+     34.25,
+     37.25,
+     74.5
     ],
     "renderBox": [
      158.5,
-     34.0,
+     33.75,
      36.5,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -1.75,
-     0.25
+     -3.12,
+     -0.12
     ],
-    "heightMatchedIoU": 0.945
+    "heightMatchedIoU": 0.924
    },
    {
     "index": 4,
     "char": "3",
     "sourceBox": [
-     204.5,
-     32.75,
-     37.0,
-     77.25
+     205.5,
+     33.75,
+     36.75,
+     74.75
     ],
     "renderBox": [
      203.0,
-     34.0,
+     33.75,
      34.75,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -2.62,
-     0.5
+     -3.5,
+     0.25
     ],
-    "heightMatchedIoU": 0.871
+    "heightMatchedIoU": 0.84
    },
    {
     "index": 5,
     "char": "1",
     "sourceBox": [
-     248.75,
-     32.75,
-     36.5,
-     78.0
+     250.0,
+     33.75,
+     35.25,
+     75.25
     ],
     "renderBox": [
      247.5,
-     34.0,
-     33.5,
-     75.75
+     33.75,
+     33.75,
+     75.25
     ],
     "centerOffset": [
-     -2.75,
-     0.12
+     -3.25,
+     0.0
     ],
-    "heightMatchedIoU": 0.855
+    "heightMatchedIoU": 0.828
    }
   ]
  },
@@ -3032,127 +3032,127 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     19.25,
-     35.75,
-     35.0,
-     75.75
+     18.0,
+     35.25,
+     36.0,
+     75.25
     ],
     "renderBox": [
      17.25,
-     34.0,
+     33.75,
      36.75,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     -1.12,
-     -1.88
+     -0.38,
+     -1.62
     ],
-    "heightMatchedIoU": 0.874
+    "heightMatchedIoU": 0.887
    },
    {
     "index": 1,
     "char": "4",
     "sourceBox": [
-     63.0,
-     33.75,
-     36.0,
-     75.75
+     62.5,
+     33.5,
+     36.5,
+     75.0
     ],
     "renderBox": [
      61.75,
-     34.0,
+     33.75,
      35.25,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -1.62,
-     0.25
+     -1.38,
+     0.38
     ],
-    "heightMatchedIoU": 0.851
+    "heightMatchedIoU": 0.84
    },
    {
     "index": 2,
     "char": "1",
     "sourceBox": [
      107.0,
-     34.75,
-     36.25,
-     75.25
+     34.5,
+     36.75,
+     74.25
     ],
     "renderBox": [
      106.25,
-     34.0,
      33.75,
-     75.75
+     33.75,
+     75.25
     ],
     "centerOffset": [
-     -2.0,
-     -0.5
+     -2.25,
+     -0.25
     ],
-    "heightMatchedIoU": 0.868
+    "heightMatchedIoU": 0.878
    },
    {
     "index": 3,
     "char": "3",
     "sourceBox": [
-     160.25,
-     34.0,
-     36.75,
-     75.75
+     160.75,
+     33.75,
+     37.0,
+     75.0
     ],
     "renderBox": [
      159.25,
-     34.0,
+     33.75,
      34.75,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -2.0,
-     0.0
+     -2.62,
+     0.12
     ],
-    "heightMatchedIoU": 0.84
+    "heightMatchedIoU": 0.843
    },
    {
     "index": 4,
     "char": "5",
     "sourceBox": [
-     204.75,
-     34.25,
+     205.75,
+     34.0,
      37.0,
-     75.5
+     74.5
     ],
     "renderBox": [
      202.5,
-     34.0,
+     33.75,
      36.0,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -2.75,
-     -0.12
+     -3.75,
+     0.12
     ],
-    "heightMatchedIoU": 0.938
+    "heightMatchedIoU": 0.918
    },
    {
     "index": 5,
     "char": "2",
     "sourceBox": [
-     249.0,
+     250.0,
      34.25,
-     36.75,
-     76.0
+     37.0,
+     74.75
     ],
     "renderBox": [
      246.25,
-     34.0,
+     33.75,
      36.25,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     -3.0,
-     -0.38
+     -4.12,
+     -0.25
     ],
-    "heightMatchedIoU": 0.911
+    "heightMatchedIoU": 0.894
    }
   ]
  },
@@ -3166,127 +3166,127 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     15.0,
-     34.0,
-     38.0,
-     75.0
+     14.0,
+     33.25,
+     38.5,
+     75.25
     ],
     "renderBox": [
      17.25,
-     34.0,
+     33.75,
      36.75,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     1.62,
-     0.25
+     2.38,
+     0.38
     ],
-    "heightMatchedIoU": 0.911
+    "heightMatchedIoU": 0.889
    },
    {
     "index": 1,
     "char": "4",
     "sourceBox": [
-     71.0,
-     32.25,
-     35.25,
-     75.75
+     71.25,
+     31.5,
+     35.5,
+     76.0
     ],
     "renderBox": [
      71.5,
-     34.0,
+     33.75,
      35.25,
-     75.75
+     75.25
     ],
     "centerOffset": [
-     0.5,
-     1.75
+     0.12,
+     1.88
     ],
-    "heightMatchedIoU": 0.945
+    "heightMatchedIoU": 0.922
    },
    {
     "index": 2,
     "char": "6",
     "sourceBox": [
-     114.25,
-     33.75,
+     115.0,
+     33.0,
      36.25,
-     75.0
+     75.25
     ],
     "renderBox": [
      115.25,
-     34.25,
+     34.0,
      35.25,
-     75.25
+     74.75
     ],
     "centerOffset": [
-     0.5,
-     0.62
+     -0.25,
+     0.75
     ],
-    "heightMatchedIoU": 0.902
+    "heightMatchedIoU": 0.897
    },
    {
     "index": 3,
     "char": "0",
     "sourceBox": [
-     158.25,
-     32.25,
-     36.25,
+     158.75,
+     31.5,
+     36.5,
      77.0
     ],
     "renderBox": [
      159.5,
+     34.0,
      34.25,
-     34.25,
-     75.5
+     75.0
     ],
     "centerOffset": [
-     0.25,
-     1.25
+     -0.38,
+     1.5
     ],
-    "heightMatchedIoU": 0.894
+    "heightMatchedIoU": 0.904
    },
    {
     "index": 4,
     "char": "4",
     "sourceBox": [
-     203.5,
-     35.0,
+     204.5,
+     34.0,
      35.5,
      76.0
     ],
     "renderBox": [
-     203.0,
-     34.0,
-     35.0,
-     75.75
+     202.75,
+     33.75,
+     35.25,
+     75.25
     ],
     "centerOffset": [
-     -0.75,
-     -1.12
+     -1.88,
+     -0.62
     ],
-    "heightMatchedIoU": 0.913
+    "heightMatchedIoU": 0.917
    },
    {
     "index": 5,
     "char": "1",
     "sourceBox": [
-     247.25,
-     32.75,
+     248.5,
+     31.75,
      36.0,
-     75.0
+     75.25
     ],
     "renderBox": [
      247.5,
-     34.0,
-     33.5,
-     75.75
+     33.75,
+     33.75,
+     75.25
     ],
     "centerOffset": [
-     -1.0,
-     1.62
+     -2.12,
+     2.0
     ],
-    "heightMatchedIoU": 0.879
+    "heightMatchedIoU": 0.901
    }
   ]
  },
@@ -3300,127 +3300,127 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     14.5,
-     37.25,
+     14.0,
+     36.25,
      35.5,
-     74.0
+     73.25
     ],
     "renderBox": [
      14.25,
-     38.0,
+     37.75,
      36.0,
-     74.0
+     73.5
     ],
     "centerOffset": [
-     0.0,
-     0.75
+     0.5,
+     1.62
     ],
-    "heightMatchedIoU": 0.874
+    "heightMatchedIoU": 0.871
    },
    {
     "index": 1,
     "char": "0",
     "sourceBox": [
-     66.0,
-     37.75,
-     34.0,
-     74.25
+     65.75,
+     36.75,
+     34.25,
+     73.5
     ],
     "renderBox": [
      68.0,
-     38.25,
+     38.0,
      34.0,
-     73.75
+     73.25
     ],
     "centerOffset": [
-     2.0,
-     0.25
+     2.12,
+     1.12
     ],
-    "heightMatchedIoU": 0.911
+    "heightMatchedIoU": 0.885
    },
    {
     "index": 2,
     "char": "0",
     "sourceBox": [
      110.25,
-     37.5,
+     36.5,
      34.5,
-     74.5
+     73.75
     ],
     "renderBox": [
      111.25,
-     38.25,
+     38.0,
      34.0,
-     73.75
+     73.25
     ],
     "centerOffset": [
      0.75,
-     0.38
+     1.25
     ],
-    "heightMatchedIoU": 0.911
+    "heightMatchedIoU": 0.88
    },
    {
     "index": 3,
     "char": "5",
     "sourceBox": [
-     160.5,
-     37.25,
-     37.0,
-     74.75
+     160.75,
+     36.0,
+     36.75,
+     75.25
     ],
     "renderBox": [
      163.25,
-     38.0,
+     37.75,
      35.75,
-     74.0
+     73.5
     ],
     "centerOffset": [
-     2.12,
-     0.38
+     2.0,
+     0.88
     ],
-    "heightMatchedIoU": 0.882
+    "heightMatchedIoU": 0.88
    },
    {
     "index": 4,
     "char": "2",
     "sourceBox": [
-     205.25,
-     37.25,
-     36.0,
-     74.75
+     205.75,
+     36.25,
+     35.75,
+     74.25
     ],
     "renderBox": [
      206.5,
-     38.0,
+     37.75,
      36.0,
-     74.0
+     73.5
     ],
     "centerOffset": [
-     1.25,
-     0.38
+     0.88,
+     1.12
     ],
-    "heightMatchedIoU": 0.857
+    "heightMatchedIoU": 0.844
    },
    {
     "index": 5,
     "char": "1",
     "sourceBox": [
-     249.75,
-     36.75,
-     36.75,
-     75.25
+     250.25,
+     35.5,
+     37.0,
+     75.0
     ],
     "renderBox": [
      251.0,
-     38.0,
+     37.75,
      33.25,
-     74.0
+     73.5
     ],
     "centerOffset": [
-     -0.5,
-     0.62
+     -1.12,
+     1.5
     ],
-    "heightMatchedIoU": 0.862
+    "heightMatchedIoU": 0.868
    }
   ]
  },
@@ -3434,10 +3434,10 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     25.75,
-     26.5,
-     29.25,
-     75.0
+     26.75,
+     23.5,
+     29.5,
+     76.0
     ],
     "renderBox": [
      27.0,
@@ -3446,19 +3446,19 @@
      72.5
     ],
     "centerOffset": [
-     -0.62,
-     1.25
+     -1.75,
+     3.75
     ],
-    "heightMatchedIoU": 0.727
+    "heightMatchedIoU": 0.745
    },
    {
     "index": 1,
     "char": "5",
     "sourceBox": [
-     66.0,
-     28.0,
+     67.0,
+     25.25,
      29.25,
-     72.25
+     73.0
     ],
     "renderBox": [
      66.5,
@@ -3467,19 +3467,19 @@
      72.5
     ],
     "centerOffset": [
-     0.25,
-     1.12
+     -0.75,
+     3.5
     ],
-    "heightMatchedIoU": 0.787
+    "heightMatchedIoU": 0.765
    },
    {
     "index": 2,
     "char": "4",
     "sourceBox": [
-     105.0,
-     28.5,
-     32.75,
-     72.75
+     105.75,
+     25.75,
+     32.5,
+     73.25
     ],
     "renderBox": [
      105.75,
@@ -3488,19 +3488,19 @@
      72.0
     ],
     "centerOffset": [
-     0.5,
-     0.12
+     -0.12,
+     2.62
     ],
-    "heightMatchedIoU": 0.94
+    "heightMatchedIoU": 0.901
    },
    {
     "index": 3,
     "char": "0",
     "sourceBox": [
-     162.0,
-     28.0,
-     31.0,
-     72.25
+     162.25,
+     25.5,
+     30.5,
+     72.75
     ],
     "renderBox": [
      163.5,
@@ -3510,18 +3510,18 @@
     ],
     "centerOffset": [
      0.38,
-     1.12
+     3.38
     ],
-    "heightMatchedIoU": 0.837
+    "heightMatchedIoU": 0.875
    },
    {
     "index": 4,
     "char": "8",
     "sourceBox": [
-     202.5,
-     28.25,
-     30.25,
-     73.25
+     202.25,
+     25.75,
+     29.5,
+     73.75
     ],
     "renderBox": [
      203.5,
@@ -3530,8 +3530,8 @@
      72.75
     ],
     "centerOffset": [
-     1.25,
-     0.5
+     1.88,
+     2.75
     ],
     "heightMatchedIoU": 0.81
    },
@@ -3539,10 +3539,10 @@
     "index": 5,
     "char": "2",
     "sourceBox": [
-     242.0,
-     28.75,
-     31.5,
-     73.5
+     241.25,
+     26.5,
+     31.0,
+     73.75
     ],
     "renderBox": [
      245.0,
@@ -3551,10 +3551,10 @@
      72.5
     ],
     "centerOffset": [
-     2.25,
-     -0.25
+     3.25,
+     1.88
     ],
-    "heightMatchedIoU": 0.805
+    "heightMatchedIoU": 0.808
    }
   ]
  },
@@ -3568,10 +3568,10 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     25.0,
+     26.75,
      27.75,
-     28.25,
-     74.25
+     28.75,
+     74.0
     ],
     "renderBox": [
      27.0,
@@ -3580,19 +3580,19 @@
      72.5
     ],
     "centerOffset": [
-     0.62,
-     0.38
+     -1.38,
+     0.5
     ],
-    "heightMatchedIoU": 0.747
+    "heightMatchedIoU": 0.741
    },
    {
     "index": 1,
     "char": "5",
     "sourceBox": [
-     64.0,
+     65.75,
      29.0,
-     29.75,
-     71.5
+     30.0,
+     71.0
     ],
     "renderBox": [
      66.5,
@@ -3601,19 +3601,19 @@
      72.5
     ],
     "centerOffset": [
-     2.0,
-     0.5
+     0.12,
+     0.75
     ],
-    "heightMatchedIoU": 0.877
+    "heightMatchedIoU": 0.863
    },
    {
     "index": 2,
     "char": "5",
     "sourceBox": [
-     105.0,
+     106.75,
      28.75,
-     29.25,
-     72.0
+     29.5,
+     71.25
     ],
     "renderBox": [
      107.25,
@@ -3622,19 +3622,19 @@
      72.5
     ],
     "centerOffset": [
-     2.12,
-     0.5
+     0.25,
+     0.88
     ],
-    "heightMatchedIoU": 0.848
+    "heightMatchedIoU": 0.853
    },
    {
     "index": 3,
     "char": "5",
     "sourceBox": [
-     160.0,
-     28.5,
+     161.25,
      28.75,
-     72.75
+     28.75,
+     71.5
     ],
     "renderBox": [
      163.5,
@@ -3643,19 +3643,19 @@
      72.5
     ],
     "centerOffset": [
-     3.62,
-     0.38
+     2.38,
+     0.75
     ],
-    "heightMatchedIoU": 0.889
+    "heightMatchedIoU": 0.878
    },
    {
     "index": 4,
     "char": "5",
     "sourceBox": [
-     199.75,
-     29.0,
-     30.0,
-     72.75
+     200.25,
+     29.25,
+     29.75,
+     71.5
     ],
     "renderBox": [
      204.25,
@@ -3664,19 +3664,19 @@
      72.5
     ],
     "centerOffset": [
-     4.0,
-     -0.12
+     3.62,
+     0.25
     ],
-    "heightMatchedIoU": 0.861
+    "heightMatchedIoU": 0.845
    },
    {
     "index": 5,
     "char": "5",
     "sourceBox": [
-     241.75,
-     29.25,
-     32.0,
-     73.0
+     241.25,
+     29.5,
+     31.25,
+     71.5
     ],
     "renderBox": [
      245.25,
@@ -3685,10 +3685,10 @@
      72.5
     ],
     "centerOffset": [
-     2.0,
-     -0.5
+     2.88,
+     0.0
     ],
-    "heightMatchedIoU": 0.775
+    "heightMatchedIoU": 0.795
    }
   ]
  },
@@ -3702,10 +3702,10 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     24.5,
-     28.5,
-     28.25,
-     73.5
+     26.25,
+     28.0,
+     31.25,
+     73.75
     ],
     "renderBox": [
      27.0,
@@ -3714,19 +3714,19 @@
      72.5
     ],
     "centerOffset": [
-     1.12,
-     0.0
+     -2.12,
+     0.38
     ],
-    "heightMatchedIoU": 0.766
+    "heightMatchedIoU": 0.724
    },
    {
     "index": 1,
     "char": "5",
     "sourceBox": [
-     63.25,
-     30.25,
-     29.0,
-     71.25
+     68.0,
+     30.5,
+     29.75,
+     70.5
     ],
     "renderBox": [
      66.5,
@@ -3735,19 +3735,19 @@
      72.5
     ],
     "centerOffset": [
-     3.12,
-     -0.62
+     -2.0,
+     -0.5
     ],
-    "heightMatchedIoU": 0.949
+    "heightMatchedIoU": 0.915
    },
    {
     "index": 2,
     "char": "9",
     "sourceBox": [
-     101.75,
-     30.5,
+     107.25,
      31.5,
-     71.75
+     32.0,
+     70.25
     ],
     "renderBox": [
      106.25,
@@ -3756,19 +3756,19 @@
      72.75
     ],
     "centerOffset": [
-     4.38,
-     -1.0
+     -1.38,
+     -1.25
     ],
-    "heightMatchedIoU": 0.918
+    "heightMatchedIoU": 0.881
    },
    {
     "index": 3,
     "char": "9",
     "sourceBox": [
-     157.0,
-     30.0,
+     163.0,
+     31.5,
      31.75,
-     71.25
+     69.5
     ],
     "renderBox": [
      162.25,
@@ -3777,19 +3777,19 @@
      72.75
     ],
     "centerOffset": [
-     5.0,
-     -0.25
+     -1.0,
+     -0.88
     ],
-    "heightMatchedIoU": 0.9
+    "heightMatchedIoU": 0.85
    },
    {
     "index": 4,
     "char": "1",
     "sourceBox": [
-     202.25,
-     29.75,
-     21.0,
-     73.25
+     207.75,
+     32.0,
+     21.25,
+     70.75
     ],
     "renderBox": [
      208.75,
@@ -3798,19 +3798,19 @@
      72.75
     ],
     "centerOffset": [
-     6.12,
-     -1.0
+     0.5,
+     -2.0
     ],
-    "heightMatchedIoU": 0.938
+    "heightMatchedIoU": 0.928
    },
    {
     "index": 5,
     "char": "6",
     "sourceBox": [
-     238.75,
-     29.75,
-     33.25,
-     72.25
+     244.0,
+     32.75,
+     32.0,
+     69.0
     ],
     "renderBox": [
      245.25,
@@ -3819,10 +3819,10 @@
      72.5
     ],
     "centerOffset": [
-     4.25,
-     -0.38
+     -0.38,
+     -1.75
     ],
-    "heightMatchedIoU": 0.79
+    "heightMatchedIoU": 0.779
    }
   ]
  },
@@ -3836,10 +3836,10 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     27.0,
-     28.0,
-     28.25,
-     75.5
+     26.75,
+     26.5,
+     28.75,
+     75.75
     ],
     "renderBox": [
      27.0,
@@ -3849,18 +3849,18 @@
     ],
     "centerOffset": [
      -1.38,
-     -0.5
+     0.88
     ],
-    "heightMatchedIoU": 0.863
+    "heightMatchedIoU": 0.832
    },
    {
     "index": 1,
     "char": "6",
     "sourceBox": [
-     59.0,
-     28.75,
-     31.75,
-     73.75
+     59.25,
+     27.5,
+     32.0,
+     73.5
     ],
     "renderBox": [
      66.5,
@@ -3869,19 +3869,19 @@
      72.5
     ],
     "centerOffset": [
-     5.88,
-     -0.12
+     5.5,
+     1.25
     ],
-    "heightMatchedIoU": 0.867
+    "heightMatchedIoU": 0.843
    },
    {
     "index": 2,
     "char": "2",
     "sourceBox": [
-     100.25,
-     29.75,
-     30.75,
-     74.0
+     100.75,
+     28.5,
+     31.0,
+     73.5
     ],
     "renderBox": [
      107.0,
@@ -3890,19 +3890,19 @@
      72.5
     ],
     "centerOffset": [
-     6.38,
-     -1.5
+     5.75,
+     0.0
     ],
-    "heightMatchedIoU": 0.906
+    "heightMatchedIoU": 0.915
    },
    {
     "index": 3,
     "char": "6",
     "sourceBox": [
-     161.25,
-     29.25,
-     32.0,
-     73.75
+     162.25,
+     28.0,
+     31.75,
+     73.25
     ],
     "renderBox": [
      163.5,
@@ -3911,19 +3911,19 @@
      72.5
     ],
     "centerOffset": [
-     0.62,
-     -0.62
+     -0.25,
+     0.88
     ],
-    "heightMatchedIoU": 0.796
+    "heightMatchedIoU": 0.787
    },
    {
     "index": 4,
     "char": "0",
     "sourceBox": [
-     203.5,
+     204.0,
+     29.0,
      30.5,
-     30.5,
-     74.25
+     74.0
     ],
     "renderBox": [
      204.25,
@@ -3932,19 +3932,19 @@
      72.5
     ],
     "centerOffset": [
-     -0.12,
-     -2.38
+     -0.62,
+     -0.75
     ],
-    "heightMatchedIoU": 0.871
+    "heightMatchedIoU": 0.876
    },
    {
     "index": 5,
     "char": "1",
     "sourceBox": [
      247.0,
-     30.5,
-     21.25,
-     75.0
+     29.0,
+     21.0,
+     74.5
     ],
     "renderBox": [
      249.5,
@@ -3953,10 +3953,10 @@
      72.75
     ],
     "centerOffset": [
-     2.12,
-     -2.62
+     2.25,
+     -0.88
     ],
-    "heightMatchedIoU": 0.869
+    "heightMatchedIoU": 0.91
    }
   ]
  },
@@ -3970,10 +3970,10 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     24.25,
-     25.25,
-     28.5,
-     76.0
+     21.75,
+     25.75,
+     30.0,
+     77.5
     ],
     "renderBox": [
      27.0,
@@ -3982,19 +3982,19 @@
      72.5
     ],
     "centerOffset": [
-     1.25,
-     2.0
+     3.0,
+     0.75
     ],
-    "heightMatchedIoU": 0.828
+    "heightMatchedIoU": 0.812
    },
    {
     "index": 1,
     "char": "6",
     "sourceBox": [
-     55.75,
-     25.75,
-     31.5,
-     75.0
+     54.5,
+     26.25,
+     33.0,
+     76.5
     ],
     "renderBox": [
      66.5,
@@ -4003,19 +4003,19 @@
      72.5
     ],
     "centerOffset": [
-     9.25,
-     2.25
+     9.75,
+     1.0
     ],
-    "heightMatchedIoU": 0.831
+    "heightMatchedIoU": 0.813
    },
    {
     "index": 2,
     "char": "3",
     "sourceBox": [
-     96.5,
-     25.5,
-     30.75,
-     74.75
+     96.75,
+     26.0,
+     32.25,
+     76.25
     ],
     "renderBox": [
      107.0,
@@ -4024,19 +4024,19 @@
      72.25
     ],
     "centerOffset": [
-     9.88,
-     2.5
+     8.88,
+     1.25
     ],
-    "heightMatchedIoU": 0.951
+    "heightMatchedIoU": 0.933
    },
    {
     "index": 3,
     "char": "3",
     "sourceBox": [
-     156.75,
-     23.5,
-     33.0,
-     75.25
+     159.25,
+     24.25,
+     34.25,
+     76.5
     ],
     "renderBox": [
      163.25,
@@ -4045,19 +4045,19 @@
      72.25
     ],
     "centerOffset": [
-     4.75,
-     4.25
+     1.62,
+     2.88
     ],
-    "heightMatchedIoU": 0.901
+    "heightMatchedIoU": 0.889
    },
    {
     "index": 4,
     "char": "3",
     "sourceBox": [
-     197.75,
-     26.0,
-     32.75,
-     74.75
+     201.75,
+     26.75,
+     33.75,
+     75.75
     ],
     "renderBox": [
      204.25,
@@ -4066,19 +4066,19 @@
      72.25
     ],
     "centerOffset": [
-     4.75,
-     2.0
+     0.25,
+     0.75
     ],
-    "heightMatchedIoU": 0.885
+    "heightMatchedIoU": 0.861
    },
    {
     "index": 5,
     "char": "6",
     "sourceBox": [
-     238.5,
-     25.25,
-     32.25,
-     75.25
+     243.75,
+     26.25,
+     33.0,
+     76.0
     ],
     "renderBox": [
      245.25,
@@ -4087,10 +4087,10 @@
      72.5
     ],
     "centerOffset": [
-     5.0,
-     2.62
+     -0.62,
+     1.25
     ],
-    "heightMatchedIoU": 0.843
+    "heightMatchedIoU": 0.838
    }
   ]
  },
@@ -4104,10 +4104,10 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
+     21.25,
      24.25,
-     25.0,
-     29.75,
-     77.25
+     30.25,
+     82.0
     ],
     "renderBox": [
      27.0,
@@ -4116,19 +4116,19 @@
      72.5
     ],
     "centerOffset": [
-     0.62,
-     1.62
+     3.38,
+     0.0
     ],
-    "heightMatchedIoU": 0.784
+    "heightMatchedIoU": 0.831
    },
    {
     "index": 1,
     "char": "6",
     "sourceBox": [
-     56.5,
-     25.75,
-     31.5,
-     76.25
+     54.5,
+     24.5,
+     32.5,
+     81.25
     ],
     "renderBox": [
      66.5,
@@ -4137,19 +4137,19 @@
      72.5
     ],
     "centerOffset": [
-     8.5,
-     1.62
+     10.0,
+     0.38
     ],
-    "heightMatchedIoU": 0.836
+    "heightMatchedIoU": 0.847
    },
    {
     "index": 2,
     "char": "4",
     "sourceBox": [
-     95.0,
-     25.75,
-     34.5,
-     76.25
+     94.25,
+     24.5,
+     35.5,
+     81.0
     ],
     "renderBox": [
      105.75,
@@ -4158,19 +4158,19 @@
      72.0
     ],
     "centerOffset": [
-     9.62,
-     1.12
+     9.88,
+     0.0
     ],
-    "heightMatchedIoU": 0.877
+    "heightMatchedIoU": 0.892
    },
    {
     "index": 3,
     "char": "0",
     "sourceBox": [
-     157.0,
-     25.5,
-     33.5,
-     76.25
+     158.5,
+     24.25,
+     34.25,
+     80.75
     ],
     "renderBox": [
      163.5,
@@ -4179,19 +4179,19 @@
      72.5
     ],
     "centerOffset": [
-     4.12,
-     1.62
+     2.25,
+     0.62
     ],
-    "heightMatchedIoU": 0.773
+    "heightMatchedIoU": 0.812
    },
    {
     "index": 4,
     "char": "3",
     "sourceBox": [
-     197.0,
-     25.5,
-     35.0,
-     77.25
+     200.0,
+     24.25,
+     35.5,
+     82.0
     ],
     "renderBox": [
      204.25,
@@ -4200,19 +4200,19 @@
      72.25
     ],
     "centerOffset": [
-     4.38,
-     1.25
+     1.12,
+     0.12
     ],
-    "heightMatchedIoU": 0.864
+    "heightMatchedIoU": 0.87
    },
    {
     "index": 5,
     "char": "4",
     "sourceBox": [
-     236.5,
-     26.25,
-     35.75,
-     77.25
+     240.5,
+     24.75,
+     36.75,
+     82.0
     ],
     "renderBox": [
      243.5,
@@ -4221,10 +4221,10 @@
      72.0
     ],
     "centerOffset": [
-     5.38,
-     0.12
+     0.88,
+     -0.75
     ],
-    "heightMatchedIoU": 0.827
+    "heightMatchedIoU": 0.861
    }
   ]
  },
@@ -4238,10 +4238,10 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     22.75,
-     24.25,
-     27.75,
-     76.0
+     23.5,
+     25.0,
+     27.0,
+     74.5
     ],
     "renderBox": [
      27.0,
@@ -4250,19 +4250,19 @@
      72.5
     ],
     "centerOffset": [
-     3.12,
+     2.75,
      3.0
     ],
-    "heightMatchedIoU": 0.901
+    "heightMatchedIoU": 0.905
    },
    {
     "index": 1,
     "char": "6",
     "sourceBox": [
-     58.75,
-     28.75,
-     30.0,
-     71.75
+     58.25,
+     29.25,
+     29.5,
+     70.75
     ],
     "renderBox": [
      66.5,
@@ -4271,19 +4271,19 @@
      72.5
     ],
     "centerOffset": [
-     7.0,
+     7.75,
      0.88
     ],
-    "heightMatchedIoU": 0.863
+    "heightMatchedIoU": 0.862
    },
    {
     "index": 2,
     "char": "7",
     "sourceBox": [
-     102.0,
-     27.25,
-     30.75,
-     73.0
+     100.5,
+     27.5,
+     30.25,
+     72.25
     ],
     "renderBox": [
      106.75,
@@ -4292,19 +4292,19 @@
      72.5
     ],
     "centerOffset": [
-     4.5,
-     1.75
+     6.25,
+     1.88
     ],
-    "heightMatchedIoU": 0.94
+    "heightMatchedIoU": 0.898
    },
    {
     "index": 3,
     "char": "8",
     "sourceBox": [
-     161.5,
+     159.75,
      27.75,
-     31.0,
-     72.25
+     30.75,
+     71.75
     ],
     "renderBox": [
      162.5,
@@ -4313,18 +4313,18 @@
      72.75
     ],
     "centerOffset": [
-     1.0,
-     1.5
+     2.88,
+     1.75
     ],
-    "heightMatchedIoU": 0.858
+    "heightMatchedIoU": 0.851
    },
    {
     "index": 4,
     "char": "7",
     "sourceBox": [
-     204.75,
-     27.75,
-     30.0,
+     202.75,
+     27.5,
+     30.25,
      74.25
     ],
     "renderBox": [
@@ -4334,18 +4334,18 @@
      72.5
     ],
     "centerOffset": [
-     -0.75,
-     0.62
+     1.12,
+     0.88
     ],
-    "heightMatchedIoU": 0.863
+    "heightMatchedIoU": 0.879
    },
    {
     "index": 5,
     "char": "0",
     "sourceBox": [
-     247.75,
-     28.0,
-     29.75,
+     246.25,
+     27.5,
+     30.25,
      73.75
     ],
     "renderBox": [
@@ -4355,10 +4355,10 @@
      72.5
     ],
     "centerOffset": [
-     -3.0,
-     0.38
+     -1.75,
+     0.88
     ],
-    "heightMatchedIoU": 0.95
+    "heightMatchedIoU": 0.919
    }
   ]
  },
@@ -4372,10 +4372,10 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     22.0,
-     24.75,
-     27.0,
-     74.5
+     22.5,
+     24.0,
+     26.5,
+     72.25
     ],
     "renderBox": [
      27.0,
@@ -4384,19 +4384,19 @@
      72.5
     ],
     "centerOffset": [
-     4.25,
-     3.25
+     4.0,
+     5.12
     ],
-    "heightMatchedIoU": 0.965
+    "heightMatchedIoU": 0.831
    },
    {
     "index": 1,
     "char": "6",
     "sourceBox": [
-     57.5,
-     28.5,
-     28.5,
-     71.5
+     56.75,
+     27.75,
+     28.25,
+     69.75
     ],
     "renderBox": [
      66.5,
@@ -4405,19 +4405,19 @@
      72.5
     ],
     "centerOffset": [
-     9.0,
-     1.25
+     9.88,
+     2.88
     ],
-    "heightMatchedIoU": 0.936
+    "heightMatchedIoU": 0.922
    },
    {
     "index": 2,
     "char": "8",
     "sourceBox": [
-     99.75,
-     28.0,
-     30.25,
-     71.0
+     98.5,
+     27.0,
+     29.75,
+     69.5
     ],
     "renderBox": [
      106.25,
@@ -4426,19 +4426,19 @@
      72.75
     ],
     "centerOffset": [
-     6.88,
-     1.88
+     8.38,
+     3.62
     ],
-    "heightMatchedIoU": 0.971
+    "heightMatchedIoU": 0.944
    },
    {
     "index": 3,
     "char": "8",
     "sourceBox": [
-     160.75,
-     27.5,
-     30.0,
-     71.75
+     159.0,
+     26.75,
+     29.5,
+     70.25
     ],
     "renderBox": [
      162.5,
@@ -4447,19 +4447,19 @@
      72.75
     ],
     "centerOffset": [
-     2.25,
-     2.0
+     4.25,
+     3.5
     ],
-    "heightMatchedIoU": 0.868
+    "heightMatchedIoU": 0.884
    },
    {
     "index": 4,
     "char": "8",
     "sourceBox": [
-     203.5,
-     28.0,
+     201.25,
+     27.25,
      30.5,
-     73.0
+     71.75
     ],
     "renderBox": [
      203.5,
@@ -4468,19 +4468,19 @@
      72.75
     ],
     "centerOffset": [
-     0.12,
-     0.88
+     2.38,
+     2.25
     ],
-    "heightMatchedIoU": 0.897
+    "heightMatchedIoU": 0.882
    },
    {
     "index": 5,
     "char": "6",
     "sourceBox": [
-     247.5,
-     27.0,
+     245.25,
+     26.25,
      31.25,
-     74.0
+     72.75
     ],
     "renderBox": [
      245.25,
@@ -4489,10 +4489,10 @@
      72.5
     ],
     "centerOffset": [
-     -3.5,
-     1.5
+     -1.25,
+     2.88
     ],
-    "heightMatchedIoU": 0.854
+    "heightMatchedIoU": 0.821
    }
   ]
  },
@@ -4506,10 +4506,10 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     12.5,
-     30.5,
+     14.0,
+     28.0,
      34.5,
-     67.75
+     69.0
     ],
     "renderBox": [
      11.0,
@@ -4518,19 +4518,19 @@
      68.0
     ],
     "centerOffset": [
-     -1.62,
-     3.12
+     -3.12,
+     5.0
     ],
-    "heightMatchedIoU": 0.915
+    "heightMatchedIoU": 0.928
    },
    {
     "index": 1,
     "char": "7",
     "sourceBox": [
-     55.0,
-     30.5,
-     34.25,
-     68.25
+     56.0,
+     28.0,
+     34.0,
+     69.5
     ],
     "renderBox": [
      54.5,
@@ -4539,19 +4539,19 @@
      68.25
     ],
     "centerOffset": [
-     -0.62,
-     2.75
+     -1.5,
+     4.62
     ],
-    "heightMatchedIoU": 0.931
+    "heightMatchedIoU": 0.92
    },
    {
     "index": 2,
     "char": "0",
     "sourceBox": [
-     96.25,
-     31.5,
-     35.25,
-     67.5
+     97.0,
+     28.5,
+     35.0,
+     69.25
     ],
     "renderBox": [
      97.25,
@@ -4560,19 +4560,19 @@
      68.5
     ],
     "centerOffset": [
-     1.25,
-     2.0
+     0.62,
+     4.12
     ],
-    "heightMatchedIoU": 0.952
+    "heightMatchedIoU": 0.91
    },
    {
     "index": 3,
     "char": "1",
     "sourceBox": [
-     174.75,
-     31.5,
-     16.0,
-     69.25
+     174.5,
+     28.75,
+     15.75,
+     68.75
     ],
     "renderBox": [
      176.75,
@@ -4581,19 +4581,19 @@
      68.75
     ],
     "centerOffset": [
-     2.0,
-     1.25
+     2.38,
+     4.25
     ],
-    "heightMatchedIoU": 0.927
+    "heightMatchedIoU": 0.935
    },
    {
     "index": 4,
     "char": "2",
     "sourceBox": [
-     210.75,
-     31.0,
+     210.25,
+     28.0,
      34.25,
-     69.5
+     71.0
     ],
     "renderBox": [
      211.25,
@@ -4602,19 +4602,19 @@
      68.0
     ],
     "centerOffset": [
-     0.0,
-     1.25
+     0.5,
+     3.5
     ],
-    "heightMatchedIoU": 0.905
+    "heightMatchedIoU": 0.885
    },
    {
     "index": 5,
     "char": "3",
     "sourceBox": [
-     252.25,
-     31.75,
-     35.75,
-     68.0
+     251.5,
+     28.75,
+     35.0,
+     69.5
     ],
     "renderBox": [
      253.75,
@@ -4623,10 +4623,10 @@
      68.75
     ],
     "centerOffset": [
-     1.5,
-     1.62
+     2.62,
+     3.88
     ],
-    "heightMatchedIoU": 0.896
+    "heightMatchedIoU": 0.89
    }
   ]
  },
@@ -4640,10 +4640,10 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     10.75,
-     44.25,
-     33.0,
-     64.75
+     11.75,
+     46.0,
+     31.75,
+     64.0
     ],
     "renderBox": [
      12.5,
@@ -4652,19 +4652,19 @@
      64.75
     ],
     "centerOffset": [
-     1.5,
-     -0.25
+     1.12,
+     -1.62
     ],
-    "heightMatchedIoU": 0.9
+    "heightMatchedIoU": 0.943
    },
    {
     "index": 1,
     "char": "0",
     "sourceBox": [
-     52.75,
-     43.75,
-     27.75,
-     64.25
+     52.5,
+     44.75,
+     27.25,
+     64.0
     ],
     "renderBox": [
      53.5,
@@ -4673,19 +4673,19 @@
      64.75
     ],
     "centerOffset": [
-     0.75,
-     0.5
+     1.25,
+     -0.38
     ],
-    "heightMatchedIoU": 0.95
+    "heightMatchedIoU": 0.949
    },
    {
     "index": 2,
     "char": "0",
     "sourceBox": [
-     141.75,
+     140.25,
      41.5,
      31.5,
-     66.75
+     67.0
     ],
     "renderBox": [
      142.25,
@@ -4694,19 +4694,19 @@
      64.75
     ],
     "centerOffset": [
-     -1.5,
-     1.5
+     0.0,
+     1.38
     ],
-    "heightMatchedIoU": 0.739
+    "heightMatchedIoU": 0.741
    },
    {
     "index": 3,
     "char": "0",
     "sourceBox": [
-     182.5,
-     42.5,
-     28.0,
-     64.25
+     181.0,
+     42.0,
+     28.25,
+     64.5
     ],
     "renderBox": [
      180.5,
@@ -4715,19 +4715,19 @@
      64.75
     ],
     "centerOffset": [
-     -2.25,
-     1.75
+     -0.88,
+     2.12
     ],
-    "heightMatchedIoU": 0.816
+    "heightMatchedIoU": 0.814
    },
    {
     "index": 4,
     "char": "0",
     "sourceBox": [
-     220.5,
-     42.0,
-     28.25,
-     64.5
+     219.5,
+     41.0,
+     28.5,
+     65.25
     ],
     "renderBox": [
      218.75,
@@ -4736,19 +4736,19 @@
      64.75
     ],
     "centerOffset": [
-     -2.0,
-     2.12
+     -1.12,
+     2.75
     ],
-    "heightMatchedIoU": 0.777
+    "heightMatchedIoU": 0.797
    },
    {
     "index": 5,
     "char": "5",
     "sourceBox": [
-     257.5,
-     42.75,
-     30.5,
-     62.75
+     257.0,
+     41.25,
+     30.75,
+     63.75
     ],
     "renderBox": [
      255.5,
@@ -4757,10 +4757,10 @@
      64.75
     ],
     "centerOffset": [
-     -1.75,
-     2.25
+     -1.38,
+     3.25
     ],
-    "heightMatchedIoU": 0.952
+    "heightMatchedIoU": 0.937
    }
   ]
  },
@@ -4774,9 +4774,9 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     11.75,
-     45.0,
-     34.25,
+     12.5,
+     43.5,
+     33.0,
      63.5
     ],
     "renderBox": [
@@ -4786,18 +4786,18 @@
      64.75
     ],
     "centerOffset": [
-     -0.12,
-     -0.38
+     -0.25,
+     1.12
     ],
-    "heightMatchedIoU": 0.847
+    "heightMatchedIoU": 0.893
    },
    {
     "index": 1,
     "char": "0",
     "sourceBox": [
      53.25,
-     45.0,
-     27.5,
+     43.5,
+     27.25,
      63.5
     ],
     "renderBox": [
@@ -4807,18 +4807,18 @@
      64.75
     ],
     "centerOffset": [
-     0.38,
-     -0.38
+     0.5,
+     1.12
     ],
-    "heightMatchedIoU": 0.864
+    "heightMatchedIoU": 0.879
    },
    {
     "index": 2,
     "char": "0",
     "sourceBox": [
-     142.5,
-     45.25,
-     29.75,
+     142.0,
+     43.5,
+     29.0,
      64.75
     ],
     "renderBox": [
@@ -4828,18 +4828,18 @@
      64.75
     ],
     "centerOffset": [
-     -1.38,
-     -1.25
+     -0.5,
+     0.5
     ],
-    "heightMatchedIoU": 0.785
+    "heightMatchedIoU": 0.807
    },
    {
     "index": 3,
     "char": "3",
     "sourceBox": [
-     180.25,
-     46.25,
-     29.75,
+     180.0,
+     44.25,
+     29.0,
      63.25
     ],
     "renderBox": [
@@ -4849,19 +4849,19 @@
      64.75
     ],
     "centerOffset": [
-     -1.0,
-     -1.5
+     -0.38,
+     0.5
     ],
-    "heightMatchedIoU": 0.838
+    "heightMatchedIoU": 0.862
    },
    {
     "index": 4,
     "char": "3",
     "sourceBox": [
-     218.5,
-     47.5,
-     28.5,
-     61.75
+     218.0,
+     45.25,
+     28.0,
+     62.0
     ],
     "renderBox": [
      218.0,
@@ -4870,18 +4870,18 @@
      64.75
     ],
     "centerOffset": [
-     -0.38,
-     -2.0
+     0.38,
+     0.12
     ],
-    "heightMatchedIoU": 0.896
+    "heightMatchedIoU": 0.916
    },
    {
     "index": 5,
     "char": "0",
     "sourceBox": [
-     257.25,
-     48.5,
-     27.25,
+     256.75,
+     46.25,
+     26.75,
      61.25
     ],
     "renderBox": [
@@ -4891,10 +4891,10 @@
      64.75
     ],
     "centerOffset": [
-     0.12,
-     -2.75
+     0.88,
+     -0.5
     ],
-    "heightMatchedIoU": 0.806
+    "heightMatchedIoU": 0.8
    }
   ]
  },
@@ -4908,10 +4908,10 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     16.0,
-     45.75,
-     32.0,
-     63.0
+     14.0,
+     45.25,
+     32.5,
+     62.5
     ],
     "renderBox": [
      12.5,
@@ -4920,19 +4920,19 @@
      64.75
     ],
     "centerOffset": [
-     -3.25,
-     -0.88
+     -1.5,
+     -0.12
     ],
-    "heightMatchedIoU": 0.864
+    "heightMatchedIoU": 0.898
    },
    {
     "index": 1,
     "char": "0",
     "sourceBox": [
-     55.75,
-     45.5,
-     27.75,
-     64.25
+     54.5,
+     44.75,
+     28.25,
+     63.75
     ],
     "renderBox": [
      53.5,
@@ -4941,19 +4941,19 @@
      64.75
     ],
     "centerOffset": [
-     -2.25,
-     -1.25
+     -1.25,
+     -0.25
     ],
-    "heightMatchedIoU": 0.906
+    "heightMatchedIoU": 0.85
    },
    {
     "index": 2,
     "char": "0",
     "sourceBox": [
-     145.25,
-     45.75,
-     27.25,
-     64.5
+     144.75,
+     44.75,
+     27.75,
+     64.0
     ],
     "renderBox": [
      142.25,
@@ -4962,19 +4962,19 @@
      64.75
     ],
     "centerOffset": [
-     -2.88,
-     -1.62
+     -2.62,
+     -0.38
     ],
-    "heightMatchedIoU": 0.831
+    "heightMatchedIoU": 0.884
    },
    {
     "index": 3,
     "char": "8",
     "sourceBox": [
-     183.0,
-     46.0,
-     27.75,
-     63.5
+     182.75,
+     45.0,
+     28.25,
+     62.75
     ],
     "renderBox": [
      180.0,
@@ -4984,18 +4984,18 @@
     ],
     "centerOffset": [
      -2.88,
-     -1.38
+     0.0
     ],
-    "heightMatchedIoU": 0.929
+    "heightMatchedIoU": 0.915
    },
    {
     "index": 4,
     "char": "3",
     "sourceBox": [
      220.25,
-     46.75,
-     28.25,
-     62.75
+     45.75,
+     28.0,
+     62.0
     ],
     "renderBox": [
      218.0,
@@ -5004,19 +5004,19 @@
      64.75
     ],
     "centerOffset": [
-     -2.0,
-     -1.75
+     -1.88,
+     -0.38
     ],
-    "heightMatchedIoU": 0.913
+    "heightMatchedIoU": 0.931
    },
    {
     "index": 5,
     "char": "9",
     "sourceBox": [
      257.75,
-     47.0,
+     45.75,
      29.0,
-     62.75
+     62.25
     ],
     "renderBox": [
      256.0,
@@ -5026,9 +5026,9 @@
     ],
     "centerOffset": [
      -1.38,
-     -2.0
+     -0.5
     ],
-    "heightMatchedIoU": 0.963
+    "heightMatchedIoU": 0.932
    }
   ]
  },
@@ -5042,10 +5042,10 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     12.5,
-     45.75,
-     34.0,
-     64.5
+     13.0,
+     44.75,
+     33.5,
+     63.5
     ],
     "renderBox": [
      12.5,
@@ -5054,19 +5054,19 @@
      64.75
     ],
     "centerOffset": [
-     -0.75,
-     -1.62
+     -1.0,
+     -0.12
     ],
-    "heightMatchedIoU": 0.888
+    "heightMatchedIoU": 0.88
    },
    {
     "index": 1,
     "char": "0",
     "sourceBox": [
-     54.0,
-     44.25,
+     53.5,
+     43.25,
      28.5,
-     64.5
+     64.25
     ],
     "renderBox": [
      53.5,
@@ -5075,17 +5075,17 @@
      64.75
     ],
     "centerOffset": [
-     -0.88,
-     -0.12
+     -0.38,
+     1.0
     ],
-    "heightMatchedIoU": 0.851
+    "heightMatchedIoU": 0.848
    },
    {
     "index": 2,
     "char": "4",
     "sourceBox": [
-     142.75,
-     44.5,
+     141.75,
+     44.0,
      32.75,
      63.0
     ],
@@ -5096,19 +5096,19 @@
      64.5
     ],
     "centerOffset": [
-     -3.38,
-     0.25
+     -2.38,
+     0.75
     ],
-    "heightMatchedIoU": 0.958
+    "heightMatchedIoU": 0.953
    },
    {
     "index": 3,
     "char": "3",
     "sourceBox": [
-     182.0,
-     44.25,
-     28.5,
-     62.25
+     180.75,
+     43.75,
+     29.0,
+     62.75
     ],
     "renderBox": [
      179.75,
@@ -5117,19 +5117,19 @@
      64.75
     ],
     "centerOffset": [
-     -2.12,
-     1.0
+     -1.12,
+     1.25
     ],
-    "heightMatchedIoU": 0.894
+    "heightMatchedIoU": 0.89
    },
    {
     "index": 4,
     "char": "8",
     "sourceBox": [
-     220.0,
-     45.0,
-     28.0,
-     62.0
+     219.0,
+     44.75,
+     28.75,
+     62.5
     ],
     "renderBox": [
      218.5,
@@ -5138,19 +5138,19 @@
      64.75
     ],
     "centerOffset": [
-     -1.62,
+     -1.0,
      0.38
     ],
-    "heightMatchedIoU": 0.889
+    "heightMatchedIoU": 0.867
    },
    {
     "index": 5,
     "char": "8",
     "sourceBox": [
-     257.25,
-     44.5,
-     27.75,
-     61.25
+     257.0,
+     44.25,
+     28.25,
+     62.0
     ],
     "renderBox": [
      256.75,
@@ -5160,9 +5160,9 @@
     ],
     "centerOffset": [
      -0.38,
-     1.25
+     1.12
     ],
-    "heightMatchedIoU": 0.872
+    "heightMatchedIoU": 0.844
    }
   ]
  },
@@ -5176,10 +5176,10 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     12.25,
-     43.0,
-     34.75,
-     66.5
+     8.75,
+     42.5,
+     35.5,
+     68.75
     ],
     "renderBox": [
      12.5,
@@ -5188,19 +5188,19 @@
      64.75
     ],
     "centerOffset": [
-     -0.88,
-     0.12
+     2.25,
+     -0.5
     ],
-    "heightMatchedIoU": 0.852
+    "heightMatchedIoU": 0.872
    },
    {
     "index": 1,
     "char": "1",
     "sourceBox": [
-     54.5,
-     43.5,
-     19.25,
-     64.0
+     52.0,
+     42.75,
+     19.5,
+     66.25
     ],
     "renderBox": [
      58.0,
@@ -5209,19 +5209,19 @@
      64.5
     ],
     "centerOffset": [
-     3.0,
-     1.0
+     5.38,
+     0.62
     ],
-    "heightMatchedIoU": 0.89
+    "heightMatchedIoU": 0.936
    },
    {
     "index": 2,
     "char": "0",
     "sourceBox": [
-     143.0,
-     43.0,
-     29.25,
-     64.5
+     142.25,
+     42.25,
+     29.75,
+     66.75
     ],
     "renderBox": [
      142.25,
@@ -5230,8 +5230,8 @@
      64.75
     ],
     "centerOffset": [
-     -1.62,
-     1.12
+     -1.12,
+     0.75
     ],
     "heightMatchedIoU": 0.768
    },
@@ -5239,10 +5239,10 @@
     "index": 3,
     "char": "0",
     "sourceBox": [
-     182.0,
-     43.25,
-     27.5,
-     63.75
+     181.25,
+     42.25,
+     28.25,
+     66.25
     ],
     "renderBox": [
      180.5,
@@ -5251,19 +5251,19 @@
      64.75
     ],
     "centerOffset": [
-     -1.5,
-     1.25
+     -1.12,
+     1.0
     ],
-    "heightMatchedIoU": 0.864
+    "heightMatchedIoU": 0.852
    },
    {
     "index": 4,
     "char": "0",
     "sourceBox": [
      220.25,
-     43.25,
-     28.0,
-     64.25
+     42.25,
+     28.5,
+     66.75
     ],
     "renderBox": [
      218.75,
@@ -5272,19 +5272,19 @@
      64.75
     ],
     "centerOffset": [
-     -1.62,
-     1.0
+     -1.88,
+     0.75
     ],
-    "heightMatchedIoU": 0.858
+    "heightMatchedIoU": 0.856
    },
    {
     "index": 5,
     "char": "2",
     "sourceBox": [
-     256.75,
-     43.25,
-     30.25,
-     63.0
+     257.75,
+     42.25,
+     31.0,
+     65.25
     ],
     "renderBox": [
      255.25,
@@ -5293,10 +5293,10 @@
      64.25
     ],
     "centerOffset": [
-     -0.88,
-     1.62
+     -2.25,
+     1.5
     ],
-    "heightMatchedIoU": 0.88
+    "heightMatchedIoU": 0.829
    }
   ]
  },
@@ -5310,10 +5310,10 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     13.75,
-     41.25,
+     13.5,
+     42.25,
      36.5,
-     66.75
+     66.0
     ],
     "renderBox": [
      12.5,
@@ -5322,19 +5322,19 @@
      64.75
     ],
     "centerOffset": [
-     -3.25,
-     1.75
+     -3.0,
+     1.12
     ],
-    "heightMatchedIoU": 0.607
+    "heightMatchedIoU": 0.655
    },
    {
     "index": 1,
     "char": "1",
     "sourceBox": [
      58.75,
-     43.0,
-     19.0,
-     65.25
+     44.0,
+     19.25,
+     64.25
     ],
     "renderBox": [
      58.0,
@@ -5343,19 +5343,19 @@
      64.5
     ],
     "centerOffset": [
-     -1.12,
-     0.88
+     -1.25,
+     0.38
     ],
-    "heightMatchedIoU": 0.904
+    "heightMatchedIoU": 0.854
    },
    {
     "index": 2,
     "char": "0",
     "sourceBox": [
-     143.0,
-     41.75,
-     31.5,
-     67.0
+     144.25,
+     42.5,
+     30.75,
+     65.75
     ],
     "renderBox": [
      142.25,
@@ -5364,19 +5364,19 @@
      64.75
     ],
     "centerOffset": [
-     -2.75,
-     1.12
+     -3.62,
+     1.0
     ],
-    "heightMatchedIoU": 0.808
+    "heightMatchedIoU": 0.791
    },
    {
     "index": 3,
     "char": "2",
     "sourceBox": [
-     180.75,
-     43.0,
-     32.25,
-     66.0
+     182.0,
+     43.75,
+     31.5,
+     64.5
     ],
     "renderBox": [
      178.5,
@@ -5385,19 +5385,19 @@
      64.25
     ],
     "centerOffset": [
-     -2.62,
+     -3.5,
      0.38
     ],
-    "heightMatchedIoU": 0.95
+    "heightMatchedIoU": 0.939
    },
    {
     "index": 4,
     "char": "6",
     "sourceBox": [
-     221.0,
-     44.0,
-     28.25,
-     64.5
+     221.5,
+     44.25,
+     27.75,
+     63.25
     ],
     "renderBox": [
      218.75,
@@ -5406,19 +5406,19 @@
      64.75
     ],
     "centerOffset": [
-     -2.5,
-     0.12
+     -2.75,
+     0.5
     ],
-    "heightMatchedIoU": 0.914
+    "heightMatchedIoU": 0.911
    },
    {
     "index": 5,
     "char": "5",
     "sourceBox": [
      257.25,
-     45.0,
-     30.0,
-     64.5
+     45.25,
+     29.75,
+     63.0
     ],
     "renderBox": [
      255.5,
@@ -5427,10 +5427,10 @@
      64.75
     ],
     "centerOffset": [
-     -1.25,
-     -0.88
+     -1.12,
+     -0.38
     ],
-    "heightMatchedIoU": 0.816
+    "heightMatchedIoU": 0.832
    }
   ]
  },
@@ -5444,10 +5444,10 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     13.25,
-     44.5,
+     14.5,
+     44.0,
      32.5,
-     62.75
+     64.0
     ],
     "renderBox": [
      12.5,
@@ -5456,19 +5456,19 @@
      64.75
     ],
     "centerOffset": [
-     -0.75,
-     0.5
+     -2.0,
+     0.38
     ],
-    "heightMatchedIoU": 0.742
+    "heightMatchedIoU": 0.74
    },
    {
     "index": 1,
     "char": "1",
     "sourceBox": [
-     58.25,
-     45.5,
+     59.25,
+     45.25,
      18.75,
-     62.75
+     64.0
     ],
     "renderBox": [
      58.0,
@@ -5477,19 +5477,19 @@
      64.5
     ],
     "centerOffset": [
-     -0.5,
-     -0.38
+     -1.5,
+     -0.75
     ],
-    "heightMatchedIoU": 0.752
+    "heightMatchedIoU": 0.821
    },
    {
     "index": 2,
     "char": "0",
     "sourceBox": [
-     142.5,
+     143.25,
      43.75,
      29.5,
-     64.75
+     66.25
     ],
     "renderBox": [
      142.25,
@@ -5498,19 +5498,19 @@
      64.75
     ],
     "centerOffset": [
-     -1.25,
-     0.25
+     -2.0,
+     -0.5
     ],
-    "heightMatchedIoU": 0.782
+    "heightMatchedIoU": 0.834
    },
    {
     "index": 3,
     "char": "4",
     "sourceBox": [
-     179.5,
-     45.0,
+     180.25,
+     45.25,
      32.5,
-     62.5
+     64.0
     ],
     "renderBox": [
      177.5,
@@ -5519,19 +5519,19 @@
      64.5
     ],
     "centerOffset": [
-     -1.5,
-     0.0
+     -2.25,
+     -1.0
     ],
-    "heightMatchedIoU": 0.924
+    "heightMatchedIoU": 0.896
    },
    {
     "index": 4,
     "char": "5",
     "sourceBox": [
-     217.75,
-     44.5,
-     29.75,
-     64.25
+     218.75,
+     44.75,
+     30.0,
+     66.0
     ],
     "renderBox": [
      217.0,
@@ -5540,19 +5540,19 @@
      64.75
     ],
     "centerOffset": [
-     0.0,
-     -0.25
+     -1.12,
+     -1.38
     ],
-    "heightMatchedIoU": 0.842
+    "heightMatchedIoU": 0.84
    },
    {
     "index": 5,
     "char": "0",
     "sourceBox": [
-     256.75,
-     45.25,
-     27.5,
-     62.75
+     258.0,
+     45.5,
+     27.75,
+     64.75
     ],
     "renderBox": [
      257.25,
@@ -5561,10 +5561,10 @@
      64.75
     ],
     "centerOffset": [
-     0.5,
-     -0.25
+     -0.88,
+     -1.5
     ],
-    "heightMatchedIoU": 0.85
+    "heightMatchedIoU": 0.891
    }
   ]
  },
@@ -5578,10 +5578,10 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     13.25,
-     43.25,
-     34.25,
-     65.0
+     12.25,
+     38.0,
+     33.5,
+     67.25
     ],
     "renderBox": [
      12.5,
@@ -5590,19 +5590,19 @@
      64.75
     ],
     "centerOffset": [
-     -1.62,
-     0.62
+     -0.25,
+     4.75
     ],
-    "heightMatchedIoU": 0.864
+    "heightMatchedIoU": 0.882
    },
    {
     "index": 1,
     "char": "1",
     "sourceBox": [
-     55.75,
-     44.75,
+     54.0,
+     39.25,
      18.5,
-     64.0
+     66.25
     ],
     "renderBox": [
      58.0,
@@ -5611,19 +5611,19 @@
      64.5
     ],
     "centerOffset": [
-     2.12,
-     -0.25
+     3.88,
+     4.12
     ],
-    "heightMatchedIoU": 0.911
+    "heightMatchedIoU": 0.954
    },
    {
     "index": 2,
     "char": "1",
     "sourceBox": [
-     146.75,
-     45.25,
-     18.0,
-     62.75
+     145.0,
+     39.0,
+     17.75,
+     65.75
     ],
     "renderBox": [
      146.5,
@@ -5632,19 +5632,19 @@
      64.5
     ],
     "centerOffset": [
-     -0.12,
-     -0.12
+     1.75,
+     4.62
     ],
-    "heightMatchedIoU": 0.905
+    "heightMatchedIoU": 0.89
    },
    {
     "index": 3,
     "char": "4",
     "sourceBox": [
-     180.75,
-     45.25,
-     32.75,
-     63.75
+     179.5,
+     38.75,
+     33.0,
+     66.75
     ],
     "renderBox": [
      177.5,
@@ -5653,19 +5653,19 @@
      64.5
     ],
     "centerOffset": [
-     -2.88,
-     -0.88
+     -1.75,
+     4.12
     ],
-    "heightMatchedIoU": 0.882
+    "heightMatchedIoU": 0.841
    },
    {
     "index": 4,
     "char": "1",
     "sourceBox": [
-     225.75,
-     45.0,
-     18.0,
-     66.0
+     224.5,
+     38.25,
+     18.25,
+     69.25
     ],
     "renderBox": [
      223.25,
@@ -5674,19 +5674,19 @@
      64.5
     ],
     "centerOffset": [
-     -2.38,
-     -1.5
+     -1.25,
+     3.62
     ],
-    "heightMatchedIoU": 0.851
+    "heightMatchedIoU": 0.832
    },
    {
     "index": 5,
     "char": "1",
     "sourceBox": [
-     262.5,
-     47.5,
-     17.5,
-     61.75
+     262.0,
+     40.75,
+     18.0,
+     64.75
     ],
     "renderBox": [
      261.5,
@@ -5695,10 +5695,10 @@
      64.5
     ],
     "centerOffset": [
-     -0.5,
-     -1.88
+     -0.25,
+     3.38
     ],
-    "heightMatchedIoU": 0.733
+    "heightMatchedIoU": 0.707
    }
   ]
  },
@@ -5712,10 +5712,10 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     12.5,
-     39.5,
-     32.25,
-     69.5
+     13.0,
+     40.25,
+     34.25,
+     69.25
     ],
     "renderBox": [
      13.0,
@@ -5724,19 +5724,19 @@
      64.5
     ],
     "centerOffset": [
-     -1.0,
-     2.0
+     -2.5,
+     1.38
     ],
-    "heightMatchedIoU": 0.789
+    "heightMatchedIoU": 0.772
    },
    {
     "index": 1,
     "char": "2",
     "sourceBox": [
-     52.0,
+     53.75,
      36.0,
-     31.5,
-     70.25
+     32.5,
+     69.75
     ],
     "renderBox": [
      52.0,
@@ -5745,19 +5745,19 @@
      64.25
     ],
     "centerOffset": [
-     -1.0,
-     5.25
+     -3.25,
+     5.5
     ],
-    "heightMatchedIoU": 0.762
+    "heightMatchedIoU": 0.753
    },
    {
     "index": 2,
     "char": "0",
     "sourceBox": [
-     135.75,
-     38.75,
-     32.25,
-     67.25
+     138.75,
+     38.25,
+     32.75,
+     66.0
     ],
     "renderBox": [
      139.75,
@@ -5766,19 +5766,19 @@
      64.75
     ],
     "centerOffset": [
-     3.25,
-     4.0
+     0.0,
+     5.12
     ],
-    "heightMatchedIoU": 0.881
+    "heightMatchedIoU": 0.851
    },
    {
     "index": 3,
     "char": "1",
     "sourceBox": [
-     184.5,
-     38.0,
-     11.75,
-     68.75
+     187.75,
+     37.25,
+     11.0,
+     67.0
     ],
     "renderBox": [
      188.75,
@@ -5787,19 +5787,19 @@
      64.75
     ],
     "centerOffset": [
-     3.88,
-     4.0
+     1.0,
+     5.62
     ],
-    "heightMatchedIoU": 0.864
+    "heightMatchedIoU": 0.876
    },
    {
     "index": 4,
     "char": "2",
     "sourceBox": [
-     216.0,
-     38.5,
-     32.25,
-     68.25
+     218.5,
+     37.5,
+     31.5,
+     66.5
     ],
     "renderBox": [
      218.5,
@@ -5808,19 +5808,19 @@
      64.25
     ],
     "centerOffset": [
-     1.12,
-     3.75
+     -1.0,
+     5.62
     ],
-    "heightMatchedIoU": 0.897
+    "heightMatchedIoU": 0.892
    },
    {
     "index": 5,
     "char": "3",
     "sourceBox": [
-     255.5,
-     38.25,
-     31.0,
-     67.25
+     257.25,
+     36.0,
+     30.25,
+     66.0
     ],
     "renderBox": [
      256.75,
@@ -5829,10 +5829,10 @@
      64.75
     ],
     "centerOffset": [
-     1.25,
-     4.5
+     -0.12,
+     7.38
     ],
-    "heightMatchedIoU": 0.806
+    "heightMatchedIoU": 0.782
    }
   ]
  },
@@ -5846,10 +5846,10 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     18.25,
-     40.75,
-     30.0,
-     66.0
+     19.25,
+     41.5,
+     30.5,
+     67.5
     ],
     "renderBox": [
      13.0,
@@ -5858,19 +5858,19 @@
      64.5
     ],
     "centerOffset": [
-     -5.62,
-     2.5
+     -6.88,
+     1.0
     ],
-    "heightMatchedIoU": 0.723
+    "heightMatchedIoU": 0.746
    },
    {
     "index": 1,
     "char": "3",
     "sourceBox": [
-     56.75,
-     40.75,
+     58.5,
+     41.25,
      31.0,
-     65.5
+     67.25
     ],
     "renderBox": [
      51.0,
@@ -5879,19 +5879,19 @@
      64.75
     ],
     "centerOffset": [
-     -5.62,
-     2.88
+     -7.38,
+     1.5
     ],
-    "heightMatchedIoU": 0.783
+    "heightMatchedIoU": 0.798
    },
    {
     "index": 2,
     "char": "1",
     "sourceBox": [
-     139.75,
-     40.75,
-     12.25,
-     66.0
+     142.0,
+     41.5,
+     12.5,
+     67.25
     ],
     "renderBox": [
      149.75,
@@ -5900,19 +5900,19 @@
      64.75
     ],
     "centerOffset": [
-     9.38,
-     2.62
+     7.0,
+     1.25
     ],
-    "heightMatchedIoU": 0.898
+    "heightMatchedIoU": 0.901
    },
    {
     "index": 3,
     "char": "5",
     "sourceBox": [
-     170.0,
-     39.5,
+     172.5,
+     39.75,
      32.0,
-     66.25
+     68.0
     ],
     "renderBox": [
      179.0,
@@ -5921,19 +5921,19 @@
      64.5
     ],
     "centerOffset": [
-     8.12,
-     3.62
+     5.62,
+     2.5
     ],
-    "heightMatchedIoU": 0.914
+    "heightMatchedIoU": 0.911
    },
    {
     "index": 4,
     "char": "7",
     "sourceBox": [
-     209.75,
-     38.0,
-     31.25,
-     66.0
+     212.25,
+     38.5,
+     31.5,
+     67.5
     ],
     "renderBox": [
      217.75,
@@ -5942,19 +5942,19 @@
      64.75
     ],
     "centerOffset": [
-     7.62,
-     5.38
+     5.0,
+     4.12
     ],
-    "heightMatchedIoU": 0.916
+    "heightMatchedIoU": 0.918
    },
    {
     "index": 5,
     "char": "7",
     "sourceBox": [
-     248.75,
-     39.0,
+     251.25,
+     39.5,
      32.0,
-     65.5
+     66.75
     ],
     "renderBox": [
      256.75,
@@ -5963,10 +5963,10 @@
      64.75
     ],
     "centerOffset": [
-     7.25,
-     4.62
+     4.75,
+     3.5
     ],
-    "heightMatchedIoU": 0.851
+    "heightMatchedIoU": 0.854
    }
   ]
  },
@@ -5980,10 +5980,10 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     16.25,
-     38.75,
-     30.5,
-     66.0
+     17.75,
+     38.25,
+     32.5,
+     68.0
     ],
     "renderBox": [
      13.0,
@@ -5992,19 +5992,19 @@
      64.5
     ],
     "centerOffset": [
-     -3.88,
-     4.5
+     -6.38,
+     4.0
     ],
-    "heightMatchedIoU": 0.938
+    "heightMatchedIoU": 0.834
    },
    {
     "index": 1,
     "char": "3",
     "sourceBox": [
-     54.25,
-     39.25,
-     31.5,
-     65.25
+     59.0,
+     39.5,
+     33.25,
+     65.5
     ],
     "renderBox": [
      51.0,
@@ -6013,19 +6013,19 @@
      64.75
     ],
     "centerOffset": [
-     -3.38,
-     4.5
+     -9.0,
+     4.12
     ],
-    "heightMatchedIoU": 0.946
+    "heightMatchedIoU": 0.846
    },
    {
     "index": 2,
     "char": "9",
     "sourceBox": [
-     139.25,
-     39.5,
-     32.25,
-     65.25
+     147.0,
+     40.25,
+     32.0,
+     63.5
     ],
     "renderBox": [
      139.25,
@@ -6034,19 +6034,19 @@
      64.25
     ],
     "centerOffset": [
-     -0.38,
-     4.25
+     -8.0,
+     4.38
     ],
-    "heightMatchedIoU": 0.936
+    "heightMatchedIoU": 0.891
    },
    {
     "index": 3,
     "char": "1",
     "sourceBox": [
-     185.75,
-     40.0,
+     193.0,
+     41.0,
      11.75,
-     67.5
+     64.75
     ],
     "renderBox": [
      188.75,
@@ -6055,19 +6055,19 @@
      64.75
     ],
     "centerOffset": [
-     2.62,
-     2.62
+     -4.62,
+     3.0
     ],
-    "heightMatchedIoU": 0.985
+    "heightMatchedIoU": 0.901
    },
    {
     "index": 4,
     "char": "4",
     "sourceBox": [
-     216.25,
-     41.5,
-     30.25,
-     64.0
+     222.5,
+     42.75,
+     28.75,
+     60.5
     ],
     "renderBox": [
      218.0,
@@ -6076,19 +6076,19 @@
      64.75
     ],
     "centerOffset": [
-     1.75,
-     2.88
+     -3.75,
+     3.38
     ],
-    "heightMatchedIoU": 0.975
+    "heightMatchedIoU": 0.947
    },
    {
     "index": 5,
     "char": "8",
     "sourceBox": [
-     255.0,
-     41.5,
-     30.5,
-     64.5
+     259.0,
+     42.75,
+     27.75,
+     60.5
     ],
     "renderBox": [
      257.0,
@@ -6097,10 +6097,10 @@
      64.75
     ],
     "centerOffset": [
-     2.0,
-     2.62
+     -0.62,
+     3.38
     ],
-    "heightMatchedIoU": 0.966
+    "heightMatchedIoU": 0.912
    }
   ]
  },
@@ -6114,10 +6114,10 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     13.25,
-     43.5,
-     33.0,
-     65.0
+     13.5,
+     42.25,
+     35.0,
+     66.0
     ],
     "renderBox": [
      10.0,
@@ -6126,19 +6126,19 @@
      63.75
     ],
     "centerOffset": [
-     -4.12,
-     0.88
+     -5.38,
+     1.62
     ],
-    "heightMatchedIoU": 0.934
+    "heightMatchedIoU": 0.884
    },
    {
     "index": 1,
     "char": "5",
     "sourceBox": [
-     51.5,
-     44.0,
-     33.75,
-     65.0
+     53.5,
+     42.75,
+     35.25,
+     65.25
     ],
     "renderBox": [
      48.5,
@@ -6147,19 +6147,19 @@
      63.75
     ],
     "centerOffset": [
-     -3.38,
-     0.38
+     -6.12,
+     1.5
     ],
-    "heightMatchedIoU": 0.951
+    "heightMatchedIoU": 0.921
    },
    {
     "index": 2,
     "char": "3",
     "sourceBox": [
-     131.75,
-     43.75,
+     136.25,
+     42.75,
      34.75,
-     65.25
+     64.5
     ],
     "renderBox": [
      138.5,
@@ -6168,19 +6168,19 @@
      63.75
     ],
     "centerOffset": [
-     6.25,
-     0.5
+     1.75,
+     1.88
     ],
-    "heightMatchedIoU": 0.938
+    "heightMatchedIoU": 0.883
    },
    {
     "index": 3,
     "char": "0",
     "sourceBox": [
-     174.0,
-     44.25,
-     34.0,
-     65.0
+     178.5,
+     43.25,
+     33.75,
+     64.0
     ],
     "renderBox": [
      178.5,
@@ -6189,19 +6189,19 @@
      63.75
     ],
     "centerOffset": [
-     4.0,
-     0.12
+     -0.38,
+     1.62
     ],
-    "heightMatchedIoU": 0.899
+    "heightMatchedIoU": 0.908
    },
    {
     "index": 4,
     "char": "3",
     "sourceBox": [
-     214.5,
-     43.75,
-     34.25,
-     65.0
+     218.5,
+     42.75,
+     33.5,
+     63.5
     ],
     "renderBox": [
      217.75,
@@ -6210,19 +6210,19 @@
      63.75
     ],
     "centerOffset": [
-     3.0,
-     0.62
+     -0.62,
+     2.38
     ],
-    "heightMatchedIoU": 0.884
+    "heightMatchedIoU": 0.854
    },
    {
     "index": 5,
     "char": "0",
     "sourceBox": [
-     254.75,
-     44.0,
-     33.5,
-     64.75
+     257.5,
+     43.25,
+     32.5,
+     62.5
     ],
     "renderBox": [
      257.75,
@@ -6231,10 +6231,10 @@
      63.75
     ],
     "centerOffset": [
-     2.75,
-     0.5
+     0.5,
+     2.38
     ],
-    "heightMatchedIoU": 0.874
+    "heightMatchedIoU": 0.823
    }
   ]
  },
@@ -6248,10 +6248,10 @@
     "index": 0,
     "char": "X",
     "sourceBox": [
-     13.25,
-     44.0,
-     34.0,
-     64.5
+     14.5,
+     43.75,
+     34.25,
+     66.0
     ],
     "renderBox": [
      10.0,
@@ -6260,19 +6260,19 @@
      63.75
     ],
     "centerOffset": [
-     -4.62,
-     0.62
+     -6.0,
+     0.12
     ],
-    "heightMatchedIoU": 0.834
+    "heightMatchedIoU": 0.82
    },
    {
     "index": 1,
     "char": "6",
     "sourceBox": [
-     53.75,
-     43.75,
-     33.75,
-     64.0
+     55.0,
+     43.5,
+     34.0,
+     65.0
     ],
     "renderBox": [
      48.25,
@@ -6281,19 +6281,19 @@
      63.5
     ],
     "centerOffset": [
-     -5.75,
-     1.25
+     -7.12,
+     1.0
     ],
-    "heightMatchedIoU": 0.88
+    "heightMatchedIoU": 0.943
    },
    {
     "index": 2,
     "char": "0",
     "sourceBox": [
-     133.25,
-     44.75,
+     134.75,
+     44.25,
      34.0,
-     63.75
+     64.5
     ],
     "renderBox": [
      138.75,
@@ -6302,19 +6302,19 @@
      63.75
     ],
     "centerOffset": [
-     5.12,
-     0.25
+     3.62,
+     0.38
     ],
-    "heightMatchedIoU": 0.846
+    "heightMatchedIoU": 0.849
    },
    {
     "index": 3,
     "char": "4",
     "sourceBox": [
-     172.25,
-     44.25,
-     34.0,
-     64.0
+     173.75,
+     43.5,
+     33.75,
+     64.75
     ],
     "renderBox": [
      178.25,
@@ -6323,19 +6323,19 @@
      63.75
     ],
     "centerOffset": [
-     5.75,
-     0.62
+     4.38,
+     1.0
     ],
-    "heightMatchedIoU": 0.931
+    "heightMatchedIoU": 0.923
    },
    {
     "index": 4,
     "char": "5",
     "sourceBox": [
-     211.5,
-     44.25,
-     33.5,
-     64.0
+     212.75,
+     43.75,
+     33.25,
+     64.5
     ],
     "renderBox": [
      218.25,
@@ -6344,19 +6344,19 @@
      63.75
     ],
     "centerOffset": [
-     6.38,
-     0.62
+     5.25,
+     0.88
     ],
-    "heightMatchedIoU": 0.851
+    "heightMatchedIoU": 0.874
    },
    {
     "index": 5,
     "char": "7",
     "sourceBox": [
-     251.5,
-     44.75,
-     34.5,
-     64.5
+     252.25,
+     43.75,
+     34.0,
+     65.0
     ],
     "renderBox": [
      257.25,
@@ -6365,10 +6365,10 @@
      63.5
     ],
     "centerOffset": [
-     5.5,
-     -0.25
+     5.0,
+     0.5
     ],
-    "heightMatchedIoU": 0.881
+    "heightMatchedIoU": 0.887
    }
   ]
  },

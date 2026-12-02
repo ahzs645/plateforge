@@ -16,9 +16,9 @@ The year attached to a gallery image can identify the renewal. For example, X70�
 
 ## Reading the comparison
 
-Each PDF row contains the registered photograph, the exported PlateForge design and a 50% overlay. Registration maps the four corners of each physical plate onto a 300 × 150 coordinate system. The application’s **Compare overlay** control lets the reader vary the blend. Perspective, worn or bent edges, paint spread, reflections, colour balance and small source images limit the precision of these comparisons.
+Each PDF row shows the original with a magenta outline of the selected plate, the rectified photograph, the exported PlateForge design and a 50% overlay. Registration maps the four estimated outer shell corners to the native proportions of the exported plate. The two plates on the XH958 envelope have independent registrations. The application’s **Compare overlay** control lets the reader vary the blend. Perspective, worn or bent edges, paint spread, reflections, colour balance and small source images limit the precision of these comparisons.
 
-The measurement ledger pairs complete serial letters and digits from left to right. It contains 283 pairs from 52 views. The median distance between corresponding centres is 2.18 units on a 300-unit plate width. After centring each glyph and uniformly scaling it to the same height, the median intersection-over-union of the two ink masks is 0.873. This latter measure describes shape and omits position. Some of the same photographs supplied the master outlines, so these values describe fit within this gallery. The photographs of rusted X481, reflective X3·011 and the road roller were reviewed visually. Their image quality prevented reliable automated measurement. [Per-occurrence measurements](measurements.json) · [Source boxes for the outlines](glyph-sources.json)
+The measurement ledger pairs complete serial letters and digits from left to right. It contains 283 pairs from 52 views. The median distance between corresponding centres is 2.50 units on a 300-unit plate width. After centring each glyph and uniformly scaling it to the same height, the median intersection-over-union of the two ink masks is 0.868. This latter measure describes shape and omits position. Some of the same photographs supplied the master outlines, so these values describe fit within this gallery. The photographs of rusted X481, reflective X3·011 and the road roller were reviewed visually. Their image quality prevented reliable automated measurement. [Per-occurrence measurements](measurements.json) · [Source boxes for the outlines](glyph-sources.json)
 
 ## Reproduce the evidence
 
@@ -31,4 +31,6 @@ python scripts/review-industrial-plates.py --fetch \
   --pdf /tmp/industrial-comparison.pdf --measurements /tmp/industrial-measurements.json
 ```
 
-To regenerate the serial and inscription outlines in the source tree from the same checked photographs, run `python scripts/trace-industrial-faces.py /tmp/industrial-photos`, then repeat the rendering and comparison commands above.
+The historical tracing frame is recorded with the master crops so the serial and inscription outlines reproduce from the original photographs. The comparison above uses the revised shell registration. [Master trace registrations](trace-registrations.json)
+
+To regenerate the outlines in the source tree, run `python scripts/trace-industrial-faces.py /tmp/industrial-photos`, then repeat the rendering and comparison commands above.

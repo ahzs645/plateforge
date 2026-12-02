@@ -11,18 +11,18 @@
      36.36,
      19.26
     ],
-    "intersectionOverUnion": 0.685
+    "intersectionOverUnion": 0.636
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     131.82,
-     120.37,
-     36.36,
-     19.26
+     133.0,
+     123.2,
+     38.2,
+     20.7
     ],
-    "intersectionOverUnion": 0.685
+    "intersectionOverUnion": 0.975
    }
   }
  },
@@ -38,18 +38,18 @@
      61.6,
      18.67
     ],
-    "intersectionOverUnion": 0.367
+    "intersectionOverUnion": 0.399
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     119.2,
-     120.67,
-     61.6,
-     18.67
+     88.2,
+     111.0,
+     98.9,
+     29.1
     ],
-    "intersectionOverUnion": 0.367
+    "intersectionOverUnion": 0.989
    }
   }
  },
@@ -65,18 +65,18 @@
      105.02,
      32.04
     ],
-    "intersectionOverUnion": 0.752
+    "intersectionOverUnion": 0.729
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     92.0,
-     109.66,
-     94.0,
-     28.67
+     90.3,
+     111.27,
+     96.6,
+     29.47
     ],
-    "intersectionOverUnion": 0.956
+    "intersectionOverUnion": 0.908
    }
   }
  },
@@ -92,18 +92,18 @@
      30.82,
      21.25
     ],
-    "intersectionOverUnion": 0.741
+    "intersectionOverUnion": 0.604
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     257.0,
-     10.0,
-     29.0,
-     20.0
+     259.09,
+     5.7,
+     30.31,
+     20.9
     ],
-    "intersectionOverUnion": 1.0
+    "intersectionOverUnion": 0.96
    }
   }
  },
@@ -119,7 +119,7 @@
      85.8,
      26.0
     ],
-    "intersectionOverUnion": 0.809
+    "intersectionOverUnion": 0.74
    },
    "dayBox": {
     "rendered": null,
@@ -129,21 +129,21 @@
   "current": {
    "stickerBox": {
     "rendered": [
-     102.3,
-     117.0,
-     92.4,
-     28.0
+     100.41,
+     118.4,
+     90.09,
+     27.3
     ],
-    "intersectionOverUnion": 0.973
+    "intersectionOverUnion": 0.938
    },
    "dayBox": {
     "rendered": [
-     97.0,
-     45.0,
-     32.0,
-     22.0
+     92.2,
+     45.9,
+     31.9,
+     17.6
     ],
-    "intersectionOverUnion": 1.0
+    "intersectionOverUnion": 0.944
    }
   }
  },
@@ -159,7 +159,7 @@
      59.8,
      26.0
     ],
-    "intersectionOverUnion": 0.779
+    "intersectionOverUnion": 0.846
    },
    "dayBox": {
     "rendered": [
@@ -168,27 +168,27 @@
      28.5,
      24.0
     ],
-    "intersectionOverUnion": 0.736
+    "intersectionOverUnion": 0.711
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     139.0,
-     114.09,
-     64.0,
-     27.83
+     140.31,
+     115.9,
+     61.87,
+     26.9
     ],
-    "intersectionOverUnion": 0.994
+    "intersectionOverUnion": 0.953
    },
    "dayBox": {
     "rendered": [
-     101.0,
-     117.0,
-     32.0,
-     23.0
+     99.0,
+     115.1,
+     32.5,
+     25.4
     ],
-    "intersectionOverUnion": 1.0
+    "intersectionOverUnion": 0.986
    }
   }
  },
@@ -204,18 +204,18 @@
      105.02,
      32.04
     ],
-    "intersectionOverUnion": 0.704
+    "intersectionOverUnion": 0.751
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     90.19,
-     112.0,
-     101.62,
-     31.0
+     91.08,
+     111.1,
+     97.03,
+     29.6
     ],
-    "intersectionOverUnion": 0.996
+    "intersectionOverUnion": 0.953
    }
   }
  },
@@ -231,18 +231,18 @@
      46.57,
      19.59
     ],
-    "intersectionOverUnion": 0.623
+    "intersectionOverUnion": 0.744
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     120.0,
-     10.35,
-     53.0,
-     22.29
+     123.9,
+     12.25,
+     52.3,
+     22.0
     ],
-    "intersectionOverUnion": 0.969
+    "intersectionOverUnion": 0.956
    }
   }
  },
@@ -258,7 +258,7 @@
      134.02,
      32.46
     ],
-    "intersectionOverUnion": 0.828
+    "intersectionOverUnion": 0.798
    },
    "dayBox": {
     "rendered": null,
@@ -268,21 +268,21 @@
   "current": {
    "stickerBox": {
     "rendered": [
-     84.93,
-     110.0,
-     132.13,
-     32.0
+     85.4,
+     110.8,
+     131.3,
+     31.8
     ],
-    "intersectionOverUnion": 0.972
+    "intersectionOverUnion": 0.939
    },
    "dayBox": {
     "rendered": [
-     135.0,
-     39.0,
-     43.0,
-     22.0
+     135.6,
+     37.7,
+     45.0,
+     24.7
     ],
-    "intersectionOverUnion": 1.0
+    "intersectionOverUnion": 0.993
    }
   }
  },
@@ -298,7 +298,7 @@
      82.57,
      28.69
     ],
-    "intersectionOverUnion": 0.729
+    "intersectionOverUnion": 0.719
    },
    "dayBox": {
     "rendered": [
@@ -307,27 +307,27 @@
      30.13,
      29.34
     ],
-    "intersectionOverUnion": 0.724
+    "intersectionOverUnion": 0.616
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     144.39,
-     109.0,
-     89.21,
-     31.0
+     142.56,
+     109.8,
+     89.79,
+     31.2
     ],
-    "intersectionOverUnion": 0.991
+    "intersectionOverUnion": 0.962
    },
    "dayBox": {
     "rendered": [
-     84.0,
-     110.0,
-     39.0,
-     27.0
+     81.4,
+     109.5,
+     38.0,
+     25.1
     ],
-    "intersectionOverUnion": 1.0
+    "intersectionOverUnion": 0.984
    }
   }
  },
@@ -343,18 +343,18 @@
      138.7,
      32.56
     ],
-    "intersectionOverUnion": 0.935
+    "intersectionOverUnion": 0.769
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     84.0,
-     107.33,
-     142.0,
-     33.34
+     79.8,
+     110.26,
+     145.6,
+     34.19
     ],
-    "intersectionOverUnion": 0.981
+    "intersectionOverUnion": 0.951
    }
   }
  },
@@ -370,7 +370,7 @@
      85.57,
      28.83
     ],
-    "intersectionOverUnion": 0.573
+    "intersectionOverUnion": 0.628
    },
    "dayBox": {
     "rendered": [
@@ -379,27 +379,27 @@
      30.13,
      29.52
     ],
-    "intersectionOverUnion": 0.602
+    "intersectionOverUnion": 0.515
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     139.0,
-     111.0,
-     94.99,
-     32.0
+     138.56,
+     109.4,
+     95.29,
+     32.1
     ],
     "intersectionOverUnion": 0.979
    },
    "dayBox": {
     "rendered": [
-     72.0,
-     112.0,
-     46.0,
-     26.0
+     69.5,
+     114.8,
+     49.4,
+     22.7
     ],
-    "intersectionOverUnion": 1.0
+    "intersectionOverUnion": 0.991
    }
   }
  },
@@ -415,18 +415,18 @@
      135.5,
      31.81
     ],
-    "intersectionOverUnion": 0.751
+    "intersectionOverUnion": 0.83
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     74.0,
-     6.27,
-     151.0,
-     35.45
+     79.8,
+     6.79,
+     141.9,
+     33.32
     ],
-    "intersectionOverUnion": 0.933
+    "intersectionOverUnion": 0.916
    }
   }
  },
@@ -442,18 +442,18 @@
      99.0,
      30.0
     ],
-    "intersectionOverUnion": 0.701
+    "intersectionOverUnion": 0.684
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     99.75,
-     114.0,
-     82.5,
-     25.0
+     94.33,
+     115.5,
+     86.13,
+     26.1
     ],
-    "intersectionOverUnion": 0.859
+    "intersectionOverUnion": 0.853
    }
   }
  },
@@ -469,18 +469,18 @@
      99.0,
      30.0
     ],
-    "intersectionOverUnion": 0.727
+    "intersectionOverUnion": 0.679
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     89.0,
-     111.5,
-     99.0,
-     30.0
+     86.6,
+     111.74,
+     102.7,
+     31.12
     ],
-    "intersectionOverUnion": 0.909
+    "intersectionOverUnion": 0.882
    }
   }
  },
@@ -496,18 +496,18 @@
      99.0,
      30.0
     ],
-    "intersectionOverUnion": 0.764
+    "intersectionOverUnion": 0.769
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     91.0,
-     113.11,
-     95.0,
-     28.79
+     93.8,
+     112.09,
+     94.1,
+     28.52
     ],
-    "intersectionOverUnion": 0.993
+    "intersectionOverUnion": 0.97
    }
   }
  },
@@ -523,18 +523,18 @@
      85.8,
      26.0
     ],
-    "intersectionOverUnion": 0.672
+    "intersectionOverUnion": 0.723
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     98.15,
-     119.0,
-     95.7,
-     29.0
+     97.1,
+     117.65,
+     97.0,
+     29.39
     ],
-    "intersectionOverUnion": 0.997
+    "intersectionOverUnion": 0.955
    }
   }
  },
@@ -550,18 +550,18 @@
      126.8,
      30.71
     ],
-    "intersectionOverUnion": 0.81
+    "intersectionOverUnion": 0.743
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     85.93,
-     111.0,
-     132.13,
-     32.0
+     81.05,
+     111.4,
+     140.8,
+     34.1
     ],
-    "intersectionOverUnion": 0.93
+    "intersectionOverUnion": 0.971
    }
   }
  },
@@ -577,18 +577,18 @@
      99.0,
      30.0
     ],
-    "intersectionOverUnion": 0.682
+    "intersectionOverUnion": 0.678
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     94.0,
-     109.45,
-     96.0,
-     29.09
+     90.0,
+     109.3,
+     99.99,
+     30.3
     ],
-    "intersectionOverUnion": 0.97
+    "intersectionOverUnion": 0.99
    }
   }
  },
@@ -604,7 +604,7 @@
      59.8,
      26.0
     ],
-    "intersectionOverUnion": 0.41
+    "intersectionOverUnion": 0.415
    },
    "dayBox": {
     "rendered": null,
@@ -614,21 +614,21 @@
   "current": {
    "stickerBox": {
     "rendered": [
-     141.0,
-     119.24,
-     61.0,
-     26.52
+     138.9,
+     119.4,
+     63.0,
+     27.39
     ],
-    "intersectionOverUnion": 0.982
+    "intersectionOverUnion": 0.965
    },
    "dayBox": {
     "rendered": [
-     97.0,
-     119.0,
-     33.0,
-     26.0
+     95.9,
+     116.8,
+     34.5,
+     24.9
     ],
-    "intersectionOverUnion": 1.0
+    "intersectionOverUnion": 0.997
    }
   }
  },
@@ -644,7 +644,7 @@
      74.78,
      25.98
     ],
-    "intersectionOverUnion": 0.626
+    "intersectionOverUnion": 0.637
    },
    "dayBox": {
     "rendered": [
@@ -653,27 +653,27 @@
      26.6,
      23.62
     ],
-    "intersectionOverUnion": 0.33
+    "intersectionOverUnion": 0.356
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     138.0,
-     110.52,
-     92.0,
-     31.97
+     135.99,
+     109.2,
+     93.53,
+     32.5
     ],
-    "intersectionOverUnion": 0.969
+    "intersectionOverUnion": 0.983
    },
    "dayBox": {
     "rendered": [
-     71.0,
-     114.0,
-     43.0,
-     24.0
+     69.9,
+     114.2,
+     45.8,
+     23.1
     ],
-    "intersectionOverUnion": 1.0
+    "intersectionOverUnion": 0.992
    }
   }
  },
@@ -689,7 +689,7 @@
      74.78,
      25.98
     ],
-    "intersectionOverUnion": 0.689
+    "intersectionOverUnion": 0.656
    },
    "dayBox": {
     "rendered": [
@@ -698,27 +698,27 @@
      26.6,
      23.62
     ],
-    "intersectionOverUnion": 0.368
+    "intersectionOverUnion": 0.41
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     134.89,
-     110.0,
-     89.21,
-     31.0
+     134.79,
+     109.7,
+     91.52,
+     31.8
     ],
-    "intersectionOverUnion": 0.98
+    "intersectionOverUnion": 0.981
    },
    "dayBox": {
     "rendered": [
-     69.0,
-     113.0,
-     46.0,
-     23.0
+     70.8,
+     112.8,
+     46.6,
+     24.0
     ],
-    "intersectionOverUnion": 1.0
+    "intersectionOverUnion": 0.984
    }
   }
  },
@@ -734,7 +734,7 @@
      62.1,
      27.0
     ],
-    "intersectionOverUnion": 0.678
+    "intersectionOverUnion": 0.605
    },
    "dayBox": {
     "rendered": [
@@ -743,27 +743,27 @@
      30.0,
      25.0
     ],
-    "intersectionOverUnion": 0.673
+    "intersectionOverUnion": 0.544
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     139.95,
-     119.0,
-     62.1,
-     27.0
+     136.94,
+     119.8,
+     63.71,
+     27.7
     ],
-    "intersectionOverUnion": 0.941
+    "intersectionOverUnion": 0.96
    },
    "dayBox": {
     "rendered": [
-     101.0,
-     121.0,
-     32.0,
-     22.0
+     98.0,
+     122.5,
+     32.2,
+     21.3
     ],
-    "intersectionOverUnion": 1.0
+    "intersectionOverUnion": 0.987
    }
   }
  },
@@ -779,18 +779,18 @@
      106.4,
      25.77
     ],
-    "intersectionOverUnion": 0.543
+    "intersectionOverUnion": 0.513
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     84.5,
-     113.0,
-     128.0,
-     31.0
+     86.46,
+     113.9,
+     127.59,
+     30.9
     ],
-    "intersectionOverUnion": 0.921
+    "intersectionOverUnion": 0.914
    }
   }
  },
@@ -806,7 +806,7 @@
      59.0,
      17.88
     ],
-    "intersectionOverUnion": 0.411
+    "intersectionOverUnion": 0.382
    },
    "dayBox": {
     "rendered": [
@@ -821,21 +821,21 @@
   "current": {
    "stickerBox": {
     "rendered": [
-     107.75,
-     119.0,
-     82.5,
-     25.0
+     104.63,
+     116.3,
+     89.43,
+     27.1
     ],
-    "intersectionOverUnion": 0.878
+    "intersectionOverUnion": 0.943
    },
    "dayBox": {
     "rendered": [
-     14.0,
-     58.0,
-     24.0,
-     22.0
+     13.0,
+     60.9,
+     30.0,
+     19.8
     ],
-    "intersectionOverUnion": 1.0
+    "intersectionOverUnion": 0.981
    }
   }
  },
@@ -851,18 +851,18 @@
      35.76,
      18.95
     ],
-    "intersectionOverUnion": 0.716
+    "intersectionOverUnion": 0.757
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     132.0,
-     117.17,
-     39.0,
-     20.66
+     129.4,
+     119.0,
+     40.2,
+     21.3
     ],
-    "intersectionOverUnion": 0.984
+    "intersectionOverUnion": 0.955
    }
   }
  },
@@ -878,7 +878,7 @@
      85.8,
      26.0
     ],
-    "intersectionOverUnion": 0.844
+    "intersectionOverUnion": 0.782
    },
    "dayBox": {
     "rendered": null,
@@ -888,21 +888,21 @@
   "current": {
    "stickerBox": {
     "rendered": [
-     105.25,
-     118.0,
-     82.5,
-     25.0
+     104.47,
+     118.8,
+     83.16,
+     25.2
     ],
-    "intersectionOverUnion": 0.907
+    "intersectionOverUnion": 0.885
    },
    "dayBox": {
     "rendered": [
-     252.0,
-     113.0,
-     29.0,
-     23.0
+     253.9,
+     114.3,
+     29.3,
+     26.7
     ],
-    "intersectionOverUnion": 1.0
+    "intersectionOverUnion": 0.979
    }
   }
  },
@@ -918,7 +918,7 @@
      88.37,
      30.71
     ],
-    "intersectionOverUnion": 0.257
+    "intersectionOverUnion": 0.402
    },
    "dayBox": {
     "rendered": null,
@@ -928,21 +928,21 @@
   "current": {
    "stickerBox": {
     "rendered": [
-     69.0,
-     105.19,
-     91.0,
-     31.62
+     77.9,
+     110.81,
+     93.5,
+     32.49
     ],
-    "intersectionOverUnion": 0.93
+    "intersectionOverUnion": 0.982
    },
    "dayBox": {
     "rendered": [
-     164.0,
-     106.0,
-     38.0,
-     26.0
+     176.6,
+     114.5,
+     37.9,
+     24.9
     ],
-    "intersectionOverUnion": 1.0
+    "intersectionOverUnion": 0.98
    }
   }
  },
@@ -958,7 +958,7 @@
      81.58,
      28.35
     ],
-    "intersectionOverUnion": 0.658
+    "intersectionOverUnion": 0.606
    },
    "dayBox": {
     "rendered": [
@@ -967,27 +967,27 @@
      38.42,
      25.98
     ],
-    "intersectionOverUnion": 0.492
+    "intersectionOverUnion": 0.603
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     140.77,
-     111.0,
-     83.46,
-     29.0
+     141.17,
+     111.5,
+     90.36,
+     31.4
     ],
-    "intersectionOverUnion": 0.917
+    "intersectionOverUnion": 0.939
    },
    "dayBox": {
     "rendered": [
-     69.0,
-     111.0,
-     46.0,
-     24.0
+     66.8,
+     114.1,
+     50.3,
+     23.5
     ],
-    "intersectionOverUnion": 1.0
+    "intersectionOverUnion": 0.971
    }
   }
  },
@@ -1004,12 +1004,12 @@
   "current": {
    "stickerBox": {
     "rendered": [
-     107.0,
-     115.26,
-     94.0,
-     28.48
+     104.5,
+     119.57,
+     95.6,
+     28.97
     ],
-    "intersectionOverUnion": 0.982
+    "intersectionOverUnion": 0.965
    }
   }
  },
@@ -1026,12 +1026,12 @@
   "current": {
    "stickerBox": {
     "rendered": [
-     107.0,
-     114.11,
-     95.0,
-     28.79
+     106.34,
+     116.6,
+     96.03,
+     29.1
     ],
-    "intersectionOverUnion": 0.993
+    "intersectionOverUnion": 0.985
    }
   }
  },
@@ -1047,18 +1047,18 @@
      99.0,
      30.0
     ],
-    "intersectionOverUnion": 0.741
+    "intersectionOverUnion": 0.791
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     95.45,
-     113.0,
-     89.1,
-     27.0
+     94.04,
+     113.1,
+     93.72,
+     28.4
     ],
-    "intersectionOverUnion": 0.909
+    "intersectionOverUnion": 0.938
    }
   }
  },
@@ -1074,18 +1074,18 @@
      99.0,
      30.0
     ],
-    "intersectionOverUnion": 0.591
+    "intersectionOverUnion": 0.623
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     90.0,
-     107.65,
-     98.0,
-     29.7
+     85.83,
+     110.7,
+     95.04,
+     28.8
     ],
-    "intersectionOverUnion": 0.958
+    "intersectionOverUnion": 0.944
    }
   }
  },
@@ -1101,18 +1101,18 @@
      99.0,
      30.0
     ],
-    "intersectionOverUnion": 0.607
+    "intersectionOverUnion": 0.683
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     90.0,
-     108.15,
-     98.0,
-     29.7
+     87.4,
+     109.94,
+     100.7,
+     30.52
     ],
-    "intersectionOverUnion": 0.99
+    "intersectionOverUnion": 0.984
    }
   }
  },
@@ -1128,18 +1128,18 @@
      95.7,
      29.0
     ],
-    "intersectionOverUnion": 0.7
+    "intersectionOverUnion": 0.816
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     88.65,
-     109.0,
-     95.7,
-     29.0
+     89.0,
+     110.55,
+     99.0,
+     30.0
     ],
-    "intersectionOverUnion": 0.987
+    "intersectionOverUnion": 0.979
    }
   }
  },
@@ -1155,18 +1155,18 @@
      99.0,
      30.0
     ],
-    "intersectionOverUnion": 0.642
+    "intersectionOverUnion": 0.697
    }
   },
   "current": {
    "stickerBox": {
     "rendered": [
-     90.0,
-     110.11,
-     95.0,
-     28.79
+     88.0,
+     110.93,
+     98.5,
+     29.85
     ],
-    "intersectionOverUnion": 0.993
+    "intersectionOverUnion": 0.979
    }
   }
  }

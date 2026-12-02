@@ -12,9 +12,13 @@ This independent review follows the 25 sticker-bearing X/XH specimens in the ear
 
 ## Measured overlap
 
-![Trade, logging and restricted renewals, each shown as a photograph, reconstruction and registered overlay](trade-sticker-comparison.jpg)
+![Original and rectified dealer, restricted, logging and off-road plates alongside the observed sticker, PlateForge sticker and overlay](trade-sticker-comparison.jpg)
 
-The six-page illustrated comparison uses 36 manually registered month/year sticker rectangles, including 13 separate day stickers. It shows the source, the actual rendered plate, and a registered 50% blend at the same scale. Across the 34 stickers selectable in both revisions, median rectangle intersection-over-union increased from **0.695 to 0.970**. The two additional logging examples have no selectable sticker in the baseline. Eight day stickers appeared in the baseline renders and all 13 appear in the new renders. The source boxes were also used to place the measured applications, so this is an in-sample registration check. Plate-corner estimation, rotation, curl and the precision of the manual sticker edges limit the measurement. The rectangle includes the sticker's paper and says nothing about the accuracy of ink inside it. [Illustrated overlays](decal-overlays.pdf) · [Per-specimen measurements](decal-measurements.json)
+The eight-page comparison shows all 36 measured photographs. Each row begins with the original and its traced outer shell, followed by the front-on photograph in that recipe’s physical proportions. The last three views show the same area of the photograph with the observed paper outlined in teal, the exported plate and a 50% blend. The motorcycle, restricted and small trailer photographs keep their taller proportions. [Illustrated overlays](decal-overlays.pdf)
+
+Four corners on the original photograph locate each month/year sticker and each of 13 separate day stickers. A projective transform maps those points into the plate plane. The score divides the intersection area of the observed paper quadrilateral and the drawn rectangle by their union area. Among the **34** month/year stickers present in both revisions, median overlap rose from **0.691 to 0.956**. The current median across all **36** is **0.958**, including two logging renewals absent from the baseline. Eight day stickers appear in both revisions, with a median of **0.530 to 0.985**. The current median across all **13** is **0.984**. [Per-specimen measurements](decal-measurements.json)
+
+On Restricted AT-0741 the shell slopes down to the right along its bottom edge. Rectification puts the observed OCT 06 paper at x 77.9, y 110.8 in the 300 × 150 placement grid, with day 10 to its right. Month/year overlap rose from **0.402 to 0.982**. Two passenger registrations also locate the well itself. KPT830’s 1972 paper scores **0.975** and AWR707’s OCT 85 paper scores **0.989**. These are in-sample checks on photographed applications. Wear, curled edges, blur and partial crops limit the precision of those measurements. Lettering inside the paper is assessed separately. [Source corner and placement ledger](plate-renewals.json) · [Provincial decal-face review](../bc-decal-residuals/README.md)
 
 ## Catalogue coverage
 
@@ -41,7 +45,7 @@ The six-page illustrated comparison uses 36 manually registered month/year stick
 
 ## Reproducing the comparison
 
-Use Node with the repository dependencies, Python with OpenCV, NumPy, Pillow and ReportLab, and Inkscape. The photograph cache uses the ledger's SHA-256 hashes as filenames. For a before comparison, use a checkout of commit `4d265c34297e4b6e1445a77eb855b2ed67e76b24` with the same npm dependencies available. Run from the current repository root.
+Use Node with the repository dependencies, Python with OpenCV, NumPy, Pillow and ReportLab, and Inkscape. Source shell and sticker corner coordinates use 300 units across the original photograph and 150 down, ordered clockwise from the upper left. The placed boxes use that grid on the rectified plate. The photograph cache uses the ledger's SHA-256 hashes as filenames. Add `--preview /tmp/renewal-examples.jpg` with Poppler installed to recreate the five-specimen contact sheet. For a before comparison, use a checkout of commit `4d265c34297e4b6e1445a77eb855b2ed67e76b24` with the same npm dependencies available. Run from the current repository root.
 
 ```sh
 node docs/research/bc-industrial-related/render-renewals.mjs /tmp/renewal-current
