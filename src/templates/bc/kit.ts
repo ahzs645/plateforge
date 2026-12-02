@@ -329,7 +329,7 @@ export function buildKitScene(recipe: KitRecipe, parts: Parts, options: KitScene
     : n('rect', { width: w, height: h, rx: recipe.radius, ...(fill ? { fill } : {}) });
   const decal = recipe.decal;
   const appliedDecal = options.decal;
-  const placement = appliedDecal && recipe.placeRenewal?.(parts, appliedDecal, separatorCenterX);
+  const placement = appliedDecal && (appliedDecal.placement ?? recipe.placeRenewal?.(parts, appliedDecal, separatorCenterX));
   const decalNodes: SvgNode[] = [];
   if (decal && decal.frame !== false && (!appliedDecal || placement)) {
     decalNodes.push(n('rect', { x: decal.x, y: decal.y, width: decal.width, height: decal.height,

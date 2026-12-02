@@ -10,6 +10,7 @@ import type { KitRecipe } from '../../templates/bc/kit';
 import type { DecalArt } from '../../templates/bc/decal';
 import { BC_DECALS, decalId, decalsBetween, type BcDecal } from './bc-decals';
 import { dieProfile } from '../../templates/dies/profiles';
+import { applyPhotographedRenewal } from './bc-renewal-placements';
 import { dieSupports } from '../../templates/dies/engine';
 
 /**
@@ -124,6 +125,7 @@ export function kitDecal(recipeId: string, parts: Record<string, string | undefi
   const decal = (registered?.decalChoices ?? BC_DECALS).find((d) => decalId(d) === parts.decal);
   if (!decal) return null;
   const art = decalArt(decal, parts);
+  if (registered) applyPhotographedRenewal(registered.recipe, parts, art);
   if (registered?.recipe.placeRenewal && art.day && parts.decalDay && dayNumber.test(parts.decalDay)) {
     art.day = parts.decalDay;
   }
