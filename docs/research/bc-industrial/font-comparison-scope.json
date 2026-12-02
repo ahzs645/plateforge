@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-industrial",
+  "baseRevision": "b3cafc3d391ee5f7e4dd35df9f7eebf101eeb503",
+  "evidence": [
+    "README.md",
+    "glyph-sources.json",
+    "decals.md"
+  ],
+  "changed": [
+    {
+      "id": "industrial-x-1957/default",
+      "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+    },
+    {
+      "id": "industrial-xh-1958/default",
+      "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+    },
+    {
+      "id": "industrial-x-1964/default",
+      "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+    },
+    {
+      "id": "industrial-x-1972/default",
+      "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+    },
+    {
+      "id": "industrial-x-1972/bc-oakalla-1970",
+      "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+    },
+    {
+      "id": "industrial-x-1972/bc-oakalla-1955",
+      "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+    },
+    {
+      "id": "industrial-x-1972/bc-oakalla-1973",
+      "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+    },
+    {
+      "id": "industrial-x-1976/default",
+      "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+    },
+    {
+      "id": "industrial-x-1976/bc-oakalla-1973",
+      "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+    },
+    {
+      "id": "industrial-x-1976/bc-acme-1978",
+      "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+    },
+    {
+      "id": "industrial-x-1979/default",
+      "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+    },
+    {
+      "id": "industrial-x-1979/bc-acme-1979",
+      "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+    },
+    {
+      "id": "industrial-x-1979/bc-hisigns-1982",
+      "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+    },
+    {
+      "id": "industrial-x-flag/default",
+      "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+    },
+    {
+      "id": "industrial-x-flag/bc-astro-3",
+      "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+    },
+    {
+      "id": "industrial-x-flag/bc-astro-4",
+      "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+    },
+    {
+      "id": "industrial-x-flag/bc-waldale",
+      "reason": "Gallery-derived lettering, layout or renewal fields on this industrial base."
+    }
+  ],
+  "added": [
+    {
+      "id": "industrial-x-1974/default",
+      "reason": "Photographed 1974 renewal base."
+    },
+    {
+      "id": "industrial-x-1975/default",
+      "reason": "Photographed 1975 base with continuous figures."
+    },
+    {
+      "id": "industrial-x-1979/by-serial-block",
+      "reason": "Automatic selection for the 1979 and 1983 manufacturing blocks."
+    }
+  ],
+  "removed": []
+}

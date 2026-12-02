@@ -48,7 +48,7 @@ try{
  page.on('pageerror',e=>results.errors.push({name:'pageerror',error:String(e)}));
  await page.goto('http://127.0.0.1:4173/qa/');await page.waitForFunction(()=>!!window.typographyQA);
  const formats=await page.evaluate(()=>window.typographyQA.formats);
- assert.equal(formats.length,884);assert.equal(new Set(formats.map(f=>f.region+'/'+f.format)).size,formats.length);
+ assert.equal(formats.length,886);assert.equal(new Set(formats.map(f=>f.region+'/'+f.format)).size,formats.length);
  const representatives=[...new Map(formats.map(f=>[f.template,f])).values()];
  const extra=formats.filter(f=>['ca-bc','ca-nu','ca-ab','ca-nt','us-ca','eu-de','eu-gb','kr','jp','cn'].includes(f.region)&&!f.format.startsWith('stand-in-')).filter(f=>/^(standard|reflective|2020|electric|green|1951|1930|1964|1978|1979-first|1985|2001-flag|1985-flag|moraine-lake|spectacular)$/.test(f.format));
  const corrections=JSON.parse(await readFile('docs/research/bc-visual-review/cases.json','utf8')).filter(row=>['apec1997','apec149','apec134','carrier2005','bicycle-prince-george-1953','bicycle-prince-george-1959','collector-passenger','collector-multi','collector-motorcycle'].includes(row.id)).map(row=>({region:'ca-bc',format:row.format,parts:row.parts,specimen:row.id}));

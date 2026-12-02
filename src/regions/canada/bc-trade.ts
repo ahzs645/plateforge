@@ -310,8 +310,15 @@ const centenary = {
 };
 const industrial1957 = recipe('industrial-x-1957', '1957–63 Industrial Vehicle · X', B302('#f2f0e8', '#192842'), SRC.industrial, {
   legends: earlyLegends, serial: {...earlySerial, displayText: prefixDot},
-  layoutsByYear: Object.fromEntries(['1958','1959','1961','1962','1963'].map(y =>
-    [y, y === '1958' ? centenary : {legends: earlyLegends, serial: earlySerial}])),
+  layoutsByYear: {
+    '1958': centenary,
+    '1959': {legends: earlyLegends, serial: earlySerial},
+    '1961': {legends: earlyLegends, serial: {...earlySerial, x: 144}},
+    '1962': {legends: earlyLegends, serial: {...earlySerial, x: 155, baseline: 98}},
+    // The dot on X1·122 has a wider gap on both sides.
+    '1963': {legends: earlyLegends, serial: {...earlySerial, x: 159, baseline: 100,
+      kerning: Object.fromEntries([...'0123456789'].flatMap(d => [[d + '·', 10], ['·' + d, 10]]))}},
+  },
 });
 const industrial1958 = recipe('industrial-xh-1958', '1958–59 Industrial Vehicle · XH', B302('#debf6c', '#577455'), SRC.industrial, {
   ...centenary, layoutsByYear: {'1959': {legends: earlyLegends, serial: earlySerial}},
@@ -327,10 +334,10 @@ const splitDate = [t('19', 29, 27, 16, 'bc-industrial-annualDate', {maxWidth: 32
 const industrial1964 = recipe('industrial-x-1964', '1964–71 Industrial Vehicle', B302('#f2f0e8', '#397fa7'), SRC.industrial, {
   legends: [{...annualSlogan, maxWidth: 121},
     t('BRITISH COLUMBIA', 122, 133, 16, 'bc-industrial-annualProvince', {maxWidth: 219, spread: true, role: 'province'}),
-    {...topYear, baseline: 135}], serial: {...earlySerial, baseline: 110},
+    {...topYear, baseline: 135}], serial: {...earlySerial, x: 146, baseline: 110},
   layoutsByYear: Object.fromEntries([1965,1966,1967,1968,1969,1970,1971].map(y =>
     [y, {legends: y < 1968 ? [annualSlogan, topYear, ...splitProvince] : splitDate,
-      serial: {...industrialAnnualSerial, die: y < 1970 ? earlyDie : 'bc-oakalla-1970'}}])),
+      serial: {...industrialAnnualSerial, x: y === 1965 ? 144 : industrialAnnualSerial.x, die: y < 1970 ? earlyDie : 'bc-oakalla-1970'}}])),
 });
 const industrial1972 = recipe('industrial-x-1972', '1972–73 Industrial Vehicle', B302('#f3f1e9', '#bd3828'), SRC.industrial, {
   legends: splitDate, serial: industrialAnnualSerial,
