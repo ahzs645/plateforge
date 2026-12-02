@@ -1,0 +1,143 @@
+[
+  {
+    "format": "commercial-1979",
+    "before": {
+      "pairedCharacters": 6,
+      "medianCentreOffset": 18.62,
+      "medianShapeIoU": 0.692
+    },
+    "after": {
+      "pairedCharacters": 6,
+      "medianCentreOffset": 6.51,
+      "medianShapeIoU": 0.688
+    }
+  },
+  {
+    "format": "trailer-1949",
+    "before": {
+      "pairedCharacters": 4,
+      "medianCentreOffset": 19.1,
+      "medianShapeIoU": 0.663
+    },
+    "after": {
+      "pairedCharacters": 4,
+      "medianCentreOffset": 3.33,
+      "medianShapeIoU": 0.681
+    }
+  },
+  {
+    "format": "trailer-floater-1979",
+    "before": {
+      "pairedCharacters": 5,
+      "medianCentreOffset": 24.17,
+      "medianShapeIoU": 0.729
+    },
+    "after": {
+      "pairedCharacters": 5,
+      "medianCentreOffset": 6.63,
+      "medianShapeIoU": 0.73
+    }
+  },
+  {
+    "format": "motorcycle-1949",
+    "before": {
+      "pairedCharacters": 4,
+      "medianCentreOffset": 20.55,
+      "medianShapeIoU": 0.644
+    },
+    "after": {
+      "pairedCharacters": 4,
+      "medianCentreOffset": 0.86,
+      "medianShapeIoU": 0.933
+    }
+  },
+  {
+    "format": "motorcycle-1973",
+    "before": {
+      "pairedCharacters": 6,
+      "medianCentreOffset": 8.61,
+      "medianShapeIoU": 0.702
+    },
+    "after": {
+      "pairedCharacters": 6,
+      "medianCentreOffset": 0.8,
+      "medianShapeIoU": 0.907
+    }
+  },
+  {
+    "format": "industrial-logging-1984",
+    "before": {
+      "pairedCharacters": 6,
+      "medianCentreOffset": 19.51,
+      "medianShapeIoU": 0.608
+    },
+    "after": {
+      "pairedCharacters": 6,
+      "medianCentreOffset": 4.2,
+      "medianShapeIoU": 0.616
+    }
+  },
+  {
+    "format": "carrier-prorate-1979",
+    "before": {
+      "pairedCharacters": 6,
+      "medianCentreOffset": 18.98,
+      "medianShapeIoU": 0.78
+    },
+    "after": {
+      "pairedCharacters": 6,
+      "medianCentreOffset": 8.79,
+      "medianShapeIoU": 0.772
+    }
+  },
+  {
+    "format": "ham-radio-1977-acme",
+    "before": {
+      "pairedCharacters": 0
+    },
+    "after": {
+      "pairedCharacters": 6,
+      "medianCentreOffset": 3.14,
+      "medianShapeIoU": 0.921
+    }
+  },
+  {
+    "format": "official-government-1948",
+    "before": {
+      "pairedCharacters": 4,
+      "medianCentreOffset": 23.61,
+      "medianShapeIoU": 0.839
+    },
+    "after": {
+      "pairedCharacters": 4,
+      "medianCentreOffset": 1.89,
+      "medianShapeIoU": 0.839
+    }
+  },
+  {
+    "format": "municipal-city-chilliwack",
+    "before": {
+      "pairedCharacters": 2,
+      "medianCentreOffset": 18.44,
+      "medianShapeIoU": 0.82
+    },
+    "after": {
+      "pairedCharacters": 2,
+      "medianCentreOffset": 6.68,
+      "medianShapeIoU": 0.822
+    }
+  },
+  {
+    "format": "industrial-sa-1979",
+    "before": {
+      "pairedCharacters": 5,
+      "medianCentreOffset": 8.63,
+      "medianShapeIoU": 0.776
+    },
+    "after": {
+      "pairedCharacters": 5,
+      "medianCentreOffset": 1.68,
+      "medianShapeIoU": 0.779
+    }
+  }
+]

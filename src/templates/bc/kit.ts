@@ -68,6 +68,8 @@ export interface KitSerial {
   /** Use the corresponding passenger master for a shared manufactured serial alphabet. */
   researchFormats?: Readonly<Record<string, string>>;
   color?: string;
+  /** Extra spacing between serial characters, relative to a 100-unit cap height. */
+  spacing?: number;
   /** Pair spacing for a documented fixed serial wordmark. */
   kerning?: Readonly<Record<string, number>>;
   /** Individually positioned die runs for an exact photographed mixed-die serial.
@@ -132,6 +134,8 @@ export interface KitRecipe {
   art?: readonly KitArt[];
   legends: readonly KitText[];
   fontLegends?: readonly KitFontText[];
+  /** Text derived from the selected issue year and registration number. */
+  legendTokens?: (parts: Parts, year?: string) => Record<string, string>;
   serial: KitSerial;
   /** Annuals sharing a format may move the date or change the stamping layout. */
   layoutsByYear?: Readonly<Record<string, Pick<KitRecipe, 'legends' | 'serial'>>>;
@@ -217,7 +221,7 @@ function serialNodesInContext(recipe: KitRecipe, serial: string, ink: string): S
         x: s.prefix.x, baseline: s.prefix.baseline, capHeight: s.prefix.cap,
         maxWidth: s.prefix.maxWidth, ink: color, role: 'serial-prefix'});
       const digits = buildDieText({text: match[2], profile, x: s.x, baseline: s.baseline,
-        capHeight: s.cap, maxWidth: s.maxWidth, ink: color, role: 'serial-number', kerning: s.kerning});
+        capHeight: s.cap, maxWidth: s.maxWidth, ink: color, role: 'serial-number', letterSpacing: s.spacing, kerning: s.kerning});
       return {nodes: [n('g', {'data-role': 'serial', 'aria-label': serial}, prefix.node, digits.node)],
         fit: prefix.fit === 'reduced' || digits.fit === 'reduced' ? 'reduced' : 'natural'};
     }
@@ -226,21 +230,21 @@ function serialNodesInContext(recipe: KitRecipe, serial: string, ink: string): S
   const sep = s.separator ?? { kind: 'dash' };
   if (sep.kind === 'art' && serial.includes('-')) {
     const [left, right] = serial.split('-', 2);
-    const measure = (value: string) => buildDieText({ text: value, profile, x: 0, baseline: s.baseline, capHeight: s.cap, ink: color, role: 'x', kerning: s.kerning }).width;
+    const measure = (value: string) => buildDieText({ text: value, profile, x: 0, baseline: s.baseline, capHeight: s.cap, ink: color, role: 'x', letterSpacing: s.spacing, kerning: s.kerning }).width;
     const natural = measure(left) + measure(right) + sep.art.width + 2 * sep.gap;
     const k = Math.min(1, s.maxWidth / natural);
     const cap = s.cap * k, total = natural * k;
     let x = s.x - total / 2;
-    const l = buildDieText({ text: left, profile, x, baseline: s.baseline, capHeight: cap, anchor: 'start', ink: color, role: 'serial-left', kerning: s.kerning });
+    const l = buildDieText({ text: left, profile, x, baseline: s.baseline, capHeight: cap, anchor: 'start', ink: color, role: 'serial-left', letterSpacing: s.spacing, kerning: s.kerning });
     x += l.width + sep.gap * k;
     const separatorCenterX = x + sep.art.width * k / 2;
     const artNode = artwork(sep.art.art, { x, y: sep.art.y + (sep.art.height * (1 - k)) / 2, width: sep.art.width * k, height: sep.art.height * k, color: sep.art.color ?? color }, 'serial-separator');
     x += sep.art.width * k + sep.gap * k;
-    const r = buildDieText({ text: right, profile, x, baseline: s.baseline, capHeight: cap, anchor: 'start', ink: color, role: 'serial-right', kerning: s.kerning });
+    const r = buildDieText({ text: right, profile, x, baseline: s.baseline, capHeight: cap, anchor: 'start', ink: color, role: 'serial-right', letterSpacing: s.spacing, kerning: s.kerning });
     return { nodes: [n('g', { 'data-role': 'serial', 'aria-label': serial }, l.node, artNode, r.node)], fit: k < 1 ? 'reduced' : 'natural', separatorCenterX };
   }
   const shown = s.displayText ? s.displayText(serial) : sep.kind === 'dot' ? serial.replace('-', '·') : sep.kind === 'gap' ? serial.replace('-', ' ') : sep.kind === 'none' || sep.kind === 'art' ? serial.replace('-', '') : serial;
-  const run = buildDieText({ text: shown, profile, x: s.x, baseline: s.baseline, capHeight: s.cap, maxWidth: s.maxWidth, ink: color, role: 'serial', kerning: s.kerning });
+  const run = buildDieText({ text: shown, profile, x: s.x, baseline: s.baseline, capHeight: s.cap, maxWidth: s.maxWidth, ink: color, role: 'serial', letterSpacing: s.spacing, kerning: s.kerning });
   return { nodes: [run.node], fit: run.fit };
 }
 
@@ -351,13 +355,14 @@ export function buildKitScene(recipe: KitRecipe, parts: Parts, options: KitScene
   const wells = (recipe.extraWells ?? []).filter(well => well.frame !== false).map((well) => n('rect', { x: well.x, y: well.y, width: well.width, height: well.height, rx: well.rx ?? 2, fill: 'none', stroke: recipe.rim?.color ?? ink, strokeWidth: 0.8, 'data-role': 'renewal-well' }));
   const rim = recipe.rim === undefined ? { inset: 4, width: 1.5 } : recipe.rim;
   const fonts = FONTS;
+  const tokens = {...options.tokens, ...recipe.legendTokens?.(parts, options.tokens?.yyyy)};
+  const fill = (value: string) => value.replace(/\{(\w+)\}/g, (m, k: string) => tokens[k] ?? m);
   const fontLegend = (t: KitFontText, x: number, y: number, fillColor: string, role: string) => n('text', { x, y, fill: fillColor, fontFamily: fonts[t.font], fontSize: t.size,
     fontWeight: t.weight ?? 400, ...(t.italic ? { fontStyle: 'italic' } : {}), ...(t.smallCaps ? { fontVariant: 'small-caps' } : {}), textAnchor: 'middle',
-    ...(t.width ? { textLength: t.width, lengthAdjust: 'spacing' } : {}), 'data-role': role, 'data-lettering': 'typeface-proxy' }, t.text);
+    ...(t.width ? { textLength: t.width, lengthAdjust: 'spacing' } : {}), 'data-role': role, 'data-lettering': 'typeface-proxy' }, fill(t.text));
   const fontLegends = (recipe.fontLegends ?? []).flatMap((t) => [
     ...(t.shadow ? [fontLegend(t, t.x + t.shadow.dx, t.baseline + t.shadow.dy, t.shadow.color, `${t.role}-shadow`)] : []),
     fontLegend(t, t.x, t.baseline, t.color ?? ink, t.role)]);
-  const fill = (value: string) => value.replace(/\{(\w+)\}/g, (m, k: string) => options.tokens?.[k] ?? m);
   const screenedLegends = recipe.legends.filter(t => t.screened).map(t => text({...t, text: fill(t.text)}, ink));
   const inscriptions = [...(recipe.shapes ?? []).map((sh) => shape(sh, ink)), ...recipe.legends.filter(t => !t.screened).map((t) => text({ ...t, text: fill(t.text) }, ink)), ...serialNode];
   const panels = [...(recipe.panels ?? []), ...(recipe.renewalPanel && parts.renewal !== 'base-only' ? [recipe.renewalPanel] : [])]

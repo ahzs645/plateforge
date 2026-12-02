@@ -11,8 +11,8 @@
   "inputs": {
     "sourceTree": {
       "algorithm": "SHA-256 of JSON [relative path, file SHA-256] pairs sorted by path traversal",
-      "files": 476,
-      "sha256": "ea7a6564e0f7e97d2952ed83f0e76a4a8bc2ef088fa7c20a91fc34b70225344c"
+      "files": 484,
+      "sha256": "6c1c689744a5ec26ccf40c25588a4343fb6776527c6e12c20e471ab971e0c37e"
     },
     "registrySha256": "3929f31db1a126911f58e943960c36286935b0a5442f03142b140bf531793743",
     "scriptSha256": "0674cc39699deed9899f28250a304f2a22bab7c7b7aada3facd1cb835abd2724",
@@ -24,11 +24,11 @@
     "explicitDieCases": 194,
     "focusCases": 13,
     "totalCases": 662,
-    "sampledGlyphOccurrences": 13553,
-    "sampledNonWhitespace": 13219,
-    "research": 9851,
-    "profileOverride": 2016,
-    "constructed": 1352,
+    "sampledGlyphOccurrences": 13445,
+    "sampledNonWhitespace": 13127,
+    "research": 9779,
+    "profileOverride": 2027,
+    "constructed": 1321,
     "unlabelled": 0,
     "separateArtworkCharacters": 125,
     "structuralErrors": 0,
@@ -289,6 +289,7 @@
       "trailer-utility-2016",
       "trailer-floater-1979",
       "trailer-floater-1983",
+      "motorcycle-1949",
       "motorcycle-1973",
       "motorcycle-1979",
       "motorcycle-dealer-1968",
@@ -305,12 +306,10 @@
       "industrial-x-1957",
       "industrial-x-1979",
       "industrial-logging-pf-1938",
-      "industrial-logging-1961",
       "industrial-logging-1963",
       "industrial-logging-1972",
       "industrial-logging-1980",
       "industrial-logging-1984",
-      "industrial-logging-1985",
       "industrial-sa-1979",
       "carrier-pwd-1928",
       "carrier-pc-1934",
@@ -4255,12 +4254,6 @@
       "role": "year",
       "reviewReady": true,
       "glyphs": "58"
-    },
-    "research-control-logging-1986-expiry-r1": {
-      "title": "logging 1986 expiry",
-      "role": "expiry",
-      "reviewReady": true,
-      "glyphs": " -.13689CDEIPRSX"
     },
     "research-control-off-road-1b1111-class-word-r1": {
       "title": "off road 1b1111 class word",
@@ -34729,8 +34722,8 @@
       "errors": [],
       "sources": [
         {
-          "title": "BCpl8s · Movie Props",
-          "url": "https://www.bcpl8s.ca/Movie-Props.htm"
+          "title": "BCpl8s · Movies",
+          "url": "https://www.bcpl8s.ca/Movies.htm"
         },
         {
           "title": "BCpl8s — Passenger 1955–1963",
@@ -34849,8 +34842,8 @@
       "errors": [],
       "sources": [
         {
-          "title": "BCpl8s · Movie Props",
-          "url": "https://www.bcpl8s.ca/Movie-Props.htm"
+          "title": "BCpl8s · Movies",
+          "url": "https://www.bcpl8s.ca/Movies.htm"
         },
         {
           "title": "BCpl8s · Passenger 1985–2001",
@@ -34965,8 +34958,8 @@
       "errors": [],
       "sources": [
         {
-          "title": "BCpl8s · Movie Props",
-          "url": "https://www.bcpl8s.ca/Movie-Props.htm"
+          "title": "BCpl8s · Movies",
+          "url": "https://www.bcpl8s.ca/Movies.htm"
         },
         {
           "title": "BCpl8s · Passenger 1985–2001",
@@ -35083,8 +35076,8 @@
       "errors": [],
       "sources": [
         {
-          "title": "BCpl8s · Movie Props",
-          "url": "https://www.bcpl8s.ca/Movie-Props.htm"
+          "title": "BCpl8s · Movies",
+          "url": "https://www.bcpl8s.ca/Movies.htm"
         },
         {
           "title": "BCpl8s · Passenger 1985–2001",
@@ -35201,8 +35194,8 @@
       "errors": [],
       "sources": [
         {
-          "title": "BCpl8s · Movie Props",
-          "url": "https://www.bcpl8s.ca/Movie-Props.htm"
+          "title": "BCpl8s · Movies",
+          "url": "https://www.bcpl8s.ca/Movies.htm"
         },
         {
           "title": "BCpl8s · Passenger 1985–2001",
@@ -35319,8 +35312,8 @@
       "errors": [],
       "sources": [
         {
-          "title": "BCpl8s · Movie Props",
-          "url": "https://www.bcpl8s.ca/Movie-Props.htm"
+          "title": "BCpl8s · Movies",
+          "url": "https://www.bcpl8s.ca/Movies.htm"
         },
         {
           "title": "BCpl8s · Passenger 1985–2001",
@@ -35435,8 +35428,8 @@
       "errors": [],
       "sources": [
         {
-          "title": "BCpl8s · Movie Props",
-          "url": "https://www.bcpl8s.ca/Movie-Props.htm"
+          "title": "BCpl8s · Movies",
+          "url": "https://www.bcpl8s.ca/Movies.htm"
         },
         {
           "title": "BCpl8s · Passenger 1985–2001",
@@ -43146,7 +43139,7 @@
           "serial": true,
           "die": "bc-hisigns-1982",
           "text": "97-60-HB",
-          "fit": "natural",
+          "fit": "reduced",
           "glyphs": [
             {
               "character": "9",
@@ -58296,9 +58289,9 @@
         "bc-oakalla-1955"
       ],
       "counts": {
-        "research": 18,
-        "profileOverride": 0,
-        "constructed": 0,
+        "research": 14,
+        "profileOverride": 3,
+        "constructed": 1,
         "unlabelled": 0,
         "whitespace": 0
       },
@@ -58460,34 +58453,30 @@
           "glyphs": [
             {
               "character": "2",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-serial-1955",
-              "outlineSha256": "d1c30d0711eed0e00589e799747f71255213597c97a794e26aef1b307e8d606a",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "10d1804a4859401885c8dcc28600c82356c334bac5c6a99ec6100168a5a85cc4",
               "index": 0
             },
             {
               "character": "7",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-serial-1955",
-              "outlineSha256": "45eceee8ba254bbfca38ea1a04a871001e2aba2be5674bc60cc499f9c89b7e88",
-              "matchesRegistryOutline": true,
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "9f04023440937b2ed723d7c72c25543f98566cf9bfd612f1270a91efaa360b76",
               "index": 1
             },
             {
               "character": "1",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-serial-1955",
-              "outlineSha256": "3f62d9d25e8a3afbd9fbf7a7505dd524f7f89c8c9a39f4ba3e7ac431156198e7",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "1771473d8d7e5b3adf97ad145e35d20f7e1dfb894568845ef17b6540c8402410",
               "index": 2
             },
             {
               "character": "4",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-serial-1955",
-              "outlineSha256": "94d32da371ac4e4a5688402a402c9d6a7f8c91bf389d2d5b23e68a481b2855e7",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "1d573af49a50028147dfb1b09a785aa019089bbbc5407826e779da614e51bc63",
               "index": 3
             }
           ]
@@ -58521,9 +58510,9 @@
         "bc-oakalla-1973"
       ],
       "counts": {
-        "research": 18,
-        "profileOverride": 0,
-        "constructed": 5,
+        "research": 12,
+        "profileOverride": 5,
+        "constructed": 6,
         "unlabelled": 0,
         "whitespace": 0
       },
@@ -58686,50 +58675,44 @@
           "glyphs": [
             {
               "character": "1",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-serial-1973",
-              "outlineSha256": "3f62d9d25e8a3afbd9fbf7a7505dd524f7f89c8c9a39f4ba3e7ac431156198e7",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "5efe8804a7329aa89bd4624867a1d9a123db2e8968a2f8f603103fb5e22c4876",
               "index": 0
             },
             {
               "character": "1",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-serial-1973",
-              "outlineSha256": "3f62d9d25e8a3afbd9fbf7a7505dd524f7f89c8c9a39f4ba3e7ac431156198e7",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "5efe8804a7329aa89bd4624867a1d9a123db2e8968a2f8f603103fb5e22c4876",
               "index": 1
             },
             {
               "character": "4",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-serial-1973",
-              "outlineSha256": "94d32da371ac4e4a5688402a402c9d6a7f8c91bf389d2d5b23e68a481b2855e7",
-              "matchesRegistryOutline": true,
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "dd202430082cb5170bc1d2787586c32f9dd5ef2319cd34f04b8a91effe27895e",
               "index": 2
             },
             {
               "character": "2",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-serial-1973",
-              "outlineSha256": "d1c30d0711eed0e00589e799747f71255213597c97a794e26aef1b307e8d606a",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "39db7c4cb9a884bfeab282d5f6d3fbbdb6e42e3621b73b601e685f0ec257ffae",
               "index": 3
             },
             {
               "character": "2",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-serial-1973",
-              "outlineSha256": "d1c30d0711eed0e00589e799747f71255213597c97a794e26aef1b307e8d606a",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "39db7c4cb9a884bfeab282d5f6d3fbbdb6e42e3621b73b601e685f0ec257ffae",
               "index": 4
             },
             {
               "character": "0",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-serial-1973",
-              "outlineSha256": "f30f2ff4531b1e42eceb0650576db0b5192fdb0a1440956bc7a1cda48836e44d",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "c134499bebf7e06235faaf18dc59fcf2948d95101f8ee90e692547067f6a621e",
               "index": 5
             }
           ]
@@ -81870,9 +81853,9 @@
         "bc-oakalla-1955"
       ],
       "counts": {
-        "research": 34,
+        "research": 35,
         "profileOverride": 0,
-        "constructed": 1,
+        "constructed": 0,
         "unlabelled": 0,
         "whitespace": 2
       },
@@ -81881,7 +81864,7 @@
           "role": "top-legend",
           "serial": false,
           "die": "bc-legend-1955",
-          "text": "EXPIRES 31-8-61",
+          "text": "EXPIRES 31-5-61",
           "fit": "natural",
           "glyphs": [
             {
@@ -81972,10 +81955,11 @@
               "index": 10
             },
             {
-              "character": "8",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "f4c56bdfc450edbe5156aadf99462be988847d2cc9d20ca70312194c09c454c3",
+              "character": "5",
+              "provenance": "research-candidate",
+              "unit": "refinement-oakalla-extended-industrial-logging-1961-expiry",
+              "outlineSha256": "85992c13c57d9882c199886d3ff82e091e3db95c75d3912b1f1debb0ec5131fa",
+              "matchesRegistryOutline": true,
               "index": 11
             },
             {
@@ -82592,7 +82576,7 @@
       "selectionLabel": null,
       "selectionCheck": "selected-die-rendered",
       "parts": {
-        "serial": "T8-643",
+        "serial": "T33-643",
         "palette": "1974",
         "die": "bc-oakalla-1973",
         "finish": "flat"
@@ -82602,7 +82586,7 @@
         "bc-oakalla-1973"
       ],
       "counts": {
-        "research": 30,
+        "research": 31,
         "profileOverride": 0,
         "constructed": 2,
         "unlabelled": 0,
@@ -82851,7 +82835,7 @@
           "role": "serial",
           "serial": true,
           "die": "bc-oakalla-1973",
-          "text": "T8·643",
+          "text": "T33·643",
           "fit": "natural",
           "glyphs": [
             {
@@ -82863,36 +82847,12 @@
               "index": 0
             },
             {
-              "character": "8",
+              "character": "3",
               "provenance": "research-candidate",
-              "unit": "refinement-oakalla-serial-1973",
-              "outlineSha256": "f7bf5aa231726cee7a4498d44ecf9e4f301f1f531b984906a82e0bfa75792df5",
+              "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
+              "outlineSha256": "aac4bf3338cbb9e721eeb1db8d64cdc4f0a55ad0169bd312ea6b597fbc567e1b",
               "matchesRegistryOutline": true,
               "index": 1
-            },
-            {
-              "character": "·",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
-              "outlineSha256": "347c1253eb7c3241aef5b6628574423356a57efcd3a299441eb9f9a05b7c2bf6",
-              "matchesRegistryOutline": true,
-              "index": 2
-            },
-            {
-              "character": "6",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
-              "outlineSha256": "3cab1fb9f54a38cf667ffd9b5ab10211407cf5e9ea5e9f781b82df531c9554f9",
-              "matchesRegistryOutline": true,
-              "index": 3
-            },
-            {
-              "character": "4",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
-              "outlineSha256": "b5e3df26d24f64de9024ad8f180a145f13040187acaab19d86942304d5bef513",
-              "matchesRegistryOutline": true,
-              "index": 4
             },
             {
               "character": "3",
@@ -82900,7 +82860,39 @@
               "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
               "outlineSha256": "aac4bf3338cbb9e721eeb1db8d64cdc4f0a55ad0169bd312ea6b597fbc567e1b",
               "matchesRegistryOutline": true,
+              "index": 2
+            },
+            {
+              "character": "·",
+              "provenance": "research-candidate",
+              "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
+              "outlineSha256": "347c1253eb7c3241aef5b6628574423356a57efcd3a299441eb9f9a05b7c2bf6",
+              "matchesRegistryOutline": true,
+              "index": 3
+            },
+            {
+              "character": "6",
+              "provenance": "research-candidate",
+              "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
+              "outlineSha256": "3cab1fb9f54a38cf667ffd9b5ab10211407cf5e9ea5e9f781b82df531c9554f9",
+              "matchesRegistryOutline": true,
+              "index": 4
+            },
+            {
+              "character": "4",
+              "provenance": "research-candidate",
+              "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
+              "outlineSha256": "b5e3df26d24f64de9024ad8f180a145f13040187acaab19d86942304d5bef513",
+              "matchesRegistryOutline": true,
               "index": 5
+            },
+            {
+              "character": "3",
+              "provenance": "research-candidate",
+              "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
+              "outlineSha256": "aac4bf3338cbb9e721eeb1db8d64cdc4f0a55ad0169bd312ea6b597fbc567e1b",
+              "matchesRegistryOutline": true,
+              "index": 6
             }
           ]
         }
@@ -82925,7 +82917,7 @@
       "selectionLabel": "Oakalla (1973–77)",
       "selectionCheck": "selected-die-rendered",
       "parts": {
-        "serial": "T8-643",
+        "serial": "T33-643",
         "palette": "1974",
         "die": "bc-oakalla-1973",
         "finish": "flat"
@@ -82935,7 +82927,7 @@
         "bc-oakalla-1973"
       ],
       "counts": {
-        "research": 30,
+        "research": 31,
         "profileOverride": 0,
         "constructed": 2,
         "unlabelled": 0,
@@ -83184,7 +83176,7 @@
           "role": "serial",
           "serial": true,
           "die": "bc-oakalla-1973",
-          "text": "T8·643",
+          "text": "T33·643",
           "fit": "natural",
           "glyphs": [
             {
@@ -83196,36 +83188,12 @@
               "index": 0
             },
             {
-              "character": "8",
+              "character": "3",
               "provenance": "research-candidate",
-              "unit": "refinement-oakalla-serial-1973",
-              "outlineSha256": "f7bf5aa231726cee7a4498d44ecf9e4f301f1f531b984906a82e0bfa75792df5",
+              "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
+              "outlineSha256": "aac4bf3338cbb9e721eeb1db8d64cdc4f0a55ad0169bd312ea6b597fbc567e1b",
               "matchesRegistryOutline": true,
               "index": 1
-            },
-            {
-              "character": "·",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
-              "outlineSha256": "347c1253eb7c3241aef5b6628574423356a57efcd3a299441eb9f9a05b7c2bf6",
-              "matchesRegistryOutline": true,
-              "index": 2
-            },
-            {
-              "character": "6",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
-              "outlineSha256": "3cab1fb9f54a38cf667ffd9b5ab10211407cf5e9ea5e9f781b82df531c9554f9",
-              "matchesRegistryOutline": true,
-              "index": 3
-            },
-            {
-              "character": "4",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
-              "outlineSha256": "b5e3df26d24f64de9024ad8f180a145f13040187acaab19d86942304d5bef513",
-              "matchesRegistryOutline": true,
-              "index": 4
             },
             {
               "character": "3",
@@ -83233,7 +83201,39 @@
               "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
               "outlineSha256": "aac4bf3338cbb9e721eeb1db8d64cdc4f0a55ad0169bd312ea6b597fbc567e1b",
               "matchesRegistryOutline": true,
+              "index": 2
+            },
+            {
+              "character": "·",
+              "provenance": "research-candidate",
+              "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
+              "outlineSha256": "347c1253eb7c3241aef5b6628574423356a57efcd3a299441eb9f9a05b7c2bf6",
+              "matchesRegistryOutline": true,
+              "index": 3
+            },
+            {
+              "character": "6",
+              "provenance": "research-candidate",
+              "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
+              "outlineSha256": "3cab1fb9f54a38cf667ffd9b5ab10211407cf5e9ea5e9f781b82df531c9554f9",
+              "matchesRegistryOutline": true,
+              "index": 4
+            },
+            {
+              "character": "4",
+              "provenance": "research-candidate",
+              "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
+              "outlineSha256": "b5e3df26d24f64de9024ad8f180a145f13040187acaab19d86942304d5bef513",
+              "matchesRegistryOutline": true,
               "index": 5
+            },
+            {
+              "character": "3",
+              "provenance": "research-candidate",
+              "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
+              "outlineSha256": "aac4bf3338cbb9e721eeb1db8d64cdc4f0a55ad0169bd312ea6b597fbc567e1b",
+              "matchesRegistryOutline": true,
+              "index": 6
             }
           ]
         }
@@ -83258,7 +83258,7 @@
       "selectionLabel": "ACME Quebec dies (1978–79)",
       "selectionCheck": "selected-die-rendered",
       "parts": {
-        "serial": "T8-643",
+        "serial": "T33-643",
         "palette": "1974",
         "die": "bc-acme-1978",
         "finish": "flat"
@@ -83268,9 +83268,9 @@
         "bc-acme-1978"
       ],
       "counts": {
-        "research": 28,
+        "research": 30,
         "profileOverride": 0,
-        "constructed": 4,
+        "constructed": 3,
         "unlabelled": 0,
         "whitespace": 2
       },
@@ -83517,7 +83517,7 @@
           "role": "serial",
           "serial": true,
           "die": "bc-acme-1978",
-          "text": "T8·643",
+          "text": "T33·643",
           "fit": "natural",
           "glyphs": [
             {
@@ -83529,34 +83529,12 @@
               "index": 0
             },
             {
-              "character": "8",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "a54029c440a64983f5e184f8dc063200cf9cb175f129707aca6cc9135ae23309",
+              "character": "3",
+              "provenance": "research-candidate",
+              "unit": "research-bc-residual-logging-early--serial",
+              "outlineSha256": "a84993c7c010218510f3dc534f989f08935102be0cddbd5ef15bd802368aaf99",
+              "matchesRegistryOutline": true,
               "index": 1
-            },
-            {
-              "character": "·",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "1c73cd014664106df661d584b76d4653a1975126ffb34ac62e6caa9659f8b501",
-              "index": 2
-            },
-            {
-              "character": "6",
-              "provenance": "research-candidate",
-              "unit": "research-bc-residual-logging-early--serial",
-              "outlineSha256": "19b70b6073d3a70f5b5e3f8fb797448230ead06b9a8129d4ca97ae5681c5a0fb",
-              "matchesRegistryOutline": true,
-              "index": 3
-            },
-            {
-              "character": "4",
-              "provenance": "research-candidate",
-              "unit": "research-bc-residual-logging-early--serial",
-              "outlineSha256": "aa3caf436c9aa106bc1eda27a18fe6955b50c498f4ca671ced959348c84bd118",
-              "matchesRegistryOutline": true,
-              "index": 4
             },
             {
               "character": "3",
@@ -83564,7 +83542,38 @@
               "unit": "research-bc-residual-logging-early--serial",
               "outlineSha256": "a84993c7c010218510f3dc534f989f08935102be0cddbd5ef15bd802368aaf99",
               "matchesRegistryOutline": true,
+              "index": 2
+            },
+            {
+              "character": "·",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "1c73cd014664106df661d584b76d4653a1975126ffb34ac62e6caa9659f8b501",
+              "index": 3
+            },
+            {
+              "character": "6",
+              "provenance": "research-candidate",
+              "unit": "research-bc-residual-logging-early--serial",
+              "outlineSha256": "19b70b6073d3a70f5b5e3f8fb797448230ead06b9a8129d4ca97ae5681c5a0fb",
+              "matchesRegistryOutline": true,
+              "index": 4
+            },
+            {
+              "character": "4",
+              "provenance": "research-candidate",
+              "unit": "research-bc-residual-logging-early--serial",
+              "outlineSha256": "aa3caf436c9aa106bc1eda27a18fe6955b50c498f4ca671ced959348c84bd118",
+              "matchesRegistryOutline": true,
               "index": 5
+            },
+            {
+              "character": "3",
+              "provenance": "research-candidate",
+              "unit": "research-bc-residual-logging-early--serial",
+              "outlineSha256": "a84993c7c010218510f3dc534f989f08935102be0cddbd5ef15bd802368aaf99",
+              "matchesRegistryOutline": true,
+              "index": 6
             }
           ]
         }
@@ -83589,7 +83598,7 @@
       "selectionLabel": "Oakalla (1970–72)",
       "selectionCheck": "selected-die-rendered",
       "parts": {
-        "serial": "T8-643",
+        "serial": "T33-643",
         "palette": "1974",
         "die": "bc-oakalla-1970",
         "finish": "flat"
@@ -83599,7 +83608,7 @@
         "bc-oakalla-1970"
       ],
       "counts": {
-        "research": 30,
+        "research": 31,
         "profileOverride": 0,
         "constructed": 2,
         "unlabelled": 0,
@@ -83848,7 +83857,7 @@
           "role": "serial",
           "serial": true,
           "die": "bc-oakalla-1970",
-          "text": "T8·643",
+          "text": "T33·643",
           "fit": "natural",
           "glyphs": [
             {
@@ -83860,36 +83869,12 @@
               "index": 0
             },
             {
-              "character": "8",
+              "character": "3",
               "provenance": "research-candidate",
-              "unit": "refinement-oakalla-serial-1970",
-              "outlineSha256": "f7bf5aa231726cee7a4498d44ecf9e4f301f1f531b984906a82e0bfa75792df5",
+              "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
+              "outlineSha256": "aac4bf3338cbb9e721eeb1db8d64cdc4f0a55ad0169bd312ea6b597fbc567e1b",
               "matchesRegistryOutline": true,
               "index": 1
-            },
-            {
-              "character": "·",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
-              "outlineSha256": "347c1253eb7c3241aef5b6628574423356a57efcd3a299441eb9f9a05b7c2bf6",
-              "matchesRegistryOutline": true,
-              "index": 2
-            },
-            {
-              "character": "6",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
-              "outlineSha256": "3cab1fb9f54a38cf667ffd9b5ab10211407cf5e9ea5e9f781b82df531c9554f9",
-              "matchesRegistryOutline": true,
-              "index": 3
-            },
-            {
-              "character": "4",
-              "provenance": "research-candidate",
-              "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
-              "outlineSha256": "b5e3df26d24f64de9024ad8f180a145f13040187acaab19d86942304d5bef513",
-              "matchesRegistryOutline": true,
-              "index": 4
             },
             {
               "character": "3",
@@ -83897,7 +83882,39 @@
               "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
               "outlineSha256": "aac4bf3338cbb9e721eeb1db8d64cdc4f0a55ad0169bd312ea6b597fbc567e1b",
               "matchesRegistryOutline": true,
+              "index": 2
+            },
+            {
+              "character": "·",
+              "provenance": "research-candidate",
+              "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
+              "outlineSha256": "347c1253eb7c3241aef5b6628574423356a57efcd3a299441eb9f9a05b7c2bf6",
+              "matchesRegistryOutline": true,
+              "index": 3
+            },
+            {
+              "character": "6",
+              "provenance": "research-candidate",
+              "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
+              "outlineSha256": "3cab1fb9f54a38cf667ffd9b5ab10211407cf5e9ea5e9f781b82df531c9554f9",
+              "matchesRegistryOutline": true,
+              "index": 4
+            },
+            {
+              "character": "4",
+              "provenance": "research-candidate",
+              "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
+              "outlineSha256": "b5e3df26d24f64de9024ad8f180a145f13040187acaab19d86942304d5bef513",
+              "matchesRegistryOutline": true,
               "index": 5
+            },
+            {
+              "character": "3",
+              "provenance": "research-candidate",
+              "unit": "refinement-oakalla-extended-industrial-logging-1972-serial",
+              "outlineSha256": "aac4bf3338cbb9e721eeb1db8d64cdc4f0a55ad0169bd312ea6b597fbc567e1b",
+              "matchesRegistryOutline": true,
+              "index": 6
             }
           ]
         }
@@ -83932,9 +83949,9 @@
         "bc-acme-1979"
       ],
       "counts": {
-        "research": 24,
+        "research": 23,
         "profileOverride": 0,
-        "constructed": 8,
+        "constructed": 9,
         "unlabelled": 0,
         "whitespace": 2
       },
@@ -83943,7 +83960,7 @@
           "role": "top-legend",
           "serial": false,
           "die": "bc-legend-acme",
-          "text": "EXP 30-6-80",
+          "text": "EXP 31-3-80",
           "fit": "natural",
           "glyphs": [
             {
@@ -83985,11 +84002,10 @@
               "index": 4
             },
             {
-              "character": "0",
-              "provenance": "research-candidate",
-              "unit": "research-bc-residual-logging-1980--top-legend",
-              "outlineSha256": "5ca4f39f1b560aa6e0c4fcc6eea900bf34238a48c71127c09d539b4ed452604b",
-              "matchesRegistryOutline": true,
+              "character": "1",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "3cf827ebff74ced1046b40a7ffc28b35c50cf838d4641f68b724729b42daa8b4",
               "index": 5
             },
             {
@@ -84001,10 +84017,10 @@
               "index": 6
             },
             {
-              "character": "6",
+              "character": "3",
               "provenance": "constructed",
               "unit": null,
-              "outlineSha256": "bb6c3e640744f3b80e8a19f8c16b1ca4fa341c0a4f5afbc05f207e0f324b63bc",
+              "outlineSha256": "6353a5e8c85d0c28f80d192146b4f520027f04681066cfb0f05a707efd0aea2c",
               "index": 7
             },
             {
@@ -84259,9 +84275,9 @@
         "bc-acme-1979"
       ],
       "counts": {
-        "research": 24,
+        "research": 23,
         "profileOverride": 0,
-        "constructed": 8,
+        "constructed": 9,
         "unlabelled": 0,
         "whitespace": 2
       },
@@ -84270,7 +84286,7 @@
           "role": "top-legend",
           "serial": false,
           "die": "bc-legend-acme",
-          "text": "EXP 30-6-80",
+          "text": "EXP 31-3-80",
           "fit": "natural",
           "glyphs": [
             {
@@ -84312,11 +84328,10 @@
               "index": 4
             },
             {
-              "character": "0",
-              "provenance": "research-candidate",
-              "unit": "research-bc-residual-logging-1980--top-legend",
-              "outlineSha256": "5ca4f39f1b560aa6e0c4fcc6eea900bf34238a48c71127c09d539b4ed452604b",
-              "matchesRegistryOutline": true,
+              "character": "1",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "3cf827ebff74ced1046b40a7ffc28b35c50cf838d4641f68b724729b42daa8b4",
               "index": 5
             },
             {
@@ -84328,10 +84343,10 @@
               "index": 6
             },
             {
-              "character": "6",
+              "character": "3",
               "provenance": "constructed",
               "unit": null,
-              "outlineSha256": "bb6c3e640744f3b80e8a19f8c16b1ca4fa341c0a4f5afbc05f207e0f324b63bc",
+              "outlineSha256": "6353a5e8c85d0c28f80d192146b4f520027f04681066cfb0f05a707efd0aea2c",
               "index": 7
             },
             {
@@ -84586,9 +84601,9 @@
         "bc-hisigns-1982"
       ],
       "counts": {
-        "research": 24,
+        "research": 23,
         "profileOverride": 0,
-        "constructed": 8,
+        "constructed": 9,
         "unlabelled": 0,
         "whitespace": 2
       },
@@ -84597,7 +84612,7 @@
           "role": "top-legend",
           "serial": false,
           "die": "bc-legend-acme",
-          "text": "EXP 30-6-80",
+          "text": "EXP 31-3-80",
           "fit": "natural",
           "glyphs": [
             {
@@ -84639,11 +84654,10 @@
               "index": 4
             },
             {
-              "character": "0",
-              "provenance": "research-candidate",
-              "unit": "research-bc-residual-logging-1980--top-legend",
-              "outlineSha256": "5ca4f39f1b560aa6e0c4fcc6eea900bf34238a48c71127c09d539b4ed452604b",
-              "matchesRegistryOutline": true,
+              "character": "1",
+              "provenance": "constructed",
+              "unit": null,
+              "outlineSha256": "3cf827ebff74ced1046b40a7ffc28b35c50cf838d4641f68b724729b42daa8b4",
               "index": 5
             },
             {
@@ -84655,10 +84669,10 @@
               "index": 6
             },
             {
-              "character": "6",
+              "character": "3",
               "provenance": "constructed",
               "unit": null,
-              "outlineSha256": "bb6c3e640744f3b80e8a19f8c16b1ca4fa341c0a4f5afbc05f207e0f324b63bc",
+              "outlineSha256": "6353a5e8c85d0c28f80d192146b4f520027f04681066cfb0f05a707efd0aea2c",
               "index": 7
             },
             {
@@ -84896,15 +84910,18 @@
     {
       "id": "industrial-logging-1984/default",
       "format": "industrial-logging-1984",
-      "label": "1984 Logging · EXP. 30.06.84",
+      "label": "1984 Logging · quarterly expiry",
       "family": "industrial",
       "kind": "default",
       "selectedDie": "bc-acme-1979",
       "selectionLabel": null,
       "selectionCheck": "selected-die-rendered",
       "parts": {
-        "serial": "T04-987",
+        "serial": "T49-969",
         "die": "bc-acme-1979",
+        "decal": "blank",
+        "decalSerial": "",
+        "decalMonth": "JAN",
         "finish": "flat"
       },
       "validationError": null,
@@ -84912,9 +84929,9 @@
         "bc-acme-1979"
       ],
       "counts": {
-        "research": 27,
+        "research": 24,
         "profileOverride": 0,
-        "constructed": 7,
+        "constructed": 2,
         "unlabelled": 0,
         "whitespace": 1
       },
@@ -84923,7 +84940,7 @@
           "role": "top-legend",
           "serial": false,
           "die": "bc-legend-acme",
-          "text": "EXP. 30.06.84",
+          "text": "EXP. ",
           "fit": "natural",
           "glyphs": [
             {
@@ -84963,68 +84980,6 @@
               "unit": null,
               "outlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
               "index": 4
-            },
-            {
-              "character": "3",
-              "provenance": "research-candidate",
-              "unit": "research-bc-residual-logging-1984--top-legend",
-              "outlineSha256": "fcfa2c0785281e694f72caa71580f79352dfa50a920fd4a22d5a6bc149053508",
-              "matchesRegistryOutline": true,
-              "index": 5
-            },
-            {
-              "character": "0",
-              "provenance": "research-candidate",
-              "unit": "research-bc-residual-logging-1984--top-legend",
-              "outlineSha256": "862fa3922ff0d3fec479a15527a590a644064ad99c0e8249a0c48d015bfb4f0e",
-              "matchesRegistryOutline": true,
-              "index": 6
-            },
-            {
-              "character": ".",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "bfbed815c3a26325484a0dba0f475beee0d6b5e573bbfcd6d81b59bc1618e539",
-              "index": 7
-            },
-            {
-              "character": "0",
-              "provenance": "research-candidate",
-              "unit": "research-bc-residual-logging-1984--top-legend",
-              "outlineSha256": "862fa3922ff0d3fec479a15527a590a644064ad99c0e8249a0c48d015bfb4f0e",
-              "matchesRegistryOutline": true,
-              "index": 8
-            },
-            {
-              "character": "6",
-              "provenance": "research-candidate",
-              "unit": "research-bc-residual-logging-1984--top-legend",
-              "outlineSha256": "de1c4b8a49cb3c5dd5983a152cbacc4182ae124c848273f0ca76db938080163a",
-              "matchesRegistryOutline": true,
-              "index": 9
-            },
-            {
-              "character": ".",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "bfbed815c3a26325484a0dba0f475beee0d6b5e573bbfcd6d81b59bc1618e539",
-              "index": 10
-            },
-            {
-              "character": "8",
-              "provenance": "research-candidate",
-              "unit": "research-bc-residual-logging-1984--top-legend",
-              "outlineSha256": "aaefbdeb76dde4f18a22691a97f5eaee7ca6a995a9de80fe7f46462da854adce",
-              "matchesRegistryOutline": true,
-              "index": 11
-            },
-            {
-              "character": "4",
-              "provenance": "research-candidate",
-              "unit": "research-bc-residual-logging-1984--top-legend",
-              "outlineSha256": "8fd9587b1eb41d8c957e6fcab5917fe0742200789d1b8ac0f15b1af866256133",
-              "matchesRegistryOutline": true,
-              "index": 12
             }
           ]
         },
@@ -85170,8 +85125,8 @@
           "role": "serial",
           "serial": true,
           "die": "bc-acme-1979",
-          "text": "T04·987",
-          "fit": "natural",
+          "text": "T49·969",
+          "fit": "reduced",
           "glyphs": [
             {
               "character": "T",
@@ -85182,17 +85137,18 @@
               "index": 0
             },
             {
-              "character": "0",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "307dd79ff3a24a393bf70122ded2c6544d507cb9bb088d050d8729f44852d955",
-              "index": 1
-            },
-            {
               "character": "4",
               "provenance": "research-candidate",
               "unit": "research-bc-residual-logging-1984--serial",
               "outlineSha256": "8fd9587b1eb41d8c957e6fcab5917fe0742200789d1b8ac0f15b1af866256133",
+              "matchesRegistryOutline": true,
+              "index": 1
+            },
+            {
+              "character": "9",
+              "provenance": "research-candidate",
+              "unit": "research-bc-residual-logging-1984--serial",
+              "outlineSha256": "91c34c8809ccce5a7cdab8180ad6c6b3cfd3adf62e4f5a311dfc083798daf0b9",
               "matchesRegistryOutline": true,
               "index": 2
             },
@@ -85212,17 +85168,19 @@
               "index": 4
             },
             {
-              "character": "8",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "a54029c440a64983f5e184f8dc063200cf9cb175f129707aca6cc9135ae23309",
+              "character": "6",
+              "provenance": "research-candidate",
+              "unit": "research-bc-residual-logging-1984--serial",
+              "outlineSha256": "b0c857207145d9c58134b839bf23bf260f16fb3039852700c140896e1154633d",
+              "matchesRegistryOutline": true,
               "index": 5
             },
             {
-              "character": "7",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "0230d71b7a58675efb0da061fc986c5e87dc2624f8be781401f12c445ed0be4f",
+              "character": "9",
+              "provenance": "research-candidate",
+              "unit": "research-bc-residual-logging-1984--serial",
+              "outlineSha256": "91c34c8809ccce5a7cdab8180ad6c6b3cfd3adf62e4f5a311dfc083798daf0b9",
+              "matchesRegistryOutline": true,
               "index": 6
             }
           ]
@@ -85241,15 +85199,18 @@
     {
       "id": "industrial-logging-1984/bc-acme-1979",
       "format": "industrial-logging-1984",
-      "label": "1984 Logging · EXP. 30.06.84",
+      "label": "1984 Logging · quarterly expiry",
       "family": "industrial",
       "kind": "explicit-die",
       "selectedDie": "bc-acme-1979",
       "selectionLabel": "ACME (1979 bloc)",
       "selectionCheck": "selected-die-rendered",
       "parts": {
-        "serial": "T04-987",
+        "serial": "T49-969",
         "die": "bc-acme-1979",
+        "decal": "blank",
+        "decalSerial": "",
+        "decalMonth": "JAN",
         "finish": "flat"
       },
       "validationError": null,
@@ -85257,9 +85218,9 @@
         "bc-acme-1979"
       ],
       "counts": {
-        "research": 27,
+        "research": 24,
         "profileOverride": 0,
-        "constructed": 7,
+        "constructed": 2,
         "unlabelled": 0,
         "whitespace": 1
       },
@@ -85268,7 +85229,7 @@
           "role": "top-legend",
           "serial": false,
           "die": "bc-legend-acme",
-          "text": "EXP. 30.06.84",
+          "text": "EXP. ",
           "fit": "natural",
           "glyphs": [
             {
@@ -85308,68 +85269,6 @@
               "unit": null,
               "outlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
               "index": 4
-            },
-            {
-              "character": "3",
-              "provenance": "research-candidate",
-              "unit": "research-bc-residual-logging-1984--top-legend",
-              "outlineSha256": "fcfa2c0785281e694f72caa71580f79352dfa50a920fd4a22d5a6bc149053508",
-              "matchesRegistryOutline": true,
-              "index": 5
-            },
-            {
-              "character": "0",
-              "provenance": "research-candidate",
-              "unit": "research-bc-residual-logging-1984--top-legend",
-              "outlineSha256": "862fa3922ff0d3fec479a15527a590a644064ad99c0e8249a0c48d015bfb4f0e",
-              "matchesRegistryOutline": true,
-              "index": 6
-            },
-            {
-              "character": ".",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "bfbed815c3a26325484a0dba0f475beee0d6b5e573bbfcd6d81b59bc1618e539",
-              "index": 7
-            },
-            {
-              "character": "0",
-              "provenance": "research-candidate",
-              "unit": "research-bc-residual-logging-1984--top-legend",
-              "outlineSha256": "862fa3922ff0d3fec479a15527a590a644064ad99c0e8249a0c48d015bfb4f0e",
-              "matchesRegistryOutline": true,
-              "index": 8
-            },
-            {
-              "character": "6",
-              "provenance": "research-candidate",
-              "unit": "research-bc-residual-logging-1984--top-legend",
-              "outlineSha256": "de1c4b8a49cb3c5dd5983a152cbacc4182ae124c848273f0ca76db938080163a",
-              "matchesRegistryOutline": true,
-              "index": 9
-            },
-            {
-              "character": ".",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "bfbed815c3a26325484a0dba0f475beee0d6b5e573bbfcd6d81b59bc1618e539",
-              "index": 10
-            },
-            {
-              "character": "8",
-              "provenance": "research-candidate",
-              "unit": "research-bc-residual-logging-1984--top-legend",
-              "outlineSha256": "aaefbdeb76dde4f18a22691a97f5eaee7ca6a995a9de80fe7f46462da854adce",
-              "matchesRegistryOutline": true,
-              "index": 11
-            },
-            {
-              "character": "4",
-              "provenance": "research-candidate",
-              "unit": "research-bc-residual-logging-1984--top-legend",
-              "outlineSha256": "8fd9587b1eb41d8c957e6fcab5917fe0742200789d1b8ac0f15b1af866256133",
-              "matchesRegistryOutline": true,
-              "index": 12
             }
           ]
         },
@@ -85515,8 +85414,8 @@
           "role": "serial",
           "serial": true,
           "die": "bc-acme-1979",
-          "text": "T04·987",
-          "fit": "natural",
+          "text": "T49·969",
+          "fit": "reduced",
           "glyphs": [
             {
               "character": "T",
@@ -85527,17 +85426,18 @@
               "index": 0
             },
             {
-              "character": "0",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "307dd79ff3a24a393bf70122ded2c6544d507cb9bb088d050d8729f44852d955",
-              "index": 1
-            },
-            {
               "character": "4",
               "provenance": "research-candidate",
               "unit": "research-bc-residual-logging-1984--serial",
               "outlineSha256": "8fd9587b1eb41d8c957e6fcab5917fe0742200789d1b8ac0f15b1af866256133",
+              "matchesRegistryOutline": true,
+              "index": 1
+            },
+            {
+              "character": "9",
+              "provenance": "research-candidate",
+              "unit": "research-bc-residual-logging-1984--serial",
+              "outlineSha256": "91c34c8809ccce5a7cdab8180ad6c6b3cfd3adf62e4f5a311dfc083798daf0b9",
               "matchesRegistryOutline": true,
               "index": 2
             },
@@ -85557,17 +85457,19 @@
               "index": 4
             },
             {
-              "character": "8",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "a54029c440a64983f5e184f8dc063200cf9cb175f129707aca6cc9135ae23309",
+              "character": "6",
+              "provenance": "research-candidate",
+              "unit": "research-bc-residual-logging-1984--serial",
+              "outlineSha256": "b0c857207145d9c58134b839bf23bf260f16fb3039852700c140896e1154633d",
+              "matchesRegistryOutline": true,
               "index": 5
             },
             {
-              "character": "7",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "0230d71b7a58675efb0da061fc986c5e87dc2624f8be781401f12c445ed0be4f",
+              "character": "9",
+              "provenance": "research-candidate",
+              "unit": "research-bc-residual-logging-1984--serial",
+              "outlineSha256": "91c34c8809ccce5a7cdab8180ad6c6b3cfd3adf62e4f5a311dfc083798daf0b9",
+              "matchesRegistryOutline": true,
               "index": 6
             }
           ]
@@ -85586,15 +85488,18 @@
     {
       "id": "industrial-logging-1984/bc-hisigns-1982",
       "format": "industrial-logging-1984",
-      "label": "1984 Logging · EXP. 30.06.84",
+      "label": "1984 Logging · quarterly expiry",
       "family": "industrial",
       "kind": "explicit-die",
       "selectedDie": "bc-hisigns-1982",
       "selectionLabel": "Hi-Signs (later blocs)",
       "selectionCheck": "selected-die-rendered",
       "parts": {
-        "serial": "T04-987",
+        "serial": "T49-969",
         "die": "bc-hisigns-1982",
+        "decal": "blank",
+        "decalSerial": "",
+        "decalMonth": "JAN",
         "finish": "flat"
       },
       "validationError": null,
@@ -85602,9 +85507,9 @@
         "bc-hisigns-1982"
       ],
       "counts": {
-        "research": 27,
+        "research": 24,
         "profileOverride": 0,
-        "constructed": 7,
+        "constructed": 2,
         "unlabelled": 0,
         "whitespace": 1
       },
@@ -85613,7 +85518,7 @@
           "role": "top-legend",
           "serial": false,
           "die": "bc-legend-acme",
-          "text": "EXP. 30.06.84",
+          "text": "EXP. ",
           "fit": "natural",
           "glyphs": [
             {
@@ -85653,68 +85558,6 @@
               "unit": null,
               "outlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
               "index": 4
-            },
-            {
-              "character": "3",
-              "provenance": "research-candidate",
-              "unit": "research-bc-residual-logging-1984--top-legend",
-              "outlineSha256": "fcfa2c0785281e694f72caa71580f79352dfa50a920fd4a22d5a6bc149053508",
-              "matchesRegistryOutline": true,
-              "index": 5
-            },
-            {
-              "character": "0",
-              "provenance": "research-candidate",
-              "unit": "research-bc-residual-logging-1984--top-legend",
-              "outlineSha256": "862fa3922ff0d3fec479a15527a590a644064ad99c0e8249a0c48d015bfb4f0e",
-              "matchesRegistryOutline": true,
-              "index": 6
-            },
-            {
-              "character": ".",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "bfbed815c3a26325484a0dba0f475beee0d6b5e573bbfcd6d81b59bc1618e539",
-              "index": 7
-            },
-            {
-              "character": "0",
-              "provenance": "research-candidate",
-              "unit": "research-bc-residual-logging-1984--top-legend",
-              "outlineSha256": "862fa3922ff0d3fec479a15527a590a644064ad99c0e8249a0c48d015bfb4f0e",
-              "matchesRegistryOutline": true,
-              "index": 8
-            },
-            {
-              "character": "6",
-              "provenance": "research-candidate",
-              "unit": "research-bc-residual-logging-1984--top-legend",
-              "outlineSha256": "de1c4b8a49cb3c5dd5983a152cbacc4182ae124c848273f0ca76db938080163a",
-              "matchesRegistryOutline": true,
-              "index": 9
-            },
-            {
-              "character": ".",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "bfbed815c3a26325484a0dba0f475beee0d6b5e573bbfcd6d81b59bc1618e539",
-              "index": 10
-            },
-            {
-              "character": "8",
-              "provenance": "research-candidate",
-              "unit": "research-bc-residual-logging-1984--top-legend",
-              "outlineSha256": "aaefbdeb76dde4f18a22691a97f5eaee7ca6a995a9de80fe7f46462da854adce",
-              "matchesRegistryOutline": true,
-              "index": 11
-            },
-            {
-              "character": "4",
-              "provenance": "research-candidate",
-              "unit": "research-bc-residual-logging-1984--top-legend",
-              "outlineSha256": "8fd9587b1eb41d8c957e6fcab5917fe0742200789d1b8ac0f15b1af866256133",
-              "matchesRegistryOutline": true,
-              "index": 12
             }
           ]
         },
@@ -85860,8 +85703,8 @@
           "role": "serial",
           "serial": true,
           "die": "bc-hisigns-1982",
-          "text": "T04·987",
-          "fit": "natural",
+          "text": "T49·969",
+          "fit": "reduced",
           "glyphs": [
             {
               "character": "T",
@@ -85872,17 +85715,18 @@
               "index": 0
             },
             {
-              "character": "0",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "1dd10b94c82cf0d57e9d31754d4e29eabc9cabf7d6e02a9c51b20bc336688fe3",
-              "index": 1
-            },
-            {
               "character": "4",
               "provenance": "research-candidate",
               "unit": "research-bc-residual-logging-1984--serial",
               "outlineSha256": "8fd9587b1eb41d8c957e6fcab5917fe0742200789d1b8ac0f15b1af866256133",
+              "matchesRegistryOutline": true,
+              "index": 1
+            },
+            {
+              "character": "9",
+              "provenance": "research-candidate",
+              "unit": "research-bc-residual-logging-1984--serial",
+              "outlineSha256": "91c34c8809ccce5a7cdab8180ad6c6b3cfd3adf62e4f5a311dfc083798daf0b9",
               "matchesRegistryOutline": true,
               "index": 2
             },
@@ -85902,17 +85746,19 @@
               "index": 4
             },
             {
-              "character": "8",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "e6d5912443ee4e63c8ed2d7251481bc941405b8d4505059bb24b030f61bb0fb8",
+              "character": "6",
+              "provenance": "research-candidate",
+              "unit": "research-bc-residual-logging-1984--serial",
+              "outlineSha256": "b0c857207145d9c58134b839bf23bf260f16fb3039852700c140896e1154633d",
+              "matchesRegistryOutline": true,
               "index": 5
             },
             {
-              "character": "7",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "1a9c11f63d2355ea5431417aedcfd4f306a75de0e16ac7a394613f8bdd6900ae",
+              "character": "9",
+              "provenance": "research-candidate",
+              "unit": "research-bc-residual-logging-1984--serial",
+              "outlineSha256": "91c34c8809ccce5a7cdab8180ad6c6b3cfd3adf62e4f5a311dfc083798daf0b9",
+              "matchesRegistryOutline": true,
               "index": 6
             }
           ]
@@ -85938,9 +85784,12 @@
       "selectionLabel": null,
       "selectionCheck": "selected-die-rendered",
       "parts": {
-        "serial": "T3-7876",
+        "serial": "T4-2582",
         "palette": "1986",
         "die": "bc-astro-3",
+        "decal": "blank",
+        "decalSerial": "",
+        "decalMonth": "JAN",
         "finish": "flat"
       },
       "validationError": null,
@@ -85948,214 +85797,33 @@
         "bc-astro-3"
       ],
       "counts": {
-        "research": 20,
+        "research": 6,
         "profileOverride": 0,
-        "constructed": 4,
+        "constructed": 0,
         "unlabelled": 0,
-        "whitespace": 4
+        "whitespace": 0
       },
       "runs": [
-        {
-          "role": "expiry",
-          "serial": false,
-          "die": "bc-legend-condensed",
-          "text": "EXPIRES JUNE 30 - 1986",
-          "fit": "natural",
-          "glyphs": [
-            {
-              "character": "E",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "3710597e5560f6d6264e94a11509f5b8b8eead04f94acbfd7ea303b79a54bc9f",
-              "matchesRegistryOutline": true,
-              "index": 0
-            },
-            {
-              "character": "X",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "f086d9346898e457c2b4a97f5c75d5ec2c1369c6dafaa7752f2524a21d1c5e15",
-              "matchesRegistryOutline": true,
-              "index": 1
-            },
-            {
-              "character": "P",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "bb56109bb7113e5fbb0e3140cb7085dd3f55765281034bba03885ed27113669f",
-              "matchesRegistryOutline": true,
-              "index": 2
-            },
-            {
-              "character": "I",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "6c441973b6d85b9ad8756b5bf0fbfd61515b62766b051f6c4093d15bffdf22aa",
-              "matchesRegistryOutline": true,
-              "index": 3
-            },
-            {
-              "character": "R",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "61c5f98effac16cf6961032c3d919865ec046743a556340c856e913fa26e4741",
-              "matchesRegistryOutline": true,
-              "index": 4
-            },
-            {
-              "character": "E",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "3710597e5560f6d6264e94a11509f5b8b8eead04f94acbfd7ea303b79a54bc9f",
-              "matchesRegistryOutline": true,
-              "index": 5
-            },
-            {
-              "character": "S",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "ad6ef1e7b5c2b47b897a4a5d89eea81718780e7b10ca07e8d579ffad77390808",
-              "matchesRegistryOutline": true,
-              "index": 6
-            },
-            {
-              "character": " ",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "d95eaa553820fcaf84eed8f645ebaad17182d8540ba3b02f23a36ae08ce4a71a",
-              "matchesRegistryOutline": true,
-              "index": 7
-            },
-            {
-              "character": "J",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "f3d4a68264aec39358297a2ca22c5085127c07640eddced17625727d087ffb04",
-              "index": 8
-            },
-            {
-              "character": "U",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "26fccc1faaed18125b3b408c0d799c9aa3f18ec4039a976f16e9c8650c677fdc",
-              "index": 9
-            },
-            {
-              "character": "N",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "118e779ae76c34f015a49a808c372d48a7a22fc56c7f4643dbabaf4c2d751fdb",
-              "index": 10
-            },
-            {
-              "character": "E",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "3710597e5560f6d6264e94a11509f5b8b8eead04f94acbfd7ea303b79a54bc9f",
-              "matchesRegistryOutline": true,
-              "index": 11
-            },
-            {
-              "character": " ",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "d95eaa553820fcaf84eed8f645ebaad17182d8540ba3b02f23a36ae08ce4a71a",
-              "matchesRegistryOutline": true,
-              "index": 12
-            },
-            {
-              "character": "3",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "c997b305af9961ea09f67dea8b8d84c9b1ed7d456964f3a17c29c1eabe742991",
-              "matchesRegistryOutline": true,
-              "index": 13
-            },
-            {
-              "character": "0",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "f85057db0fb0bffabe70d9a6332b3a4ef45d891beb58a528916413ec57dc92c1",
-              "index": 14
-            },
-            {
-              "character": " ",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "d95eaa553820fcaf84eed8f645ebaad17182d8540ba3b02f23a36ae08ce4a71a",
-              "matchesRegistryOutline": true,
-              "index": 15
-            },
-            {
-              "character": "-",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "915134f3f61b17715946cecc1bc0a2262ca2059bc21576bb7f983051f84b108a",
-              "matchesRegistryOutline": true,
-              "index": 16
-            },
-            {
-              "character": " ",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "d95eaa553820fcaf84eed8f645ebaad17182d8540ba3b02f23a36ae08ce4a71a",
-              "matchesRegistryOutline": true,
-              "index": 17
-            },
-            {
-              "character": "1",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "d327bf72539c40b193cbe7730350ca104f028edc83bb8e2f6119f5cb2bfc5869",
-              "matchesRegistryOutline": true,
-              "index": 18
-            },
-            {
-              "character": "9",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "27314c42b16651813c8eb73bfa53988a2833e444ac13fcbe54ed8a6bfa486edb",
-              "matchesRegistryOutline": true,
-              "index": 19
-            },
-            {
-              "character": "8",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "d79fb7ac6b6dff84e58426943503af96dd14cc288dba3f4dc2c16f617bafacce",
-              "matchesRegistryOutline": true,
-              "index": 20
-            },
-            {
-              "character": "6",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "58405bcc1b3da911b0d5acd64c1a4304055c3e83a64a8ac8e623f86a241fb0cf",
-              "matchesRegistryOutline": true,
-              "index": 21
-            }
-          ]
-        },
         {
           "role": "serial-left",
           "serial": true,
           "die": "bc-astro-3",
-          "text": "T3",
+          "text": "T4",
           "fit": "natural",
           "glyphs": [
             {
               "character": "T",
               "provenance": "research-candidate",
-              "unit": "research-later-class-trailer-floater",
-              "outlineSha256": "b94e87f8ff2e9af60496ab0065b85ad3c9648217a8c4d10cba5545a737b56bb7",
+              "unit": "research-later-class-transporter",
+              "outlineSha256": "207d3e746f67d1603dbd0d8ae60c887103613d6c3cb7e392f3461915e4f259f2",
               "matchesRegistryOutline": true,
               "index": 0
             },
             {
-              "character": "3",
+              "character": "4",
               "provenance": "research-candidate",
-              "unit": "research-later-class-trailer-floater",
-              "outlineSha256": "dc267dc6829a7ba328efa732d6c260eeda93383b5f6cc25d08c2f637127212e2",
+              "unit": "research-later-class-industrial-x-later",
+              "outlineSha256": "b6bb3801d7f59bc8e1a7eaffe1e40f2f78e80399a97bfe470a9d78bf2b5d1a69",
               "matchesRegistryOutline": true,
               "index": 1
             }
@@ -86165,38 +85833,38 @@
           "role": "serial-right",
           "serial": true,
           "die": "bc-astro-3",
-          "text": "7876",
+          "text": "2582",
           "fit": "natural",
           "glyphs": [
             {
-              "character": "7",
+              "character": "2",
               "provenance": "research-candidate",
-              "unit": "research-later-class-industrial-x-later",
-              "outlineSha256": "519e5bb2416430b8aec7cf75de299c947ba24cf9fedc6feac0f1c72dd714ee19",
+              "unit": "research-later-class-carrier-1988",
+              "outlineSha256": "665c253ade60129b03a61083b630473ea3822cc765f9debfaf6d8e3dea27e70f",
               "matchesRegistryOutline": true,
               "index": 0
             },
             {
-              "character": "8",
+              "character": "5",
               "provenance": "research-candidate",
-              "unit": "research-later-class-prorate-1985",
-              "outlineSha256": "5ffcf1163dda30886dd31db8fa60a94ffb941f3683c3ddd55cb344666b6483b7",
+              "unit": "research-later-class-carrier-1988",
+              "outlineSha256": "2d3fd1b84963590fb9abf832a3f781c74dabefa2e7aaa14f57e1888b27baf880",
               "matchesRegistryOutline": true,
               "index": 1
             },
             {
-              "character": "7",
+              "character": "8",
               "provenance": "research-candidate",
-              "unit": "research-later-class-industrial-x-later",
-              "outlineSha256": "519e5bb2416430b8aec7cf75de299c947ba24cf9fedc6feac0f1c72dd714ee19",
+              "unit": "research-later-class-carrier-1988",
+              "outlineSha256": "b7a98469ace399d73ef196041b74a6107b7865d2d2ad3bee6cc150430eaf3cc7",
               "matchesRegistryOutline": true,
               "index": 2
             },
             {
-              "character": "6",
+              "character": "2",
               "provenance": "research-candidate",
-              "unit": "research-later-class-industrial-x-later",
-              "outlineSha256": "ffe377b6f6140a9cce32bb6e678ab5b9e92df6b46a1cc618aa4289b318098156",
+              "unit": "research-later-class-carrier-1988",
+              "outlineSha256": "665c253ade60129b03a61083b630473ea3822cc765f9debfaf6d8e3dea27e70f",
               "matchesRegistryOutline": true,
               "index": 3
             }
@@ -86204,6 +85872,13 @@
         }
       ],
       "textRuns": [
+        {
+          "role": "expiry",
+          "serial": false,
+          "text": "EXPIRES ",
+          "family": "\"Noto Serif\", serif",
+          "status": "portable-substitute"
+        },
         {
           "role": "province-left",
           "serial": false,
@@ -86238,9 +85913,12 @@
       "selectionLabel": "Astrographic · non-passenger dies",
       "selectionCheck": "selected-die-rendered",
       "parts": {
-        "serial": "T3-7876",
+        "serial": "T4-2582",
         "palette": "1986",
         "die": "bc-astro-3",
+        "decal": "blank",
+        "decalSerial": "",
+        "decalMonth": "JAN",
         "finish": "flat"
       },
       "validationError": null,
@@ -86248,214 +85926,33 @@
         "bc-astro-3"
       ],
       "counts": {
-        "research": 20,
+        "research": 6,
         "profileOverride": 0,
-        "constructed": 4,
+        "constructed": 0,
         "unlabelled": 0,
-        "whitespace": 4
+        "whitespace": 0
       },
       "runs": [
-        {
-          "role": "expiry",
-          "serial": false,
-          "die": "bc-legend-condensed",
-          "text": "EXPIRES JUNE 30 - 1986",
-          "fit": "natural",
-          "glyphs": [
-            {
-              "character": "E",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "3710597e5560f6d6264e94a11509f5b8b8eead04f94acbfd7ea303b79a54bc9f",
-              "matchesRegistryOutline": true,
-              "index": 0
-            },
-            {
-              "character": "X",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "f086d9346898e457c2b4a97f5c75d5ec2c1369c6dafaa7752f2524a21d1c5e15",
-              "matchesRegistryOutline": true,
-              "index": 1
-            },
-            {
-              "character": "P",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "bb56109bb7113e5fbb0e3140cb7085dd3f55765281034bba03885ed27113669f",
-              "matchesRegistryOutline": true,
-              "index": 2
-            },
-            {
-              "character": "I",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "6c441973b6d85b9ad8756b5bf0fbfd61515b62766b051f6c4093d15bffdf22aa",
-              "matchesRegistryOutline": true,
-              "index": 3
-            },
-            {
-              "character": "R",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "61c5f98effac16cf6961032c3d919865ec046743a556340c856e913fa26e4741",
-              "matchesRegistryOutline": true,
-              "index": 4
-            },
-            {
-              "character": "E",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "3710597e5560f6d6264e94a11509f5b8b8eead04f94acbfd7ea303b79a54bc9f",
-              "matchesRegistryOutline": true,
-              "index": 5
-            },
-            {
-              "character": "S",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "ad6ef1e7b5c2b47b897a4a5d89eea81718780e7b10ca07e8d579ffad77390808",
-              "matchesRegistryOutline": true,
-              "index": 6
-            },
-            {
-              "character": " ",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "d95eaa553820fcaf84eed8f645ebaad17182d8540ba3b02f23a36ae08ce4a71a",
-              "matchesRegistryOutline": true,
-              "index": 7
-            },
-            {
-              "character": "J",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "f3d4a68264aec39358297a2ca22c5085127c07640eddced17625727d087ffb04",
-              "index": 8
-            },
-            {
-              "character": "U",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "26fccc1faaed18125b3b408c0d799c9aa3f18ec4039a976f16e9c8650c677fdc",
-              "index": 9
-            },
-            {
-              "character": "N",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "118e779ae76c34f015a49a808c372d48a7a22fc56c7f4643dbabaf4c2d751fdb",
-              "index": 10
-            },
-            {
-              "character": "E",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "3710597e5560f6d6264e94a11509f5b8b8eead04f94acbfd7ea303b79a54bc9f",
-              "matchesRegistryOutline": true,
-              "index": 11
-            },
-            {
-              "character": " ",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "d95eaa553820fcaf84eed8f645ebaad17182d8540ba3b02f23a36ae08ce4a71a",
-              "matchesRegistryOutline": true,
-              "index": 12
-            },
-            {
-              "character": "3",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "c997b305af9961ea09f67dea8b8d84c9b1ed7d456964f3a17c29c1eabe742991",
-              "matchesRegistryOutline": true,
-              "index": 13
-            },
-            {
-              "character": "0",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "f85057db0fb0bffabe70d9a6332b3a4ef45d891beb58a528916413ec57dc92c1",
-              "index": 14
-            },
-            {
-              "character": " ",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "d95eaa553820fcaf84eed8f645ebaad17182d8540ba3b02f23a36ae08ce4a71a",
-              "matchesRegistryOutline": true,
-              "index": 15
-            },
-            {
-              "character": "-",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "915134f3f61b17715946cecc1bc0a2262ca2059bc21576bb7f983051f84b108a",
-              "matchesRegistryOutline": true,
-              "index": 16
-            },
-            {
-              "character": " ",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "d95eaa553820fcaf84eed8f645ebaad17182d8540ba3b02f23a36ae08ce4a71a",
-              "matchesRegistryOutline": true,
-              "index": 17
-            },
-            {
-              "character": "1",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "d327bf72539c40b193cbe7730350ca104f028edc83bb8e2f6119f5cb2bfc5869",
-              "matchesRegistryOutline": true,
-              "index": 18
-            },
-            {
-              "character": "9",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "27314c42b16651813c8eb73bfa53988a2833e444ac13fcbe54ed8a6bfa486edb",
-              "matchesRegistryOutline": true,
-              "index": 19
-            },
-            {
-              "character": "8",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "d79fb7ac6b6dff84e58426943503af96dd14cc288dba3f4dc2c16f617bafacce",
-              "matchesRegistryOutline": true,
-              "index": 20
-            },
-            {
-              "character": "6",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "58405bcc1b3da911b0d5acd64c1a4304055c3e83a64a8ac8e623f86a241fb0cf",
-              "matchesRegistryOutline": true,
-              "index": 21
-            }
-          ]
-        },
         {
           "role": "serial-left",
           "serial": true,
           "die": "bc-astro-3",
-          "text": "T3",
+          "text": "T4",
           "fit": "natural",
           "glyphs": [
             {
               "character": "T",
               "provenance": "research-candidate",
-              "unit": "research-later-class-trailer-floater",
-              "outlineSha256": "b94e87f8ff2e9af60496ab0065b85ad3c9648217a8c4d10cba5545a737b56bb7",
+              "unit": "research-later-class-transporter",
+              "outlineSha256": "207d3e746f67d1603dbd0d8ae60c887103613d6c3cb7e392f3461915e4f259f2",
               "matchesRegistryOutline": true,
               "index": 0
             },
             {
-              "character": "3",
+              "character": "4",
               "provenance": "research-candidate",
-              "unit": "research-later-class-trailer-floater",
-              "outlineSha256": "dc267dc6829a7ba328efa732d6c260eeda93383b5f6cc25d08c2f637127212e2",
+              "unit": "research-later-class-industrial-x-later",
+              "outlineSha256": "b6bb3801d7f59bc8e1a7eaffe1e40f2f78e80399a97bfe470a9d78bf2b5d1a69",
               "matchesRegistryOutline": true,
               "index": 1
             }
@@ -86465,38 +85962,38 @@
           "role": "serial-right",
           "serial": true,
           "die": "bc-astro-3",
-          "text": "7876",
+          "text": "2582",
           "fit": "natural",
           "glyphs": [
             {
-              "character": "7",
+              "character": "2",
               "provenance": "research-candidate",
-              "unit": "research-later-class-industrial-x-later",
-              "outlineSha256": "519e5bb2416430b8aec7cf75de299c947ba24cf9fedc6feac0f1c72dd714ee19",
+              "unit": "research-later-class-carrier-1988",
+              "outlineSha256": "665c253ade60129b03a61083b630473ea3822cc765f9debfaf6d8e3dea27e70f",
               "matchesRegistryOutline": true,
               "index": 0
             },
             {
-              "character": "8",
+              "character": "5",
               "provenance": "research-candidate",
-              "unit": "research-later-class-prorate-1985",
-              "outlineSha256": "5ffcf1163dda30886dd31db8fa60a94ffb941f3683c3ddd55cb344666b6483b7",
+              "unit": "research-later-class-carrier-1988",
+              "outlineSha256": "2d3fd1b84963590fb9abf832a3f781c74dabefa2e7aaa14f57e1888b27baf880",
               "matchesRegistryOutline": true,
               "index": 1
             },
             {
-              "character": "7",
+              "character": "8",
               "provenance": "research-candidate",
-              "unit": "research-later-class-industrial-x-later",
-              "outlineSha256": "519e5bb2416430b8aec7cf75de299c947ba24cf9fedc6feac0f1c72dd714ee19",
+              "unit": "research-later-class-carrier-1988",
+              "outlineSha256": "b7a98469ace399d73ef196041b74a6107b7865d2d2ad3bee6cc150430eaf3cc7",
               "matchesRegistryOutline": true,
               "index": 2
             },
             {
-              "character": "6",
+              "character": "2",
               "provenance": "research-candidate",
-              "unit": "research-later-class-industrial-x-later",
-              "outlineSha256": "ffe377b6f6140a9cce32bb6e678ab5b9e92df6b46a1cc618aa4289b318098156",
+              "unit": "research-later-class-carrier-1988",
+              "outlineSha256": "665c253ade60129b03a61083b630473ea3822cc765f9debfaf6d8e3dea27e70f",
               "matchesRegistryOutline": true,
               "index": 3
             }
@@ -86504,6 +86001,13 @@
         }
       ],
       "textRuns": [
+        {
+          "role": "expiry",
+          "serial": false,
+          "text": "EXPIRES ",
+          "family": "\"Noto Serif\", serif",
+          "status": "portable-substitute"
+        },
         {
           "role": "province-left",
           "serial": false,
@@ -86538,9 +86042,12 @@
       "selectionLabel": "Astrographic · Classic",
       "selectionCheck": "selected-die-rendered",
       "parts": {
-        "serial": "T3-7876",
+        "serial": "T4-2582",
         "palette": "1986",
         "die": "bc-astro-4",
+        "decal": "blank",
+        "decalSerial": "",
+        "decalMonth": "JAN",
         "finish": "flat"
       },
       "validationError": null,
@@ -86548,214 +86055,33 @@
         "bc-astro-4"
       ],
       "counts": {
-        "research": 20,
+        "research": 6,
         "profileOverride": 0,
-        "constructed": 4,
+        "constructed": 0,
         "unlabelled": 0,
-        "whitespace": 4
+        "whitespace": 0
       },
       "runs": [
-        {
-          "role": "expiry",
-          "serial": false,
-          "die": "bc-legend-condensed",
-          "text": "EXPIRES JUNE 30 - 1986",
-          "fit": "natural",
-          "glyphs": [
-            {
-              "character": "E",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "3710597e5560f6d6264e94a11509f5b8b8eead04f94acbfd7ea303b79a54bc9f",
-              "matchesRegistryOutline": true,
-              "index": 0
-            },
-            {
-              "character": "X",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "f086d9346898e457c2b4a97f5c75d5ec2c1369c6dafaa7752f2524a21d1c5e15",
-              "matchesRegistryOutline": true,
-              "index": 1
-            },
-            {
-              "character": "P",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "bb56109bb7113e5fbb0e3140cb7085dd3f55765281034bba03885ed27113669f",
-              "matchesRegistryOutline": true,
-              "index": 2
-            },
-            {
-              "character": "I",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "6c441973b6d85b9ad8756b5bf0fbfd61515b62766b051f6c4093d15bffdf22aa",
-              "matchesRegistryOutline": true,
-              "index": 3
-            },
-            {
-              "character": "R",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "61c5f98effac16cf6961032c3d919865ec046743a556340c856e913fa26e4741",
-              "matchesRegistryOutline": true,
-              "index": 4
-            },
-            {
-              "character": "E",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "3710597e5560f6d6264e94a11509f5b8b8eead04f94acbfd7ea303b79a54bc9f",
-              "matchesRegistryOutline": true,
-              "index": 5
-            },
-            {
-              "character": "S",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "ad6ef1e7b5c2b47b897a4a5d89eea81718780e7b10ca07e8d579ffad77390808",
-              "matchesRegistryOutline": true,
-              "index": 6
-            },
-            {
-              "character": " ",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "d95eaa553820fcaf84eed8f645ebaad17182d8540ba3b02f23a36ae08ce4a71a",
-              "matchesRegistryOutline": true,
-              "index": 7
-            },
-            {
-              "character": "J",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "f3d4a68264aec39358297a2ca22c5085127c07640eddced17625727d087ffb04",
-              "index": 8
-            },
-            {
-              "character": "U",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "26fccc1faaed18125b3b408c0d799c9aa3f18ec4039a976f16e9c8650c677fdc",
-              "index": 9
-            },
-            {
-              "character": "N",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "118e779ae76c34f015a49a808c372d48a7a22fc56c7f4643dbabaf4c2d751fdb",
-              "index": 10
-            },
-            {
-              "character": "E",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "3710597e5560f6d6264e94a11509f5b8b8eead04f94acbfd7ea303b79a54bc9f",
-              "matchesRegistryOutline": true,
-              "index": 11
-            },
-            {
-              "character": " ",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "d95eaa553820fcaf84eed8f645ebaad17182d8540ba3b02f23a36ae08ce4a71a",
-              "matchesRegistryOutline": true,
-              "index": 12
-            },
-            {
-              "character": "3",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "c997b305af9961ea09f67dea8b8d84c9b1ed7d456964f3a17c29c1eabe742991",
-              "matchesRegistryOutline": true,
-              "index": 13
-            },
-            {
-              "character": "0",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "f85057db0fb0bffabe70d9a6332b3a4ef45d891beb58a528916413ec57dc92c1",
-              "index": 14
-            },
-            {
-              "character": " ",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "d95eaa553820fcaf84eed8f645ebaad17182d8540ba3b02f23a36ae08ce4a71a",
-              "matchesRegistryOutline": true,
-              "index": 15
-            },
-            {
-              "character": "-",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "915134f3f61b17715946cecc1bc0a2262ca2059bc21576bb7f983051f84b108a",
-              "matchesRegistryOutline": true,
-              "index": 16
-            },
-            {
-              "character": " ",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "d95eaa553820fcaf84eed8f645ebaad17182d8540ba3b02f23a36ae08ce4a71a",
-              "matchesRegistryOutline": true,
-              "index": 17
-            },
-            {
-              "character": "1",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "d327bf72539c40b193cbe7730350ca104f028edc83bb8e2f6119f5cb2bfc5869",
-              "matchesRegistryOutline": true,
-              "index": 18
-            },
-            {
-              "character": "9",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "27314c42b16651813c8eb73bfa53988a2833e444ac13fcbe54ed8a6bfa486edb",
-              "matchesRegistryOutline": true,
-              "index": 19
-            },
-            {
-              "character": "8",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "d79fb7ac6b6dff84e58426943503af96dd14cc288dba3f4dc2c16f617bafacce",
-              "matchesRegistryOutline": true,
-              "index": 20
-            },
-            {
-              "character": "6",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "58405bcc1b3da911b0d5acd64c1a4304055c3e83a64a8ac8e623f86a241fb0cf",
-              "matchesRegistryOutline": true,
-              "index": 21
-            }
-          ]
-        },
         {
           "role": "serial-left",
           "serial": true,
           "die": "bc-astro-4",
-          "text": "T3",
+          "text": "T4",
           "fit": "natural",
           "glyphs": [
             {
               "character": "T",
               "provenance": "research-candidate",
-              "unit": "research-later-class-trailer-floater",
-              "outlineSha256": "b94e87f8ff2e9af60496ab0065b85ad3c9648217a8c4d10cba5545a737b56bb7",
+              "unit": "research-later-class-transporter",
+              "outlineSha256": "207d3e746f67d1603dbd0d8ae60c887103613d6c3cb7e392f3461915e4f259f2",
               "matchesRegistryOutline": true,
               "index": 0
             },
             {
-              "character": "3",
+              "character": "4",
               "provenance": "research-candidate",
-              "unit": "research-later-class-trailer-floater",
-              "outlineSha256": "dc267dc6829a7ba328efa732d6c260eeda93383b5f6cc25d08c2f637127212e2",
+              "unit": "research-later-class-industrial-x-later",
+              "outlineSha256": "b6bb3801d7f59bc8e1a7eaffe1e40f2f78e80399a97bfe470a9d78bf2b5d1a69",
               "matchesRegistryOutline": true,
               "index": 1
             }
@@ -86765,38 +86091,38 @@
           "role": "serial-right",
           "serial": true,
           "die": "bc-astro-4",
-          "text": "7876",
+          "text": "2582",
           "fit": "natural",
           "glyphs": [
             {
-              "character": "7",
+              "character": "2",
               "provenance": "research-candidate",
-              "unit": "research-later-class-industrial-x-later",
-              "outlineSha256": "519e5bb2416430b8aec7cf75de299c947ba24cf9fedc6feac0f1c72dd714ee19",
+              "unit": "research-later-class-carrier-1988",
+              "outlineSha256": "665c253ade60129b03a61083b630473ea3822cc765f9debfaf6d8e3dea27e70f",
               "matchesRegistryOutline": true,
               "index": 0
             },
             {
-              "character": "8",
+              "character": "5",
               "provenance": "research-candidate",
-              "unit": "research-later-class-expo-presentation",
-              "outlineSha256": "3595a7b77766bc7f930c0e638777d296b0a671df2a22356ef0849f05b5a9856c",
+              "unit": "research-later-class-carrier-1988",
+              "outlineSha256": "2d3fd1b84963590fb9abf832a3f781c74dabefa2e7aaa14f57e1888b27baf880",
               "matchesRegistryOutline": true,
               "index": 1
             },
             {
-              "character": "7",
+              "character": "8",
               "provenance": "research-candidate",
-              "unit": "research-later-class-industrial-x-later",
-              "outlineSha256": "519e5bb2416430b8aec7cf75de299c947ba24cf9fedc6feac0f1c72dd714ee19",
+              "unit": "research-later-class-carrier-1988",
+              "outlineSha256": "b7a98469ace399d73ef196041b74a6107b7865d2d2ad3bee6cc150430eaf3cc7",
               "matchesRegistryOutline": true,
               "index": 2
             },
             {
-              "character": "6",
+              "character": "2",
               "provenance": "research-candidate",
-              "unit": "research-later-class-industrial-x-later",
-              "outlineSha256": "ffe377b6f6140a9cce32bb6e678ab5b9e92df6b46a1cc618aa4289b318098156",
+              "unit": "research-later-class-carrier-1988",
+              "outlineSha256": "665c253ade60129b03a61083b630473ea3822cc765f9debfaf6d8e3dea27e70f",
               "matchesRegistryOutline": true,
               "index": 3
             }
@@ -86804,6 +86130,13 @@
         }
       ],
       "textRuns": [
+        {
+          "role": "expiry",
+          "serial": false,
+          "text": "EXPIRES ",
+          "family": "\"Noto Serif\", serif",
+          "status": "portable-substitute"
+        },
         {
           "role": "province-left",
           "serial": false,
@@ -86838,9 +86171,12 @@
       "selectionLabel": "Waldale",
       "selectionCheck": "selected-die-rendered",
       "parts": {
-        "serial": "T3-7876",
+        "serial": "T4-2582",
         "palette": "1986",
         "die": "bc-waldale",
+        "decal": "blank",
+        "decalSerial": "",
+        "decalMonth": "JAN",
         "finish": "flat"
       },
       "validationError": null,
@@ -86848,214 +86184,33 @@
         "bc-waldale"
       ],
       "counts": {
-        "research": 20,
+        "research": 6,
         "profileOverride": 0,
-        "constructed": 4,
+        "constructed": 0,
         "unlabelled": 0,
-        "whitespace": 4
+        "whitespace": 0
       },
       "runs": [
-        {
-          "role": "expiry",
-          "serial": false,
-          "die": "bc-legend-condensed",
-          "text": "EXPIRES JUNE 30 - 1986",
-          "fit": "natural",
-          "glyphs": [
-            {
-              "character": "E",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "3710597e5560f6d6264e94a11509f5b8b8eead04f94acbfd7ea303b79a54bc9f",
-              "matchesRegistryOutline": true,
-              "index": 0
-            },
-            {
-              "character": "X",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "f086d9346898e457c2b4a97f5c75d5ec2c1369c6dafaa7752f2524a21d1c5e15",
-              "matchesRegistryOutline": true,
-              "index": 1
-            },
-            {
-              "character": "P",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "bb56109bb7113e5fbb0e3140cb7085dd3f55765281034bba03885ed27113669f",
-              "matchesRegistryOutline": true,
-              "index": 2
-            },
-            {
-              "character": "I",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "6c441973b6d85b9ad8756b5bf0fbfd61515b62766b051f6c4093d15bffdf22aa",
-              "matchesRegistryOutline": true,
-              "index": 3
-            },
-            {
-              "character": "R",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "61c5f98effac16cf6961032c3d919865ec046743a556340c856e913fa26e4741",
-              "matchesRegistryOutline": true,
-              "index": 4
-            },
-            {
-              "character": "E",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "3710597e5560f6d6264e94a11509f5b8b8eead04f94acbfd7ea303b79a54bc9f",
-              "matchesRegistryOutline": true,
-              "index": 5
-            },
-            {
-              "character": "S",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "ad6ef1e7b5c2b47b897a4a5d89eea81718780e7b10ca07e8d579ffad77390808",
-              "matchesRegistryOutline": true,
-              "index": 6
-            },
-            {
-              "character": " ",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "d95eaa553820fcaf84eed8f645ebaad17182d8540ba3b02f23a36ae08ce4a71a",
-              "matchesRegistryOutline": true,
-              "index": 7
-            },
-            {
-              "character": "J",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "f3d4a68264aec39358297a2ca22c5085127c07640eddced17625727d087ffb04",
-              "index": 8
-            },
-            {
-              "character": "U",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "26fccc1faaed18125b3b408c0d799c9aa3f18ec4039a976f16e9c8650c677fdc",
-              "index": 9
-            },
-            {
-              "character": "N",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "118e779ae76c34f015a49a808c372d48a7a22fc56c7f4643dbabaf4c2d751fdb",
-              "index": 10
-            },
-            {
-              "character": "E",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "3710597e5560f6d6264e94a11509f5b8b8eead04f94acbfd7ea303b79a54bc9f",
-              "matchesRegistryOutline": true,
-              "index": 11
-            },
-            {
-              "character": " ",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "d95eaa553820fcaf84eed8f645ebaad17182d8540ba3b02f23a36ae08ce4a71a",
-              "matchesRegistryOutline": true,
-              "index": 12
-            },
-            {
-              "character": "3",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "c997b305af9961ea09f67dea8b8d84c9b1ed7d456964f3a17c29c1eabe742991",
-              "matchesRegistryOutline": true,
-              "index": 13
-            },
-            {
-              "character": "0",
-              "provenance": "constructed",
-              "unit": null,
-              "outlineSha256": "f85057db0fb0bffabe70d9a6332b3a4ef45d891beb58a528916413ec57dc92c1",
-              "index": 14
-            },
-            {
-              "character": " ",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "d95eaa553820fcaf84eed8f645ebaad17182d8540ba3b02f23a36ae08ce4a71a",
-              "matchesRegistryOutline": true,
-              "index": 15
-            },
-            {
-              "character": "-",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "915134f3f61b17715946cecc1bc0a2262ca2059bc21576bb7f983051f84b108a",
-              "matchesRegistryOutline": true,
-              "index": 16
-            },
-            {
-              "character": " ",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "d95eaa553820fcaf84eed8f645ebaad17182d8540ba3b02f23a36ae08ce4a71a",
-              "matchesRegistryOutline": true,
-              "index": 17
-            },
-            {
-              "character": "1",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "d327bf72539c40b193cbe7730350ca104f028edc83bb8e2f6119f5cb2bfc5869",
-              "matchesRegistryOutline": true,
-              "index": 18
-            },
-            {
-              "character": "9",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "27314c42b16651813c8eb73bfa53988a2833e444ac13fcbe54ed8a6bfa486edb",
-              "matchesRegistryOutline": true,
-              "index": 19
-            },
-            {
-              "character": "8",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "d79fb7ac6b6dff84e58426943503af96dd14cc288dba3f4dc2c16f617bafacce",
-              "matchesRegistryOutline": true,
-              "index": 20
-            },
-            {
-              "character": "6",
-              "provenance": "research-candidate",
-              "unit": "research-control-logging-1986-expiry-r1",
-              "outlineSha256": "58405bcc1b3da911b0d5acd64c1a4304055c3e83a64a8ac8e623f86a241fb0cf",
-              "matchesRegistryOutline": true,
-              "index": 21
-            }
-          ]
-        },
         {
           "role": "serial-left",
           "serial": true,
           "die": "bc-waldale",
-          "text": "T3",
+          "text": "T4",
           "fit": "natural",
           "glyphs": [
             {
               "character": "T",
               "provenance": "research-candidate",
-              "unit": "research-later-class-trailer-floater",
-              "outlineSha256": "b94e87f8ff2e9af60496ab0065b85ad3c9648217a8c4d10cba5545a737b56bb7",
+              "unit": "research-later-class-transporter",
+              "outlineSha256": "207d3e746f67d1603dbd0d8ae60c887103613d6c3cb7e392f3461915e4f259f2",
               "matchesRegistryOutline": true,
               "index": 0
             },
             {
-              "character": "3",
+              "character": "4",
               "provenance": "research-candidate",
-              "unit": "research-later-class-trailer-floater",
-              "outlineSha256": "dc267dc6829a7ba328efa732d6c260eeda93383b5f6cc25d08c2f637127212e2",
+              "unit": "research-later-class-industrial-x-later",
+              "outlineSha256": "b6bb3801d7f59bc8e1a7eaffe1e40f2f78e80399a97bfe470a9d78bf2b5d1a69",
               "matchesRegistryOutline": true,
               "index": 1
             }
@@ -87065,16 +86220,24 @@
           "role": "serial-right",
           "serial": true,
           "die": "bc-waldale",
-          "text": "7876",
+          "text": "2582",
           "fit": "natural",
           "glyphs": [
             {
-              "character": "7",
+              "character": "2",
               "provenance": "research-candidate",
-              "unit": "research-later-class-industrial-x-later",
-              "outlineSha256": "519e5bb2416430b8aec7cf75de299c947ba24cf9fedc6feac0f1c72dd714ee19",
+              "unit": "research-later-class-transporter",
+              "outlineSha256": "e4370d626b2d977eedbf0a7563b098c4d2dd8ca5133e5f28f5fb1fadef455f94",
               "matchesRegistryOutline": true,
               "index": 0
+            },
+            {
+              "character": "5",
+              "provenance": "research-candidate",
+              "unit": "research-later-class-industrial-x-later",
+              "outlineSha256": "f36ebeeeec5d088075239e36c17a8788c3ee1eecf2aefa8fc273181adbd8451c",
+              "matchesRegistryOutline": true,
+              "index": 1
             },
             {
               "character": "8",
@@ -87082,21 +86245,13 @@
               "unit": "research-later-class-transporter",
               "outlineSha256": "d98b55525967b255f88e79d96f24ee749ee1d6c5ab3901d80abeddf81ec64fc2",
               "matchesRegistryOutline": true,
-              "index": 1
-            },
-            {
-              "character": "7",
-              "provenance": "research-candidate",
-              "unit": "research-later-class-industrial-x-later",
-              "outlineSha256": "519e5bb2416430b8aec7cf75de299c947ba24cf9fedc6feac0f1c72dd714ee19",
-              "matchesRegistryOutline": true,
               "index": 2
             },
             {
-              "character": "6",
+              "character": "2",
               "provenance": "research-candidate",
-              "unit": "research-later-class-industrial-x-later",
-              "outlineSha256": "ffe377b6f6140a9cce32bb6e678ab5b9e92df6b46a1cc618aa4289b318098156",
+              "unit": "research-later-class-transporter",
+              "outlineSha256": "e4370d626b2d977eedbf0a7563b098c4d2dd8ca5133e5f28f5fb1fadef455f94",
               "matchesRegistryOutline": true,
               "index": 3
             }
@@ -87104,6 +86259,13 @@
         }
       ],
       "textRuns": [
+        {
+          "role": "expiry",
+          "serial": false,
+          "text": "EXPIRES ",
+          "family": "\"Noto Serif\", serif",
+          "status": "portable-substitute"
+        },
         {
           "role": "province-left",
           "serial": false,
@@ -101344,7 +100506,7 @@
           "serial": true,
           "die": "bc-hisigns-1982",
           "text": "P18·262",
-          "fit": "natural",
+          "fit": "reduced",
           "glyphs": [
             {
               "character": "P",
@@ -118468,8 +117630,8 @@
       ],
       "counts": {
         "research": 24,
-        "profileOverride": 0,
-        "constructed": 5,
+        "profileOverride": 3,
+        "constructed": 2,
         "unlabelled": 0,
         "whitespace": 1
       },
@@ -118700,23 +117862,23 @@
           "glyphs": [
             {
               "character": "V",
-              "provenance": "constructed",
+              "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "b226c222961efadab1b0bc23fed720821c641e13f85175189f35131899e23bff",
+              "outlineSha256": "cc7028aa5b96cd473a8b9708542fca5adc0609fd96f6961915d8821dc76881ce",
               "index": 0
             },
             {
               "character": "E",
-              "provenance": "constructed",
+              "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "b4d6101c4dbbdf1b70d3619ac3733e3211368df3e722e666ab4eae3e66338cf7",
+              "outlineSha256": "688a52cb1bff387f3f8a1f71fcda8d8e32ddbf7924e30ec9e11aa891dad8cc49",
               "index": 1
             },
             {
               "character": "7",
-              "provenance": "constructed",
+              "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "0230d71b7a58675efb0da061fc986c5e87dc2624f8be781401f12c445ed0be4f",
+              "outlineSha256": "770a32514d2e68501e48e8e7ac00df3a51d3701aeba37427f15ffbf1dc5b840c",
               "index": 2
             },
             {

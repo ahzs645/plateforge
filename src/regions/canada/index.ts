@@ -10,6 +10,7 @@ import { BC_SAMPLE_FAMILIES, bcSampleFormats } from './bc-samples';
 import { BC_MUNICIPAL_ERAS, BC_MUNICIPAL_FAMILIES, BC_MUNICIPAL_FORMATS } from './bc-municipal';
 import { withBcDecals, withBcDies } from './bc-dies';
 import { BC_LATER_RECIPES } from './bc-later';
+import { withFamilySpecimens } from './bc-family-specimens';
 import { BC_SUBTYPES, withBcClassification } from './bc-classification';
 import type { PlateEra, PlateFamily, PlateGap } from '../../core/types';
 
@@ -60,7 +61,7 @@ export const britishColumbia = {
     ...bcSampleFormats((id) => BASE_FORMATS.find((f) => f.id === id)),
     ...BC_VEHICLE_FORMATS, ...BC_TRADE_FORMATS, ...BC_SPECIALTY_FORMATS, ...BC_OFFICIAL_FORMATS, ...BC_MUNICIPAL_FORMATS,
   // The renderer binds research dies by format id (src/templates/dies/research-dies.ts).
-  ].map((f) => ({ ...withBcClassification(f), design: { ...f.design, formatId: f.id } })),
+  ].map((f) => withFamilySpecimens({ ...withBcClassification(f), design: { ...f.design, formatId: f.id } })),
   families: [...BC_FAMILIES, ...BC_VEHICLE_FAMILIES, ...BC_TRADE_FAMILIES, ...BC_SPECIALTY_FAMILIES, ...BC_OFFICIAL_FAMILIES, ...BC_MUNICIPAL_FAMILIES, ...BC_SAMPLE_FAMILIES],
   subtypes: BC_SUBTYPES,
   eras: [...BC_ERAS, ...BC_VEHICLE_ERAS, ...BC_TRADE_ERAS, ...BC_SPECIALTY_ERAS, ...BC_OFFICIAL_ERAS, ...BC_MUNICIPAL_ERAS],

@@ -392,20 +392,55 @@ const loggingPF = recipe('industrial-logging-pf-1938', '1938 Forestry Department
   serial: { x: b1938.w * 0.465, baseline: b1938.h * 0.65, cap: b1938.h * 0.48, maxWidth: b1938.w * 0.8, die: 'bc-tacey-1936' },
   note: 'Only a rusted 1938 PF-91 is known, so the colours are ASSUMED to be the 1938 passenger brown and cream; the layout and 286 × 136 mm size follow the 1938 passenger base the plate is stamped on.',
 });
+// BCpl8s, Logging.htm, quarterly issue tables. Each row gives the starts of the
+// March, June, September and December runs and their common production quantity.
+const loggingBlocks: Record<number, readonly [number, number, number, number, number]> = {
+  1980: [1000, 29000, 54000, 79000, 3500], 1981: [10000, 32500, 57500, 82500, 3500],
+  1982: [13500, 36000, 61000, 86000, 4000], 1983: [17500, 40000, 65000, 90000, 4000],
+  1984: [1000, 44000, 69000, 94000, 4000], 1986: [9500, 32500, 55500, 78506, 4500],
+  1987: [14000, 37000, 60000, 84500, 6000], 1988: [20000, 43000, 66000, 90500, 6000],
+};
+const loggingExpiry: NonNullable<KitRecipe['legendTokens']> = (parts, paletteYear) => {
+  const year = Number(paletteYear || parts.palette || 1984);
+  const number = Number((parts.serial ?? '').replace(/[^0-9]/g, ''));
+  if (year < 1980) {
+    const q = year === 1979 ? [19150, 26443, 51444].indexOf(number)
+      : number >= 50000 ? 2 : number >= 25000 ? 1 : 0;
+    const date = ['31-5-', '31-8-', '30-11-'][q];
+    return {expiry: date ? date + String(year).slice(2) : ''};
+  }
+  const blocks = loggingBlocks[year];
+  let quarter = blocks?.slice(0,4).findIndex((first, i) =>
+    number >= first && number < first + blocks[4] && !(year === 1986 && i === 3 && number > 82999)) ?? -1;
+  if (year === 1986 && number === 84388) quarter = 3; // photographed above the table's upper bound
+  if (quarter < 0) return {expiry: ''};
+  if (year >= 1985) return {expiry: ['MAR. 31', 'JUNE 30', 'SEPT. 30', 'DEC. 31'][quarter] + ', ' + year};
+  const month = [3, 6, 9, 12][quarter], day = [31, 30, 30, 31][quarter], yy = String(year).slice(2);
+  return {expiry: year === 1984 ? day + '.' + String(month).padStart(2, '0') + '.' + yy : day + '-' + month + '-' + yy};
+};
+function laterLoggingRuns(years: number[], split: number) {
+  return years.flatMap(year => {
+    const blocks = loggingBlocks[year];
+    return blocks.slice(0,4).map((from, i) => ({prefix: 'T', from,
+      to: year === 1986 && i === 3 ? 82999 : from + blocks[4] - 1, fmt: fixed(5, split)}));
+  });
+}
+const annualExpiry = {legendTokens: loggingExpiry};
 const logging1961 = annual('industrial-logging-1961', '1961–62 Logging · EXPIRES', B302('#e4abac', '#4e282e'), SRC.logging,
-  { top: 'EXPIRES 31-8-{yy}', year: 'bottom-right', bottom: 'whole', serialDie: 'bc-oakalla-1955', legendDie: 'bc-legend-1955', topCap: 13 });
+  { top: 'EXPIRES {expiry}', year: 'bottom-right', bottom: 'whole', serialDie: 'bc-oakalla-1955', legendDie: 'bc-legend-1955', topCap: 13 }, annualExpiry);
 const logging1963 = annual('industrial-logging-1963', '1963–71 Logging · EXP.', B302('#214d93', '#e8dfce'), SRC.logging,
-  { top: 'EXP. 31-8-{yy}', year: 'bottom-right', bottom: 'whole', serialDie: 'bc-oakalla-1955', legendDie: 'bc-legend-1964', topCap: 13 });
+  { top: 'EXP. {expiry}', year: 'bottom-right', bottom: 'whole', serialDie: 'bc-oakalla-1955', legendDie: 'bc-legend-1964', topCap: 13 }, annualExpiry);
 const logging1972 = annual('industrial-logging-1972', '1972–79 Logging · EXP.', B302('#dde2df', '#2e6a55'), SRC.logging,
-  { top: 'EXP. 31-8-{yy}', bottom: 'whole', serialDie: 'bc-oakalla-1973', legendDie: 'bc-legend-1973', topCap: 13 });
+  { top: 'EXP. {expiry}', bottom: 'whole', serialDie: 'bc-oakalla-1973', legendDie: 'bc-legend-1973', topCap: 13 }, annualExpiry);
 const logging1980 = annual('industrial-logging-1980', '1980–83 Logging · EXP', B300('#ecebdd', '#c26333'), SRC.logging,
-  { top: 'EXP 30-6-{yy}', bottom: 'whole', serialDie: 'bc-acme-1979', legendDie: 'bc-legend-acme', topCap: 13 });
-const logging1984 = base1979('industrial-logging-1984', '1984 Logging · EXP. 30.06.84', B300('#f2f0ee', '#d9642e'), SRC.logging, 'EXP. 30.06.84', DOT, { cap: 13, maxWidth: 120 });
+  { top: 'EXP {expiry}', bottom: 'whole', serialDie: 'bc-acme-1979', legendDie: 'bc-legend-acme', topCap: 13 }, annualExpiry);
+const logging1984Base = base1979('industrial-logging-1984', '1984 Logging · quarterly expiry', B300('#f2f0ee', '#d9642e'), SRC.logging, 'EXP. {expiry}', DOT, { cap: 13, maxWidth: 120 });
+const logging1984 = {...logging1984Base, ...annualExpiry, serial: {...logging1984Base.serial, x: 146, maxWidth: 293, spacing: 14}};
 const loggingStrip = flagBase('industrial-logging-1985', '1985–88 Logging · expiry strip', SRC.logging, { extra: {
-  // Reverse-printed strip across the top instead of the slogan; the legend is set with a die so the year can change.
-  art: [{ art: 'trade-solid', x: 58, y: 18, width: 200, height: 21, color: '#1c2486', role: 'expiry-strip' }],
-  legends: [t('EXPIRES JUNE 30 - {yyyy}', 158, 34, 11, 'bc-legend-condensed', { maxWidth: 186, color: '#f4f6f8', role: 'expiry' })],
-  fontLegends: FLANKS('#1c2486'),
+  legendTokens: loggingExpiry,
+  art: [{ art: 'trade-solid', x: 50, y: 21, width: 201, height: 18, color: '#1c2486', role: 'expiry-strip' }],
+  legends: [],
+  fontLegends: [serif('EXPIRES {expiry}', 150, 35, 15.2, '#f4f6f8', {width: 182, role: 'expiry'}), ...FLANKS('#1c2486')],
 } });
 const loggingFlag = flagBase('industrial-logging-flag', 'Flag Logging · T', SRC.logging);
 
@@ -431,7 +466,9 @@ const saSplit = annual('industrial-sa-1973', '1973–75 Special Agreement · GR 
   { top: 'BEAUTIFUL', year: 'split-top', bottom: 'split', serialDie: 'bc-oakalla-1973', legendDie: 'bc-legend-1973' });
 const saWhole = annual('industrial-sa-1976', '1976–78 Special Agreement · GR / CL', B300('#e4e6e4', '#bd2b1d'), SRC.sa,
   { top: 'BEAUTIFUL', year: 'split-top', bottom: 'whole', serialDie: 'bc-oakalla-1973', legendDie: 'bc-legend-1973' });
-const sa1979 = base1979('industrial-sa-1979', '1979 Special Agreement', B300('#ecebf0', '#b0324c'), SRC.sa, null);
+const saBase = base1979('industrial-sa-1979', '1979 Special Agreement', B300('#ecebf0', '#b0324c'), SRC.sa, null);
+const sa1979: KitRecipe = {...saBase, serial: {...saBase.serial, spacing: 9,
+  displayText: value => value === 'CL-786' ? value.replace('-', '·') : value}};
 const saFlag = flagBase('industrial-sa-flag', 'Flag Special Agreement · SA', SRC.sa);
 const SA_RUNS: Run[] = [{ prefix: 'GR', from: 1, to: 400, fmt: fixed(3) }, { prefix: 'CL', from: 501, to: 800, fmt: fixed(3) }];
 
@@ -486,7 +523,7 @@ const industrialSpecs: Spec[] = [
   { id: 'industrial-logging-1961', label: '1961–62 Logging · EXPIRES', family: 'industrial', era: 'industrial-annual', period: [1961, 1962], recipe: logging1961,
     palettes: [pal(1961, '#e4abac', '#4e282e', 'maroon on pink'), pal(1962, '#54282e', '#dfb2ae', 'pink on maroon')],
     grammar: runs('T1–T59-999 (quarterly blocks from T1, T25-000, T50-000)', { prefix: 'T', from: 1, to: 59999, fmt: dash3 }),
-    description: 'Quarterly Logging Truck plates distinguished by the full word EXPIRES and a date at the top (EXPIRES 31-8-61), BRITISH COLUMBIA and the year below. The date is fixed at the photographed 31 August quarter; other quarters differ. 1962 colours follow the passenger plate.' },
+    description: 'Quarterly Logging Truck plates distinguished by the full word EXPIRES and a date at the top (EXPIRES 31-8-61), BRITISH COLUMBIA and the year below. The serial block determines the May, August or November expiry. 1962 colours follow the passenger plate.' },
   { id: 'industrial-logging-1963', label: '1963–71 Logging · EXP.', family: 'industrial', era: 'industrial-annual', period: [1963, 1971], recipe: logging1963,
     palettes: [pal(1965, '#214d93', '#e8dfce', 'white on blue'), ...[1964, 1966, 1967, 1968, 1969].map(PASSENGER_196X)],
     grammar: runs('T1–T2-900 and quarterly blocks to T59-999', { prefix: 'T', from: 1, to: 59999, fmt: dash3 }),
@@ -494,19 +531,19 @@ const industrialSpecs: Spec[] = [
   { id: 'industrial-logging-1972', label: '1972–79 Logging · EXP.', family: 'industrial', era: 'industrial-annual', period: [1972, 1979], recipe: logging1972,
     palettes: [pal(1974, '#e4e6e6', '#cf5e26', 'orange on white'), pal(1978, '#dde2df', '#2e6a55', 'green on white'), pal(1979, '#ecece6', '#202020', 'black on white')],
     dies: [{ id: 'bc-oakalla-1973', label: 'Oakalla (1973–77)' }, { id: 'bc-acme-1978', label: 'ACME Quebec dies (1978–79)' }, { id: 'bc-oakalla-1970', label: 'Oakalla (1970–72)' }],
-    grammar: runs('T1–T18-000 (T10-001–T15-000 in 1977, T15-001–T18-000 in 1978)', { prefix: 'T', from: 1, to: 18000, fmt: dash3 }),
-    description: 'Expiry date at the top, BRITISH COLUMBIA below and no year. The date is drawn as 31-8-yy; the 1979 plate reads 31-5-79 and the 1974 plate splits BRITISH and COLUMBIA.' },
+    grammar: includeSpecimens(runs('Three quarterly T blocks, with the known 1979 examples', {prefix: 'T', from: 1, to: 18000, fmt: dash3}, {prefix: 'T', from: 25001, to: 43000, fmt: dash3}, {prefix: 'T', from: 50001, to: 73000, fmt: dash3}), new Set(['T19-150'])),
+    description: 'Expiry date at the top, BRITISH COLUMBIA below and no year. The serial block determines the expiry. Only the three photographed numbers have confirmed dates for 1979.' },
   { id: 'industrial-logging-1980', label: '1980–83 Logging · EXP', family: 'industrial', era: 'industrial-decal', period: [1980, 1983], recipe: logging1980,
     palettes: [pal(1980, '#ecebdd', '#c26333', 'orange on white'), pal(1981, '#f0f0f0', '#202020', 'black on white'), pal(1982, '#ecebdd', '#c26333', 'orange on white'), pal(1983, '#f0f0f0', '#202020', 'black on white')], dies: DIES_1979,
-    grammar: runs('T01-000–T04-499 (1980), T10-000–T21-499 (1981–83)', { prefix: 'T', from: 1000, to: 4499, fmt: fixed(5, 3) }, { prefix: 'T', from: 10000, to: 21499, fmt: fixed(5, 3) }),
-    description: 'Orange on white in 1980, rotated with the 1979 black on white scheme; EXP 30-6-80 at the top. The expiry is drawn at the photographed 30 June quarter.' },
-  { id: 'industrial-logging-1984', label: '1984 Logging · EXP. 30.06.84', family: 'industrial', era: 'industrial-decal', period: [1984, 1984], recipe: logging1984, dies: DIES_1979, decals: [1985, 1985],
-    grammar: includeSpecimens(runs('T01-000–T04-999 per the issue table, plus photographed T46-912 and T94-077', { prefix: 'T', from: 1000, to: 4999, fmt: fixed(5, 3) }, { prefix: 'T', from: 40000, to: 49999, fmt: fixed(5, 3) }), new Set(['T94-077'])),
+    grammar: runs('Quarterly T blocks in the 1980–83 issue tables', { prefix: 'T', from: 1000, to: 4499, fmt: fixed(5, 3) }, { prefix: 'T', from: 10000, to: 21499, fmt: fixed(5, 3) }, ...laterLoggingRuns([1980, 1981, 1982, 1983], 3)),
+    description: 'Orange on white in 1980, rotated with the 1979 black on white scheme; EXP 30-6-80 at the top. The serial block determines the calendar-quarter expiry.' },
+  { id: 'industrial-logging-1984', label: '1984 Logging · quarterly expiry', family: 'industrial', era: 'industrial-decal', period: [1984, 1984], recipe: logging1984, dies: DIES_1979, decals: [1985, 1985],
+    grammar: includeSpecimens(runs('Quarterly T blocks in the 1984 issue table', { prefix: 'T', from: 1000, to: 4999, fmt: fixed(5, 3) }, { prefix: 'T', from: 40000, to: 49999, fmt: fixed(5, 3) }, ...laterLoggingRuns([1984], 3)), new Set(['T94-077'])),
     description: 'The 1984 plate (thought to be by High Signs) writes the date with dots (30.06.84) and adds a decal box between BRITISH and COLUMBIA.' },
   { id: 'industrial-logging-1985', label: '1985–88 Logging · expiry strip', family: 'industrial', era: 'industrial-flag', period: [1985, 1988], recipe: loggingStrip, dies: DIES_FLAG, decals: [1988, 1988],
-    palettes: [1986, 1987, 1988].map((y) => ({ ...pal(y, SHEETING, SERIAL_BLUE, 'blue strip'), label: `${y} · EXPIRES JUNE 30 - ${y}` })),
-    grammar: includeSpecimens(runs('T0-9500–T2-5999 per the table, plus photographed T3-3949 and T6-6565', { prefix: 'T', from: 9500, to: 39999, fmt: fixed(5, 4) }), new Set(['T6-6565'])),
-    description: 'Flag base with a reverse white-on-blue (or black) expiry strip across the top in place of the slogan (EXPIRES JUNE 30 - 1986) and small serif British / Columbia below. The strip lettering is serif on the plate but drawn with a legend die here so the year can change; the black strip and other quarters are not drawn.' },
+    palettes: [1986, 1987, 1988].map((y) => ({ ...pal(y, SHEETING, SERIAL_BLUE, 'blue strip'), label: `${y} · quarterly expiry` })),
+    grammar: includeSpecimens(runs('Quarterly T blocks in the 1986–88 issue tables', { prefix: 'T', from: 9500, to: 39999, fmt: fixed(5, 4) }, ...laterLoggingRuns([1986, 1987, 1988], 4)), new Set(['T8-4388'])),
+    description: 'Flag base with a reverse white-on-blue (or black) expiry strip across the top in place of the slogan (EXPIRES JUNE 30 - 1986) and small serif British / Columbia below. The printed serif date follows the quarterly issue tables. The strip colour is a reconstruction of the blue variant.' },
   { id: 'industrial-logging-flag', label: 'Flag Logging · T', family: 'industrial', era: 'industrial-flag', period: [1989, 2026], recipe: loggingFlag, dies: DIES_FLAG, decals: [1989, 2023],
     grammar: runs('T0-0001–T3-0750 (1989–2001)', { prefix: 'T', from: 1, to: 30750, fmt: fixed(5, 4) }),
     description: 'From 1989 Logging plates are on the flag base with decal renewal and the full “Beautiful British Columbia” across the top.' },
@@ -692,8 +729,9 @@ const prorate1964 = annual('carrier-prorate-1964', '1964–71 Prorate', B302('#e
   { top: 'BEAUTIFUL', year: 'top-right', bottom: 'split', serialDie: 'bc-oakalla-1955', legendDie: 'bc-legend-1964' });
 const prorate1972 = annual('carrier-prorate-1972', '1972–78 Prorate', B302('#f0f0f0', '#d83030'), SRC.prorate,
   { top: 'BEAUTIFUL', year: 'split-top', bottom: 'split', serialDie: 'bc-oakalla-1970', legendDie: 'bc-legend-1964' });
-const prorate1979 = annual('carrier-prorate-1979', '1979–80 Prorate · 19 PRORATE yy', B300('#f0f0f0', '#202020'), SRC.prorate,
+const prorate1979Base = annual('carrier-prorate-1979', '1979–80 Prorate · 19 PRORATE yy', B300('#f0f0f0', '#202020'), SRC.prorate,
   { top: 'PRORATE', year: 'split-top', bottom: 'whole', serialDie: 'bc-acme-1979', legendDie: 'bc-legend-acme' });
+const prorate1979 = {...prorate1979Base, serial: {...prorate1979Base.serial, cap: 77, maxWidth: 290, spacing: 10}};
 const prorate1981 = base1979('carrier-prorate-1981', '1981–84 Prorate · DEC yy', B300('#f4f4f4', '#202020'), SRC.cavr, 'DEC {yy}', DOT, { maxWidth: 80 });
 const prorateFlag1985 = flagBase('carrier-prorate-flag-1985', '1985–88 Prorate · red flag base', SRC.prorate, { sloganColor: '#c03040', serialColor: '#b82030', extra: {
   legends: [t('{yy}', 262, 136, 7, 'bc-legend-condensed', { color: '#b82030', role: 'year' })], decal: null,

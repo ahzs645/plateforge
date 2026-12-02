@@ -13,6 +13,7 @@ import '../../templates/bc/art-vehicles';
 import '../../templates/dies/early-trailer';
 import './bc-flag'; // registers the passenger flag recipes reused below
 import type { PlateEra, PlateFamily, PlateFormat, PlateStatus } from '../../core/types';
+import {photographedFace} from '../../templates/dies/bc-family-faces';
 import type { KitDecal, KitFontText, KitRecipe, KitSerial, KitShape, KitText } from '../../templates/bc/kit';
 import { kitFormat, kitRecipe, numericGrammar, type KitPalette, type SerialGrammar } from './bc-kit';
 import type { BcDecal } from './bc-decals';
@@ -318,10 +319,12 @@ const commercial: Spec[] = [
     grammar: g('99·99·AA, suffixes AA to DN (BB and BC not made)', ['99·99·\\A{s}', '99·99·B{s}', '99·99·C{s}', '99·99·D[A-HJ-N]'], { s: 'ABCDEFGHJKLMNPRSTVWXY' }, (s) => /·B[BC]$/.test(s)),
     description: 'Orange on white with the letters moved to the end and raised dots between the pairs (56·53·CA). BEAUTIFUL at top, BRITISH COLUMBIA and a small 76 below, and L-shaped rules forming renewal boxes in both top corners; the decal went top right. The series started at 00·01·CA and never passed DN. Size assumed 12 × 6 in. The serial is typed with the dots (the kit converts only one dash).' },
   { id: 'commercial-1979', label: 'Commercial 1979 · 99-99-AA', family: 'commercial', era: 'commercial-decal', period: [1979, 1986],
-    recipe: layout1979('commercial-1979', 'Commercial truck 1979 base', { ...cStd, ...GREEN }, SRC.c1979, 'BEAUTIFUL'), dies: ACME, decals: [1980, 1985],
+    recipe: layout1979('commercial-1979', 'Commercial truck 1979 base', { ...cStd, ...GREEN }, SRC.c1979, 'BEAUTIFUL', {
+      serial: SER({...cStd, ...GREEN}, 0.5, 0.67, 0.44, 0.97, 'bc-acme-1979', {spacing: 13,
+        displayText: value => value === '15-17-FB' ? value.replaceAll('-', '·') : value})}), dies: ACME, decals: [1980, 1985],
     palettes: [{ id: 'painted', label: 'Painted white base', background: GREEN.bg, ink: GREEN.ink }, { id: 'reflective', label: 'Reflectorized base (early 1980s)', background: '#c4cacb', ink: '#2a8a70' }],
     grammar: g('99-99-AA, suffixes FA to LY', ['99-99-[FGHJKL]{s}'], { s: 'ABCDEFGHJKLMNPRSTVWXY' }),
-    description: 'Green on white, the passenger 1979 layout with BEAUTIFUL on top and a bottom-centre decal box. Suffixes ran from F to L. Some plates were on an experimental reflectorized base (FA-5380). Photos show both raised dots and dashes between the pairs; dashes are drawn.' },
+    description: 'Green on white, the passenger 1979 layout with BEAUTIFUL on top and a bottom-centre decal box. Suffixes ran from F to L. Some plates were on an experimental reflectorized base (FA-5380). Photos show both raised dots and dashes between the pairs. The photographed 15·17·FB uses dots.' },
   { id: 'commercial-flag', label: 'Commercial flag · 9999-AA', family: 'commercial', era: 'commercial-flag', period: [1985, 2009],
     recipe: flagClass('commercial-flag', 'Commercial truck flag base · 9999-AA', SRC.c1985, false), dies: FLAG_DIES, decals: [1985, 2012],
     grammar: g('9999-AA (I, O, Q, U, Z excluded)', ['9999-{s}{s}'], { s: 'ABCDEFGHJKLMNPRSTVWXY' }, (s) => /-(M[ADP]|L[V-Y])$/.test(s)),
@@ -477,10 +480,11 @@ const S_NOZ = 'ABCDEFGHJKLMNPRSTVWXY';
 const trailerSmall = (w: number, h: number, p: KitPalette): Look => lookOf(w, h, p);
 
 function trailer1949(b: Look): KitRecipe {
+  const legends = [T(b, 'TRAILER', 0.42, 0.3, 0.16, 'bc-legend-1940', 'class-legend', 0.56, { spread: true }), T(b, '{yy}', 0.86, 0.3, 0.16, 'bc-legend-1940', 'year', 0.14),
+      ...column(b, 'BC', 0.085, [0.6, 0.86], 0.18, 'bc-legend-1940', 'bc')];
   return recipe('trailer-1949', 'Trailer 1949–71', b, SRC.trailer, {
-    holeAt: { x: [0.2, 0.8], y: [0.075, 0.925] },
-    legends: [T(b, 'TRAILER', 0.42, 0.3, 0.16, 'bc-legend-1940', 'class-legend', 0.56, { spread: true }), T(b, '{yy}', 0.86, 0.3, 0.16, 'bc-legend-1940', 'year', 0.14),
-      ...column(b, 'BC', 0.085, [0.6, 0.86], 0.18, 'bc-legend-1940', 'bc')],
+    holeAt: {x: [0.2, 0.8], y: [0.075, 0.925]}, legends,
+    layoutsByYear: {'1949': {legends, serial: SER(b, 0.64, 0.82, 0.355, 0.76, 'bc-early-1940', {spacing: 12})}},
     serial: SER(b, 0.57, 0.84, 0.44, 0.76, 'bc-early-1940'),
   });
 }
@@ -661,7 +665,7 @@ const trailers: Spec[] = [
     description: 'TRAILER over the number, FLOATER and 74 below, B over C at left; black on white (50451). 1975 issue: 50-001 to 55-000. Size assumed 12 × 6 in from the photo proportions.' },
   { id: 'trailer-floater-1979', label: 'Trailer floater 1979 base', family: 'trailer', era: 'trailer-decal', period: [1979, 1982],
     recipe: layout1979('trailer-floater-1979', 'Trailer floater 1979 base', { ...cStd, bg: '#f0f0f0', ink: '#d03040' }, SRC.floater, 'TRLR.FLOATER', {
-      serial: SER({ ...cStd, bg: '', ink: '' }, 0.5, 0.67, 0.44, 0.92, 'bc-acme-1979', { separator: { kind: 'dot' } }) }), dies: ACME, decals: [1980, 1982],
+      serial: SER({ ...cStd, bg: '', ink: '' }, 0.48, 0.67, 0.49, 0.96, 'bc-acme-1979', {spacing: 14, separator: {kind: 'dot'}}) }), dies: ACME, decals: [1980, 1982],
     grammar: numericGrammar([[55001, 99999]], true),
     description: 'Red on white 1979 layout with TRLR.FLOATER on top (66-358). The number range is not documented.' },
   { id: 'trailer-floater-1983', label: 'Trailer floater 1983 base', family: 'trailer', era: 'trailer-decal', period: [1983, 1986],
@@ -682,10 +686,11 @@ const M1949: KitPalette[] = [pal(1949, '#dba20f', '#3a2c14', 'black on yellow'),
   pal(1965, '#0f5a98', '#e0e8f0', 'white on blue'), pal(1971, '#1060b0', '#e8eef4', 'white on blue')];
 const mcSmall = (p: KitPalette): Look => lookOf(SMALL.w, SMALL.h, p);
 function motorcycle1949(id: string, label: string, b: Look, source: Source): KitRecipe {
+  const legends = [T(b, 'MOTORCYCLE', 0.43, 0.31, 0.16, 'bc-legend-1955', 'class-legend', 0.76), T(b, '{yy}', 0.89, 0.31, 0.16, 'bc-legend-1955', 'year', 0.13),
+      ...column(b, 'BC', 0.08, [0.59, 0.86], 0.17, 'bc-legend-1955', 'bc')];
   return recipe(id, label, b, source, {
-    holeAt: { x: [0.2, 0.8], y: [0.075, 0.925] },
-    legends: [T(b, 'MOTORCYCLE', 0.43, 0.31, 0.16, 'bc-legend-1955', 'class-legend', 0.76), T(b, '{yy}', 0.89, 0.31, 0.16, 'bc-legend-1955', 'year', 0.13),
-      ...column(b, 'BC', 0.08, [0.59, 0.86], 0.17, 'bc-legend-1955', 'bc')],
+    holeAt: { x: [0.2, 0.8], y: [0.075, 0.925] }, legends,
+    layoutsByYear: {'1949': {legends, serial: SER(b, 0.637, 0.811, 0.351, 0.78, 'bc-oakalla-1955', {profiles: photographedFace('bc-oakalla-1955', 'motorcycle-1949', source)})}},
     serial: SER(b, 0.57, 0.84, 0.42, 0.76, 'bc-oakalla-1955'),
   });
 }
@@ -693,7 +698,9 @@ function motorcycle1973(id: string, label: string, b: Look, source: Source): Kit
   return recipe(id, label, b, source, {
     holeAt: { x: [0.2, 0.8], y: [0.075, 0.925] },
     legends: [T(b, 'B.C.-73', 0.5, 0.25, 0.13, 'bc-legend-1964', 'bc-year', 0.4, { spacing: 12 }), T(b, 'MOTORCYCLE', 0.5, 0.9, 0.13, 'bc-legend-1964', 'class-legend', 0.7)],
-    serial: SER(b, 0.5, 0.67, 0.36, 0.9, 'bc-oakalla-1973'),
+    serial: id === 'motorcycle-1973'
+      ? SER(b, 0.512, 0.668, 0.347, 0.94, 'bc-oakalla-1973', {profiles: photographedFace('bc-oakalla-1973', 'motorcycle-1973', source)})
+      : SER(b, 0.5, 0.67, 0.36, 0.9, 'bc-oakalla-1973'),
   });
 }
 const MC_ORANGE = { bg: '#e9eaf2', ink: '#be582c' }, MC_BLUE = { bg: '#034696', ink: '#e0e8f4' };

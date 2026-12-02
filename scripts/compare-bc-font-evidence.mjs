@@ -25,7 +25,7 @@ const focusedIds = ['focus/0/1985-flag','focus/1/1985-flag','focus/2/1985-flag',
 const reviewedIds = [...focusedIds,...['bc-astro-1','bc-astro-2','bc-astro-3','bc-waldale'].map(id=>'1985-flag/'+id)];
 // Later reviews have their own narrow, source-documented scopes. Preserve the frozen
 // 1985 baseline and its eight checks; do not silently accept all future changes.
-const scopeFiles = ['bc-trailer-carrier-2026-11-28', 'bc-industrial']
+const scopeFiles = ['bc-trailer-carrier-2026-11-28', 'bc-industrial', 'bc-family-comparison']
   .map(folder => path.join(root, 'docs/research', folder, 'font-comparison-scope.json'));
 const args = process.argv.slice(2);
 const check = args.includes('--check');

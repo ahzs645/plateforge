@@ -10,7 +10,7 @@ import { createRng } from '../../core/random';
 import { BC_AK, kitFormat } from './bc-kit';
 
 const page = (name: string, file = `${name}.htm`) => ({ title: `BCpl8s · ${name.replace('-', ' ')}`, url: `https://www.bcpl8s.ca/${file}` });
-const SAMPLES = page('Sample'), PROTOTYPE = page('Prototype'), MOVIES = page('Movie-Props'), REPRO = page('Reproductions');
+const SAMPLES = page('Sample'), PROTOTYPE = page('Prototype'), MOVIES = page('Movies'), REPRO = page('Reproductions');
 
 export const BC_SAMPLE_FAMILIES: PlateFamily[] = [
   { id: 'samples', label: 'Samples, prototypes & props', summary: 'Official samples, unissued designs, film props and reproductions — none are issued registrations.' },

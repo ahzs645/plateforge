@@ -27,7 +27,7 @@ describe('photographed B.C. renewals', () => {
   it('accepts the DEC 1985 renewal on the dated T94-077 shell', () => {
     const format = BC_TRADE_FORMATS.find(f => f.id === 'industrial-logging-1984')!;
     const parts = {serial: 'T94-077', decal: '1985', decalMonth: 'DEC'};
-    expect(format.validate(parts)).toBeNull();
+    expect(format.validate!(parts)).toBeNull();
     expect(format.fields.find(f => f.key === 'decal')?.options?.map(o => o.value)).toContain('1985');
   });
 
@@ -35,7 +35,7 @@ describe('photographed B.C. renewals', () => {
     const f = BC_TRADE_FORMATS.find(x => x.id === 'industrial-logging-1985')!;
     for (const [serial, decalMonth] of [['T2-3228', 'MAR'], ['T6-6565', 'SEP']]) {
       const parts: Parts = {palette: '1988', serial, decal: '1988', decalMonth};
-      expect(f.validate(parts)).toBeNull();
+      expect(f.validate!(parts)).toBeNull();
       const svg = serializeSvgNode(buildKitScene(kitRecipe(f.id), parts, {...kitPalette(f.id, parts.palette), decal: kitDecal(f.id, parts)}));
       expect(svg).toContain('data-role="expiry-strip"');
       expect(svg).toContain('data-role="renewal-decal"');
