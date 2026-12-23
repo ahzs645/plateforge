@@ -171,6 +171,8 @@ export const DIE_PROFILES: readonly DieProfile[] = [
   {
     id: 'bc-legend-1924', label: 'Legend · 1924–39', params: { width: 66, stroke: 14, curve: 'stadium', tracking: 9, one: 'plain', three: 'round', four: 'closed', seven: 'straight', narrow: 0.5, wide: 1.2 },
     overrides: BC_LEGEND_SLANT,
+    // The traced letters average 20; constructed ones (P, E, F, G, digits) are drawn to match.
+    constructedStroke: 20,
     evidence: { status: 'photo-averaged', specimens: [page('1924-1929'), page('1936-1939')], notes: 'Letters traced from 1924–27 and 1931–32 plates (19 samples each). Bold condensed BRITISH COLUMBIA legend spanning the lower edge.' },
   },
   {

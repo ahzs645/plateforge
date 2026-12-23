@@ -28,6 +28,8 @@ export interface DieProfile {
   overrides?: Readonly<Record<string, SkeletonGlyph>>;
   /** Research-only profiles may reject unobserved characters instead of inventing a fallback. */
   allowConstructedFallback?: boolean;
+  /** Research-merged dies: stroke for constructed letters, so they match the traced ones beside them. */
+  constructedStroke?: number;
   /** Keep a dedicated source reconstruction when research candidates use incompatible geometry. */
   allowResearchReplacement?: boolean;
   /** Forward slant in degrees (early italic dies). */
@@ -47,8 +49,14 @@ export function dieGlyph(profile: DieProfile, char: string): SkeletonGlyph | nul
   let glyphs = cache.get(profile);
   if (!glyphs) { glyphs = new Map(); cache.set(profile, glyphs); }
   if (!glyphs.has(char)) glyphs.set(char, profile.overrides?.[char]
-    ?? (profile.allowConstructedFallback === false ? null : skeletonGlyph(char, profile.params)));
+    ?? (profile.allowConstructedFallback === false ? null : constructed(profile, char)));
   return glyphs.get(char)!;
+}
+function constructed(profile: DieProfile, char: string): SkeletonGlyph | null {
+  const stroke = profile.constructedStroke;
+  if (!stroke) return skeletonGlyph(char, profile.params);
+  const glyph = skeletonGlyph(char, { ...profile.params, stroke });
+  return glyph && { stroke, ...glyph };
 }
 export const dieSupports = (profile: DieProfile, text: string): boolean => [...text].every((c) => dieGlyph(profile, c) !== null);
 

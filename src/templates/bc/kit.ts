@@ -10,7 +10,7 @@ import { buildLeatherScene } from './leather-scene';
 import { leatherGeometry } from './leather-specimens';
 import { buildDieText, dieRunWidth, dieSupports, type DieProfile, type DieRun } from '../dies/engine';
 import { dieProfile } from '../dies/profiles';
-import { serialResearchContext, withResearchContext } from '../dies/research-dies';
+import { researchVariant, serialResearchContext, withResearchContext } from '../dies/research-dies';
 import { artwork } from './art';
 import { buildDaySticker, buildDecal, decalBox, type Box, type DecalArt } from './decal';
 
@@ -177,7 +177,8 @@ function textRun(t: KitText, ink: string): DieRun {
   const profile = dieProfile(t.die);
   let spacing = t.spacing;
   if (t.spread && t.maxWidth) {
-    const natural = (dieRunWidth(profile, t.text) * t.cap) / 100, gaps = [...t.text].length - 1;
+    // Measured with the lettering the run will be drawn in, so the spread line really fills its width.
+    const natural = (dieRunWidth(researchVariant(profile, t.role, t.text), t.text) * t.cap) / 100, gaps = [...t.text].length - 1;
     if (gaps > 0 && natural < t.maxWidth) spacing = ((t.maxWidth - natural) / gaps) * (100 / t.cap);
   }
   return buildDieText({ text: t.text, profile, x: t.x, baseline: t.baseline, capHeight: t.cap, maxWidth: t.maxWidth,

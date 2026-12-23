@@ -9,6 +9,8 @@ import { buildBcLaterScene } from '../bc/later-scene';
 import { buildBcScene, type BcDesign } from '../bc/scene';
 import { serializeSvgNode, type SvgNode } from '../svg-scene';
 import { buildDieText, dieGlyph } from './engine';
+import { skeletonGlyph } from './skeleton';
+import weights from './research-weights.json';
 import { dieProfile } from './profiles';
 import { installResearchRegistry, researchVariant, setResearchDiesEnabled, withResearchContext, type ResearchRegistry } from './research-dies';
 import { applyResearchTypefaces } from './research-text';
@@ -150,8 +152,11 @@ describe('research dies in the B.C. renderer', () => {
       const paths = glyph.children.filter((n): n is SvgNode => typeof n !== 'string' && n.tag === 'path').map(n => n.attrs.d);
       expect(paths, `${die} ${char}`).toEqual(dieGlyph(selected, char)!.paths);
       if (!selected.researchChars?.has(char)) {
+        // Still the selected type's own construction, drawn at the weight of the traced letters beside it.
         expect(glyph.attrs['data-source']).toBeUndefined();
-        expect(paths).toEqual(dieGlyph(dieProfile(die), char)!.paths);
+        expect(glyph.attrs['data-provenance']).toBe('constructed');
+        const { constructedStroke: stroke } = selected, own = dieProfile(die);
+        expect(paths).toEqual(skeletonGlyph(char, { ...own.params, stroke: stroke! })!.paths);
       }
     }
   });
@@ -228,10 +233,35 @@ describe('research dies in the B.C. renderer', () => {
       expect(BC_PASSENGER_RESEARCH_BINDINGS[format]).toBeUndefined();
       const profile = withResearchContext(format, () => dieProfile('bc-waldale'));
       for (const char of Object.keys(profile.researchSourceUnits ?? {})) {
-        const expected = registry.bindings[format]['bc-waldale'].find(id => Object.hasOwn(registry.units[id].glyphs, char));
-        expect(profile.researchSourceUnits![char]).toBe(expected);
+        // Ranking is kept among the units of one weight: the format's own bindings, never the passenger pool.
+        const id = profile.researchSourceUnits![char];
+        expect(registry.bindings[format]['bc-waldale']).toContain(id);
+        expect(Object.hasOwn(registry.units[id].glyphs, char)).toBe(true);
       }
     }
+  });
+
+  it('has a weight for every registry outline', () => {
+    expect(weights).toHaveLength(registry.glyphs.length);
+  });
+
+  it('draws a word in one stroke weight', () => {
+    const weigh = (unit: string, char: string) => weights[registry.units[unit].glyphs[char]];
+    for (const [format, die, role, text] of [
+      ['veteran-passenger', 'bc-waldale', 'serial', '002VAR'], ['olympic-motorcycle', 'bc-waldale', 'serial-right', '5660'],
+      ['municipal-city-chilliwack', 'municipal-legend', 'legend-1', 'CHILLIWHACK'], ['personalized-motorcycle', 'bc-waldale', 'serial', 'ALL4ME'],
+    ]) {
+      const profile = withResearchContext(format, () => researchVariant(dieProfile(die), role, text));
+      const drawn = [...text].map((c) => (profile.researchSourceUnits?.[c] ? weigh(profile.researchSourceUnits[c], c) : profile.constructedStroke!));
+      expect(Math.max(...drawn) / Math.min(...drawn), `${format} ${text}`).toBeLessThan(1.4);
+    }
+  });
+
+  it('does not use an M or W whose counters filled in when it was traced', () => {
+    const unit = 'research-city-chilliwack-city-1-smooth-r1';
+    expect(Object.hasOwn(registry.units[unit].glyphs, 'W')).toBe(true);
+    const profile = withResearchContext('municipal-city-chilliwack', () => researchVariant(dieProfile('municipal-legend'), 'legend-1', 'CHILLIWHACK'));
+    expect(profile.researchSourceUnits?.W).not.toBe(unit);
   });
 
   it('keeps the review policy restricted to recorded serial units', () => {
