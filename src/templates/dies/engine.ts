@@ -6,6 +6,7 @@
 import { node as n, type SvgNode } from '../svg-scene';
 import { skeletonGlyph, type SkeletonGlyph, type SkeletonParams } from './skeleton';
 import { researchVariant } from './research-dies';
+import { isMark, placementOf, spreadRun } from './placements';
 
 export interface DieEvidence {
   /** `specimen-matched`: proportions and diagnostic shapes read from BCpl8s die comparisons.
@@ -158,15 +159,17 @@ export function buildDieText(props: DieTextProps): DieRun {
   const spacing = p.profile.params.tracking + (p.letterSpacing ?? 0);
   const glyphs = [...p.text].map((c) => ({ char: c, glyph: dieGlyph(p.profile, c)! }));
   const close = p.blocks ? 1 : p.close ?? closeBlocks(p.profile, [p.text], p.maxWidth === undefined ? Infinity : (p.maxWidth * 100) / p.capHeight, p.letterSpacing, p.kerning);
-  const { width: natural, offsets } = layoutRun(p.profile, p.text, spacing, close, p.kerning, p.blocks);
+  const { width: natural, offsets: laid } = layoutRun(p.profile, p.text, spacing, close, p.kerning, p.blocks);
   let scale = p.capHeight / 100;
   const fit = p.maxWidth !== undefined && natural * scale > p.maxWidth + 1e-6 ? 'reduced' : 'natural';
   if (fit === 'reduced') scale = p.maxWidth! / natural;
   const width = natural * scale, height = 100 * scale;
+  const placed = placementOf(p.role, p.text);
+  const offsets = placed ? spreadRun(glyphs.map((g) => g.char), glyphs.map((g) => g.glyph.advance), laid, natural, placed) : laid;
   const left = p.anchor === 'start' ? p.x : p.anchor === 'end' ? p.x - width : p.x - width / 2;
   const children = glyphs.map(({ char, glyph }, i) => {
     const skew = p.profile.fallbackSlant && !p.profile.researchChars?.has(char) ? ` skewX(${-p.profile.fallbackSlant})` : '';
-    const item = n('g', { transform: `translate(${round(offsets[i])} 0)${skew}`, 'data-character': char,
+    const item = n('g', { transform: `translate(${round(offsets[i])} ${placed?.mark && isMark(char) ? placed.mark : 0})${skew}`, 'data-character': char,
       ...(p.profile.researchChars?.has(char) ? { 'data-source': 'research', 'data-provenance': 'research-candidate', ...(p.profile.researchSourceUnits?.[char] ? { 'data-research-unit': p.profile.researchSourceUnits[char] } : {}) } : { 'data-provenance': p.profile.overrides?.[char] ? 'profile-override' : 'constructed' }), ...(glyph.stroke ? { strokeWidth: glyph.stroke } : {}),
       ...(glyph.cap ? { strokeLinecap: glyph.cap } : {}),
       // Traced outlines are filled shapes, not centrelines.
@@ -177,9 +180,10 @@ export function buildDieText(props: DieTextProps): DieRun {
   });
   const slant = p.profile.slant ? ` skewX(${-p.profile.slant})` : '';
   // Reduced runs keep the baseline; the cap height shrinks with the width.
+  const tall = placed?.height ?? 1, x = left + (placed?.x ?? 0) + (width - width * tall) / 2, y = p.baseline + (placed?.y ?? 0) - height * tall;
   const node = n('g', { 'data-role': p.role, 'data-die': p.profile.id, 'data-fit': fit, ...(p.profile.filledStroke ? {'data-filled-stroke':p.profile.filledStroke,'data-ink-padding':round(p.profile.filledStroke*scale/2,5)} : {}), role: 'img', 'aria-label': p.text },
     n('title', {}, p.text),
-    n('g', { transform: `translate(${round(left)} ${round(p.baseline - height)}) scale(${round(scale, 5)})${slant}`,
+    n('g', { transform: `translate(${round(x)} ${round(y)}) scale(${round(scale * tall, 5)})${slant}`,
       fill: 'none', stroke: p.ink, strokeWidth: p.profile.params.stroke, strokeLinecap: 'square', strokeLinejoin: 'round' }, ...children));
   return { node, width, height, fit };
 }

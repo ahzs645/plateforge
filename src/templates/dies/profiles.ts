@@ -20,6 +20,7 @@ import {BC_CORRECTION_PRINTING,APEC_MOTORCADE_SERIAL,APEC_MILITARY_SERIAL,PG_BIC
 import { COMMERCIAL_1952_LEGEND, COMMERCIAL_1952_SERIAL, COMMERCIAL_1952_YEAR } from './commercial-1952';
 import { PCMR_PROFILE, PCMR_COMPANY_PROFILE } from './pcmr';
 import { researchVariant } from './research-dies';
+import { drawnFromFace } from './faces';
 import { BC_DATES, BC_LEGEND_SLANT, BC_LEGEND_SLIM, BC_LEGEND_STRAIGHT, BC_SLANT_1924, BC_SLIM_1936, BC_STRAIGHT_1928, BC_LEGEND_1940, BC_SERIAL_1940, BC_STRIP_1951, BC_TAB_1953, BC_LEGEND_1930, BC_THOMPSON_1930, BC_TIN_MACDONALD, BC_TIN_TACEY, BC_YEAR_1940, BC_YEAR_1952 } from './traced-1940';
 
 const page = (period: string) => ({ title: `BCpl8s · Passenger ${period.replace('-', '–')}`, url: `https://www.bcpl8s.ca/Passenger-${period}.html` });
@@ -289,10 +290,11 @@ export const DIE_PROFILES: readonly DieProfile[] = [
   })),
 ];
 
-const byId = new Map(DIE_PROFILES.map((p) => [p.id, p]));
+const byId = new Map(DIE_PROFILES.map((p) => [p.id, drawnFromFace(p)]));
 /** Lets family modules add their own profiles (e.g. small-format motorcycle dies) without editing this list. */
 export function registerDieProfile(...profiles: DieProfile[]): void {
-  for (const p of profiles) {
+  for (const profile of profiles) {
+    const p = drawnFromFace(profile);
     if (byId.has(p.id) && byId.get(p.id) !== p) throw new Error(`Duplicate die profile id ${p.id}`);
     byId.set(p.id, p);
   }

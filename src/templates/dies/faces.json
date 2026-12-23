@@ -1,0 +1,10 @@
+{
+  "serial-rounded-1936": {"label": "Rounded serial, 1936–54", "traced": false, "dies": ["bc-tacey-1936", "bc-early-1940", "bc-commercial-1952-serial"]},
+  "serial-oakalla": {"label": "Oakalla serial, 1955–78", "traced": false, "dies": ["bc-oakalla-1955", "bc-oakalla-1970", "bc-oakalla-1973"]},
+  "legend-early": {"label": "Small capitals, 1924–54", "traced": true, "dies": ["bc-legend-1924", "bc-legend-1928", "bc-legend-1936", "bc-legend-1940", "bc-commercial-1952-legend"]},
+  "legend-1955": {"label": "Small capitals, 1955–63", "traced": true, "dies": ["bc-legend-1955", "bc-class-1955"]},
+  "legend-1964": {"label": "Small capitals, 1930 and 1964–78", "traced": true, "dies": ["bc-legend-1964", "bc-class-1964", "bc-legend-1930", "bc-industrial-annualProvince", "bc-industrial-annualSlogan"]},
+  "legend-acme": {"label": "Small capitals, 1978–85", "traced": true, "dies": ["bc-legend-acme", "bc-class-1979"]},
+  "legend-1973": {"label": "Round-shouldered capitals, 1973–77", "traced": true, "dies": ["bc-legend-1973"]},
+  "legend-hisigns": {"label": "Small capitals, Hi-Signs", "traced": true, "dies": ["bc-legend-hisigns"]}
+}

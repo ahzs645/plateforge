@@ -113,6 +113,9 @@ export function subscribeResearchDies(listener: () => void): () => void {
 /** Changes whenever the registry loads or the toggle flips. */
 export const researchDiesVersion = (): number => version;
 
+/** The format a scene is being built for, if any. */
+export const renderingFormat = (): string | null => context;
+
 /** Renders `build` with research glyphs for `formatId` (synchronous scene builders only). */
 export function withResearchContext<T>(formatId: unknown, build: () => T): T {
   const previous = context;
