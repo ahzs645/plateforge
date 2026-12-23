@@ -1,6 +1,7 @@
 """Draw each stamped face once, from the median of every photograph of its letters.
 
-    python scripts/plate-review/trace-faces.py <work> <out.json> [proof.png]     (after overlap.py and families.py)
+    python scripts/plate-review/trace-faces.py <work> src/templates/dies/face-outlines.json [proof.png]
+                                                       (after overlap.py and families.py grouped)
 
 Letters are cut from the rectified photographs where overlap.py found them, brought to one cap height,
 registered on one another and reduced to their median, so dirt, glare and worn edges drop out. The
@@ -20,14 +21,45 @@ import potrace
 
 HERE = Path(__file__).resolve().parent
 WORK, OUT = Path(sys.argv[1]), Path(sys.argv[2])
-PROOF = sys.argv[3] if len(sys.argv) > 3 else None
+PROOF, ADD = sys.argv[3] if len(sys.argv) > 3 else None, 'add' in sys.argv
 sys.argv = ['overlap.py', str(WORK)]
 spec = importlib.util.spec_from_file_location('overlap', HERE/'overlap.py')
 overlap = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(overlap)
 cv2.setNumThreads(1)
-FACES = {f: v['dies'] for f, v in json.loads((HERE.parents[1]/'src/templates/dies/faces.json').read_text()).items()}
-FACE = {d: f for f, dies in FACES.items() for d in dies}
+LIBRARY = json.loads((HERE.parents[1]/'src/templates/dies/faces.json').read_text())
+FACE = {d: f for f, v in LIBRARY.items() for d in v['dies']}
+PLATE = {p: f for f, v in LIBRARY.items() for p in v.get('plates', [])}
+OWN = {d: chars for v in LIBRARY.values() for d, chars in v.get('own', {}).items()}
+# These settings lean the whole run, so their letters are stored upright.
+SLANT = {'serial-tacey-1924': 5, 'bc-tacey-1936': 4}
+# `add` keeps the outlines already in the library and only fills in faces and dies that have none.
+KEPT = json.loads(OUT.read_text()) if ADD else {}
+
+
+def named(die, char):
+    """Asked for by name, because it is drawn wrong: then a poor match is what to expect."""
+    traced = LIBRARY[FACE[die]]['traced'] if die in FACE else ''
+    return char in OWN.get(die, '') or isinstance(traced, str) and char in traced
+
+
+def pool_of(die, char, plate=None):
+    """Which alphabet a photographed letter helps to draw: its face's, or its die's own where that departs from the face."""
+    if plate in PLATE:
+        # A plate that mixes in characters of its own: they draw those, and nothing else.
+        name = PLATE[plate] if char in LIBRARY[PLATE[plate]]['traced'] else FACE.get(die)
+        if name is None or name != PLATE[plate] and LIBRARY[name]['traced'] is not True and char not in (LIBRARY[name]['traced'] or ''):
+            return None
+    elif char in OWN.get(die, ''):
+        name = die
+    else:
+        name = FACE.get(die)
+        traced = LIBRARY[name]['traced'] if name else False
+        if traced is not True and char not in (traced or ''):
+            return None
+    return None if name in KEPT else name
+
+
 CAP, BOX, UNIT = 120, 216, overlap.W/300
 SKIP = set()
 grouped = WORK/'families-grouped.json'
@@ -68,7 +100,7 @@ def cut(job):
             axis = np.linalg.solve(np.cov(view[ink].T)+np.cov(view[ground].T)+np.eye(3)*10, a-b)
             field = ((view-b) @ axis)/max(1e-6, float((a-b) @ axis))
             keep = cv2.dilate(drawn.astype(np.uint8), disc(35)).astype(np.float32)
-            out.append((FACE[die], l['char'], row['format'], l['score'], (np.clip(field, 0, 1)*keep*255).astype(np.uint8)))
+            out.append((pool_of(die, l['char'], row['format']), l['char'], row['format'], l['score'], (np.clip(field, 0, 1)*keep*255).astype(np.uint8)))
     return out
 
 
@@ -129,6 +161,9 @@ def outline(img):
 def finish(job):
     (face, char), samples = job
     ref, n, agree = average(samples)
+    if SLANT.get(face):
+        t = np.tan(np.radians(SLANT[face]))
+        ref = cv2.warpAffine(ref, np.float32([[1, t, -t*BOX/2], [0, 1, 0]]), (BOX, BOX))
     glyph, stroke, mask = outline(ref)
     return face, char, glyph, n, len({s[2] for s in samples}), agree, stroke, ref
 
@@ -137,7 +172,7 @@ if __name__ == '__main__':
     rows = {r['format']: r for r in json.loads((WORK/'renders/index.json').read_text())}
     jobs = []
     for p in json.loads((WORK/'overlap.json').read_text()):
-        L = [l for l in p['letters'] if 'iou' in l and l['die'] in FACE and l['char'].isalnum() and l['score'] > .86 and (p['format'], l['role'], l['die']) not in SKIP]
+        L = [l for l in p['letters'] if 'iou' in l and l['char'].isalnum() and pool_of(l['die'], l['char'], p['format']) and (l['score'] > .86 and (p['format'], l['role'], l['die']) not in SKIP or l['score'] > (.6 if p['format'] in PLATE else .72) and named(l['die'], l['char']))]
         if L and p['enlarged'] > .55:
             jobs.append((rows[p['format']], L))
     pool = defaultdict(list)
@@ -154,7 +189,12 @@ if __name__ == '__main__':
         strips[face].append((char, ref))
     for f in result.values():
         f['stroke'] = round(float(np.median(f['stroke'])), 1)
-    OUT.write_text(json.dumps(result, separators=(',', ':'), sort_keys=True)+'\n')
+    kept = {}
+    for name, f in result.items():
+        # A letter needs three photographs that agree, or two that agree closely.
+        glyphs = {c: g for c, g in f['glyphs'].items() if f['seen'][c][0] > 1 and f['seen'][c][2] > (.9 if f['seen'][c][0] >= 3 else .955)}
+        kept[name] = {'stroke': f['stroke'], 'glyphs': glyphs}
+    OUT.write_text(json.dumps(KEPT | kept, separators=(',', ':'), sort_keys=True)+'\n')
     for name, f in sorted(result.items()):
         print(name, 'stroke', f['stroke'], ' '.join(f"{c}:{v[0]}" for c, v in f['seen'].items()))
     if PROOF:

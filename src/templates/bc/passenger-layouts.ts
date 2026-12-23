@@ -49,10 +49,10 @@ export const TOTEM_1952: PassengerLayout & { emblem: { x: number; y: number; wid
   holes: [...rounds([96, 245, 258], [12.4, 140 - 11.3], 3.2), ...rounds([350 - TOTEM_TAB.width + TOTEM_TAB.cx], TOTEM_TAB.holeYs, 3)],
 };
 
-/** 1958 centenary, measured from No. 1858. */
+/** 1958 centenary, measured from No. 1858. The province line keeps the 1936–54 letters; the centenary line has the new ones. */
 export const CENTENARY_1958: PassengerLayout = {
   serial: { x: 150.5, baseline: 117, cap: 76, width: 268 }, rim: INSET_RIM,
-  lines: [province(35.7, 273, 35, 18.5), between('1858', 11.7, 52, 137.5, 15, 'centenary-from'),
+  lines: [between('BRITISH COLUMBIA', 35.7, 273, 35, 18.5, 'province', 'bc-legend-1940'), between('1858', 11.7, 52, 137.5, 15, 'centenary-from'),
     between('CENTENARY', 80.7, 231.7, 139.5, 17.5, 'centenary'), between('1958', 253, 293, 137.5, 15, 'centenary-to')],
   holes: fourSlots(300, 87.5, [11, 150 - 11.5], 24.5),
 };

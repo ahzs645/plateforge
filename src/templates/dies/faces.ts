@@ -13,7 +13,9 @@ import type { SkeletonGlyph } from './skeleton';
 import FACES from './faces.json';
 import OUTLINES from './face-outlines.json';
 
-export interface DieFace { id: string; label: string; traced: boolean; dies: readonly string[] }
+export interface DieFace { id: string; label: string; /** Drawn from photographs: every letter, or only the characters named. */ traced: boolean | string; dies: readonly string[];
+  /** Plates that set a die with these characters in place of its own (see `withFaceCharacters`). */ plates?: readonly string[];
+  /** Characters in which a die departs from the rest of its face, drawn from its own photographs. */ own?: Readonly<Record<string, string>> }
 export const DIE_FACES: readonly DieFace[] = Object.entries(FACES).map(([id, face]) => ({ id, ...face }));
 const byDie = new Map(DIE_FACES.flatMap((face) => face.dies.map((die) => [die, face] as const)));
 /** The face a die strikes, when more than one die or plate is known to share it. */
@@ -22,15 +24,25 @@ export const faceOf = (die: string): DieFace | undefined => byDie.get(die);
 type Outlines = Record<string, { stroke: number; glyphs: Record<string, { advance: number; paths: string[] }> }>;
 const drawn = new WeakMap<DieProfile, DieProfile>();
 export function drawnFromFace(profile: DieProfile): DieProfile {
-  const face = byDie.get(profile.id), outlines = face?.traced ? (OUTLINES as Outlines)[face.id] : undefined;
-  if (!outlines) return profile;
+  const face = byDie.get(profile.id), all = OUTLINES as Outlines;
+  const outlines = face?.traced ? all[face.id] : undefined, own = face?.own?.[profile.id] ? all[profile.id] : undefined;
+  if (!outlines && !own) return profile;
   let made = drawn.get(profile);
   if (!made) {
-    const glyphs = Object.fromEntries(Object.entries(outlines.glyphs).map(([char, glyph]): [string, SkeletonGlyph] => [char, { ...glyph, fill: true }]));
+    const glyphs = Object.fromEntries(Object.entries({ ...outlines?.glyphs, ...own?.glyphs }).map(([char, glyph]): [string, SkeletonGlyph] => [char, { ...glyph, fill: true }]));
+    const from = `${face!.label}: ${Object.keys(glyphs).join('')} are drawn from the median of all their photographs${face!.dies.length > 1 ? `, shared by ${face!.dies.join(', ')}` : ''}.`;
     drawn.set(profile, made = {
-      ...profile, overrides: { ...profile.overrides, ...glyphs }, constructedStroke: outlines.stroke, allowResearchReplacement: false,
-      evidence: { ...profile.evidence, status: 'photo-averaged', notes: `${face!.label}: ${Object.keys(glyphs).join('')} are drawn from the median of all their photographs, shared by ${face!.dies.join(', ')}. Other characters are built at the same weight. ${profile.evidence.notes}` },
+      ...profile, overrides: { ...profile.overrides, ...glyphs },
+      // Where only a few characters were redrawn, the die's own measured figures stand beside them.
+      ...(face!.traced === true ? { constructedStroke: outlines!.stroke, allowResearchReplacement: false } : { ownChars: [...new Set([...(profile.ownChars ?? ''), ...Object.keys(glyphs)])].join('') }),
+      evidence: { ...profile.evidence, ...(face!.traced === true ? { status: 'photo-averaged' as const } : {}), notes: `${from} ${profile.evidence.notes}` },
     });
   }
   return made;
+}
+
+/** A die that mixes in the characters of another face, as some plates do: Expo 86 has the Classic letters with a curled 6. */
+export function withFaceCharacters(profile: DieProfile, face: string): DieProfile {
+  const glyphs = Object.fromEntries(Object.entries((OUTLINES as Outlines)[face].glyphs).map(([char, glyph]): [string, SkeletonGlyph] => [char, { ...glyph, fill: true }]));
+  return { ...profile, overrides: { ...profile.overrides, ...glyphs }, ownChars: [...new Set([...(profile.ownChars ?? ''), ...Object.keys(glyphs)])].join('') };
 }

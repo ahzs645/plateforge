@@ -27,7 +27,7 @@ registerDieProfile(
     one: 'flag', three: 'round', four: 'closed', seven: 'straight', dash: {width: 34}},
   [chapter('Dealer', 'Dealer.htm'), chapter('Commercial Truck 1979–1986', 'CommercialTruck1979-1986.html')],
   {'/': {advance: 108, paths: ['M10 106 L98 -6']}}),
-  classLegend('1964-year', '1964–78 year figures', {width: 94, stroke: 17, curve: 'stadium', tracking: 14, narrow: 0.3, wide: 1.3, one: 'plain', three: 'round', four: 'closed', seven: 'straight'},
+  classLegend('1964-year', '1964–78 year figures', {width: 76, stroke: 15, curve: 'stadium', tracking: 14, narrow: 0.3, wide: 1.3, one: 'plain', three: 'round', four: 'closed', seven: 'straight'},
   [chapter('Commercial Truck 1964–1971', 'CommercialTruck1964-1971.html'), chapter('Dealer', 'Dealer.htm')]),
   classLegend('narrow', '1970–74 Motor Carrier shell', {width: 52, stroke: 16, curve: 'stadium', tracking: 9, narrow: 0.3, wide: 1.3,
     one: 'flag', three: 'round', four: 'closed', seven: 'straight', dash: {width: 30}},

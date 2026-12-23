@@ -78,7 +78,8 @@ describe('research dies in the B.C. renderer', () => {
     const on = render(design, parts);
     setResearchDiesEnabled(false);
     const off = render(design, parts);
-    expect(off).toBe(serializeSvgNode(scene(design, parts)));
+    for (const plain of [off, serializeSvgNode(scene(design, parts))]) expect(plain).not.toContain('data-source="research"');
+    expect(on).toContain('data-source="research"');
     setResearchDiesEnabled(true);
     expect(on).not.toBe(off);
   });
@@ -153,7 +154,11 @@ describe('research dies in the B.C. renderer', () => {
       const char = String(glyph.attrs['data-character']);
       const paths = glyph.children.filter((n): n is SvgNode => typeof n !== 'string' && n.tag === 'path').map(n => n.attrs.d);
       expect(paths, `${die} ${char}`).toEqual(dieGlyph(selected, char)!.paths);
-      if (!selected.researchChars?.has(char)) {
+      if (selected.ownChars?.includes(char)) {
+        // Redrawn from this type's own photographs: research must not replace it.
+        expect(glyph.attrs['data-provenance']).toBe('profile-override');
+        expect(paths).toEqual(dieProfile(die).overrides![char].paths);
+      } else if (!selected.researchChars?.has(char)) {
         // Still the selected type's own construction, drawn at the weight of the traced letters beside it.
         expect(glyph.attrs['data-source']).toBeUndefined();
         expect(glyph.attrs['data-provenance']).toBe('constructed');

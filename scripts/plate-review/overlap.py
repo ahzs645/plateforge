@@ -31,16 +31,54 @@ W, CAP, PAD = 1440, 40, 14
 SOURCES = families.originals()
 
 
+# Shaped or bent plates have no true corners to record; this is the frame round the plate in the photograph, read by eye.
+FRAMES = json.loads(Path(__file__).with_name('frames.json').read_text())
+
+
+def outline_corners(img, key):
+    """Corners for a shaped plate that has none marked: the frame round its silhouette, against that of the drawing."""
+    drawn = cv2.imread(str(WORK/f'renders/{key}.labels.png'), cv2.IMREAD_UNCHANGED)
+    shape = cv2.imread(str(WORK/f'renders/{key}.plate.png'), cv2.IMREAD_UNCHANGED)
+    if shape is None or drawn is None:
+        return None
+    k = 700/max(img.shape[:2])
+    small = cv2.resize(img, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
+    lab = cv2.cvtColor(cv2.copyMakeBorder(small, 4, 4, 4, 4, cv2.BORDER_REPLICATE), cv2.COLOR_BGR2LAB).astype(np.float32)
+    rim = np.concatenate([lab[:6].reshape(-1, 3), lab[-6:].reshape(-1, 3), lab[:, :6].reshape(-1, 3), lab[:, -6:].reshape(-1, 3)])
+    ground = np.median(rim, 0)
+    if np.percentile(np.linalg.norm(rim-ground, axis=1), 70) > 14:
+        return None  # no plain background to tell the plate from
+    m = (np.linalg.norm(cv2.GaussianBlur(lab, (0, 0), 1.2)-ground, axis=2) > 14).astype(np.uint8)
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+    n, parts, stats, _ = cv2.connectedComponentsWithStats(m)
+    if n < 2:
+        return None
+    j = 1+int(np.argmax(stats[1:, 4]))
+    x, y, w, h = (stats[j, i]-(4 if i < 2 else 0) for i in range(4))
+    ys, xs = np.where(shape[:, :, 3] > 40)
+    a = np.array([xs.min(), ys.min(), xs.max()+1, ys.max()+1], float)
+    H, X = shape.shape[:2]
+    if abs(np.log((w/h)/((a[2]-a[0])/(a[3]-a[1])))) > .12:
+        return None
+    sx, sy = w/(a[2]-a[0]), h/(a[3]-a[1])
+    left, top = x-a[0]*sx, y-a[1]*sy
+    q = np.array([[left, top], [left+X*sx, top], [left+X*sx, top+H*sy], [left, top+H*sy]])/k
+    return (q*[300/img.shape[1], 150/img.shape[0]]).ravel().tolist()
+
+
 def rectified(row):
-    if not row.get('image') or not row.get('corners'):
+    if not row.get('image'):
         return None
     try:
         img = families.cached_source(row['image'], SOURCES[row['image']], WORK/'photos', False)
     except Exception:
         return None
+    corners = row.get('corners') or FRAMES.get(row['format']) or outline_corners(img, row['format'])
+    if corners is None:
+        return None
     h, w = img.shape[:2]
     height = round(W*row['size']['height']/row['size']['width'])
-    src = np.float32(row['corners']).reshape(4, 2)*[w/300, h/150]
+    src = np.float32(corners).reshape(4, 2)*[w/300, h/150]
     # Shrink large originals first, so the warp does not alias.
     k = W/max(1, np.linalg.norm(src[1]-src[0]))
     if k < .7:
@@ -49,6 +87,9 @@ def rectified(row):
     m = cv2.getPerspectiveTransform(src.astype(np.float32), np.float32([[0, 0], [W, 0], [W, height], [0, height]]))
     out = cv2.warpPerspective(img, m, (W, height), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     return cv2.cvtColor(out, cv2.COLOR_BGR2LAB).astype(np.float32), 1/k
+
+
+FAR = bool(os.environ.get('FAR'))
 
 
 def principal(lab):
@@ -81,8 +122,8 @@ def match(field, mask, sxs, sys_, centre, reach, near=0):
     return best
 
 
-def sizes(tiny):
-    return ((1,), (1,)) if tiny else ((.88, .94, 1, 1.06, 1.12), (.94, 1, 1.06))
+def sizes(tiny, sx=1, sy=1):
+    return ((sx,), (sy,)) if tiny else ([sx*v for v in (.88, .94, 1, 1.06, 1.12)], [sy*v for v in (.94, 1, 1.06)])
 
 
 def stroke(mask):
@@ -133,7 +174,11 @@ def plate(row):
         centre = ((bx[0]+bx[2])/2, (bx[1]+bx[3])/2)
         field = principal(view).astype(np.float32)
         span = (.88, .91, .94, .97, 1, 1.03, 1.06, 1.09, 1.12) if len(items) > 2 else (.94, 1, 1.06)
-        v, sx, sy, cx, cy = (match(field, tight, span, (.94, 1, 1.06), centre, (CAP*.55, CAP*.4))+(1, 1, *centre))[:5]
+        up, reach = (.94, 1, 1.06), (CAP*.55, CAP*.4)
+        if FAR:  # For lines the usual search could not reach: larger, smaller and further off.
+            span, up, reach = np.arange(.76, 1.37, .06), np.arange(.82, 1.25, .06), (CAP*1.1, CAP*.7)
+        v, sx, sy, cx, cy = (match(field, tight, span, up, centre, reach, .12 if FAR else 0)+(1, 1, *centre))[:5]
+        fx, fy = (sx, sy) if FAR and abs(v) > .45 else (1, 1)
         # Second pass on the colour axis that best parts this line's ink from its ground.
         near = np.zeros(field.shape, np.float32)
         t = cv2.resize(tight, None, fx=sx, fy=sy, interpolation=cv2.INTER_AREA)
@@ -158,7 +203,7 @@ def plate(row):
             own = (((gx0+gx1)/2-x0)*k, ((gy0+gy1)/2-y0)*k)
             guess = (cx+(own[0]-centre[0])*sx, cy+(own[1]-centre[1])*sy)
             tiny = e['char'] in tuple('-·.‒,/')
-            found.append([e, glyph, own, tiny, match(field, glyph, *sizes(tiny), guess, (CAP*.42, CAP*.2), .8), (gx0, gx1, gy0, gy1)])
+            found.append([e, glyph, own, tiny, match(field, glyph, *sizes(tiny, fx, fy), guess, (CAP*.42, CAP*.2), .8), (gx0, gx1, gy0, gy1)])
         # One line was set in one go: a letter far from where the others put it was matched to something else.
         firm = [f for f in found if len(f[4]) == 5 and f[4][0] > .7 and not f[3]]
         if len(firm) > 3:
@@ -169,7 +214,7 @@ def plate(row):
             for f in found:
                 want = (start+slope*f[2][0], f[2][1]+level)
                 if len(f[4]) < 5 or abs(f[4][3]-want[0]) > CAP*.12 or abs(f[4][4]-want[1]) > CAP*.1:
-                    again = match(field, f[1], *sizes(f[3]), want, (CAP*.1, CAP*.07))
+                    again = match(field, f[1], *sizes(f[3], fx, fy), want, (CAP*.1, CAP*.07))
                     if len(again) == 5 and again[0] > .82*f[4][0]:
                         f[4] = again
         for e, glyph, own, tiny, r, (gx0, gx1, gy0, gy1) in found:

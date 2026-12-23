@@ -11,6 +11,7 @@ import type { KitArt, KitPanel, KitRecipe, KitShape, KitText } from '../../templ
 import { dieRunWidth } from '../../templates/dies/engine';
 import { dieProfile } from '../../templates/dies/profiles';
 import '../../templates/dies/municipal-stamps';
+import '../../templates/dies/porcelain-1914';
 import { MUNICIPAL_LAYOUTS, type PlateLayout } from './bc-municipal-layouts';
 import { MORE_MUNICIPAL_LAYOUTS } from './bc-municipal-more-layouts';
 import { kitFormat, numericGrammar, type KitPalette, type SerialGrammar } from './bc-kit';
@@ -115,7 +116,7 @@ export function measured(layout: PlateLayout, w: number, h: number, swap: NonNul
   if (!s) return { legends, turned, holes, rules };
   const die = stampId(s[1]), [l, t, r, b] = mm(s[2], s[3], s[4], s[5]), run = fitRun(s[0], die, l, t, r, b);
   const spacing = s[6] ?? (die.startsWith('municipal-') ? run.spacing : 0);
-  return { legends, turned, holes, rules, serial: { die, x: run.x, baseline: run.baseline, cap: run.cap, width: r - l, spacing } };
+  return { legends, turned, holes, rules, serial: { die, x: run.x, baseline: run.baseline, cap: run.cap, width: r - l, spacing, ...(s[7] ? { blocks: { width: s[7] * w / 100 } } : {}) } };
 }
 
 export function build(s: Spec): PlateFormat {
@@ -149,7 +150,7 @@ export function build(s: Spec): PlateFormat {
     fontLegends: [],
     shapes: [...(s.shapes ?? []), ...(plan?.rules ?? [])],
     ...(s.panels ? { panels: s.panels } : {}),
-    serial: { ...(at ? { x: at.x, baseline: at.baseline, cap: at.cap, die: at.die, maxWidth: Math.max(at.width + 0.05, s.room ? s.room * w : room(at.x)), ...(at.spacing ? { spacing: at.spacing } : {}) }
+    serial: { ...(at ? { x: at.x, baseline: at.baseline, cap: at.cap, die: at.die, maxWidth: Math.max(at.width + 0.05, s.room ? s.room * w : room(at.x)), ...(at.spacing ? { spacing: at.spacing } : {}), ...(at.blocks ? { blocks: at.blocks } : {}) }
       : { x: sx * w, baseline: sy * h, cap: scap * h, maxWidth: smw * w, die: s.sdie ?? SER }), ...(s.serialColor ? {color: s.serialColor} : {}) },
     decal: s.decal ?? null, ...(s.extraWells ? { extraWells: s.extraWells } : {}),
     embossed: !s.flat, ...(s.incised ? { incised: true } : {}), ...(s.status ? { status: s.status } : {}), source: s.source, note: s.note ?? NOTE,

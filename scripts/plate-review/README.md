@@ -15,6 +15,42 @@ PYTHON=/tmp/venv/bin/python scripts/plate-review/review.sh /tmp/review 1952 1967
 | `measurements.json` | Per plate: how far the serial's left edge, right edge and baseline are from the photograph, in 1/300 of the plate width; cap-height ratio; mean outline overlap |
 | `runs.json` | Stroke weight of every letter, and the words whose letters disagree |
 
+## Which letters are off: the overlap
+
+`measurements.json` judges a plate by its serial. The overlap judges every letter: each one is drawn in a
+colour of its own, looked for in the photograph near where it was drawn, and compared outline to outline.
+
+```sh
+elements.mjs <work>/renders 1440     # one coloured label image per plate, and what each colour is
+overlap.py <work>                    # per letter: how far off, how much larger or smaller, heavier, or differently shaped
+corrections.py <work>                # the list to correct, worst line first (corrections.json)
+```
+
+A line is off when it sits more than 2.5/300 of the plate width from its photograph, is more than 4% off in
+width or 6% in height, more than 16% off in weight, or when its outlines stray more than 2.4% of the letter
+height. Plates with no recorded corners are found by their outline, or by the frames in `frames.json`.
+
+## Which letters are the same: the faces
+
+`families.py <work> grouped` asks, line by line, which alphabet a photographed line resembles most, leaving
+that plate's own photograph out of the alphabets it is compared with. Two dies share a face when their lines
+cannot be told apart. `src/templates/dies/faces.json` records the answer, and `families-grouped.json` lists the
+lines that look more like another face than like their own.
+
+`trace-faces.py <work> src/templates/dies/face-outlines.json proof.png` then draws each letter of a face once,
+from the median of all its photographs. A letter needs three photographs that agree, or two that agree closely.
+
+## Where each line sits: the placements
+
+`place.py <work>` turns the overlap into `src/templates/dies/placements.json`: per line, a shift, a size, and
+each letter's own place (wording) or the spread and gaps (serials, which people edit). Repeat render, elements,
+overlap and `place.py <work> selection` with the plates listed in `moving.txt`; then `place.py <work> settle`
+keeps the best round of each line, or none at all if the recipe already matched best. To start again, empty
+the table to `{}` and remove `<work>/history.json`. Placements are tied to the recipe's own anchor: move a
+line in a recipe and its placement no longer applies, so measure it again.
+
+## Other scripts
+
 `weigh-research.mjs` weighs the traced research outlines into `src/templates/dies/research-weights.json`.
 The renderer uses those weights to keep a word in one stroke weight: it rejects traces whose counters
 filled in, borrows letters only from a source of similar weight, and draws anything still missing at the

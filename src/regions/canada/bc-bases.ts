@@ -8,6 +8,8 @@
  */
 import '../../templates/dies/bc-class-legends';
 import '../../templates/dies/early-trailer';
+import '../../templates/dies/motorcycle-early';
+import '../../templates/dies/municipal-stamps';
 import './bc-flag'; // registers the passenger flag shell reused below
 import type {KitDecal, KitRecipe, KitSerial, KitShape, KitText} from '../../templates/bc/kit';
 import {dieProfile} from '../../templates/dies/profiles';
@@ -73,7 +75,9 @@ const OAKALLA = {pitch: 44.5, gaps: {dot: 10, dash: 10, space: 10}};
 export const OAKALLA_1955: SerialPlace = {x: 151, baseline: 99.5, cap: 76, ...OAKALLA};
 export const OAKALLA_1964: SerialPlace = {x: 151, baseline: 109.5, cap: 75.5, ...OAKALLA};
 
-const L55 = 'bc-class-1955', L64 = 'bc-class-1964', L79 = 'bc-class-1979', Y64 = 'bc-class-1964-year';
+const L55 = 'bc-class-1955', L64 = 'bc-class-1964', L79 = 'bc-class-1979',
+  // Lines the photographs show in another year's letters than the rest of their base.
+  L40 = 'bc-legend-1940', L73 = 'bc-legend-1973', Y64 = 'bc-class-1964-year';
 
 /** 1955–63: BRITISH COLUMBIA and the year on one line under the serial. */
 export function base1955(b: Sized, more: Partial<KitSerial> = {}): Layout {
@@ -85,7 +89,7 @@ export function base1955(b: Sized, more: Partial<KitSerial> = {}): Layout {
 /** 1958: the province above the serial, 1858 CENTENARY 1958 below. */
 export function base1958(b: Sized, more: Partial<KitSerial> = {}): Layout {
   return {
-    legends: [across(b, 'BRITISH COLUMBIA', 34, 270, 34.6, 18.5, L55, 'province'), across(b, '1858', 11, 52, 137, 16, L55, 'centenary-from'),
+    legends: [across(b, 'BRITISH COLUMBIA', 34, 270, 34.6, 18.5, L40, 'province'), across(b, '1858', 11, 52, 137, 16, L55, 'centenary-from'),
       across(b, 'CENTENARY', 79, 228, 137, 17, L55, 'centenary'), across(b, '1958', 249, 291, 137, 16, L55, 'centenary-to')],
     serial: serialOn(b, {...OAKALLA_1955, baseline: 114.5, cap: 74.5}, 'bc-oakalla-1955', {separator: DOT, ...more}),
   };
@@ -93,7 +97,8 @@ export function base1958(b: Sized, more: Partial<KitSerial> = {}): Layout {
 
 const splitProvince = (b: Sized, boxed = false) => [across(b, 'BRITISH', boxed ? 47 : 44, boxed ? 123 : 118, 128.8, 14.6, L64, 'province-left'), across(b, 'COLUMBIA', boxed ? 184 : 156, boxed ? 286 : 260, 128.8, 14.6, L64, 'province-right')];
 const topYear = (b: Sized) => across(b, '{yy}', 256, 288, 27.5, 15.5, Y64, 'year');
-const topCentury = (b: Sized) => across(b, '19', 17, 40, 27.5, 15.5, L64, 'century');
+// The 1973 and later plates space the 19 out as far as the year; the repairer’s keeps the older setting.
+const topCentury = (b: Sized, late: boolean) => late ? across(b, '19', 15, 48, 24.5, 15.5, L64, 'century') : across(b, '19', 17, 40, 27.5, 15.5, L64, 'century');
 /** Spans of the words that take the BEAUTIFUL strip’s place on this base. */
 const TOP_1964: Spans = {BEAUTIFUL: [96, 207], 'COMM-TLR-': [86, 202], REPAIRER: [99, 201], PRORATE: [92, 208]};
 
@@ -108,8 +113,8 @@ export function base1964(b: Sized, die: string, kind: Annual, top = 'BEAUTIFUL',
   return {
     legends: [across(b, top, from, to, 27.3, 15, L64, 'top-legend'),
       ...(kind === 'low-year' ? [across(b, 'BRITISH COLUMBIA', 18, 232, 130.8, 15.6, L64, 'province'), across(b, '{yy}', 255, 288, 132.5, 19, Y64, 'year')]
-        : [topYear(b), ...(kind === 'top-year' || kind === 'boxed' ? [] : [topCentury(b)]),
-          ...(kind === 'whole' ? [across(b, 'BRITISH COLUMBIA', 39, 261, 129.8, 14.4, L64, 'province')] : splitProvince(b, kind === 'boxed'))])],
+        : [topYear(b), ...(kind === 'top-year' || kind === 'boxed' ? [] : [topCentury(b, die === 'bc-oakalla-1973' && kind === 'split' && top !== 'REPAIRER')]),
+          ...(kind === 'whole' ? [across(b, 'BRITISH COLUMBIA', 39, 261, 129.8, 14.4, L73, 'province')] : splitProvince(b, kind === 'boxed'))])],
     serial: serialOn(b, OAKALLA_1964, die, {separator: DOT, ...more}),
   };
 }
@@ -122,7 +127,7 @@ export function base1976(b: Sized, die: string, top = 'BEAUTIFUL', more: Partial
   const [from, to] = top === 'BEAUTIFUL' ? [84, 213] : [88, 212];
   return {
     shapes: [...corner(11, 53), ...corner(289, 247)],
-    legends: [across(b, top, from, to, 29, 14.4, L64, 'top-legend'), across(b, 'BRITISH COLUMBIA', 26, 247, 129.5, 14, L64, 'province'),
+    legends: [across(b, top, from, to, 29, 14.4, top === 'BEAUTIFUL' ? L73 : L64, 'top-legend'), across(b, 'BRITISH COLUMBIA', 26, 247, 129.5, 14, top === 'BEAUTIFUL' ? L73 : L64, 'province'),
       across(b, '76', 260, 288, 134, 14, Y64, 'base-year')],
     serial: serialOn(b, {...OAKALLA_1964, x: 150.5, baseline: 110.7, cap: 74.5}, die, {separator: DOT, ...more}),
     decal: wellAt(b, 255, 6, 34, 21.5, {rx: 1, frame: false}),
@@ -132,7 +137,7 @@ export function base1976(b: Sized, die: string, top = 'BEAUTIFUL', more: Partial
 export function baseStackedBC(b: Sized, word: string, die: string, x = 163): Layout {
   return {
     legends: [letter(b, 'B', 36, 63.5, 29.5, L64, 'bc-0'), letter(b, 'C', 36, 105, 29.5, L64, 'bc-1'),
-      across(b, word, word === 'MANUFACTURER' ? 31 : 26, word === 'MANUFACTURER' ? 229 : 208, 131.5, 17, L64, 'class-word'), across(b, '{yy}', 254, 286, 133, 18, Y64, 'year')],
+      across(b, word, word === 'MANUFACTURER' ? 31 : 26, word === 'MANUFACTURER' ? 229 : 208, 131.5, 17, word === 'MANUFACTURER' ? L55 : L64, 'class-word'), across(b, '{yy}', 254, 286, 133, 18, Y64, 'year')],
     serial: serialOn(b, {...OAKALLA_1964, x, baseline: 106, cap: 73.5, max: 236}, die, {separator: DOT}),
   };
 }
@@ -149,7 +154,7 @@ const TOP_1979: Spans = {BEAUTIFUL: [85, 222], DEMONSTRATION: [80, 223], MANUFAC
 export const well1979 = (b: Sized) => wellAt(b, 85, 106.5, 110, 38.5, {strokeWidth: 1.6});
 export function base1979(b: Sized, top: string | null, more: Partial<KitSerial> = {}, place: Partial<SerialPlace> = {}): Layout & Required<Pick<KitRecipe, 'decal'>> {
   return {
-    legends: [...(top ? [across(b, top, TOP_1979[top][0], TOP_1979[top][1], 22.8, 14.4, top.startsWith('DEC') ? L64 : L79, 'top-legend')] : []),
+    legends: [...(top ? [across(b, top, TOP_1979[top][0], TOP_1979[top][1], 22.8, 14.4, top.startsWith('COMM') ? 'municipal-stamp-wide' : top.startsWith('DEC') ? L64 : L79, 'top-legend')] : []),
       across(b, 'BRITISH', 10, 77, 125, 14.6, L79, 'province-left'), across(b, 'COLUMBIA', 203, 290, 125, 14.6, L79, 'province-right')],
     serial: serialOn(b, {...ACME_1979, ...place}, 'bc-acme-1979', {separator: {kind: 'dash'}, ...more}),
     decal: well1979(b),
@@ -205,7 +210,7 @@ export interface FlagOptions {
   /** Class word printed in place of the slogan, with British / Columbia beside the well. */
   word?: string;
   sloganColor?: string; serialColor?: string;
-  die?: AstroDie;
+  die?: AstroDie | 'bc-waldale';
   extra?: Partial<KitRecipe>;
 }
 /** The passenger flag shell with a class serial: numbers and letters in any split around the flag. */
@@ -231,7 +236,7 @@ const SMALL_OAKALLA = {gaps: {dot: 12.5, dash: 12.5, space: 13.5}};
 /** 1949–72: class word and year on top, B over C at left. */
 export function smallBC(b: Base, word: string, die: string, place: Partial<SerialPlace> = {}, more: Partial<KitSerial> = {}): Layout {
   return {
-    legends: [across(b, word, word === 'TRAILER' ? 28 : 20, word === 'TRAILER' ? 203 : 221, 60, 27.5, L55, 'class-legend'), across(b, '{yy}', 229, 277, 61.5, 29, L55, 'year'),
+    legends: [across(b, word, word === 'TRAILER' ? 28 : 20, word === 'TRAILER' ? 203 : 221, 60, 27.5, word === 'TRAILER' ? 'municipal-stamp-box' : L55, 'class-legend'), across(b, '{yy}', 229, 277, 61.5, 29, L55, 'year'),
       letter(b, 'B', 33.5, 111, 30, L55, 'bc-0'), letter(b, 'C', 33.5, 160, 30, L55, 'bc-1')],
     serial: serialOn(b, {x: 185, baseline: 155, cap: 67, pitch: 46, max: 226, ...place}, die, more),
   };
@@ -262,7 +267,7 @@ const BOTTOM_1979: Spans = {TRAILER: [95, 208], MOTORCYCLE: [65, 235], 'M.C./TRL
 export function small1979(b: Base, word: string, more: Partial<KitSerial> = {}): Layout & Required<Pick<KitRecipe, 'decal'>> {
   const d = lower(b);
   return {
-    legends: [across(b, 'B.C.', 18, 57, 52 + d, 24, L79, 'bc'), across(b, word, BOTTOM_1979[word][0], BOTTOM_1979[word][1], 165 + d * 1.6, word === 'M.C./TRLR.' ? 20 : 23, L79, 'class-legend')],
+    legends: [across(b, 'B.C.', 18, 57, 52 + d, 24, L79, 'bc'), across(b, word, BOTTOM_1979[word][0], BOTTOM_1979[word][1], 165 + d * 1.6, word === 'M.C./TRLR.' ? 20 : 23, word === 'MOTORCYCLE' ? 'bc-motorcycle-1974-legend' : L79, 'class-legend')],
     serial: serialOn(b, {x: 151.5, baseline: 136 + d, cap: 72.5, pitch: 36.4, gaps: {dash: 34, dot: 34}}, 'bc-acme-1979', more),
     decal: wellAt(b, 76, 5, 148, 48, {strokeWidth: 1.4}),
   };

@@ -429,7 +429,7 @@ const S_NOZ = 'ABCDEFGHJKLMNPRSTVWXY';
 const trailerSmall = (w: number, h: number, p: KitPalette): Look => lookOf(w, h, p);
 
 const trailer1949 = (b: Look) => recipe('trailer-1949', 'Trailer 1949–71', b, SRC.trailer, {
-  holeAt: { x: [0.2, 0.8], y: [0.075, 0.925] }, ...smallBC(b, 'TRAILER', 'bc-early-1940') });
+  holeAt: { x: [0.2, 0.8], y: [0.075, 0.925] }, ...smallBC(b, 'TRAILER', 'bc-oakalla-1955') });
 const utility1955 = (id: string, b: Look, stacked: boolean) => recipe(id, stacked ? 'Utility trailer 1955–69' : 'Utility trailer 1970–73', b, SRC.utility, {
   holeAt: { x: [0.2, 0.8], y: [0.075, 0.925] }, ...smallUtility(b, stacked) });
 /** A photographed one-off error; do not infer a full unrecorded over-run range. */
@@ -682,7 +682,7 @@ export const BC_VEHICLE_FAMILIES: PlateFamily[] = [
   { id: 'commercial', label: 'Commercial truck', summary: 'Commercial truck plates: T in 1924, C from 1936, numeric and suffix series in the 1970s, then the ordinary flag plate with truck serial formats from 1985.' },
   { id: 'farm', label: 'Farm tractor & farm truck', summary: 'F plates for farm tractors from 1948 and A (later G) plates for farm trucks from 1961; no FARM legend on any base.' },
   { id: 'trailer', label: 'Trailers', summary: 'Trailer, commercial trailer (COMM-TLR-), utility trailer and trailer floater plates, 1921 onward.' },
-  { id: 'motorcycle', label: 'Motorcycle', summary: 'Small-format motorcycle plates and motorcycle dealer plates, 1949 onward.' },
+  { id: 'motorcycle', label: 'Motorcycle', summary: 'Small-format motorcycle plates and motorcycle dealer plates, 1913 onward.' },
 ];
 export const BC_VEHICLE_ERAS: PlateEra[] = [
   { id: 'commercial-annual', family: 'commercial', label: 'Annual plates', period: [1924, 1972], summary: 'A new plate each year, following the annual colours.' },

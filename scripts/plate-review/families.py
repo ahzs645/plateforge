@@ -5,7 +5,8 @@
 Each photographed line is matched against the averaged letters of every die, its own plate left out of
 the average. Dies whose lines cannot be told from one another are one face. With `grouped`
 the same test is run between the faces of src/templates/dies/faces.json, which shows whether they hold
-and names the lines that belong with another. Writes <work>/families.json.
+and names the lines that belong with another, or that mix two faces. A plate usually carries several
+faces, so nothing here assumes that its lines agree; fonts.py lists what each plate carries. Writes <work>/families.json.
 """
 import json
 import sys
@@ -54,7 +55,7 @@ faces = sorted({l['face'] for l in lines})
 at = {f: i for i, f in enumerate(faces)}
 score, count = np.zeros((len(lines), len(faces))), np.zeros((len(lines), len(faces)))
 moves = [(dx, dy, k) for dx in (-1, 0, 1) for dy in (-1, 0, 1) for k in (.96, 1, 1.04)]
-by = defaultdict(list)
+by, letters = defaultdict(list), defaultdict(list)
 for r in rows:
     by[r[1]].append(r)
 for char, group in by.items():
@@ -83,6 +84,8 @@ for char, group in by.items():
         ok = ~np.isnan(row)
         score[o, ok] += np.arctanh(np.clip(row[ok], -.9, .995))
         count[o, ok] += 1
+    for o, row in zip(owner, table):
+        letters[o].append((char, row))
 result = np.where(count > 0, score/np.maximum(count, 1), np.nan)
 confusion = defaultdict(Counter)
 margin = defaultdict(list)
@@ -98,10 +101,23 @@ for i, l in enumerate(lines):
     confusion[l['face']][faces[best]] += 1
     for f in fair:
         margin[(l['face'], faces[f])].append(float(result[i, own]-result[i, f]))
+# A line can mix faces within itself: some letters clearly another face's, while the others are clearly its own.
+mixed = []
+for i, l in enumerate(lines):
+    own = at[l['face']]
+    known = [(c, np.arctanh(np.clip(row, -.9, .995))) for c, row in letters[i] if not np.isnan(row[own])]
+    for f in range(len(faces)):
+        both = [(c, v[f]-v[own], np.tanh(v[f])) for c, v in known if f != own and not np.isnan(v[f])]
+        other, mine = [c for c, d, t in both if d > .4 and t > .95], [c for c, d, _ in both if d < -.15]
+        if len(set(other)) >= 2 and len(mine) >= 2 and len(other) >= .25*len(both):
+            mixed.append({'format': l['format'], 'role': l['role'], 'face': l['face'], 'other': faces[f], 'letters': ''.join(other), 'own': ''.join(mine)})
 between = [{'from': a, 'to': b, 'lines': len(m), 'margin': round(float(np.median(m)), 3), 'lost': sum(x < 0 for x in m)} for (a, b), m in margin.items() if a != b]
-(WORK/f"families{'-grouped' if GROUPS else ''}.json").write_text(json.dumps({'lines': lines, 'between': between}, indent=1)+'\n')
+(WORK/f"families{'-grouped' if GROUPS else ''}.json").write_text(json.dumps({'lines': lines, 'between': between, 'mixed': mixed}, indent=1)+'\n')
 for f in sorted(confusion, key=lambda f: -sum(confusion[f].values())):
     n = sum(confusion[f].values())
     if n > 2 or GROUPS:
         near = sorted((b for b in between if b['from'] == f and b['lines'] >= .5*n), key=lambda b: b['margin'])[:5]
         print(f"{f:34s} {n:3d} lines, {confusion[f][f]/n:4.0%} own |", ', '.join(f"{b['to']} {b['margin']:+.2f}" for b in near))
+print('lines that may mix two faces:', len(mixed))
+for m in mixed:
+    print('  {format} {role}: {letters} as {other}, {own} as {face}'.format(**m))

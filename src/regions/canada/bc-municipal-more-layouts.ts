@@ -137,7 +137,7 @@ export const MORE_MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
   'municipal-city-matsqui-1935': {
     lines: [
       ['MATSQUI', 'box-broad', 'across', 9.4, 12.4, 90.8, 23.9],
-      ['LICENSE', 'box-heavy', 'across', 17.6, 28.5, 82.8, 40.5],
+      ['LICENSE', 'extended', 'across', 17.6, 28.5, 82.8, 40.5],
       ['19', 'date-box', 'across', 7.2, 49.4, 25.7, 68],
       ['35', 'block', 'across', 74.9, 49.6, 91.9, 68.6],
       ['SECOND HALF', 'box', 'across', 8.5, 77.3, 90.8, 89.2],
@@ -323,7 +323,7 @@ export const MORE_MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['1971', 'date-wide', 11.7, 5.2, 24.4, 11.2, 75.3],
       ['1971', 'date-wide', 11.7, 89.6, 22, 95.6, 73],
       ['CAB', 'box-broad', 'across', 32.8, 20.6, 67.9, 33.2],
-      ['VICTORIA B.C.', 'condensed-bold', 'across', 21.5, 65.5, 81.1, 78],
+      ['VICTORIA B.C.', 'wide', 'across', 21.5, 65.5, 81.1, 78],
     ],
     serial: ['61', 'block-slab', 41.3, 37.2, 59, 59.9],
     holes: [['slot', [12.3, 87], [8.2, 91.6], 6.2]],

@@ -5,6 +5,7 @@
  * geometry and colours, copied here from bc-early.ts, bc-data.ts, scene.ts and
  * later-scene.ts (cited per table). Sources: the BCpl8s pages on each class.
  */
+import '../../templates/dies/porcelain-1914';
 import {photographedFace} from '../../templates/dies/bc-family-faces';
 import type { PlateEra, PlateFamily, PlateFormat, PlateStatus } from '../../core/types';
 import type { KitDecal, KitFontText, KitRecipe, KitSerial, KitText } from '../../templates/bc/kit';
@@ -12,10 +13,17 @@ import { kitFormat, NO_SERIAL, numericGrammar, type KitPalette, type SerialGramm
 import '../../templates/bc/art-official';
 import '../../templates/dies/commonwealth-times';
 import { atWidth, onPitch } from '../../templates/dies/bc-specialty-dies';
+import { withFaceCharacters } from '../../templates/dies/faces';
+import { dieProfile, registerDieProfile } from '../../templates/dies/profiles';
 import { printed } from '../../templates/bc/printed-legends';
 import { flagSlogan } from '../../templates/dies/flag-slogan';
 import {NWT_POLAR_BEAR_PATH, NWT_POLAR_BEAR_SLOTS} from '../../templates/shapes/nwt-polar-bear';
 import {federalCanadaLayout} from './federal-canada-layout';
+
+/** Both Expo 86 plates photographed carry the Classic letters with the curled 6 of the squarer set. */
+const EXPO_86 = withFaceCharacters(dieProfile('bc-astro-4'), 'serial-astro-curled');
+const EXPO_86_LEGEND = { ...EXPO_86, id: 'bc-astro-4-expo86', label: 'Astrographic · Classic dies with the curled 6 (Expo 86)' };
+registerDieProfile(EXPO_86_LEGEND);
 
 const page = (slug: string, title: string) => ({ title: `BCpl8s · ${title}`, url: `https://www.bcpl8s.ca/${slug}` });
 const SRC = {
@@ -150,7 +158,8 @@ function beautiful(id: string, label: string, source: typeof SRC.md, w: number, 
 /** 1970, 1973 and 1979 multi-year bases (later-scene.ts): decal box bottom-centre, top-right, or wide bottom-centre. */
 function decalBase(id: string, label: string, source: typeof SRC.md, w: number, kind: '1970' | '1973' | 'acme' | '1979', sep: KitSerial['separator'], colours: { bg: string; ink: string }): KitRecipe {
   const h = 150;
-  const legendDie = kind === '1970' ? 'bc-legend-1964' : kind === '1973' ? 'bc-legend-1973' : 'bc-legend-acme';
+  // The ACME-numbered plates keep the wording of the 1973 base they were made on.
+  const legendDie = kind === '1970' ? 'bc-legend-1964' : kind === '1979' ? 'bc-legend-acme' : 'bc-legend-1973';
   const serialDie = kind === '1970' ? 'bc-oakalla-1970' : kind === '1973' ? 'bc-oakalla-1973' : kind === 'acme' ? 'bc-acme-1978' : 'bc-acme-1979';
   // Slogan and province: [centre, baseline, cap, width], read from VE7-AJM, VE7DDM, VE7APF and VE7BDY.
   type Line = readonly [number, number, number, number];
@@ -283,9 +292,9 @@ const hamSpecs: Spec[] = [
     dies: [{ id: 'bc-astro-4' }, { id: 'bc-astro-3' }, { id: 'bc-astro-1' }, { id: 'bc-astro-2' }],
     description: 'Flag-graphic base by Astrographic: the slogan above, the small flag in the bottom-left corner and the passenger decal well at the bottom. Out-of-province call signs (VE1, VE3) and a VEBGM error plate exist but are not in the grammar.' },
   { id: 'ham-radio-2002-flag', label: 'Flag base · Waldale', family: 'ham-radio', era: 'ham-flag-1986', period: [2002, 2014],
-    recipe: flagBase('ham-2002', 'Ham radio flag base (Waldale)', SRC.ham, 'bc-waldale', 'single', { ink: '#2241b5' }),
+    recipe: flagBase('ham-2002', 'Ham radio flag base (Waldale)', SRC.ham, 'bc-astro-3', 'single', { ink: '#2241b5' }),
     grammar: call([...VE7, ...VA7], 'VE7 or VA7 + two or three letters'), decals: [2002, 2014],
-    description: 'The same design made by Waldale from 2002, one decal well.' },
+    description: 'The same design made by Waldale from 2002, one decal well. The photographed call sign matches the squarer Astrographic non-passenger figures better than Waldale’s own passenger dies, so those are drawn.' },
   { id: 'ham-radio-2014-flag', label: 'Flag base · two wells', family: 'ham-radio', era: 'ham-flag-1986', period: [2014, 2026],
     recipe: flagBase('ham-2014', 'Ham radio flag base (dual wells)', SRC.ham, 'bc-waldale', 'dual', { ink: '#2241b5' }),
     grammar: call([...VE7, ...VA7], 'VE7 or VA7 + two or three letters'), decals: [2014, 2023],
@@ -327,9 +336,9 @@ const officialSpecs: Spec[] = [
         ...[[0.04, 0.06], [0.96, 0.06], [0.04, 0.94], [0.96, 0.94]].map(([x, y]) => ({ kind: 'circle' as const, cx: 203 * x, cy: 127 * y, r: 2.6, fill: '#3b3222', stroke: '#9a8a60', strokeWidth: 0.8 })),
       ],
       art: [{ art: 'official-victoria-seal', x: 85, y: 1, width: 32, height: 32, color: '#1a1a1a' }],
-      legends: [...column(['L', 'I', 'C.', 'V', 'E', 'H.'], 203 * 0.085, 25, 19.2, 14, 'bc-legend-condensed', 'lic-veh'),
-        ...column([...'VICTORIA'], 203 * 0.915, 20, 14.4, 11, 'bc-legend-condensed', 'victoria')],
-      serial: { x: 101, baseline: 121.5, cap: 80, maxWidth: 118, spacing: 8, die: 'bc-porcelain-1913' } }),
+      legends: [...column(['L', 'I', 'C.', 'V', 'E', 'H.'], 203 * 0.085, 25, 19.2, 14, 'municipal-stamp-box-heavy', 'lic-veh'),
+        ...column([...'VICTORIA'], 203 * 0.915, 20, 14.4, 11, 'municipal-stamp-box-heavy', 'victoria')],
+      serial: { x: 101, baseline: 121.5, cap: 80, maxWidth: 118, die: 'bc-porcelain-victoria-1913', kerning: { 16: 2, 68: -2 } } }),
     grammar: numericGrammar([[1, 500]], false),
     description: 'City of Victoria licence for hired vehicles: 8 × 5 in white porcelain with 3 in black numerals, LIC. VEH. and VICTORIA stacked either side between rules, and the city seal above the number. 500 received in February 1913, possibly used again in 1914. No. 6 was briefly Guinness’s “oldest licence plate” (2010–11).' },
   { id: 'official-foreign-1924', label: '1924 · foreign touring F', family: 'official', era: 'official-early', period: [1924, 1924],
@@ -648,7 +657,7 @@ const eventSpecs: Spec[] = [
     description:'Photographed APEC 1997 Canadian military plate No. 134: red maple leaves flank CANADA, an APEC CANADA 1997 sticker sits at left, and a black three-digit number sits at right. BCpl8s explicitly distinguishes its leaves from the leafless 180 and 149 plates. Uses the shared federal CANADA template; the photograph shows individual maple leaves rather than rectangular flags. The serial range and exact historical dies remain unconfirmed.'},
   { id: 'events-expo86-presentation', label: 'EXPO 86 presentation plate', family: 'events', era: 'events-expo-1985', period: [1985, 1986],
     recipe: { ...flagBase('events-expo86', 'EXPO 86 presentation plate', SRC.expo, 'bc-astro-4', 'single', { ink: '#193780', art: [] }),
-      serial: { x: 152.5, baseline: 109.7, cap: 65, maxWidth: 276, die: 'bc-astro-4', color: '#193780', separator: { kind: 'art', gap: 9, art: { art: 'bc-spirit-flag', x: 0, y: 62, width: 42, height: 32 } } } },
+      serial: { x: 152.5, baseline: 109.7, cap: 65, maxWidth: 276, die: 'bc-astro-4', profiles: { 'bc-astro-4': EXPO_86 }, color: '#193780', separator: { kind: 'art', gap: 9, art: { art: 'bc-spirit-flag', x: 0, y: 62, width: 42, height: 32 } } } },
     grammar: { blocks: [{ pattern: 'EXPO-86' }], hint: 'EXPO-86 (the flag stands in for the dash)' },
     description: 'On 21 March 1985 Premier Bill Bennett presented Rick Hansen with the first set of the new flag-series plates, reading EXPO [flag] 86.' },
   { id: 'events-expo86-booster', label: 'Expo 86 motorcycle-base booster', family: 'events', era: 'events-expo-1985', period: [1985, 1986], status: 'souvenir',
@@ -689,7 +698,7 @@ const eventSpecs: Spec[] = [
       art: [{ art: 'bc-spirit-flag', x: 170.5, y: 62, width: 39.5, height: 28 }, { art: 'official-maple-leaf', x: 249, y: 125, width: 15, height: 15 },
         printed('concours-title', { x: 151, baseline: 20.3, color: '#c83030', role: 'concours-title' }), printed('concours-vintage', { x: 150.6, baseline: 36, color: '#1a1a1a', role: 'concours-event' }),
         printed('concours-vancouver', { x: 42.8, baseline: 124.3, color: '#1a1a1a', role: 'city' }), printed('concours-bc', { x: 42, baseline: 133.8, color: '#1a1a1a', role: 'province' }), printed('concours-canada', { x: 256.5, baseline: 122, color: '#1a1a1a', role: 'country' })],
-      legends: [{ text: 'EXPO', x: 86, baseline: 102, cap: 63, maxWidth: 144, die: 'bc-astro-4', role: 'expo' }, { text: '86', x: 251, baseline: 102, cap: 63, maxWidth: 68, die: 'bc-astro-4', role: 'expo-year' }],
+      legends: [{ text: 'EXPO', x: 86, baseline: 102, cap: 63, maxWidth: 144, die: 'bc-astro-4', role: 'expo' }, { text: '86', x: 251, baseline: 102, cap: 63, maxWidth: 68, die: EXPO_86_LEGEND.id, role: 'expo-year' }],
       serial: { x: 149.5, baseline: 136.5, cap: 26, maxWidth: 70, die: 'bc-astro-4', spacing: 26, separator: { kind: 'none' } } }),
     grammar: listed('001 … 500 (stall number)', [1, 500, (n) => String(n).padStart(3, '0')]),
     description: 'Plates for the Vintage International antique auto show at BC Place during Expo 86: EXPO [flag] 86 with the car’s stall number (1–500) stamped in the decal box. Late registrants got un-numbered plates; a few higher numbers (1931, 1957 …) were probably special orders.' },

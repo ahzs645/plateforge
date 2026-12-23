@@ -64,6 +64,55 @@ The narrower Waldale **"Mississippi"** die on Memorial Cross plates was checked 
 
 Plates built with the plate kit name their dies in their recipes. Flag-base plates let you choose the die, because several dies were used within one serial generation.
 
+## Which dies share a face
+
+A die here is one maker's setting: its spacing, its separator, the plates it was used on. A face is the alphabet it strikes. Several dies turned out to strike the same alphabet, and some lines were set in another year's letters than the rest of their plate. `scripts/plate-review/families.py` tests this on photographs: each line is compared with every face, always leaving out the plate being judged, and two dies share a face only when their lines cannot be told apart. The result is `src/templates/dies/faces.json`.
+
+| Face | Where it appears | Dies | Letters drawn from |
+|---|---|---|---|
+| Rounded serial, 1936–54 | 1936–54 serials | `bc-tacey-1936`, `bc-early-1940`, `bc-commercial-1952-serial` | each die’s own; 4, 6 of `bc-tacey-1936` from its own photographs |
+| Oakalla serial, 1955–78 | 1955–77 serials. The 1955, 1970 and 1973 presses differ in spacing and in which 4 they used | `bc-oakalla-1955`, `bc-oakalla-1970`, `bc-oakalla-1973`, `municipal-stamp-exempt` | each die’s own; 6 of `bc-oakalla-1970` from its own photographs; 8 of `bc-oakalla-1973` from its own photographs |
+| Small capitals, 1924–54 | 1924–54 wording, and the province line of the 1958 plates | `bc-legend-1924`, `bc-legend-1928`, `bc-legend-1936`, `bc-legend-1940`, `bc-commercial-1952-legend` | median of photographs |
+| Small capitals, 1955–63 | 1955–63 wording | `bc-legend-1955`, `bc-class-1955`, `bc-industrial-earlyProvince` | median of photographs |
+| Small capitals, 1930 and 1964–78 | 1964–78 wording and year figures; also the 1930 plates and the commercial-trailer lines of 1976 and 1979 | `bc-legend-1964`, `bc-class-1964`, `bc-legend-1930`, `bc-industrial-annualProvince`, `bc-industrial-annualSlogan`, `bc-class-1964-year` | median of photographs |
+| Small capitals, 1978–85 | 1978–81 wording | `bc-legend-acme`, `bc-class-1979` | median of photographs |
+| Round-shouldered capitals, 1973–77 | 1973–78 passenger wording, and BEAUTIFUL and BRITISH COLUMBIA on every 1976 base | `bc-legend-1973` | median of photographs |
+| Small capitals, Hi-Signs | 1982–85 wording | `bc-legend-hisigns` | median of photographs |
+| Municipal letter stamps, medium | Municipal and bicycle plates | `municipal-stamp-medium`, `municipal-stamp-arched` | median of photographs |
+| Municipal letter stamps, condensed | Municipal and bicycle plates | `municipal-stamp-condensed`, `municipal-stamp-condensed-bold` | median of photographs |
+| Municipal letter stamps, wide | Municipal and bicycle plates | `municipal-stamp-wide` | median of photographs |
+| Municipal number stamps, light | Municipal and bicycle plates | `municipal-stamp-serial` | median of photographs |
+| Municipal letter stamps, extended | Municipal and bicycle plates | `municipal-stamp-extended`, `municipal-stamp-box-wide` | median of photographs |
+| Municipal number stamps, bold | Municipal and bicycle plates | `municipal-stamp-serial-bold` | median of photographs |
+| Municipal letter stamps, square-shouldered | Municipal and bicycle plates | `municipal-stamp-box` | median of photographs |
+| Municipal letter stamps, square-shouldered, heavy | Municipal and bicycle plates | `municipal-stamp-box-heavy` | median of photographs |
+| Municipal letter stamps, wide, arched line | Municipal and bicycle plates | `municipal-stamp-arched-wide` | median of photographs |
+| Municipal letter stamps, wide, heavy | Municipal and bicycle plates | `municipal-stamp-wide-heavy` | median of photographs |
+| Municipal letter stamps, narrow | Municipal and bicycle plates | `municipal-stamp-narrow` | median of photographs |
+| Municipal letter stamps, light, wide | Municipal and bicycle plates | `municipal-stamp-light-wide` | median of photographs |
+| Municipal number stamps, block | Municipal and bicycle plates | `municipal-stamp-block` | median of photographs |
+| Municipal number stamps, slab-footed | Municipal and bicycle plates | `municipal-stamp-block-slab` | median of photographs |
+| Municipal number stamps, square date | Municipal and bicycle plates | `municipal-stamp-date-box` | median of photographs |
+| Narrow class legend | Carrier and class wording | `bc-class-narrow` | median of photographs |
+| Astrographic Classic serial, 1985 on | Flag plates with the Classic letters; slanted 6 | `bc-astro-4` | 6, 7, 9 from photographs, the rest each die’s own |
+| ACME serial, 1979–81 | 1979–81 serials | `bc-acme-1979` | 2, 4, 8 from photographs, the rest each die’s own |
+| Hi-Signs serial, 1982–85 | 1982–85 serials | `bc-hisigns-1982` | 2, 3, 5 from photographs, the rest each die’s own |
+| Upright serial, 1928–35 | 1928–30 and 1933–35 serials | `bc-straight-1928` | 2, 4, 5, 6, 7, 8 from photographs, the rest each die’s own |
+| Slanted serial, 1924–32 | 1924–27 and 1931–32 serials | `bc-tacey-1924` | 0, 1, 2, 6, 7, 8 from photographs, the rest each die’s own |
+| Astrographic Classic serial with the curled 6, Expo 86 | The two EXPO 86 number plates | `events-expo86-presentation`, `events-expo86-concours` (`bc-astro-4` otherwise) | 6 from photographs, the rest each die’s own |
+
+Close, but **not** the same, so kept apart:
+
+- **1955 and 1964 wording.** The 1955 letters are narrower and heavier.
+- **1973 wording and everything else.** Its A and M have round shoulders.
+- **1978 ACME and 1982 Hi-Signs wording.** Alike in shape, but Hi-Signs is heavier.
+- **Astrographic neoprene-top, Classic and Waldale serials.** The closest of the serial faces to one another. The 6 tells the two Astrographic sets apart: curled on the non-passenger dies (`bc-astro-3`), a straight slanted tail on the Classic ones (`bc-astro-4`). Both Expo 86 plates have the Classic letters with the curled 6.
+- **City of Victoria 1913 porcelain.** Square-shouldered, with a hooked 6 and 2; not the 1914 provincial figures.
+- **1924 Tacey and 1936–54 serials.** Both round and slanted; photographed lines match their own.
+- **Municipal light and bold figures**, and the municipal letter stamps of different widths. Separate punches in one style.
+
+A traced letter is drawn once, from the median of all its photographs, and used by every die of the face. Characters no photograph shows are still built by rule, at the face's own weight.
+
 ## Other lettering modes
 
 The lettering control still offers editable font text and the four procedural construction categories (see [lettering.md](lettering.md)). Choosing **Source die** records `lettering.mode: "source-die"` and the profile ids in the SVG metadata.

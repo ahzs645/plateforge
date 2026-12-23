@@ -168,10 +168,11 @@ export function buildDieText(props: DieTextProps): DieRun {
   const width = natural * scale, height = 100 * scale;
   const placed = placementOf(p.role, p.text, [p.x, p.baseline, p.capHeight]);
   const offsets = placed ? spreadRun(glyphs.map((g) => g.char), glyphs.map((g) => g.glyph.advance), laid, natural, placed) : laid;
+  const wide = placed?.wide ?? 1;
   const left = p.anchor === 'start' ? p.x : p.anchor === 'end' ? p.x - width : p.x - width / 2;
   const children = glyphs.map(({ char, glyph }, i) => {
     const skew = p.profile.fallbackSlant && !p.profile.researchChars?.has(char) ? ` skewX(${-p.profile.fallbackSlant})` : '';
-    const item = n('g', { transform: `translate(${round(offsets[i])} ${placed?.mark && isMark(char) ? placed.mark : 0})${skew}`, 'data-character': char,
+    const item = n('g', { transform: `translate(${round(offsets[i] + glyph.advance * (1 - wide) / 2)} ${placed?.mark && isMark(char) ? placed.mark : 0})${wide === 1 ? '' : ` scale(${round(wide)} 1)`}${skew}`, 'data-character': char,
       ...(p.profile.researchChars?.has(char) ? { 'data-source': 'research', 'data-provenance': 'research-candidate', ...(p.profile.researchSourceUnits?.[char] ? { 'data-research-unit': p.profile.researchSourceUnits[char] } : {}) } : { 'data-provenance': p.profile.overrides?.[char] ? 'profile-override' : 'constructed' }), ...(glyph.stroke ? { strokeWidth: glyph.stroke } : {}),
       ...(glyph.cap ? { strokeLinecap: glyph.cap } : {}),
       // Traced outlines are filled shapes, not centrelines.

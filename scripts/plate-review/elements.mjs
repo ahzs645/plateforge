@@ -7,13 +7,16 @@
 import {createRequire} from 'node:module';import {readFileSync,writeFileSync} from 'node:fs';
 const {chromium}=createRequire(process.env.TYPOGRAPHY_BROWSER_DEPS??'/')('playwright');
 const [dir,W='1440',...only]=process.argv.slice(2);
-const ids=JSON.parse(readFileSync(dir+'/index.json')).map(r=>r.format).filter(i=>!only.length||only.includes(i));
+// A shaped plate with no marked corners is found by its outline, so its whole drawing is kept as well.
+const rows=JSON.parse(readFileSync(dir+'/index.json')),marked=new Set(rows.filter(r=>r.corners).map(r=>r.format));
+const ids=rows.map(r=>r.format).filter(i=>!only.length||only.includes(i));
 const face=(f,w,p)=>`@font-face{font-family:"${f}";font-weight:${w};src:url(data:font/woff2;base64,${readFileSync(new URL('../../node_modules/@fontsource/'+p,import.meta.url)).toString('base64')})}`;
 const css=[400,600,700].map(w=>face('Barlow Condensed',w,`barlow-condensed/files/barlow-condensed-latin-${w}-normal.woff2`)).join('')+[400,700].map(w=>face('Noto Serif',w,`noto-serif/files/noto-serif-latin-${w}-normal.woff2`)).join('');
 const b=await chromium.launch();let i=0;
 await Promise.all(Array.from({length:4},async()=>{const p=await b.newPage({viewport:{width:+W,height:2800}});
  await p.setContent(`<style>${css}*{margin:0}body{background:transparent}svg{display:block;width:${W}px;height:auto}</style><div id=r></div><i style="font:700 9px 'Barlow Condensed'">a</i>`);await p.evaluate(()=>document.fonts.ready);
  while(i<ids.length){const id=ids[i++];
+  if(!marked.has(id)){await p.evaluate(s=>{document.getElementById('r').innerHTML=s},readFileSync(`${dir}/${id}.svg`,'utf8'));await p.locator('#r svg').first().screenshot({path:`${dir}/${id}.plate.png`,omitBackground:true});}
   const list=await p.evaluate(async s=>{
    const r=document.getElementById('r');r.innerHTML=s;await document.fonts.ready;const svg=r.querySelector('svg'),o=svg.getBoundingClientRect();
    const inside=(e,q)=>!!e.parentElement?.closest(q);

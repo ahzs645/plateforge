@@ -41,7 +41,8 @@ for p in plates:
         judged += 1
         dx, dy = med(l['dx'] for l in G)-shift[0], med(l['dy'] for l in G)-shift[1]
         flat = [l for l in G if abs(turns[p['format']].get(l['n'], 0)) < 20]
-        width = med(l['sx'] for l in G)
+        # A 1 or an I is one stroke: its width is its weight.
+        width = med([l['sx'] for l in G if l['char'] not in '1I' or not l['char']] or [1])
         if len(flat) > 3:
             a, b = flat[0], flat[-1]
             run = b['at'][0]-a['at'][0]
