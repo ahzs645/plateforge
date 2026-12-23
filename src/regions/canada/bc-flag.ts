@@ -3,7 +3,7 @@
  * serial split by the waving flag, on white reflective sheeting. One recipe per
  * serial generation; artwork, dies and wells are shared.
  * Sources: BCpl8s passenger chapters 1985–2001, 2001–2014, 2014–2025, 2025.
- * Geometry measured from BM0-34A (2016, straight-on photograph).
+ * Geometry measured from NPN-030, 484-AAE, AA0-00A and A17-5AA, rectified.
  */
 import type { PlateFormat } from '../../core/types';
 import type { KitDecal, KitRecipe } from '../../templates/bc/kit';
@@ -13,14 +13,18 @@ const source = (period: string) => ({ title: `BCpl8s · Passenger ${period.repla
 const SERIAL_BLUE = '#1a45a0', LEGEND_BLUE = '#2b7cd1', SHEETING = '#eef2f5', RIM = '#c5cfda';
 const FLAG_NOTE = 'Flag-base reconstruction: flat screened slogan and flag, embossed serial. The slogan uses a serif typeface as a stand-in; flag artwork, paint and dies are approximate. Validation checks the documented block pattern, not a real registration.';
 
-const singleWell: KitDecal = { x: 94.5, y: 115, width: 112.5, height: 29, rx: 2 };
-const dayWell: KitDecal = { x: 97.5, y: 116, width: 34.5, height: 29, rx: 2 };
-const monthWell: KitDecal = { x: 136.5, y: 116, width: 70.5, height: 29, rx: 2 };
+const singleWell: KitDecal = { x: 93.5, y: 111.5, width: 114.5, height: 34, rx: 2 };
+const dayWell: KitDecal = { x: 96, y: 113, width: 36, height: 32.5, rx: 2 };
+const monthWell: KitDecal = { x: 138, y: 113, width: 66, height: 32.5, rx: 2 };
+
+/** Slots shrank from 20 to 12.5 mm, further apart, with the two-well base of 2013. */
+const slots = (xs: number[], ys: number[], width: number) => ys.flatMap((cy) => xs.map((cx) => ({ cx, cy, width, height: 7, rx: 3.5 })));
+const WIDE_SLOTS = slots([67, 235.5], [15, 132.5], 20), NARROW_SLOTS = slots([63, 238.5], [13.5, 133.5], 12.5);
 
 function flagRecipe(id: string, label: string, die: string, period: string, dualWells: boolean): KitRecipe {
   return {
     id, label, width: 300, height: 150, radius: 7, background: SHEETING, ink: SERIAL_BLUE,
-    rim: { inset: 4.5, width: 1.2, color: RIM }, holes: 'slots', holeAt: { x: [0.21, 0.79], y: [0.113, 0.88] },
+    rim: { inset: 4.5, width: 1.2, color: RIM }, holes: 'slots', holeGeometry: dualWells ? NARROW_SLOTS : WIDE_SLOTS,
     legends: [],
     fontLegends: [{ text: 'Beautiful British Columbia', x: 150, baseline: 37.5, size: 21.3, width: 244, font: 'serif', color: LEGEND_BLUE, role: 'slogan' }],
     serial: { x: 151.5, baseline: 108.3, cap: 65.5, maxWidth: 273, die, color: SERIAL_BLUE,
@@ -74,7 +78,7 @@ export const bcFlagFormats: PlateFormat[] = [
   }),
   kitFormat({
     id: '2025-flag', label: '2025 flag · A99-9AA', family: 'passenger', period: [2025, 2026], era: 'flag-1985',
-    recipe: { ...flagRecipe('flag-2025', '2025 flag base · A99-9AA', 'bc-waldale', '2025', false), decal: null, extraWells: [] },
+    recipe: { ...flagRecipe('flag-2025', '2025 flag base · A99-9AA', 'bc-waldale', '2025', true), decal: null, extraWells: [] },
     grammar: { sets: { z: `${BC_AK}${BC_LX}UYZ` }, hint: 'A99-9AA (A block from August 2025; B projected for June 2026; U, Y and Z now used)',
       blocks: [{ pattern: '\\A99-9{z}{z}' }, { pattern: 'B99-9{z}{z}' }] },
     description: 'ICBC’s 2025 configuration: same design, reflectivity and materials, with U, Y and Z added. Decal wells were dropped after SF9-99X in 2022, so none are drawn.',
