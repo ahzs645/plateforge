@@ -50,10 +50,54 @@ describe('source-specific municipal components',()=>{
   expect(dieGlyph(p,'E')!.advance).toBeCloseTo(dieGlyph(FRANKFURTER_EXPO_PROFILE,'E')!.advance,2);
   expect(dieSupports(p,'1071')).toBe(false);
  });
+ // The enlarged photograph shows a bracketed-serif 15, not the rounded monoline the earlier Prince George digits drew.
  it('uses separate Prince George upper/lower/date components and permits the source15',()=>{
   ok('municipal-city-prince-george','15');const r=kitRecipe('municipal-city-prince-george');
-  expect(r.legends.map(t=>t.die)).toEqual(['municipal-prince-george-wide','municipal-prince-george-wide','municipal-prince-george-tall']);
-  expect(r.serial.die).toBe('municipal-prince-george-digits');
+  const [prince,george,vehicle]=r.legends.map(t=>t.die);
+  expect(prince).toBe(george);expect(vehicle).not.toBe(george);
+  expect(r.serial.die).toBe('municipal-stamp-clarendon');
   expect(dieProfile(r.serial.die).overrides?.['1']).toBeDefined();
+ });
+});
+
+import {MUNICIPAL_LAYOUTS} from './bc-municipal-layouts';
+import {MUNICIPAL_STAMPS} from '../../templates/dies/municipal-stamps';
+import {createRng} from '../../core/random';
+import {buildDieText,dieRunWidth} from '../../templates/dies/engine';
+describe('measured municipal and bicycle layouts',()=>{
+ const full=(key:string)=>MUNICIPAL_STAMPS.some(p=>p.id===`municipal-stamp-${key}`)?`municipal-stamp-${key}`:key;
+ it('measures only formats that exist, with dies that hold every character',()=>{
+  for(const [id,layout] of Object.entries(MUNICIPAL_LAYOUTS)){
+   expect(format(id),id).toBeDefined();
+   for(const [text,die] of [...layout.lines,...(layout.serial?[layout.serial]:[])])
+    expect(dieSupports(dieProfile(full(die)),text),`${id} ${text} in ${die}`).toBe(true);
+   if(layout.serial)for(const c of '0123456789')expect(dieGlyph(dieProfile(full(layout.serial[1])),c),`${id} ${c}`).toBeDefined();
+  }
+ });
+ it('fills each measured box by letter spacing, without resizing the letters',()=>{
+  for(const [id,layout] of Object.entries(MUNICIPAL_LAYOUTS)){
+   const r=kitRecipe(id),s=layout.serial;if(!s||!s[1].match(/^(?!bc-)/))continue;
+   const run=buildDieText({text:s[0],profile:dieProfile(r.serial.die),x:r.serial.x,baseline:r.serial.baseline,capHeight:r.serial.cap,maxWidth:r.serial.maxWidth,letterSpacing:r.serial.spacing,anchor:'middle',ink:'#000',role:'serial'});
+   expect(run.width,id).toBeCloseTo(s[0].length>1?(s[4]-s[2])*r.width/100:dieRunWidth(dieProfile(r.serial.die),s[0])*r.serial.cap/100,1);
+  }
+ });
+ it('keeps numbers of every length clear of holes, rules and the lettering beside them',()=>{
+  for(const f of BC_MUNICIPAL_FORMATS){
+   const r=kitRecipe(f.id),s=r.serial,die=dieProfile(s.die),y0=s.baseline-s.cap,y1=s.baseline;
+   const wide=(text:string,profile:string,cap:number,spacing?:number,maxWidth?:number)=>buildDieText({text,profile:dieProfile(profile),x:0,baseline:0,capHeight:cap,maxWidth,letterSpacing:spacing,anchor:'middle',ink:'#000',role:'x'}).width;
+   for(let i=0;i<25;i++){
+    const value=f.generate(createRng(`clear:${f.id}:${i}`)).serial;if(!value)continue;
+    expect(dieSupports(die,value),`${f.id} ${value}`).toBe(true);
+    const half=wide(value,s.die,s.cap,s.spacing,s.maxWidth)/2,clear=(left:number,right:number,top:number,bottom:number,what:string)=>
+     expect(right<=s.x-half||left>=s.x+half||bottom<=y0||top>=y1,`${f.id} ${value} meets ${what}`).toBe(true);
+    for(const h of r.holeGeometry??[]){const [w,q]='r' in h&&h.r?[h.r,h.r]:[(h as {width:number}).width/2,(h as {height:number}).height/2];clear(h.cx-w,h.cx+w,h.cy-q,h.cy+q,'a hole');}
+    for(const l of r.shapes??[])if(l.kind==='line')clear(l.x1,l.x1,l.y1,l.y2,'a rule');
+    for(const t of r.legends??[]){const text=t.text.replace('{yyyy}','1964').replace('{yy}','64'),w=wide(text,t.die!,t.cap,t.spacing)/2;clear(t.x-w,t.x+w,t.baseline-t.cap+.3,t.baseline-.3,t.text);}
+   }
+  }
+ });
+ it('never swaps a stamping die for research lettering of another plate',()=>{
+  expect(MUNICIPAL_STAMPS.every(p=>p.allowResearchReplacement===false)).toBe(true);
+  expect(new Set(MUNICIPAL_STAMPS.map(p=>p.id)).size).toBe(MUNICIPAL_STAMPS.length);
  });
 });

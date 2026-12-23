@@ -55,7 +55,8 @@ describe('research dies in the B.C. renderer', () => {
         if (svg.includes('data-source="research"')) withResearch.add(format.id);
       }
     }
-    expect(withResearch.size).toBeGreaterThan(300);
+    // Most municipal and bicycle plates draw their own measured dies, which opt out of research lettering.
+    expect(withResearch.size).toBeGreaterThan(280);
   });
 
   it('uses the best-ranked unit for the format and keeps production glyphs elsewhere', () => {
