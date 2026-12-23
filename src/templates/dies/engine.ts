@@ -32,6 +32,8 @@ export interface DieProfile {
   constructedStroke?: number;
   /** Keep a dedicated source reconstruction when research candidates use incompatible geometry. */
   allowResearchReplacement?: boolean;
+  /** Characters whose research trace is flawed for this use; they stay with the production die, drawn at the traced weight. */
+  researchExcept?: string;
   /** Forward slant in degrees (early italic dies). */
   slant?: number;
   /** Width of the die block a serial character sits in, cap-height units, centre to centre. The characters
@@ -73,9 +75,19 @@ const SEPARATORS = new Set(['-', '‒', '·', '.', ' ']);
  * die blocks) to 0 (glyphs at their own advances). A run is measured between the edges a full-width character
  * would have at each end, so a leading 1 stays centred in its block instead of pulling the whole run over.
  */
-function layoutRun(profile: DieProfile, text: string, spacing: number, close = 1, kerning?: Readonly<Record<string, number>>): { width: number; offsets: number[] } {
+function layoutRun(profile: DieProfile, text: string, spacing: number, close = 1, kerning?: Readonly<Record<string, number>>, blocks?: DieBlocks): { width: number; offsets: number[] } {
   const chars = [...text];
   const glyphs = chars.map((c) => { const glyph = dieGlyph(profile, c); if (!glyph) throw new RangeError(`Die ${profile.id} does not support ${c}`); return glyph; });
+  if (blocks) {
+    // Measured blocks run edge to edge, the end characters' included.
+    let at = 0;
+    const offsets = glyphs.map((g, i) => {
+      const block = blocks.separators?.[chars[i]] ?? (/[A-Z0-9]/.test(chars[i]) ? blocks.width : g.advance), start = at + (block - g.advance) / 2;
+      at += block + (i < glyphs.length - 1 ? kerning?.[chars[i] + chars[i + 1]] ?? 0 : 0);
+      return start;
+    });
+    return { width: at, offsets };
+  }
   const room = glyphs.map((g, i) => {
     const block = SEPARATORS.has(chars[i]) ? profile.separatorCell : profile.cell;
     return Math.max(g.advance + spacing, (block ?? 0) * close);
@@ -105,6 +117,16 @@ export function closeBlocks(profile: DieProfile, texts: readonly string[], room:
   return low;
 }
 
+/**
+ * Dies mounted on blocks of one width: every letter and digit is centred on its own block, whatever
+ * its painted width, so a 1 takes as much room as an 8. Widths are in cap-height units.
+ */
+export interface DieBlocks {
+  width: number;
+  /** Block of a dot, dash or space; other marks keep their own advance. */
+  separators?: Readonly<Record<string, number>>;
+}
+
 export interface DieTextProps {
   text: string;
   profile: DieProfile;
@@ -123,6 +145,8 @@ export interface DieTextProps {
   kerning?: Readonly<Record<string, number>>;
   /** Fixed result of `closeBlocks`, for runs drawn in pieces; by default a run closes up to fit `maxWidth`. */
   close?: number;
+  /** Set the run on measured blocks, in place of the die's own `cell`, its tracking and `letterSpacing`. */
+  blocks?: DieBlocks;
 }
 
 export interface DieRun { node: SvgNode; width: number; height: number; fit: 'natural' | 'reduced' }
@@ -133,8 +157,8 @@ export function buildDieText(props: DieTextProps): DieRun {
   if (!dieSupports(p.profile, p.text)) throw new RangeError(`Die ${p.profile.id} has no glyph for part of “${p.text}”.`);
   const spacing = p.profile.params.tracking + (p.letterSpacing ?? 0);
   const glyphs = [...p.text].map((c) => ({ char: c, glyph: dieGlyph(p.profile, c)! }));
-  const close = p.close ?? closeBlocks(p.profile, [p.text], p.maxWidth === undefined ? Infinity : (p.maxWidth * 100) / p.capHeight, p.letterSpacing, p.kerning);
-  const { width: natural, offsets } = layoutRun(p.profile, p.text, spacing, close, p.kerning);
+  const close = p.blocks ? 1 : p.close ?? closeBlocks(p.profile, [p.text], p.maxWidth === undefined ? Infinity : (p.maxWidth * 100) / p.capHeight, p.letterSpacing, p.kerning);
+  const { width: natural, offsets } = layoutRun(p.profile, p.text, spacing, close, p.kerning, p.blocks);
   let scale = p.capHeight / 100;
   const fit = p.maxWidth !== undefined && natural * scale > p.maxWidth + 1e-6 ? 'reduced' : 'natural';
   if (fit === 'reduced') scale = p.maxWidth! / natural;

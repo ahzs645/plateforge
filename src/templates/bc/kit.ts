@@ -8,7 +8,7 @@ import type { Parts } from '../../core/types';
 import { node as n, type SvgNode } from '../svg-scene';
 import { buildLeatherScene } from './leather-scene';
 import { leatherGeometry } from './leather-specimens';
-import { buildDieText, closeBlocks, dieRunWidth, dieSupports, type DieProfile, type DieRun } from '../dies/engine';
+import { buildDieText, closeBlocks, dieRunWidth, dieSupports, type DieBlocks, type DieProfile, type DieRun } from '../dies/engine';
 import { dieProfile } from '../dies/profiles';
 import { researchVariant, serialResearchContext, withResearchContext } from '../dies/research-dies';
 import { artwork } from './art';
@@ -72,6 +72,8 @@ export interface KitSerial {
   spacing?: number;
   /** Centre-to-centre room per character, cap-height units, where one plate set the shared die wider or closer. */
   cell?: number;
+  /** Die blocks, mm at the full `cap`: characters are centred on blocks of one width, replacing tracking. */
+  blocks?: DieBlocks;
   /** Pair spacing for a documented fixed serial wordmark. */
   kerning?: Readonly<Record<string, number>>;
   /** Individually positioned die runs for an exact photographed mixed-die serial.
@@ -207,6 +209,9 @@ function withSerialContext<T>(recipe: KitRecipe, build: () => T): T {
 function serialNodesInContext(recipe: KitRecipe, serial: string, ink: string): SerialLayout {
   const s = recipe.serial, profile = serialProfile(recipe), color = s.color ?? ink;
   const specimen = s.specimenRuns?.[serial];
+  const perCap = 100 / s.cap;
+  const blocks: DieBlocks | undefined = s.blocks && { width: s.blocks.width * perCap,
+    separators: Object.fromEntries(Object.entries(s.blocks.separators ?? {}).map(([mark, width]) => [mark, width * perCap])) };
   if (specimen) {
     if (specimen.map(run => run.text).join('') !== serial) throw new RangeError('Specimen lettering must preserve the complete photographed serial.');
     const runs = specimen.map(run => textRun(run, color));
@@ -219,13 +224,13 @@ function serialNodesInContext(recipe: KitRecipe, serial: string, ink: string): S
       textAnchor: 'middle', 'data-role': 'serial', 'data-lettering': 'typeface-proxy' }, serial.replace('-', ''))], fit: 'natural' };
   }
   if (s.prefix) {
-    const match = /^([A-Z]+)(\d+)$/.exec(serial);
+    const match = /^([A-Z]+)-?(\d+)$/.exec(serial);
     if (match) {
       const prefix = buildDieText({text: match[1], profile: dieProfile(s.prefix.die),
         x: s.prefix.x, baseline: s.prefix.baseline, capHeight: s.prefix.cap,
         maxWidth: s.prefix.maxWidth, ink: color, role: 'serial-prefix'});
       const digits = buildDieText({text: match[2], profile, x: s.x, baseline: s.baseline,
-        capHeight: s.cap, maxWidth: s.maxWidth, ink: color, role: 'serial-number', letterSpacing: s.spacing, kerning: s.kerning});
+        capHeight: s.cap, maxWidth: s.maxWidth, ink: color, role: 'serial-number', letterSpacing: s.spacing, kerning: s.kerning, blocks});
       return {nodes: [n('g', {'data-role': 'serial', 'aria-label': serial}, prefix.node, digits.node)],
         fit: prefix.fit === 'reduced' || digits.fit === 'reduced' ? 'reduced' : 'natural'};
     }
@@ -234,7 +239,7 @@ function serialNodesInContext(recipe: KitRecipe, serial: string, ink: string): S
   const sep = s.separator ?? { kind: 'dash' };
   if (sep.kind === 'art' && serial.includes('-')) {
     const [left, right] = serial.split('-', 2);
-    const run = { profile, baseline: s.baseline, ink: color, letterSpacing: s.spacing, kerning: s.kerning, anchor: 'start' as const,
+    const run = { profile, baseline: s.baseline, ink: color, letterSpacing: s.spacing, kerning: s.kerning, blocks, anchor: 'start' as const,
       close: closeBlocks(researchVariant(profile, 'serial-left'), [left, right], ((s.maxWidth - sep.art.width - 2 * sep.gap) * 100) / s.cap, s.spacing, s.kerning) };
     const measure = (value: string) => buildDieText({ ...run, text: value, x: 0, capHeight: s.cap, role: 'x' }).width;
     const natural = measure(left) + measure(right) + sep.art.width + 2 * sep.gap;
@@ -250,7 +255,7 @@ function serialNodesInContext(recipe: KitRecipe, serial: string, ink: string): S
     return { nodes: [n('g', { 'data-role': 'serial', 'aria-label': serial }, l.node, artNode, r.node)], fit: k < 1 ? 'reduced' : 'natural', separatorCenterX };
   }
   const shown = s.displayText ? s.displayText(serial) : sep.kind === 'dot' ? serial.replace('-', '·') : sep.kind === 'gap' ? serial.replace('-', ' ') : sep.kind === 'none' || sep.kind === 'art' ? serial.replace('-', '') : serial;
-  const run = buildDieText({ text: shown, profile, x: s.x, baseline: s.baseline, capHeight: s.cap, maxWidth: s.maxWidth, ink: color, role: 'serial', letterSpacing: s.spacing, kerning: s.kerning });
+  const run = buildDieText({ text: shown, profile, x: s.x, baseline: s.baseline, capHeight: s.cap, maxWidth: s.maxWidth, ink: color, role: 'serial', letterSpacing: s.spacing, kerning: s.kerning, blocks });
   return { nodes: [run.node], fit: run.fit };
 }
 

@@ -238,15 +238,15 @@ export function researchVariant(profile: DieProfile, role?: string, text?: strin
   // the same digit's contour/advance between measurement and the visible run.
   const whole = chars.length && !fixedAlphabet ? ranked.find((u) => chars.every((c) => observes(u, c) || (!/[A-Z0-9]/i.test(c) && c in registry!.units[u].glyphs))) : undefined;
   const { units: chosen, weight } = whole ? { units: [whole], weight: unitWeight(whole).median } : harmonious(ranked, chars, !!fixedAlphabet);
-  const key = `${context}|${base.id}|${role ? roleClass(role) : ''}|${chosen[0]}|${whole ? 'whole' : 'pool'}`;
+  const key = `${context}|${base.id}|${role ? roleClass(role) : ''}|${chosen[0]}|${whole ? 'whole' : 'pool'}|${base.researchExcept ?? ''}|${base.filledStroke ?? ''}`;
   let p = merged.get(key);
   if (!p) {
-    const sources = researchSources(chosen), glyphs = researchGlyphs(sources);
+    const sources = Object.fromEntries(Object.entries(researchSources(chosen)).filter(([char]) => !base.researchExcept?.includes(char))), glyphs = researchGlyphs(sources);
     const titles = [...new Set(chosen.map((id) => registry!.units[id].title))];
     p = {
       ...base,
       overrides: { ...base.overrides, ...glyphs },
-      ...(weight ? { constructedStroke: weight } : {}),
+      ...(weight ? { constructedStroke: weight + (base.filledStroke ?? 0) } : {}),
       researchChars: new Set(Object.keys(glyphs)), researchSourceUnits: sources,
       // Filled photo outlines already carry their source slant; only production fallbacks are skewed.
       slant: undefined, fallbackSlant: base.slant,
