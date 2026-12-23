@@ -8,7 +8,7 @@ import { buildKitScene } from '../bc/kit';
 import { buildBcLaterScene } from '../bc/later-scene';
 import { buildBcScene, type BcDesign } from '../bc/scene';
 import { serializeSvgNode, type SvgNode } from '../svg-scene';
-import { buildDieText, dieGlyph } from './engine';
+import { buildDieText, dieGlyph, dieRunWidth } from './engine';
 import { skeletonGlyph } from './skeleton';
 import weights from './research-weights.json';
 import { dieProfile } from './profiles';
@@ -174,9 +174,9 @@ describe('research dies in the B.C. renderer', () => {
           const glyph = all(run.node).find(n => n.attrs['data-character'] === '0')!;
           expect(glyph.attrs['data-research-unit']).toBe(profile.researchSourceUnits!['0']);
           expect(glyph.children.filter((n): n is SvgNode => typeof n !== 'string' && n.tag === 'path').map(n => n.attrs.d)).toEqual(zero.paths);
-          const expectedWidth = [...text].reduce((sum, char) => sum + dieGlyph(profile, char)!.advance, 0)
-            + (text.length - 1) * profile.params.tracking;
-          expect(run.width).toBeCloseTo(expectedWidth, 8);
+          // Measured and drawn with the same alphabet: every character takes its die block, or its own advance if wider.
+          expect(run.width).toBeCloseTo(dieRunWidth(profile, text), 8);
+          expect(run.width).toBeCloseTo((text.length - 1) * profile.cell! + profile.params.width, 8);
         }
       }
     });
