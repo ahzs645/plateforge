@@ -51,6 +51,8 @@ export interface KitText {
   kerning?: Readonly<Record<string, number>>;
   /** Space the letters out to fill `maxWidth` (legends stamped across the plate); glyphs keep their shape. */
   spread?: boolean;
+  /** On a spread line, full stops stay close to the letter before them (B.C., M.C./TRLR.). */
+  closeStops?: boolean;
 }
 export interface KitArt { art: string; x: number; y: number; width: number; height: number; role?: string; /** For currentColor line art. */ color?: string }
 export interface KitSerial {
@@ -180,14 +182,17 @@ export function kitGeometry(recipe: KitRecipe, parts: Parts = {}) {
 function textRun(t: KitText, ink: string): DieRun {
   // A spread line has its own even gaps, not the serial blocks of a die it borrows.
   const profile = t.spread ? { ...dieProfile(t.die), cell: undefined } : dieProfile(t.die);
-  let spacing = t.spacing;
+  let { spacing, kerning } = t;
   if (t.spread && t.maxWidth) {
     // Measured with the lettering the run will be drawn in, so the spread line really fills its width.
-    const natural = (dieRunWidth(researchVariant(profile, t.role, t.text), t.text) * t.cap) / 100, gaps = [...t.text].length - 1;
-    if (gaps > 0 && natural < t.maxWidth) spacing = ((t.maxWidth - natural) / gaps) * (100 / t.cap);
+    const natural = (dieRunWidth(researchVariant(profile, t.role, t.text), t.text) * t.cap) / 100, stops = t.closeStops ? [...t.text.matchAll(/.(?=\.)/g)].map(([letter]) => `${letter}.`) : [], gaps = [...t.text].length - 1 - stops.length;
+    if (gaps > 0 && natural < t.maxWidth) {
+      spacing = ((t.maxWidth - natural) / gaps) * (100 / t.cap);
+      if (stops.length) kerning = { ...kerning, ...Object.fromEntries(stops.map((pair) => [pair, -spacing!])) };
+    }
   }
   return buildDieText({ text: t.text, profile, x: t.x, baseline: t.baseline, capHeight: t.cap, maxWidth: t.maxWidth,
-    anchor: t.anchor ?? 'middle', ink: t.color ?? ink, role: t.role, letterSpacing: spacing, kerning: t.kerning });
+    anchor: t.anchor ?? 'middle', ink: t.color ?? ink, role: t.role, letterSpacing: spacing, kerning });
 }
 
 const text = (t: KitText, ink: string): SvgNode => textRun(t, ink).node;

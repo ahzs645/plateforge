@@ -13,7 +13,8 @@ describe('1952 commercial base and separately mounted 1953 tab', () => {
     expect(renewed.holeAt).toEqual(base.holeAt);
     expect(renewed.legends.find((t) => t.role === 'province')).toEqual(base.legends.find((t) => t.role === 'province'));
     expect(renewed.legends.find((t) => t.role === 'year')?.text).toBe('52');
-    expect(base.serial.cap).toBe(66);
+    // C13-576 and C29-419 both measure 64.5 of 300 plate widths.
+    expect(base.serial.cap * 300 / base.width).toBeCloseTo(64.5);
     expect(base.legends.find((t) => t.role === 'province')?.cap).toBe(20);
   });
 

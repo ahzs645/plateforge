@@ -10,10 +10,10 @@
  */
 import type { PlateEra, PlateFamily, PlateFormat, PlateStatus } from '../../core/types';
 import type { KitFontText, KitRecipe, KitSerial, KitText } from '../../templates/bc/kit';
-import { registerDash } from '../../templates/bc/art-trade';
+import { registerDash, trianglePath } from '../../templates/bc/art-trade';
 import { registerArtwork } from '../../templates/bc/art';
-import { CLASSIC, type AstroDie, DIES_FLAG, DIES_FLAG_CLASSIC, DOT, baseStacked, wellAt, WALDALE_SMALL, FLAG_ALPHABET, GAP, MC_DEALER_FLAG, OAKALLA_1955, OAKALLA_1964, across, base1955, base1964, base1979, baseStackedBC, expiry, flagBase, flanks, mcDealer1976, printed,
-  serialOn, small1979, smallFlag, type Base } from './bc-bases';
+import { CLASSIC, type AstroDie, DIES_FLAG, DIES_FLAG_CLASSIC, DOT, baseStacked, wellAt, WALDALE_SMALL, FLAG_ALPHABET, GAP, MC_DEALER, OAKALLA_1955, OAKALLA_1964, across, base1955, base1964, base1979, baseStackedBC, expiry, flagBase, flanks, letter, printed,
+  serialOn, type Base } from './bc-bases';
 import { node as svgNode } from '../../templates/svg-scene';
 import { dieProfile } from '../../templates/dies/profiles';
 import { industrialFace } from '../../templates/dies/bc-industrial';
@@ -63,6 +63,8 @@ const B300 = (bg: string, ink: string): Base => ({ w: 300, h: 150, bg, ink });
 const B302 = (bg: string, ink: string): Base => ({ w: 302, h: 150, bg, ink });
 const SMALL = (bg: string, ink: string): Base => ({ w: 203, h: 127, bg, ink });
 const C300 = B300('', ''), S203 = SMALL('', ''), S200 = { w: 200 };
+/** Coordinates already in mm. */
+const MM = { w: 300 };
 function t(text: string, x: number, baseline: number, cap: number, die: string, o: Partial<KitText> = {}): KitText {
   return { text, x, baseline, cap, die, role: o.role ?? `legend-${text.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`, ...o };
 }
@@ -104,17 +106,26 @@ const b1950 = { w: 287, h: 137 };
 const dealer1950 = recipe('trade-dealer-1950', '1950 Dealer', { ...b1950, bg: '#1b2022', ink: '#deb65c' }, SRC.dealer, {
   ...baseStacked(b1950, 'dealer', 'bc-early-1940', ['5', '0']),
 });
-const dealer1968 = recipe('trade-dealer-1968', '1968–75 Dealer · 19 BEAUTIFUL yy', B300('#eceeec', '#202020'), SRC.dealer, base1964(C300, 'bc-oakalla-1970', 'split'));
+/** The 1968–71 dealer D is a boxed letter half as wide again as the figures (D1·066, D3·362, D4·816); from 1972 it is an ordinary one. */
+const WIDE_D = Object.fromEntries(['bc-oakalla-1970', 'bc-oakalla-1973'].map(id => {
+  const profile = dieProfile(id);
+  return [id, { ...profile, researchExcept: 'D', overrides: { ...profile.overrides, D: { advance: 73, paths: ['M8 8H50Q65 8 65 23V77Q65 92 50 92H8Z'] } } }];
+}));
+const dealerSplit = (x: number, more: Partial<KitSerial> = {}) => {
+  const layout = base1964(C300, 'bc-oakalla-1970', 'split', undefined, more);
+  return { ...layout, serial: { ...layout.serial, x } };
+};
+const dealer1968 = recipe('trade-dealer-1968', '1968–75 Dealer · 19 BEAUTIFUL yy', B300('#eceeec', '#202020'), SRC.dealer, {
+  ...dealerSplit(157.5, { profiles: WIDE_D, kerning: Object.fromEntries([...'0123456789'].map(figure => [`D${figure}`, 15.5])) }), layoutsByYear: { '1973': dealerSplit(147) },
+});
 const dealer1976 = recipe('trade-dealer-1976', '1976–78 Dealer · 19 BEAUTIFUL 76', B300('#d9deda', '#911b0a'), SRC.dealer, base1964(C300, 'bc-oakalla-1973', 'whole'));
 const dealer1979 = recipe('trade-dealer-1979', '1979 Dealer · DEMONSTRATION', B300('#e8eff2', '#bf3b40'), SRC.dealer, { ...base1979(C300, 'DEMONSTRATION'), ...HOLES_1979 });
 const dealerFlag = flagBase('trade-dealer-flag', 'Flag Dealer · DEMONSTRATION', SRC.dealer, { word: 'DEMONSTRATION' });
 
-// Motorcycle dealer plates on the small base.
-const mcDealer1976Recipe = small('trade-dealer-mc-1976', '1976 Motorcycle Dealer', SMALL('#dde2e6', '#b04c52'), SRC.dealerMc, mcDealer1976(S203, '{yy}'));
-const mcDealer1979 = small('trade-dealer-mc-1979', '1979 Motorcycle Dealer · M.C. / TRLR.', SMALL('#e2e1e5', '#8f4642'), SRC.dealerMc, small1979(S203, 'M.C./TRLR.', { separator: DOT }));
-const mcDealerFlag = small('trade-dealer-mc-flag', 'Flag Motorcycle Dealer · DM', SMALL(SHEETING, SERIAL_BLUE), SRC.dealerMc, {
-  ...smallFlag(S203, MC_DEALER_FLAG), holeAt: { x: [0.155, 0.845], y: [0.1, 0.9] },
-});
+// Motorcycle dealer plates on the small base, shared with the Motorcycle family.
+const mcDealer1976 = { ...MC_DEALER['1976'], id: 'trade-dealer-mc-1976', label: '1976 Motorcycle Dealer' };
+const mcDealer1979 = { ...MC_DEALER['1979'], id: 'trade-dealer-mc-1979', label: '1979 Motorcycle Dealer · M.C. / TRLR.' };
+const mcDealerFlag = { ...MC_DEALER.flag, id: 'trade-dealer-mc-flag', label: 'Flag Motorcycle Dealer · DM' };
 
 const manufacturer1968 = recipe('trade-manufacturer-1968', '1968–78 Manufacturer · MANUFACTURER', B300('#ece6e0', '#262f63'), SRC.manufacturer, baseStackedBC(C300, 'MANUFACTURER', 'bc-oakalla-1970'));
 const manufacturer1979 = recipe('trade-manufacturer-1979', '1979 Manufacturer', B300('#f0f0f0', '#d03030'), SRC.manufacturer, { ...base1979(C300, 'MANUFACTURER'), ...HOLES_1979 });
@@ -129,7 +140,8 @@ const repairer1979 = recipe('trade-repairer-1979', '1979 Repairer · REPAIRMAN',
 const repairmanFlag = flagBase('trade-repairer-flag', 'Flag Repairer · REPAIRMAN', SRC.repairer, { word: 'REPAIRMAN' });
 const repairerFlag = flagBase('trade-repairer-flag-1995', 'Flag Repairer · REPAIRER', SRC.repairer, { word: 'REPAIRER' });
 
-const transporter1964 = recipe('trade-transporter-1964', '1964–78 Transporter · TRANSPORTER', B300('#1a69a5', '#e0e0e0'), SRC.transporter, baseStackedBC(C300, 'TRANSPORTER', 'bc-oakalla-1955'));
+const transporter1964 = recipe('trade-transporter-1964', '1964–78 Transporter · TRANSPORTER', B300('#1a69a5', '#e0e0e0'), SRC.transporter, {
+  ...baseStackedBC(C300, 'TRANSPORTER', 'bc-oakalla-1955'), layoutsByYear: { '1965': baseStackedBC(C300, 'TRANSPORTER', 'bc-oakalla-1955', 155.5) } });
 const transporter1979 = recipe('trade-transporter-1979', '1979 Transporter', B300('#f0f0f0', '#d03030'), SRC.transporter, { ...base1979(C300, 'TRANSPORTER', {}, { gaps: { dash: 27 } }), ...HOLES_1979 });
 const transporterFlag = flagBase('trade-transporter-flag', 'Flag Transporter · TR / TS', SRC.transporter, { word: 'TRANSPORTER' });
 
@@ -165,8 +177,7 @@ const tradeSpecs: Spec[] = [
   { id: 'trade-dealer-flag', label: 'Flag Dealer · DEMONSTRATION', family: 'trade', era: 'trade-flag', period: [1985, 2026], recipe: dealerFlag, dies: DIES_FLAG, decals: [1985, 2023],
     grammar: runs('D0-0000 … D4-0099 (1985–94), flag after the first figure', { prefix: 'D', from: 0, to: 49999, fmt: fixed(5, 4) }),
     description: 'Flag base with DEMONSTRATION screened in place of the slogan and small serif British / Columbia either side of the decal well. D0-0000 to D2-5499 in 1985, reaching D4-0099 by 1994. Issued as singles.' },
-  { id: 'trade-dealer-mc-1976', label: '1976 Motorcycle Dealer', family: 'trade', era: 'trade-annual', period: [1976, 1978], recipe: mcDealer1976Recipe,
-    palettes: [pal(1976, '#dde2e6', '#b04c52', 'red on white')],
+  { id: 'trade-dealer-mc-1976', label: '1976 Motorcycle Dealer', family: 'trade', era: 'trade-annual', period: [1976, 1976], recipe: mcDealer1976,
     grammar: runs('D1–D2000 (1972–78)', { prefix: 'D', from: 1, to: 2000, fmt: plain }),
     description: 'Motorcycle Dealer plate on the small base: B.C. and the year above a D-prefix number, MOTORCYCLE below (D601–D1600 issued in 1976).' },
   { id: 'trade-dealer-mc-1979', label: '1979 Motorcycle Dealer', family: 'trade', era: 'trade-1979', period: [1979, 1986], recipe: mcDealer1979, dies: DIES_1979, decals: [1980, 1985],
@@ -201,7 +212,7 @@ const tradeSpecs: Spec[] = [
   { id: 'trade-transporter-1964', label: '1964–78 Transporter', family: 'trade', era: 'trade-annual', period: [1964, 1978], recipe: transporter1964,
     palettes: [pal(1965, '#1a69a5', '#e6e6e0', 'white on blue'), pal(1972, '#f0eeea', '#c0302a', 'red on white'), pal(1976, '#e4e9ec', '#b32d25', 'red on white')], dies: ANNUAL_DIES_70,
     grammar: runs('T1–T250 (1965), 1–350 (1964–73), 501–2700 (1975–76, raised dot)', { prefix: 'T', from: 1, to: 250, fmt: plain }, { from: 1, to: 350, fmt: plain }, { from: 501, to: 2700, fmt: dash3 }),
-    description: 'TRANSPORTER across the bottom until 1979, with B and C stacked at the left and the year at bottom right. The 1965 plates carry a T prefix; later ones are plain numbers.' },
+    description: 'TRANSPORTER across the bottom until 1979, with B and C stacked at the left and the year at bottom right. The 1965 plates carry a T prefix and start further left; the others are plain numbers.' },
   { id: 'trade-transporter-1979', label: '1979 Transporter', family: 'trade', era: 'trade-1979', period: [1979, 1986], recipe: transporter1979, dies: DIES_1979, decals: [1980, 1986],
     grammar: runs('9-999 (5-977 photographed)', { from: 1, to: 9999, fmt: dash3 }),
     description: 'From 1979 TRANSPORTER moved to the top of the red on white base, with a bottom-centre decal box.' },
@@ -303,7 +314,7 @@ const industrialFlag = flagBase('industrial-x-flag', 'Flag Industrial Vehicle ·
       'bc-astro-4': industrialFace(dieProfile('bc-astro-4'), 'flagMiddle', 13),
       'bc-waldale': industrialFace(dieProfile('bc-waldale'), 'flagLate', 10)},
     separator: {kind: 'art', gap: 8.5, art: {art: 'bc-spirit-flag', x: 0, y: 63, width: 41, height: 30}}},
-  note: 'Industrial flag base reconstructed from the linked photographs. The screened slogan follows X1-0265. Serial stroke, width and pitch vary between the photographed runs. The gallery does not date each tooling change. Unobserved numerals use the selected reference die as a fallback.',
+  note: 'Industrial flag base reconstructed from the linked photographs. Serial stroke, width and pitch vary between the photographed runs. The gallery does not date each tooling change. Unobserved numerals use the selected reference die as a fallback.',
   ...industrialFlagRenewals,
 }});
 const b1938 = { w: 286, h: 136 };
@@ -377,7 +388,7 @@ const loggingFlag = flagBase('industrial-logging-flag', 'Flag Logging · T', SRC
 const restricted = small('industrial-restricted', 'Restricted · RESTRICTED bar', SMALL('#e9ecec', '#c3322b'), SRC.restricted, {
   radius: 7, rim: null, holeAt: { x: [0.147, 0.853], y: [0.065, 0.93] },
   art: [{ art: 'trade-solid', x: 0, y: 0, width: 203, height: 25, color: '#cf3226', role: 'restricted-bar' }],
-  legends: [printed(S203, 'RESTRICTED', 72, 231, 26, 17, 'bc-class-serif-semi', 'class-word', '#f8f8f8')],
+  legends: [printed(S203, 'RESTRICTED', 72, 231, 26, 17, 'bc-flag-slogan-heavy', 'class-word', '#f8f8f8')],
   fontLegends: [serif('B.C.', 27.8, 109, 16, '#c3322b', { weight: 700, width: 30, role: 'province' })],
   serial: serialOn(S203, { x: 152.5, baseline: 122, cap: 71, pitch: 38, gaps: { space: 46 } }, 'bc-astro-4', { ...FLAG_ALPHABET, separator: GAP }),
   decal: wellAt(S203, 76, 135, 150, 46),
@@ -507,12 +518,15 @@ const pwd1928 = small('carrier-pwd-1928', '1928 P.W.D. Special Permit', SMALL('#
     across(S203, 'BRITISH', 18, 132, 174, 28, 'bc-class-1955', 'province-left'), across(S203, 'COLUMBIA', 170, 290, 174, 28, 'bc-class-1955', 'province-right')],
   serial: serialOn(S203, { x: 152, baseline: 131.7, cap: 74.5, pitch: 40.5, max: 125 }, 'bc-straight-1928'),
 });
-const pc1934 = small('carrier-pc-1934', '1934 P.C. Licence · triangle', { w: 203, h: 130, bg: 'none', ink: '#e8dcc0' }, SRC.carrier, {
-  rim: null, radius: 0, holes: 'round', holeAt: { x: [0.22, 0.78], y: [0.07] },
-  art: [{ art: 'trade-pc-triangle', x: 0, y: 0, width: 203, height: 130, role: 'triangle' }],
-  legends: [t('B.C. ‒ 1934', 101.5, 27, 10, 'bc-legend-1924', { maxWidth: 110, role: 'province-year' }), t('P.C. LICENCE', 101.5, 42, 10, 'bc-legend-1924', { maxWidth: 118, role: 'licence' }),
-    t('FREIGHT', 101.5, 57, 10, 'bc-legend-1924', { maxWidth: 80, role: 'class' })],
-  serial: { x: 100, baseline: 90, cap: 28, maxWidth: 76, die: 'bc-straight-1928' },
+/** 427 (1934) and 371 (1933): a near-equilateral triangle, 203 mm across the top and 183 mm deep, with rounded corners and three slots. */
+const pc1934 = small('carrier-pc-1934', '1934 P.C. Licence · triangle', { w: 203, h: 183, bg: '#061c33', ink: '#e9d5a4' }, SRC.carrier, {
+  rim: null, radius: 0, cutOutline: { path: trianglePath(0), viewBox: [203, 183] },
+  holeGeometry: [{ cx: 40.4, cy: 10.6, width: 24, height: 4.8, rx: 2.4 }, { cx: 162.6, cy: 10.6, width: 24, height: 4.8, rx: 2.4 }, { cx: 101.5, cy: 152, width: 24, height: 4.8, rx: 2.4 }],
+  art: [{ art: 'trade-pc-triangle', x: 0, y: 0, width: 203, height: 183, role: 'triangle-rim' }],
+  shapes: [{ kind: 'line', x1: 90.3, y1: 14.6, x2: 103, y2: 14.6, strokeWidth: 2.6 }],
+  legends: [across(MM, 'B.C.', 56, 84.5, 21, 10.5, 'bc-legend-1924', 'province'), across(MM, '1934', 109, 148.5, 20.2, 10.5, 'bc-legend-1924', 'year'), across(MM, 'P.C.LICENCE', 51, 152, 39, 12, 'bc-legend-1924', 'licence'),
+    across(MM, 'FREIGHT', 62, 142, 56.6, 12.6, 'bc-legend-1924', 'class')],
+  serial: serialOn(MM, { x: 101.8, baseline: 112.9, cap: 50.7, pitch: 25.6, max: 110 }, 'bc-straight-1928'),
 });
 
 /** 1935–50: class letter in a stamped box (drawn as an artwork separator; see art-trade.ts). */
@@ -536,34 +550,31 @@ const cl1951 = small('carrier-cl-1951', '1951–69 Motor Carrier · B.C.-yyyy-C.
   serial: serialOn(S203, { x: 158, baseline: 139, cap: 65, pitch: 44.5, max: 280 }, 'bc-oakalla-1955'),
 });
 const CARRIER_BLUE = '#20558b', CARRIER_WHITE = '#efede2';
-const CARRIER_NOTE = 'Motor Carrier operating-authority plate reconstruction, separate from vehicle or utility-trailer registration. Canvas coordinates are provisional drawing units based on photographs, not measured millimetres. Province, MOTOR, CARRIER/year, commission and serial lettering are independent reconstructions; paint is uncalibrated. The supplied 1972 2-816 supports the large 1, 2, 6, 8 and dash only; other large digits are constructed. Nearby-year reuse remains approximate. No manufacturer, owner, vehicle or class meaning is assigned to the numeric prefix. Validation checks supported notation, not actual allocations.';
+const CARRIER_NOTE = 'Motor Carrier operating-authority plate reconstruction, separate from vehicle or utility-trailer registration. Canvas coordinates are provisional drawing units based on photographs, not measured millimetres. Each inscription is set in one even alphabet to its photographed span; paint is uncalibrated. The supplied 1972 2-816 supports the large 1, 2, 6, 8 and dash only; other large digits are constructed. Nearby-year reuse remains approximate. No manufacturer, owner, vehicle or class meaning is assigned to the numeric prefix. Validation checks supported notation, not actual allocations.';
 const carrierHoles = [
   {cx:34.8,cy:14.1,width:23.4,height:6.2,rx:3.1},
   {cx:165.6,cy:13.8,width:22.2,height:6.0,rx:3.0},
   {cx:33.5,cy:116.3,width:23.0,height:6.1,rx:3.0},
   {cx:164.9,cy:116.2,width:23.8,height:6.3,rx:3.1},
 ];
-const carrierProvince = t('BRITISH COLUMBIA',102.6,29.5,11.2,'bc-carrier-province-1972',{maxWidth:148.5,spread:true,role:'province'});
-const carrierCommission = t('PUBLIC UTILITIES COMMISSION',100.2,113,11.6,'bc-carrier-commission-1972',{maxWidth:177,role:'commission'});
-const carrierClassAfterYear = [
-  t('{yyyy}',32,53.3,18.3,'bc-carrier-class-1972',{maxWidth:35.5,role:'year'}),
-  t('MOTOR',82,54.3,18.3,'bc-carrier-motor-1972',{maxWidth:56,role:'class-motor'}),
-  t('CARRIER',150,53.7,18.1,'bc-carrier-class-1972',{maxWidth:64.2,role:'class-carrier'}),
-];
-const carrierClassBeforeYear = [
-  t('MOTOR',43.3,54.3,18.3,'bc-carrier-motor-1972',{maxWidth:56,role:'class-motor'}),
-  t('CARRIER',112.7,53.7,18.1,'bc-carrier-class-1972',{maxWidth:64.2,role:'class-carrier'}),
-  t('{yyyy}',168.3,53.3,18.3,'bc-carrier-class-1972',{maxWidth:35.5,role:'year'}),
-];
-const carrierSerial: KitSerial = {x:107.2,baseline:89.5,cap:25.5,maxWidth:125,die:'bc-carrier-serial-1972',separator:{kind:'dash'}};
+/** Strips of the 1970–74 shell, measured on 2-816 (1972) and checked on 7-667 and 13-878. */
+const NARROW = 'bc-class-narrow';
+const carrierProvince = across(S200, 'BRITISH COLUMBIA', 42, 264, 44.5, 17.5, 'bc-class-1964', 'province');
+const carrierCommission = across(S200, 'PUBLIC UTILITIES COMMISSION', 18, 281, 171, 17.2, NARROW, 'commission');
+const carrierClassAfterYear = [across(S200, '{yyyy}', 20, 74, 81.5, 27.5, NARROW, 'year'),
+  across(S200, 'MOTOR', 84, 162, 81.5, 27.5, NARROW, 'class-motor'), across(S200, 'CARRIER', 182, 280, 81.5, 27.5, NARROW, 'class-carrier')];
+const carrierClassBeforeYear = [across(S200, 'MOTOR', 23, 104, 82, 27.5, NARROW, 'class-motor'),
+  across(S200, 'CARRIER', 119, 216, 82, 27.5, NARROW, 'class-carrier'), across(S200, '{yyyy}', 225, 277, 82, 27.5, NARROW, 'year')];
+const carrierSerial = (x: number, baseline: number, cap: number) =>
+  serialOn(S200, { x, baseline, cap, pitch: 28.6, gaps: { dash: 21 } }, 'bc-carrier-serial-1972', { separator: { kind: 'dash' } });
 const carrierBase: Pick<KitRecipe,'dimensionEvidence'|'radius'|'rim'|'holeGeometry'|'note'> = {
   dimensionEvidence:'provisional',radius:14,rim:{inset:4,width:1.6},holeGeometry:carrierHoles,note:CARRIER_NOTE,
 };
 const mc1970 = recipe('carrier-mc-1970','1970–71 Motor Carrier · year before class',{w:200,h:130,bg:CARRIER_BLUE,ink:CARRIER_WHITE},SRC.carrier,{
-  ...carrierBase,legends:[carrierProvince,...carrierClassAfterYear,carrierCommission],serial:carrierSerial,
+  ...carrierBase,legends:[carrierProvince,...carrierClassAfterYear,carrierCommission],serial:carrierSerial(155.5,133.5,39),
 });
 const mc1972 = recipe('carrier-mc-1972','1972–73 Motor Carrier · Public Utilities Commission',{w:200,h:130,bg:CARRIER_BLUE,ink:CARRIER_WHITE},SRC.carrier,{
-  ...carrierBase,legends:[carrierProvince,...carrierClassBeforeYear,carrierCommission],serial:carrierSerial,
+  ...carrierBase,legends:[carrierProvince,...carrierClassBeforeYear,carrierCommission],serial:carrierSerial(159.6,136,39),
 });
 // The gallery's 1974 13-878 retains the upper old-layout shell after its lower
 // commission strip was removed. The exposed bottom edge is not a painted rim.
@@ -574,7 +585,7 @@ const mc1974 = recipe('carrier-mc-1974','1974 Motor Carrier · cut-down P.U.C. s
   ...carrierBase,radius:0,rim:null,holeGeometry:carrierHoles.slice(0,2),
   cutOutline:{path:'M0 14 Q0 0 14 0 H186 Q200 0 200 14 V102 H0 Z',viewBox:[200,102]},
   art:[{art:'carrier-1974-cutdown-rim',x:0,y:0,width:200,height:102,role:'cutdown-rim'}],
-  legends:[carrierProvince,...carrierClassBeforeYear],serial:{...carrierSerial,x:101.5,baseline:92,cap:28.5,maxWidth:142},
+  legends:[carrierProvince,...carrierClassBeforeYear],serial:carrierSerial(145.8,139.6,42.5),
   note:CARRIER_NOTE+' The 1974 cut-down shell is a separate layout: commission strip, lower slots and lower painted rim omitted. The exact cut line and surviving shell dimensions are unmeasured.',
 });
 const mc1974Overrun = recipe('carrier-mc-1974-overrun','1974 Motor Carrier · full-shell overrun',{w:200,h:130,bg:'#1c6cb4',ink:CARRIER_WHITE},SRC.carrier,{
@@ -601,7 +612,7 @@ const dash = (id: string, color: string, baseline: number, cap: number, width: n
   return { kind: 'art', gap: u((space - width) / 2), art: { art: id, x: 0, y: u(baseline - cap / 2 - 13), width: u(width), height: u(27) } };
 };
 const RED = '#c03040', BLUE = '#2a40a0';
-const SEMI = 'bc-class-serif-semi', BOLD = 'bc-class-serif-bold';
+const SEMI = 'bc-flag-slogan-heavy', BOLD = 'bc-flag-slogan-bold';
 const mc1985 = small('carrier-mc-1985', '1985–87 Motor Carrier · serif legends', SMALL('#e4e4e2', '#2040a0'), SRC.carrier, {
   holeAt: { x: [0.2, 0.8], y: [0.07, 0.93] }, rim: { inset: 3, width: 1, color: RIM },
   legends: [printed(S203, 'MOTOR CARRIER', 46, 226, 46, 15, SEMI, 'class', RED), printed(S203, 'British Columbia', 55, 250, 157, 19, BOLD, 'province', RED)],
@@ -659,17 +670,35 @@ const fuel1969 = small('carrier-fuel-1969', '1969–70 Motive Fuel · MF', SMALL
 const prorate1962 = recipe('carrier-prorate-1962', '1962–63 Prorate · P', B302('#5a1a28', '#e8b8b0'), SRC.prorate, base1955(B302('', '')));
 const prorate1964 = recipe('carrier-prorate-1964', '1964–71 Prorate', B302('#eeeeee', '#3080c0'), SRC.prorate, base1964(B302('', ''), 'bc-oakalla-1955', 'top-year'));
 const prorate1972 = recipe('carrier-prorate-1972', '1972–78 Prorate', B302('#f0f0f0', '#d83030'), SRC.prorate, base1964(B302('', ''), 'bc-oakalla-1970', 'split'));
-const prorate1979 = recipe('carrier-prorate-1979', '1979–80 Prorate · 19 PRORATE yy', B300('#f0f0f0', '#202020'), SRC.prorate, {
+const prorate1979 = recipe('carrier-prorate-1979', '1979 Prorate · 19 PRORATE yy', B300('#f0f0f0', '#202020'), SRC.prorate, {
   legends: [across(C300, 'PRORATE', 85, 205, 29, 14.4, 'bc-class-1979', 'top-legend'), across(C300, '19', 13, 36, 29, 15, 'bc-class-1979', 'century'), across(C300, '{yy}', 257, 286, 29, 15, 'bc-class-1979', 'year'),
     { ...lowProvince(C300, 'bc-class-1979'), baseline: 125 }],
   serial: serialOn(C300, { ...DATED_1979, x: 147, baseline: 104, cap: 71 }, 'bc-acme-1979', { separator: DOT }) });
-const prorate1981 = recipe('carrier-prorate-1981', '1981–84 Prorate · DEC yy', B300('#f4f4f4', '#202020'), SRC.cavr, { ...base1979(C300, 'DEC {yy}', { separator: DOT }, { x: 148, gaps: { dot: 25 } }), ...HOLES_1979 });
+/** DEC PRORATE yy over the serial, and no decal box: P17·192 (1980) and the P27-100 to P28-999 run of 1982. */
+const prorate1980 = recipe('carrier-prorate-1980', '1980–82 Prorate · DEC PRORATE yy', B300('#eef0ea', '#d9762e'), SRC.prorate, {
+  ...HOLES_1979, legends: [across(C300, 'DEC', 12, 45, 28, 15, 'bc-class-1979', 'month'), across(C300, 'PRORATE', 91, 209, 28, 14.6, 'bc-class-1964', 'top-legend'), across(C300, '{yy}', 257, 286, 28, 15, 'bc-class-1964', 'year'),
+    across(C300, 'BRITISH', 53, 126, 126.5, 14.6, 'bc-class-1979', 'province-left'), across(C300, 'COLUMBIA', 145, 247, 126.5, 14.6, 'bc-class-1979', 'province-right')],
+  serial: serialOn(C300, { x: 150.3, baseline: 106, cap: 70, pitch: 38.7, gaps: { dot: 31 } }, 'bc-acme-1979', { separator: DOT, researchFormats: { 'bc-acme-1979': 'carrier-prorate-1981' } }),
+});
+const prorate1981 = recipe('carrier-prorate-1981', '1981–84 Prorate · DEC yy', B300('#f4f4f4', '#202020'), SRC.cavr, { ...base1979(C300, 'DEC {yy}', { separator: DOT }, { x: 148.3, pitch: 42, gaps: { dot: 31 } }), ...HOLES_1979 });
 const prorateFlag1985 = flagBase('carrier-prorate-flag-1985', '1985–88 Prorate · red flag base', SRC.prorate, { ...CLASSIC, sloganColor: '#c03040', serialColor: '#b82030', extra: {
-  legends: [], fontLegends: [serif('{yy}', 254, 124.5, 13, '#b82030', { width: 15.5, weight: 700, role: 'year' })], decal: null,
+  fontLegends: [serif('{yy}', 254, 124.5, 13, '#b82030', { width: 15.5, weight: 700, role: 'year' })], decal: null,
+  shapes: [{ kind: 'rect', x: 94, y: 113, width: 112, height: 32, rx: 2, stroke: '#c9cdd2', strokeWidth: 0.8 }] } });
+/** The first blue plates of the 1985 series: slogan printed, flag left off, a stamped dash in its place (P4-1186, P4-2829). */
+const prorateDash1985 = flagBase('carrier-prorate-dash-1985', '1985 Prorate · slogan and dash', SRC.prorate, { extra: {
+  serial: serialOn(C300, { x: 153.5, baseline: 107.5, cap: 64.5, pitch: 38.5, gaps: { dash: 22 } }, 'bc-astro-3', { ...FLAG_ALPHABET, separator: { kind: 'dash' },
+    profiles: Object.fromEntries(Object.entries(FLAG_ALPHABET.profiles!).map(([id, die]) => [id, { ...die, params: { ...die.params, dash: { width: 20, y: 50, weight: 13 } } }])) }), decal: null,
   shapes: [{ kind: 'rect', x: 94, y: 113, width: 112, height: 32, rx: 2, stroke: '#c9cdd2', strokeWidth: 0.8 }] } });
 const prorateFlag1989 = flagBase('carrier-prorate-flag-1989', '1989–95 Prorate · flag', SRC.prorate, CLASSIC);
 const apportioned = flagBase('carrier-prorate-apportioned', 'Apportioned (IRP) · flag', SRC.prorate, { ...CLASSIC, word: 'APPORTIONED' });
 
+/** No. 500: the year stacked at right, pink on maroon like the 1962 passenger plates. */
+const reciprocity1962 = small('carrier-reciprocity-1962', '1962 Reciprocity · year at right', SMALL('#5c1330', '#dfa6b6'), SRC.reciprocity, {
+  rim: { inset: 4.2, width: 1.8 }, holes: 'round', holeAt: { x: [0.167, 0.81], y: [0.123, 0.88] },
+  legends: [across(S203, 'BR.COLUMBIA', 58.5, 234, 50.5, 21, 'bc-class-1979', 'province'), across(S203, 'RECIPROCITY', 59.5, 232, 160, 21, 'bc-class-1979', 'class'),
+    letter(S203, '{y1}', 262, 89.5, 27.5, 'bc-class-1964', 'year-decade'), letter(S203, '{y2}', 262, 128, 27.5, 'bc-class-1964', 'year-unit')],
+  serial: serialOn(S203, { x: 145.5, baseline: 127, cap: 64.8, pitch: 43.2, max: 200 }, 'bc-oakalla-1955', { researchFormats: { 'bc-oakalla-1955': 'carrier-reciprocity-1963' } }),
+});
 const reciprocity1963 = small('carrier-reciprocity-1963', '1963–72 Reciprocity · BR.COLUMBIA', SMALL('#2060c0', '#f0f0f0'), SRC.reciprocity, {
   legends: [across(S203, 'BR.COLUMBIA', 61, 242, 53.8, 25, 'bc-class-1955', 'province'), across(S203, 'RECIPROCITY', 61, 241, 165, 25, 'bc-class-1955', 'class')],
   serial: serialOn(S203, { x: 162, baseline: 130.6, cap: 66.5, pitch: 45, max: 250 }, 'bc-oakalla-1955'),
@@ -698,7 +727,7 @@ const carrierSpecs: Spec[] = [
     description: 'Public Works Department “Special Permit” plate: P.W.D. and 1928 at the top, SPECIAL and PERMIT either side of the number, BRITISH COLUMBIA below. The 1928 permits were to be “black letters on a white background” (1927: white on olive). BCpl8s calls their placement as early motor-carrier plates “purely speculative”.' },
   { id: 'carrier-pc-1934', label: '1934 P.C. Licence · triangle', family: 'carrier', era: 'carrier-early', period: [1930, 1934], recipe: pc1934, status: 'uncertain',
     grammar: runs('1–999', { from: 1, to: 999, fmt: plain }),
-    description: 'A downward-pointing triangular plate, cream on dark navy: B.C. — 1934, P.C. LICENCE and FREIGHT above the number (427). Attribution to motor carriers is speculative. Size is not recorded; drawn 203 mm across the top.' },
+    description: 'A downward-pointing triangular plate, cream on dark navy: B.C. — 1934, P.C. LICENCE and FREIGHT above the number (427). Attribution to motor carriers is speculative. Size is not recorded; drawn 203 mm across the top and, in the photographed proportions, 183 mm deep.' },
   { id: 'carrier-cl-1936', label: '1936 Motor Carrier · boxed class letter', family: 'carrier', era: 'carrier-early', period: [1935, 1939], recipe: cl1936,
     grammar: runs('A–L class letter + 1–99999; the stored dash marks the end of the boxed letter', ...each('ABCDEFGHJKL', { from: 1, to: 99999, fmt: plain }).map((r) => ({ ...r, prefix: `${r.prefix}-` }))),
     description: 'B.C.-1936-C.L. across the top and a class letter (A–L, eleven prefixes) enclosed in a rectangle before the number (H2733), cream on red. The boxed letter is about a third of the height of the figures.' },
@@ -783,10 +812,15 @@ const carrierSpecs: Spec[] = [
     palettes: [pal(1972, '#f0f0f0', '#d83030', 'red on white')], dies: ANNUAL_DIES_70,
     grammar: runs('P2-001–P24-500 (1972–78 blocks)', { prefix: 'P', from: 2001, to: 24500, fmt: dash3 }),
     description: '19 BEAUTIFUL yy across the top (P20·075, 1972). The 1976 plate joins BRITISH COLUMBIA into one line; not drawn separately.' },
-  { id: 'carrier-prorate-1979', label: '1979–80 Prorate · 19 PRORATE yy', family: 'carrier', era: 'carrier-annual', period: [1979, 1980], recipe: prorate1979,
+  { id: 'carrier-prorate-1979', label: '1979 Prorate · 19 PRORATE yy', family: 'carrier', era: 'carrier-annual', period: [1979, 1979], recipe: prorate1979,
     palettes: [pal(1979, '#f0f0f0', '#202020', 'black on white')], dies: DIES_1979,
-    grammar: runs('P10-501–P19-999', { prefix: 'P', from: 10501, to: 19999, fmt: dash3 }),
+    grammar: runs('P10-501–P15-499', { prefix: 'P', from: 10501, to: 15499, fmt: dash3 }),
     description: '19 PRORATE 79 across the top, black on white (P13·143). A 1979 variant has an errant dot before the P (not drawn).' },
+  { id: 'carrier-prorate-1980', label: '1980–82 Prorate · DEC PRORATE yy', family: 'carrier', era: 'carrier-annual', period: [1980, 1982], recipe: prorate1980,
+    palettes: [pal(1980, '#eef0ea', '#d9762e', 'orange on white'), pal(1982, '#f1eff3', '#e8672c', 'orange on white')], dies: DIES_1979,
+    grammar: runs('P15-500–P19-999 (1980), P27-100–P28-999 (1982)', { prefix: 'P', from: 15500, to: 19999, fmt: dash3 }, { prefix: 'P', from: 27100, to: 28999, fmt: dash3 }),
+    description: 'DEC, PRORATE and the year across the top and BRITISH COLUMBIA in one line below, with no decal box (P17·192, 1980). BCpl8s infers that the last 1,900 plates of 1982, from about P27-100, went back to this layout; P27-790 is one of them. Its separator is a short dash rather than a dot.',
+    references: [{ title: '1980 P17-192 via BCpl8s', url: 'https://www.bcpl8s.ca/images/Prorated/1980-Prorated-P17192.gif' }, { title: '1982 P27-790 via BCpl8s', url: 'https://www.bcpl8s.ca/images/Prorated/1982-P27790(XL).jpg' }] },
   { id: 'carrier-prorate-1981', label: '1981–84 Prorate · DEC yy', family: 'carrier', era: 'carrier-annual', period: [1981, 1984], recipe: prorate1981,
     palettes: [pal(1981, '#f4f4f4', '#202020', 'black on white'), pal(1982, '#f4f4f4', '#e86a20', 'orange on white'), pal(1983, '#f4f4f4', '#e86a20', 'orange on white'), pal(1984, '#f4f4f4', '#e86a20', 'orange on white')], dies: DIES_1979,
     grammar: runs('P20-000–P37-999', { prefix: 'P', from: 20000, to: 37999, fmt: fixed(5, 3) }),
@@ -795,6 +829,10 @@ const carrierSpecs: Spec[] = [
     palettes: [1985, 1986, 1987, 1988].map((y) => pal(y, SHEETING, '#b82030', 'red on white')),
     grammar: runs('P3-8000–P6-6999 (P38-000–P66-999, 1985–88)', { prefix: 'P', from: 38000, to: 66999, fmt: fixed(5, 4) }),
     description: 'Dated flag-base Prorate plates in red: red slogan and serial with a small year at bottom right (P4·4433 86). The embossed well is empty; decal renewal began in 1989.' },
+  { id: 'carrier-prorate-dash-1985', label: '1985 Prorate · slogan and dash', family: 'carrier', era: 'carrier-1988', period: [1985, 1985], recipe: prorateDash1985, dies: DIES_FLAG,
+    grammar: runs('P4-xxxx (P4-1186 and P4-2829 photographed; the extent of this run is unknown)', { prefix: 'P', from: 40000, to: 42999, fmt: fixed(5, 4) }),
+    description: 'Blue on white flag-era base with “Beautiful British Columbia” but no flag: a stamped dash stands where the flag would be. BCpl8s shows two under 1985, P4-1186 and P4-2829; P4-3299 already has the flag, in red. The PRP decal of the empty well is not drawn.',
+    references: [{ title: '1985 P4-1186 via BCpl8s', url: 'https://www.bcpl8s.ca/images/Prorated/1985-P41186(XL).jpg' }, { title: '1985 P4-2829 via BCpl8s', url: 'https://www.bcpl8s.ca/images/Prorated/1985-P42829(XL).jpg' }] },
   { id: 'carrier-prorate-flag-1989', label: '1989–95 Prorate · flag', family: 'carrier', era: 'carrier-1988', period: [1989, 1995], recipe: prorateFlag1989, dies: DIES_FLAG_CLASSIC, decals: [1989, 1995],
     grammar: runs('P0-0001–P2-1450 (1989–94)', { prefix: 'P', from: 1, to: 21450, fmt: fixed(5, 4) }),
     description: 'Standard blue “Beautiful British Columbia” flag base with decal renewal and no class legend (P0·0070).' },
@@ -802,6 +840,11 @@ const carrierSpecs: Spec[] = [
     grammar: runs('P9-9999 to 2010 (P7·5280), then 9999-9P (0000-1P from 2010)',
       { prefix: 'P', from: 21451, to: 99999, fmt: fixed(5, 4) }, { suffix: 'P', from: 1, to: 29999, fmt: fixed(5, 1) }),
     description: 'International Registration Plan plates with APPORTIONED in place of the slogan and small serif British / Columbia either side of the well. From 2010 the P moved to the end (1225·5P). A Waldale bloc around 2004 omitted APPORTIONED (not drawn).' },
+  { id: 'carrier-reciprocity-1962', label: '1962 Reciprocity · year at right', family: 'carrier', era: 'carrier-annual', period: [1962, 1962], recipe: reciprocity1962, status: 'uncertain',
+    palettes: [pal(1962, '#5c1330', '#dfa6b6', 'pink on maroon')],
+    grammar: runs('1–500 (only 500 is known)', { from: 1, to: 500, fmt: plain }),
+    description: 'BR.COLUMBIA above and RECIPROCITY below, with 62 stacked at the right, pink on maroon. BCpl8s classes No. 500 as a prototype on a hunch: it is the only one known from 1962, the number is higher than a year’s usual issue and the plate looks unused.',
+    references: [{ title: '1962 No. 500 via BCpl8s', url: 'https://www.bcpl8s.ca/images/Reciprocity/1962-500(XL).jpg' }] },
   { id: 'carrier-reciprocity-1963', label: '1963–72 Reciprocity', family: 'carrier', era: 'carrier-annual', period: [1963, 1972], recipe: reciprocity1963,
     palettes: [pal(1963, '#2060c0', '#f0f0f0', 'white on blue')],
     grammar: runs('1–400', { from: 1, to: 400, fmt: plain }),
