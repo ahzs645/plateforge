@@ -60,11 +60,13 @@ export interface PlateFacts {
 /** How the plate was made. Pressed and painted unless the design's record says otherwise. */
 export function constructionOf({ id, description = '', construction, material }: PlateFacts): Construction {
   for (const [ids, { base, ...rest }] of RECORDED) if (ids.test(id)) return { ...base, ...rest };
-  const tag = /^(bicycle|municipal|trade)-/.test(id) && /\b(unpainted (?:round )?tin|brass)\b/i.exec(description)?.[1].toLowerCase();
+  const tag = /^(bicycle|municipal|trade)-/.test(id) && /\b(unpainted (?:round )?tin|brass(?! tab))\b/i.exec(description)?.[1].toLowerCase();
   if (tag) {
     const brass = tag === 'brass';
     return { ...PRESSED, label: brass ? 'Stamped brass' : 'Stamped tin, unpainted', thickness: brass ? 1 : 0.5, relief: 0.7, shoulder: 0.8, rim: 0.6, face: brass ? 'brass' : 'tin', reverse: brass ? 'brass' : 'tin' };
   }
+  const bare = /^municipal-/.test(id) && /\b(bare metal|(?:die-cut|round) aluminium|aluminium plate)\b/i.exec(description)?.[1].toLowerCase();
+  if (bare) return { ...PRESSED, label: bare === 'bare metal' ? 'Pressed metal, unpainted' : 'Pressed aluminum, unpainted', face: 'aluminum', reverse: 'aluminum' };
   if (construction === 'flat') return FLAT;
   return material === 'aluminum' ? { ...PRESSED, label: 'Pressed aluminum, painted', thickness: 1, reverse: 'aluminum' } : PRESSED;
 }

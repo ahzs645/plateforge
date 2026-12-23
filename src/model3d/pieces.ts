@@ -12,6 +12,9 @@ import type { MaterialId } from './construction';
 const PRESSED_ART = ['bc-monogram', 'municipal-text-', 'trade-pc-triangle', 'vehicles-totem', 'official-totem', 'carrier-dash', 'carrier-cl-box', 'carrier-mc-1988-dash', 'carrier-mc-1995-dash']
   .map((id) => `[data-art^="${id}"]`).join(',');
 const RAISED = `[data-relief="raised"],[data-role="renewal-year"],[data-role="tab-emblem"],${PRESSED_ART}`;
+const RIM = '[data-relief="rim"],[data-art="municipal-rim-hex"]';
+/** Cut or struck into the sheet; the names are artwork the scene builders cannot mark. */
+const SUNK = '[data-relief="groove"],[data-art^="municipal-cut-"]';
 /** Printed or stuck on afterwards, though drawn among the pressed lettering. */
 const PRINTED = '[data-role="renewal-decal"],[data-role="day-decal"],[data-role="serial-separator"][data-art]';
 const BODY = '[data-role="base"],[data-role="leather-backing"]';
@@ -72,15 +75,15 @@ export function plateDrawings(source: SVGSVGElement, material: MaterialId): Plat
 
   const lift = (nodes: number[] | null): Pick<PieceDrawing, 'raised' | 'rim' | 'groove' | 'studs'> => ({
     raised: layer(nodes, (piece) => all(piece, RAISED), (piece) => all(piece, PRINTED).filter((node) => !node.matches(PRESSED_ART)), true),
-    rim: layer(nodes, (piece) => all(piece, '[data-relief="rim"]'), undefined, true),
-    groove: layer(nodes, (piece) => all(piece, '[data-relief="groove"]'), undefined, true),
+    rim: layer(nodes, (piece) => all(piece, RIM), undefined, true),
+    groove: layer(nodes, (piece) => all(piece, SUNK), undefined, true),
     studs: layer(nodes, (piece) => all(piece, '[data-role="rivet"],[data-role="letter-fasteners"]'), undefined, true),
   });
 
   const base = lift(null), whole = layer(null, children)!;
   const pieces: PieceDrawing[] = [];
   if (remade) {
-    const struck = (piece: Element) => [...all(piece, RAISED), ...all(piece, `[data-relief="rim"],${BODY}`)];
+    const struck = (piece: Element) => [...all(piece, RAISED), ...all(piece, `${RIM},${BODY}`)];
     // Named again so that a sticker inside the lettering's group stays when the lettering goes.
     const printed = (piece: Element) => [...children(piece), ...all(piece, PRINTED).filter((node) => !node.matches(PRESSED_ART))];
     pieces.push({ kind: 'base', role: 'base', outline: whole, colour: layer(null, printed, struck)!, bare: true });

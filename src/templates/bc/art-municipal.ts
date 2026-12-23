@@ -26,6 +26,8 @@ const EDGE = { fill: 'none', stroke: 'rgba(0,0,0,0.3)', strokeWidth: 1.4 };
 const SHELLS: Record<string, string> = {
   // Two horns with the top edge dipping between them, concave shoulders, pointed round bottom.
   shield: 'M20 0 Q50 20 80 0 Q86 13 100 17 C101 60 84 88 50 100 C16 88 -1 60 0 17 Q14 13 20 0 Z',
+  // West Vancouver LICENCE: the same shield with its shoulders rounded off.
+  'shield-round': 'M30 0 Q49 6 71 1 Q95 8 98.5 25 C101 52 97 82 51 100 C7 85 -3 52 1 25 Q4 5 30 0 Z',
   hex: 'M13 0 H87 L100 50 L87 100 H13 L0 50 Z',
   // Nelson 1947: long edges draw in to a round lobe at the middle, corners cut concave.
   notch: 'M13 1 L41 9 Q43 0 50 0 Q57 0 59 9 L87 1 Q89 15 100 18 V82 Q89 85 87 99 L59 91 Q57 100 50 100 Q43 100 41 91 L13 99 Q11 85 0 82 V18 Q11 15 13 1 Z',
@@ -59,7 +61,8 @@ export type OverlayItem =
   /** Text turned on its side, centred on (x, y): dir 1 reads top to bottom, -1 bottom to top. */
   | { kind: 'rot'; text: string; x: number; y: number; cap: number; die: string; dir: 1 | -1; spacing?: number }
   /** Text on a circle of baseline radius r about (cx, cy): over the top, or along the bottom reading left to right. */
-  | { kind: 'arc'; text: string; cx: number; cy: number; r: number; cap: number; die: string; side: 'top' | 'bottom'; spacing?: number };
+  | { kind: 'arc'; text: string; cx: number; cy: number; r: number; cap: number; die: string; side: 'top' | 'bottom'; spacing?: number;
+    /** Degrees the middle of the wording is turned clockwise about the centre. */ turn?: number };
 
 const FONT = '"Barlow Condensed", "Arial Narrow", sans-serif';
 
@@ -78,7 +81,7 @@ function item(it: OverlayItem): SvgNode {
   const profile = dieProfile(it.die), track = ((profile.params.tracking + (it.spacing ?? 0)) * it.cap) / 100;
   const glyphs = [...it.text].map((c) => glyph(c, it.die, it.cap));
   const total = glyphs.reduce((s, g) => s + g.advance, 0) + track * (glyphs.length - 1);
-  let s = -total / 2;
+  let s = -total / 2 + (it.side === 'top' ? 1 : -1) * ((it.turn ?? 0) * Math.PI / 180) * it.r;
   const placed = glyphs.map((g) => {
     const a = (s + g.advance / 2) / it.r;
     s += g.advance + track;

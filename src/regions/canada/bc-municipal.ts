@@ -9,18 +9,16 @@
  * Municipal-City-Issues, Municipal-Vancouver, Guinness and the Bicycle-<town> pages.
  * Most of these pages give no dimensions: drawing sizes are then estimated from
  * photo proportions and each description says so. Layout fractions and colours
- * are read from the photographs.
+ * are read from the photographs. How a design is built is in bc-municipal-build.ts;
+ * the plates added from the second gallery survey are in bc-municipal-more.ts.
  */
-import '../../templates/bc/art-municipal';
-import '../../templates/bc/art-vancouver-municipal';
-import { textOverlay, type OverlayItem } from '../../templates/bc/art-municipal';
-import type { PlateEra, PlateFamily, PlateFormat, PlateStatus } from '../../core/types';
-import type { KitArt, KitPanel, KitRecipe, KitShape, KitText } from '../../templates/bc/kit';
-import { dieRunWidth } from '../../templates/dies/engine';
-import { dieProfile } from '../../templates/dies/profiles';
-import '../../templates/dies/municipal-stamps';
-import { MUNICIPAL_LAYOUTS, type PlateLayout } from './bc-municipal-layouts';
-import { kitFormat, numericGrammar, NO_SERIAL, type KitPalette, type SerialGrammar } from './bc-kit';
+import type { PlateEra, PlateFamily, PlateFormat } from '../../core/types';
+import type { KitPanel, KitShape } from '../../templates/bc/kit';
+import { NO_SERIAL, type KitPalette } from './bc-kit';
+import {
+  CITY, CW, EST, EXEMPT, LEG, MFR, PROV, band, bike, bikeDesc, build, city, cycle, docSize, half, hexagon, nums, page, pal, tbd, van, vanSide, type Issue, type Spec,
+} from './bc-municipal-build';
+import { MORE_BICYCLES, MORE_MUNICIPAL } from './bc-municipal-more';
 
 export const BC_MUNICIPAL_FAMILIES: PlateFamily[] = [
   { id: 'municipal', label: 'Municipal & exempt', summary: 'Commercial-vehicle licence plates: issued by individual municipalities (often by half-year) until 1962, by the City of Vancouver into the 2000s, and by the province as a single MUNICIPAL plate (with EXEMPT) from 1963 to 1986.' },
@@ -34,142 +32,6 @@ export const BC_MUNICIPAL_ERAS: PlateEra[] = [
   { id: 'bicycle-later', family: 'bicycle', label: 'Later bicycle plates', period: [1953, 2000], summary: 'Hexagons, ovals and small rectangles through the 1970s, then Vancouver’s bicycle-courier plates.' },
 ];
 
-// ── Building blocks ─────────────────────────────────────────────────────────
-const page = (path: string, title: string) => ({ title: `BCpl8s · ${title}`, url: `https://www.bcpl8s.ca/${path}` });
-const PROV = page('Municipal-Provincial.html', 'Municipal (provincial issue)');
-const EXEMPT = page('Municipal-Exempt.html', 'Municipal Exempt');
-const CITY = page('Municipal-City-Issues.htm', 'Municipal city issues');
-const VAN = page('Municipal-Vancouver.html', 'City of Vancouver');
-const bike = (town: string, name: string) => page(`Bicycle-${town}.html`, `Bicycle · ${name}`);
-
-const LEG = 'municipal-legend', SER = 'municipal-serial';
-type Opt = { mw?: number; die?: string; spread?: boolean; anchor?: 'start' | 'middle' | 'end'; color?: string; screened?: boolean };
-/** Die legend: text, x (fraction of width), baseline and cap height (fractions of height). */
-type T = readonly [string, number, number, number, Opt?];
-/** Arched text: text, cx, cy (fractions), baseline radius and cap (fractions of height), side, die key, degrees of arc the wording spans. */
-type Arc = readonly [string, number, number, number, number, 'top' | 'bottom', string, number];
-
-interface Spec {
-  id: string;
-  family: 'municipal' | 'bicycle';
-  label: string;
-  period: readonly [number, number];
-  era: string;
-  status?: PlateStatus;
-  source: { title: string; url: string };
-  w: number; h: number; bg: string; ink: string;
-  /** Die-cut outline instead of a rounded rectangle; `oval` is an ellipse (rect with rx = width/2). */
-  shell?: 'shield' | 'hex' | 'notch' | 'step' | 'taxi' | 'oval';
-  radius?: number;
-  rim?: number | null; rimWidth?: number;
-  /** Widest serial, as a fraction of the width, where holes or rules leave less than the plate. */
-  room?: number;
-  holes?: 'slots' | 'round' | 'none';
-  hx?: readonly number[]; hy?: readonly number[];
-  die?: string; sdie?: string; serialColor?: string; rimColor?: string;
-  /** Screened words; stamped lettering is measured in bc-municipal-layouts.ts. */
-  t?: readonly T[];
-  arc?: readonly Arc[];
-  shapes?: readonly KitShape[];
-  panels?: readonly KitPanel[];
-  extraArt?: readonly KitArt[];
-  /** Serial of a plate without a measured layout: x, baseline, cap, max width. */
-  serial?: readonly [number, number, number, number];
-  grammar: SerialGrammar;
-  palettes?: readonly KitPalette[];
-  flat?: boolean;
-  decal?: KitRecipe['decal']; extraWells?: KitRecipe['extraWells'];
-  description: string;
-  note?: string;
-}
-
-const NOTE = 'Reconstruction from BCpl8s photographs: layout proportions, colours (read from aged paint) and dies are approximate.';
-
-const stampId = (key: string) => key.includes('-') && (key.startsWith('bc-') || key.startsWith('municipal-')) ? key : `municipal-stamp-${key}`;
-
-/** Cap height and centre of a measured box, and the spacing that makes unstretched letters fill it. */
-function fitRun(text: string, die: string, left: number, top: number, right: number, bottom: number) {
-  const profile = dieProfile(die), cap = bottom - top, gaps = [...text].length - 1;
-  const spacing = gaps ? ((right - left) * 100 / cap - dieRunWidth(profile, text)) / gaps : 0;
-  return { x: (left + right) / 2, baseline: bottom, cap, spacing };
-}
-
-/** Kit legends, turned legends, serial, holes and rules of a measured plate, in millimetres. */
-function measured(layout: PlateLayout, w: number, h: number) {
-  const mm = (l: number, t: number, r: number, b: number) => [l * w / 100, t * h / 100, r * w / 100, b * h / 100] as const;
-  const legends: KitText[] = [], turned: OverlayItem[] = [];
-  layout.lines.forEach(([text, key, run, ...box], i) => {
-    const die = stampId(key), [l, t, r, b] = mm(box[0], box[1], box[2], box[3]), shown = box[4] ?? text;
-    if (run === 'across') legends.push({ text: shown, die, role: `legend-${i}`, ...fitRun(text, die, l, t, r, b) });
-    else if (typeof run === 'number') {
-      const cap = run * h / 100, chars = [...text];
-      chars.forEach((c, j) => legends.push({ text: c, die, role: `stack-${i}-${j}`, x: (l + r) / 2, cap, baseline: t + cap + j * (b - t - cap) / Math.max(1, chars.length - 1) }));
-    } else {
-      const { cap, spacing } = fitRun(text, die, t, l, b, r);
-      turned.push({ kind: 'rot', text, die, x: (l + r) / 2, y: (t + b) / 2, cap, spacing, dir: run === 'down' ? 1 : -1 });
-    }
-  });
-  const holes: NonNullable<KitRecipe['holeGeometry']> = (layout.holes ?? []).flatMap(([kind, xs, ys, size]) => xs.flatMap((x) => ys.map((y) => {
-    const cx = x * w / 100, cy = y * h / 100, across = size * w / 100;
-    if (kind === 'round') return { cx, cy, r: across };
-    const height = Math.min(4.6, across * 0.26);
-    return { cx, cy, width: across, height, rx: height / 2 };
-  })));
-  const rules = (layout.rules ?? []).map(([x, top, bottom, thickness]): KitShape => ({ kind: 'line', x1: x * w / 100, y1: top * h / 100, x2: x * w / 100, y2: bottom * h / 100, strokeWidth: thickness ? thickness * w / 100 : 1.2 }));
-  const s = layout.serial;
-  if (!s) return { legends, turned, holes, rules };
-  const die = stampId(s[1]), [l, t, r, b] = mm(s[2], s[3], s[4], s[5]), run = fitRun(s[0], die, l, t, r, b);
-  const spacing = s[6] ?? (die.startsWith('municipal-') ? run.spacing : 0);
-  return { legends, turned, holes, rules, serial: { die, x: run.x, baseline: run.baseline, cap: run.cap, width: r - l, spacing } };
-}
-
-function build(s: Spec): PlateFormat {
-  const { w, h } = s, layout = MUNICIPAL_LAYOUTS[`${s.family}-${s.id}`], plan = layout && measured(layout, w, h);
-  const text = ([value, x, y, cap, o = {}]: T, i: number): KitText => ({ text: value, x: x * w, baseline: y * h, cap: cap * h, die: o.die ?? s.die ?? LEG,
-    role: `legend-${i}`, ...(o.mw ? { maxWidth: o.mw * w } : {}), ...(o.spread ? { spread: true } : {}), ...(o.anchor ? { anchor: o.anchor } : {}), ...(o.color ? { color: o.color } : {}), ...(o.screened ? {screened: true} : {}) });
-  const items: OverlayItem[] = [
-    ...(plan?.turned ?? []),
-    ...(s.arc ?? []).map(([value, cx, cy, r, cap, side, die, span]): OverlayItem => ({ kind: 'arc', text: value, cx: cx * w, cy: cy * h, r: r * h, cap: cap * h, die: stampId(die), side,
-      spacing: fitRun(value, stampId(die), 0, 0, span * Math.PI / 180 * r, cap).spacing })),
-  ];
-  const cut = s.shell && s.shell !== 'oval';
-  const art: KitArt[] = [
-    ...(cut ? [{ art: `municipal-shell-${s.shell}`, x: 0, y: 0, width: w, height: h, color: s.bg, role: 'die-cut-shell' }] : []),
-    ...(s.extraArt ?? []).map(a => a.art === 'municipal-vancouver-centennial-base' ? {...a,height:h} : a),
-    ...(s.shell === 'hex' ? [{ art: 'municipal-rim-hex', x: 0, y: 0, width: w, height: h, role: 'die-cut-rim' }] : []),
-    ...(items.length ? [{ art: textOverlay(`municipal-text-${s.id}`, w, h, items), x: 0, y: 0, width: w, height: h, role: 'turned-legends' }] : []),
-  ];
-  const [sx, sy, scap, smw] = s.serial ?? [0.5, 0.5, 0.2, 0.5], at = plan?.serial;
-  // Longer numbers than the photographed one keep its spacing until they reach the plate's lettering width.
-  const room = (x: number) => 2 * Math.min(x, w - x) - 0.1 * w;
-  const recipe: KitRecipe = {
-    id: `${s.family}-${s.id}`, label: s.label, width: w, height: h,
-    radius: s.shell === 'oval' ? w / 2 : cut ? 0 : s.radius ?? 5,
-    background: cut ? 'none' : s.bg, ink: s.ink,
-    rim: s.rim === null || cut ? null : { inset: s.rim ?? 2.5, width: s.rimWidth ?? 1.3, ...(s.rimColor ? {color: s.rimColor} : {}) },
-    holes: layout?.holes && !plan?.holes.length ? 'none' : s.holes ?? 'round', holeAt: { x: s.hx ?? [0.06, 0.94], y: s.hy ?? [0.13, 0.87] },
-    ...(plan?.holes.length ? { holeGeometry: plan.holes } : {}),
-    art, legends: [...(s.t ?? []).map(text), ...(plan?.legends ?? [])],
-    fontLegends: [],
-    shapes: [...(s.shapes ?? []), ...(plan?.rules ?? [])],
-    ...(s.panels ? { panels: s.panels } : {}),
-    serial: { ...(at ? { x: at.x, baseline: at.baseline, cap: at.cap, die: at.die, maxWidth: Math.max(at.width + 0.05, s.room ? s.room * w : room(at.x)), ...(at.spacing ? { spacing: at.spacing } : {}) }
-      : { x: sx * w, baseline: sy * h, cap: scap * h, maxWidth: smw * w, die: s.sdie ?? SER }), ...(s.serialColor ? {color: s.serialColor} : {}) },
-    decal: s.decal ?? null, ...(s.extraWells ? { extraWells: s.extraWells } : {}),
-    embossed: !s.flat, ...(s.status ? { status: s.status } : {}), source: s.source, note: s.note ?? NOTE,
-  };
-  return kitFormat({ id: `${s.family}-${s.id}`, label: s.label, family: s.family, period: s.period, era: s.era, ...(s.status ? { status: s.status } : {}),
-    recipe, grammar: s.grammar, description: s.description,
-    ...(s.palettes ? { palettes: cut ? s.palettes.map((p) => ({ ...p, background: 'none' })) : s.palettes } : {}) });
-}
-
-/** Plain numbers lo–hi; `zeros` are documented all-zero specimens (valid, never generated). */
-function nums(hi: number, lo = 1, zeros: readonly string[] = []): SerialGrammar {
-  const g = numericGrammar([[lo, hi]], false);
-  return zeros.length ? { ...g, blocks: zeros.map((z) => ({ pattern: z })), avoid: (v) => zeros.includes(v), hint: `${g.hint} (and the ${zeros.join(', ')} specimen)` } : g;
-}
-const pal = (year: number, words: string, background: string, ink: string): KitPalette => ({ id: String(year), label: `${year} · ${words}`, background, ink, year });
-const EST = (w: number, h: number) => `Size not documented; drawn ${w} × ${h} mm, estimated from photo proportions.`;
 
 // ── Province-issued MUNICIPAL and EXEMPT (small plates, size unknown) ───────
 const PW = 180, PH = 115;
@@ -221,17 +83,6 @@ const exempt: Spec[] = [
 ];
 
 // ── Plates issued by individual municipalities (one photographed design each) ─
-const CW = 180;
-const cityDesc = (town: string, issuer: string, what: string, h: number) =>
-  `Issued by the ${issuer} (not the province) for commercial vehicles${town ? ` operating in ${town}` : ''}. ${what} The gallery page has no text: this reproduces one photographed plate. ${EST(CW, h)}`;
-function city(id: string, town: string, issuer: string, year: number, aspect: number, words: string, what: string, rest: Omit<Spec, 'id' | 'family' | 'label' | 'period' | 'era' | 'source' | 'w' | 'h' | 'description'>): Spec {
-  const h = Math.round(CW / aspect);
-  return { id: `city-${id}`, family: 'municipal', label: `${town} · ${year} · ${words}`, period: [year, year], era: 'municipal-city', source: CITY, w: CW, h,
-    description: cityDesc(town, issuer, what, h), ...rest };
-}
-/** Rim that stops short of the mounting slots: a band across the 180 mm plate from `top` to `bottom`. */
-const band = (h: number, top: number, bottom: number): KitShape => ({ kind: 'rect', x: 2.7, y: h * top, width: 180 - 5.4, height: h * (bottom - top), rx: 4, strokeWidth: 1.3 });
-const half = (lo = 1, hi = 999, zeros: string[] = []) => nums(hi, lo, zeros);
 
 const cities: Spec[] = [
   city('agassiz', 'Agassiz', 'Village of Agassiz', 1953, 1.66, 'black on white', 'FIRST HALF and 1953 across the top, the number, AGASSIZ spaced along the bottom.',
@@ -314,18 +165,6 @@ const cities: Spec[] = [
 ];
 
 // ── City of Vancouver categories ────────────────────────────────────────────
-const VW = 180;
-function van(id: string, label: string, year: number, aspect: number, what: string, rest: Omit<Spec, 'id' | 'family' | 'label' | 'period' | 'era' | 'source' | 'w' | 'h' | 'description'> & { w?: number; description?: string }): Spec {
-  const w = rest.w ?? VW, h = Math.round(w / aspect);
-  return { id: `vancouver-${id}`, family: 'municipal', label: `Vancouver · ${label}`, period: [year, year], era: 'municipal-vancouver', source: VAN, w, h,
-    description: `Issued by the City of Vancouver (not the province). ${what} The Vancouver gallery has no text: one photographed plate is reproduced. ${EST(w, h)}`, ...rest };
-}
-/** Year stacked at the left behind a rule, category over number over VANCOUVER. */
-function vanSide(id: string, label: string, year: number, aspect: number, bg: string, ink: string, what: string, extra: Partial<Spec> = {}): Spec {
-  return van(id, `${label} · ${year}`, year, aspect, what, {
-    bg, ink,
-    grammar: nums(9999), ...extra });
-}
 const centennialMunicipalBase = {holes: 'slots' as const,hx:[0.11,0.89],hy:[0.10,0.88],bg:'#f2f3ec',sdie:'municipal-vancouver-embossed',serialColor:'#165fa8',rimColor:'#2483b0',rim:2,
   extraArt:[{art:'municipal-vancouver-centennial-base',x:0,y:0,width:180,height:105,role:'screened-centennial-base'}],
   shapes:[{kind:'line' as const,x1:5,y1:20,x2:175,y2:20,stroke:'#2483b0',strokeWidth:.5}] };
@@ -426,13 +265,15 @@ const tahsis: Spec = {
 };
 
 // ── Bicycle plates ──────────────────────────────────────────────────────────
-function cycle(id: string, town: string, label: string, rest: Omit<Spec, 'id' | 'family' | 'label'>): Spec {
-  return { id: `${id}`, family: 'bicycle', label: `${town} · ${label}`, ...rest };
-}
-const MFR = 'Maker possibly George Hewitt Co. (unconfirmed on the page).';
-const bikeDesc = (issuer: string, what: string, size: string, extra = '') => `Bicycle licence issued by the ${issuer} (a municipal issue, not provincial). ${what} ${size} ${extra}`.trim();
-const tbd = (w: number, h: number) => `The page leaves the size unresolved (TBD); drawn ${w} × ${h} mm, estimated from photo proportions.`;
-const docSize = (w: number, h: number, material: string) => `${w} × ${h} mm, ${material}.`;
+
+type Annual = readonly [year: number, words: string, bg: string, ink: string];
+const annuals = (list: readonly Annual[]): Issue[] => list.map(([year, words, bg, ink]) => ({ id: String(year), label: `${year} · ${words}`, year, bg, ink }));
+const NELSON_HEXAGONS: Record<number, readonly Annual[]> = {
+  1956: [[1956, 'red on white', '#f0efea', '#c8242a'], [1953, 'white on maroon', '#8a3238', '#d8d6cc'], [1954, 'white on black', '#1c2024', '#dde3e2'], [1955, 'white on dark green', '#16503f', '#dbe6e2'], [1957, 'white on green', '#246c2a', '#dfe6d8'], [1958, 'dark green on grey-cream', '#c3c2a8', '#22503f']],
+  1974: [[1974, 'white on green', '#1e6a42', '#f0f0ea'], [1959, 'red on yellow', '#dfae0c', '#b0342a'], [1960, 'white on red', '#a8242c', '#e8e6e0'], [1961, 'black on green', '#58a850', '#1c2a1e'], [1962, 'black on pale grey', '#d8e0d8', '#24292c'], [1963, 'white on red', '#ae1822', '#e6dcdc'],
+    [1964, 'white on blue', '#1466b8', '#e4eef2'], [1965, 'black on white', '#e6eaea', '#1c1e20'], [1966, 'white on blue', '#1a66b4', '#dde9f0'], [1967, 'red on white', '#dfeaec', '#b4303c'], [1968, 'green on white', '#dcebf0', '#1f6a5a'], [1970, 'red on cream', '#e2e2cc', '#c0242a'],
+    [1971, 'green on white', '#ecf0ec', '#2c9440'], [1972, 'blue on cream', '#eaebd6', '#1f72b8'], [1973, 'white on blue', '#0c5aac', '#e6eae2'], [1975, 'white on red', '#b0283a', '#eee2d8'], [1977, 'white on blue', '#1c5c90', '#eae7da']],
+};
 
 const bicycles: Spec[] = [
   cycle('cranbrook', 'Cranbrook', '1948–72', { period: [1948, 1972], era: 'bicycle-early', source: bike('Cranbrook', 'Cranbrook'), w: 130, h: 80, bg: '#efe6c8', ink: '#2a5a3a', rim: 2,
@@ -472,18 +313,19 @@ const bicycles: Spec[] = [
     cycle(`nelson-${year}`, 'Nelson', `${year} · ${words}`, { period: [year, year], era: 'bicycle-early', source: bike('Nelson', 'Nelson'), w: 138, h: 88, bg, ink, rim: 2,
       grammar: nums(999),
       description: bikeDesc('City of Nelson', `Metal, ${words}: the year turned up the left side, BICYCLE, the number and NELSON.`, docSize(138, 88, 'metal')) })),
-  ...([[1956, 'red on white', '#f0efea', '#c8242a'], [1974, 'white on green', '#1e6a42', '#f0f0ea']] as const).map(([year, words, bg, ink]) =>
-    cycle(`nelson-hex-${year}`, 'Nelson', `${year} hexagon · ${words}`, { period: year === 1956 ? [1953, 1973] : [1974, 1977], era: 'bicycle-later', source: bike('Nelson', 'Nelson'), w: 100, h: 55, shell: 'hex', bg, ink,
+  ...([[1956, '#f0efea', '#c8242a'], [1974, '#1e6a42', '#f0f0ea']] as const).map(([year, bg, ink]) =>
+    hexagon(`nelson-hex-${year}`, 'Nelson', `${year === 1956 ? '1953–58' : '1959–77'} hexagon`, { period: year === 1956 ? [1953, 1958] : [1959, 1977], era: 'bicycle-later', source: bike('Nelson', 'Nelson'), h: 55, bg, ink,
       grammar: nums(999),
-      palettes: year === 1956 ? [pal(1956, words, bg, ink)] : [pal(1974, words, bg, ink)],
-      description: bikeDesc('City of Nelson', `Elongated hexagon, ${words}: NELSON, 19 · hole · ${String(year).slice(2)}, the number. The page dates the design 1953 (or 1954) to 1974 and the gallery runs to 1977; colours changed yearly. Manufacturer’s specimens (1956-00, a 1957 blank) exist.`, docSize(100, 55, 'tin'), MFR) })),
+      issues: annuals(NELSON_HEXAGONS[year]),
+      description: bikeDesc('City of Nelson', `Elongated hexagon: NELSON, 19 · hole · year, the number. The colours changed every year and one plate of each listed year is photographed; ${year === 1956 ? 'serif figures were used to 1958' : 'round figures were used from 1959'}. The page dates the design 1953 (or 1954) to 1974 and its gallery runs to 1977. Manufacturer’s specimens (1956-00, a 1957 blank) exist.`, docSize(100, 55, 'tin'), MFR) })),
   cycle('oak-bay-1948', 'Oak Bay', '1948', { period: [1948, 1948], era: 'bicycle-early', source: bike('OakBay', 'Oak Bay'), w: 130, h: 70, bg: '#d8202a', ink: '#f4f4f4', rim: 2,
     grammar: nums(1999),
     description: bikeDesc('District of Oak Bay', 'White on red tin: BICYCLE LICENSE, 19 · number · 48, OAK BAY.', tbd(130, 70), MFR) }),
-  cycle('oak-bay-hex', 'Oak Bay', '1949–59 hexagon', { period: [1949, 1959], era: 'bicycle-early', source: bike('OakBay', 'Oak Bay'), w: 100, h: 57, shell: 'hex', bg: '#2e6a2a', ink: '#efe6c0',
-    grammar: nums(1999),
-    palettes: [pal(1952, 'cream on green', '#2e6a2a', '#efe6c0'), pal(1955, 'cream on green', '#2e6a2a', '#efe6c0')],
-    description: bikeDesc('District of Oak Bay', 'Elongated hexagon, cream on green (1952 and 1955 photographed): OAK BAY, 19 · hole · year, the number.', tbd(100, 57), MFR) }),
+  hexagon('oak-bay-hex', 'Oak Bay', '1952–59 hexagon', { period: [1952, 1959], era: 'bicycle-early', source: bike('OakBay', 'Oak Bay'), bg: '#3f7a26', ink: '#eadcb4',
+    grammar: nums(1999, 1, ['0000']),
+    issues: annuals([[1952, 'cream on green', '#3f7a26', '#eadcb4'], [1953, 'red on white', '#e2e3da', '#b02a30'], [1954, 'black on orange', '#b84a1c', '#2a1a14'], [1955, 'pale grey on dark green', '#17402d', '#c3cec4'],
+      [1956, 'red on cream', '#e2cc9e', '#b81a20'], [1957, 'cream on red', '#a01218', '#e0c8b0'], [1958, 'black on orange', '#cc5208', '#1f100a'], [1959, 'black on cream', '#d8d2b8', '#17130f']]),
+    description: bikeDesc('District of Oak Bay', 'Elongated hexagon: OAK BAY, 19 · hole · year, the number. The colours changed every year; one plate of each is photographed.', tbd(100, 57), MFR) }),
   cycle('oak-bay-shield', 'Oak Bay', 'shield', { period: [1940, 1947], era: 'bicycle-early', source: bike('OakBay', 'Oak Bay'), w: 95, h: 100, shell: 'shield', bg: '#b3b3ae', ink: '#1f1f1f',
     grammar: nums(6999, 1000),
     description: bikeDesc('District of Oak Bay', 'Unpainted tin shield: OAK BAY, B.C, a four-figure number followed by a full stop, BICYCLE LICENSE (one shield reads LICENCE). The years are unknown; the period shown is a placeholder before the dated 1948 plate. The stop after the number is not drawn.', tbd(95, 100), MFR) }),
@@ -538,20 +380,28 @@ const bicycles: Spec[] = [
       texts: [['CITY OF VANCOUVER', 0.235, 0.065, 0.035, 'city-decal-title'], ['VEHICLE FOR HIRE', 0.235, 0.11, 0.035, 'city-decal-category'], ['1989', 0.15, 0.2, 0.06, 'decal-year']].map(([text, x, y, cap, role]) => ({ text: String(text), x: 150 * +x, baseline: 88 * +y, cap: 88 * +cap, die: 'municipal-stamp-condensed', role: String(role) })) }],
     grammar: nums(999),
     description: bikeDesc('City of Vancouver', 'Bicycle-courier plate: flat white with VANCOUVER over the number, BICYCLE / COURIER stacked at the right and the city’s orange Vehicle for Hire decal. The 1997 dark-blue portrait courier plate stacks its number vertically, which the kit cannot draw, so it is not reproduced.', tbd(150, 88)) }),
-  ...([[1946, 'unpainted', '#b8b8b3', '#1f1f1f', '46', '47'], [1952, 'white on red', '#b8242e', '#f2f0ea', '19', '52']] as const).map(([year, words, bg, ink, a, b]) =>
-    cycle(`victoria-${year}`, 'Victoria', `${year === 1946 ? '1946–47' : year} hexagon · ${words}`, { period: year === 1946 ? [1946, 1947] : [1952, 1952], era: 'bicycle-early', source: bike('Victoria', 'Victoria'), w: 100, h: 57, shell: 'hex', bg, ink,
-      grammar: nums(5999),
-      description: bikeDesc('City of Victoria', `Elongated hexagon, ${words}: VICTORIA, ${a} · hole · ${b}, the number. Used 1946–55; replaced by decals (“transfers”) in 1956.`, tbd(100, 57), MFR) })),
-  cycle('west-vancouver-licence', 'West Vancouver', 'shield · LICENCE', { period: [1940, 1955], era: 'bicycle-early', source: bike('WestVancouver', 'West Vancouver'), w: 95, h: 100, shell: 'shield', bg: '#b0583a', ink: '#6a2a1a',
+  hexagon('victoria-1946', 'Victoria', '1946–50 hexagon', { period: [1946, 1950], era: 'bicycle-early', source: bike('Victoria', 'Victoria'), bg: '#b8b8b3', ink: '#1f1f1f', grammar: nums(5999),
+    issues: [[46, 'black, unpainted ground', '#b8b8b3', '#1f1f1f'], [47, 'black on cream', '#dcc796', '#20201e'], [48, 'red on cream', '#e6c49a', '#c0372e'], [49, 'dark green on white', '#dbe0d6', '#1f3a2c']].map(([y, words, bg, ink]) => ({
+      id: `19${y}`, label: `19${y}–${+y + 1} · ${words}`, year: 1900 + +y, bg: String(bg), ink: String(ink), ...(y === 46 ? {} : { swap: { 46: String(y), 47: String(+y + 1) } }) })),
+    description: bikeDesc('City of Victoria', 'Elongated hexagon: VICTORIA, both years of a two-year licence either side of the hole, and the number. Used 1946–55; replaced by decals (“transfers”) in 1956. The number is drawn in the round figures of No. 4289; the 1947–48 plate has serif figures.', tbd(100, 57), MFR) }),
+  hexagon('victoria-1952', 'Victoria', '1951–55 hexagon', { period: [1951, 1955], era: 'bicycle-early', source: bike('Victoria', 'Victoria'), bg: '#b8242e', ink: '#f2f0ea', grammar: nums(5999),
+    issues: [[1952, 'white on red', '#b8242e', '#f2f0ea'], [1951, 'dark blue on pink', '#eebd98', '#1d3344'], [1953, 'white on orange', '#d8641c', '#eef0ea'], [1954, 'white on blue', '#263f6e', '#e2e4dc'], [1955, 'yellow on black', '#1f1918', '#e4dc94']].map(([y, words, bg, ink]) => ({
+      id: String(y), label: `${y} · ${words}`, year: +y, bg: String(bg), ink: String(ink), ...(y === 1952 ? {} : { swap: { 52: String(y).slice(2) } }) })),
+    description: bikeDesc('City of Victoria', 'Elongated hexagon: VICTORIA, 19 · hole · year, the number. The colours changed every year; replaced by decals (“transfers”) in 1956.', tbd(100, 57), MFR) }),
+  cycle('west-vancouver-licence', 'West Vancouver', 'shield · LICENCE', { period: [1940, 1955], era: 'bicycle-early', source: bike('WestVancouver', 'West Vancouver'), w: 95, h: 100, shell: 'shield-round', incised: true, bg: '#b0583a', ink: '#6a2a1a',
     room: 0.6, grammar: nums(4999),
-    description: bikeDesc('District of West Vancouver', 'Red-painted tin shield: BICYCLE LICENCE, the number, WEST VANCOUVER B.C. The years are unknown; the period shown is a placeholder. The number uses the engraved figures traced from other plates.', tbd(95, 100), MFR) }),
-  cycle('west-vancouver-license', 'West Vancouver', 'shield · LICENSE', { period: [1940, 1955], era: 'bicycle-early', source: bike('WestVancouver', 'West Vancouver'), w: 95, h: 100, shell: 'shield', bg: '#bdbdb8', ink: '#1a1a1a',
+    issues: [{ id: 'red', label: 'Red · No. 852', bg: '#b0583a', ink: '#6a2a1a' }, { id: 'plain', label: 'Plain metal · No. 67', bg: '#b9bab4', ink: '#24282a' }],
+    description: bikeDesc('District of West Vancouver', 'A shield with rounded shoulders, spelled BICYCLE LICENCE: the number between two side holes, WEST VANCOUVER and B.C. The page lists the whole series as tin. No. 67 is plain metal, but the red No. 852 looks like fibre or leather in its photograph, so what the red plates were made of is not established. The years are unknown; the period shown is a placeholder. The number uses the engraved figures traced from other plates.', tbd(95, 100), MFR) }),
+  cycle('west-vancouver-license', 'West Vancouver', 'shield · LICENSE, one hole', { period: [1940, 1955], era: 'bicycle-early', source: bike('WestVancouver', 'West Vancouver'), w: 95, h: 100, shell: 'shield', incised: true, bg: '#a9acb1', ink: '#1a1a1a',
     grammar: nums(4999),
-    description: bikeDesc('District of West Vancouver', 'Unpainted tin shield: BICYCLE LICENSE, the number between two side holes, WEST VANCOUVER B.C. The years are unknown; the period shown is a placeholder.', tbd(95, 100), MFR) }),
+    description: bikeDesc('District of West Vancouver', 'Unpainted tin shield with one hole in the middle: BICYCLE LICENSE on one line, the number, then WEST VANCOUVER B.C. below the hole (No. 4330). The years are unknown; the period shown is a placeholder.', tbd(95, 100), MFR) }),
+  cycle('west-vancouver-license-two-hole', 'West Vancouver', 'shield · LICENSE, two holes', { period: [1940, 1955], era: 'bicycle-early', source: bike('WestVancouver', 'West Vancouver'), w: 95, h: 100, shell: 'shield', incised: true, bg: '#bdbdb8', ink: '#1a1a1a',
+    grammar: nums(4999),
+    description: bikeDesc('District of West Vancouver', 'Unpainted tin shield: BICYCLE over LICENSE, the number between two side holes, WEST VANCOUVER B.C. (Nos. 2397, 2449 and 3490). The years are unknown; the period shown is a placeholder.', tbd(95, 100), MFR) }),
   cycle('williams-lake', 'Williams Lake', '1977–78 plastic', { period: [1977, 1978], era: 'bicycle-later', source: bike('WilliamsLake', 'Williams Lake'), w: 110, h: 71, bg: '#da4624', ink: '#f4f2ee', rim: 1.5, flat: true,
     grammar: nums(99),
     palettes: [pal(1977, 'white on orange-red', '#da4624', '#f4f2ee'), pal(1978, 'white on green', '#2b583d', '#f4f2ee')],
     description: bikeDesc('City of Williams Lake', 'Moulded plastic: BICYCLE, 19 · hole · year, a one- or two-figure number and WILLIAMS LAKE; the end year is unknown.', tbd(110, 71)) }),
 ];
 
-export const BC_MUNICIPAL_FORMATS: PlateFormat[] = [...provincial, ...exempt, ...cities, victoria1913, tahsis, ...vancouver, ...bicycles].map(build);
+export const BC_MUNICIPAL_FORMATS: PlateFormat[] = [...provincial, ...exempt, ...cities, victoria1913, tahsis, ...MORE_MUNICIPAL, ...vancouver, ...bicycles, ...MORE_BICYCLES].map(build);
