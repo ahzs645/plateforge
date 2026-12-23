@@ -73,15 +73,14 @@ function prototypeCar(): SvgNode[] {
   return PROTOTYPE_CAR.map(build);
 }
 /** Mountain-ocean graphic of the personalized base in the supplied artwork's 1774 × 887 frame: toothed mountain
- * band (open snow-capped peak) above, scalloped ocean banner with a white stripe below. Only the colours vary. */
-function personalizedGraphic(mountain: string, ocean: string, mirrored: boolean): () => SvgNode[] {
-  const [w] = PERSONALIZED_FRAME;
-  return () => [
-    n('path', { d: PERSONALIZED_MOUNTAINS, fill: mountain, fillRule: 'evenodd', ...(mirrored ? { transform: `translate(${w} 0) scale(-1 1)` } : {}), 'data-part': 'mountains' }),
-    n('path', { d: PERSONALIZED_BANNER, fill: ocean, 'data-part': 'ocean' }),
-    n('path', { d: PERSONALIZED_STRIPE, fill: '#ffffff', 'data-part': 'ocean-stripe' }),
-  ];
-}
+ * band (open snow-capped peak) above, scalloped ocean banner with a white stripe below. The two are separate
+ * masters because each maker registered them at different heights; `bottom` is where the banner ends in the frame. */
+const personalizedMountains = (fill: string, mirrored: boolean) => (): SvgNode[] =>
+  [n('path', { d: PERSONALIZED_MOUNTAINS, fill, fillRule: 'evenodd', ...(mirrored ? { transform: `translate(${PERSONALIZED_FRAME[0]} 0) scale(-1 1)` } : {}), 'data-part': 'mountains' })];
+const personalizedSea = (fill: string, bottom: number) => (): SvgNode[] => [
+  n('path', { d: PERSONALIZED_BANNER.replace(/L 1749 789.*$/, `L 1749 ${bottom - 43} Q 1749 ${bottom} 1706 ${bottom} L 67 ${bottom} Q 24 ${bottom} 24 ${bottom - 43} Z`), fill, 'data-part': 'ocean' }),
+  n('path', { d: PERSONALIZED_STRIPE, fill: '#ffffff', 'data-part': 'ocean-stripe' }),
+];
 /** A banner piece (dogwood or word) in currentColor, cropped to its own box. */
 function personalizedPiece(piece: { box: readonly number[]; d: string; origin?: readonly number[] }): ArtMaster {
   const [x0, y0, x1, y1] = piece.box, [ox, oy] = piece.origin ?? [0, 0];
@@ -122,8 +121,11 @@ registerArtwork('bc-personalized-columbia', personalizedPiece(PERSONALIZED_COLUM
  * the ocean is near-black navy on Acme and Astrographic plates and passenger blue on Waldale plates. */
 export const PERSONALIZED_GRAPHICS = {
   acme: ['#0b725e', '#141c28', false], astro: ['#0a8573', '#141d33', false], reversed: ['#0a8573', '#141d33', true],
-  waldale: ['#0e8a82', '#0a45a0', false], sample: ['#1a1a1a', '#1a1a1a', false],
+  waldale: ['#0e8a82', '#0a45a0', false], sample: ['#0c5a49', '#1a1232', false],
 } as const;
 for (const [key, [mountain, ocean, mirrored]] of Object.entries(PERSONALIZED_GRAPHICS)) {
-  registerArtwork(`bc-personalized-${key}`, { viewBox: [...PERSONALIZED_FRAME], draw: personalizedGraphic(mountain, ocean, mirrored), aspect: 'stretch' });
+  const register = (part: string, draw: () => SvgNode[]) => registerArtwork(`bc-personalized-${key}-${part}`, { viewBox: [...PERSONALIZED_FRAME], draw, aspect: 'stretch' });
+  register('mountains', personalizedMountains(mountain, mirrored));
+  register('sea-full', personalizedSea(ocean, 877)); // 144.5 mm down a 150 mm plate, moved up 4 mm
+  register('sea-small', personalizedSea(ocean, 849)); // 119.5 mm down a 127 mm plate, moved up 2 mm
 }
