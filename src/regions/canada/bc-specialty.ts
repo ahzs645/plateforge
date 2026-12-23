@@ -9,6 +9,7 @@
  * aspect of the motorcycle and utility-trailer photos.
  */
 import '../../templates/bc/art-specialty';
+import { parksWordmark, PLATE_LOGO } from '../../templates/bc/bc-parks-wordmark';
 import type { PlateEra, PlateFamily, PlateFormat } from '../../core/types';
 import type { KitArt, KitDecal, KitFontText, KitRecipe, KitSerial, KitText } from '../../templates/bc/kit';
 import { PERSONALIZED_BRITISH, PERSONALIZED_COLUMBIA, PERSONALIZED_DOGWOOD, PERSONALIZED_FRAME } from '../../templates/bc/personalized-art';
@@ -64,14 +65,17 @@ function paddedGrammar(ranges: readonly (readonly [number, number])[]): SerialGr
 }
 
 // ── BC Parks (2017–): three photo designs with a continuous serial shifted right ──
-const PARKS_NOTE = `BC Parks reconstruction: the backgrounds are supplied stand-in photographs of each scene, not the official plate image files. ${ART_NOTE}`;
+const PARKS_NOTE = `BC Parks reconstruction: the backgrounds are supplied stand-in photographs of each scene, not the official plate image files. “BC Parks” is BC Parks’ own logo lettering, placed as on ICBC’s images of the plates. ${ART_NOTE}`;
 const PARKS_WELLS = dual(well(114, 119, 24, 24), well(141, 119, 48, 24));
-function parksRecipe(id: string, label: string, background: string, art: KitArt[], top = 'Beautiful British Columbia', left = 'Discover'): KitRecipe {
+/** Slot positions on ICBC's images, which the photographed plates share: narrower and further in than the flag base's. */
+const PARKS_SLOTS = [60.5, 239].flatMap((cx) => [13.5, 137].map((cy) => ({ cx, cy, width: 13, height: 6.6, rx: 3.3 })));
+function parksRecipe(id: string, label: string, background: string, art: KitArt[], top = 'Beautiful British Columbia', left = 'Discover', wordmark = PLATE_LOGO): KitRecipe {
   return plate(id, label, FULL, SRC.parks, PARKS_NOTE, {
-    background, ink: '#111111', art,
+    background, ink: '#111111', art: [...art, parksWordmark('#1a1a14', wordmark)],
     fontLegends: [serif(top, 148, 37, 19.5, '#1a1a14', 'slogan', { width: top.length > 20 ? 226 : undefined }),
-      serif(left, 54, 124, 15, '#1a1a14', 'legend-left'), serif('BC Parks', 244, 124, 15, '#1a1a14', 'legend-right')],
+      serif(left, 54, 124, 15, '#1a1a14', 'legend-left')],
     serial: { x: 170, baseline: 110, cap: 66, maxWidth: 224, die: 'bc-waldale', color: '#111111' },
+    holeGeometry: PARKS_SLOTS,
     ...PARKS_WELLS,
   });
 }
