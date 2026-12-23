@@ -11,10 +11,11 @@
  */
 import '../../templates/bc/art-vehicles';
 import '../../templates/dies/early-trailer';
-import './bc-flag'; // registers the passenger flag recipes reused below
 import type { PlateEra, PlateFamily, PlateFormat, PlateStatus } from '../../core/types';
 import {photographedFace} from '../../templates/dies/bc-family-faces';
-import type { KitDecal, KitFontText, KitRecipe, KitSerial, KitShape, KitText } from '../../templates/bc/kit';
+import type { KitDecal, KitRecipe, KitSerial, KitText } from '../../templates/bc/kit';
+import { DIES_FLAG, DOT, GAP, MC_DEALER_FLAG, OAKALLA_1964, across, base1955, base1958, base1964, base1976, base1979, flagBase, letter, mcDealer1976, serialOn,
+  sloganArt, small1974, small1979, smallBC, smallFlag, smallUtility, SMALL_WALDALE, type SmallFlagOptions } from './bc-bases';
 import { kitFormat, kitRecipe, numericGrammar, type KitPalette, type SerialGrammar } from './bc-kit';
 import type { BcDecal } from './bc-decals';
 
@@ -43,7 +44,6 @@ const SRC = {
 type Source = typeof SRC[keyof typeof SRC];
 
 const NOTE = 'Vehicle-class reconstruction from BCpl8s photographs: layout proportions are measured from photos, colours are read from aged plates, and dies are the nearest passenger die of the period. Validation checks the documented serial format, not a real registration.';
-const FLAG_NOTE = 'Same flag base as passenger plates (no class legend); only the serial format identifies the class. Slogan typeface, flag artwork and paint are approximate.';
 const SMALL_NOTE = 'Small-format plate. Size is estimated (see description); layout proportions are measured from photos.';
 
 // ── shared construction helpers ─────────────────────────────────────────────
@@ -55,9 +55,6 @@ const pal = (year: number, bg: string, ink: string, words: string, extra = ''): 
 function T(b: Look, text: string, x: number, y: number, cap: number, die: string, role: string, mw?: number, more: Partial<KitText> = {}): KitText {
   return { text, x: b.w * x, baseline: b.h * y, cap: b.h * cap, die, role, ...(mw ? { maxWidth: b.w * mw } : {}), ...more };
 }
-function F(b: Look, text: string, x: number, y: number, size: number, role: string, more: Partial<KitFontText> = {}): KitFontText {
-  return { text, x: b.w * x, baseline: b.h * y, size: b.h * size, font: 'serif', role, ...more };
-}
 function SER(b: Look, x: number, y: number, cap: number, mw: number, die: string, more: Partial<KitSerial> = {}): KitSerial {
   return { x: b.w * x, baseline: b.h * y, cap: b.h * cap, maxWidth: b.w * mw, die, ...more };
 }
@@ -67,9 +64,6 @@ const box = (b: Look, x0: number, y0: number, x1: number, y1: number): KitDecal 
 function stackedYear(b: Look, x: number, y1: number, y2: number, cap: number, die: string): KitText[] {
   return [T(b, '{y1}', x, y1, cap, die, 'year-decade'), T(b, '{y2}', x, y2, cap, die, 'year-unit')];
 }
-/** A single character stacked in a column (B over C). */
-const column = (b: Look, chars: string, x: number, ys: number[], cap: number, die: string, role: string): KitText[] =>
-  [...chars].map((c, i) => T(b, c, x, ys[i], cap, die, `${role}-${i}`));
 
 function recipe(id: string, label: string, b: Look, source: Source, rest: Partial<KitRecipe> & Pick<KitRecipe, 'serial' | 'legends'>): KitRecipe {
   return { id, label, width: b.w, height: b.h, radius: 6, background: b.bg, ink: b.ink, embossed: true, source, note: NOTE,
@@ -121,69 +115,15 @@ function layoutTotem(id: string, label: string, b: Look, source: Source, date: b
     ...extra,
   });
 }
-/** 1955–63: serial, BRITISH COLUMBIA with the year after it along the bottom (C32-155). */
-function layout1955(id: string, label: string, b: Look, source: Source): KitRecipe {
-  return recipe(id, label, b, source, {
-    legends: [T(b, 'BRITISH COLUMBIA', 0.42, 0.9, 0.13, 'bc-legend-1955', 'province', 0.74, { spread: true }),
-      T(b, '{yy}', 0.905, 0.9, 0.14, 'bc-legend-1955', 'year', 0.1)],
-    serial: SER(b, 0.5, 0.64, 0.52, 0.9, 'bc-oakalla-1955', { separator: { kind: 'dot' } }),
-  });
-}
-/** 1964–73 BEAUTIFUL layouts: 1964 date bottom right; 1965–67 top right; 1968–73 split 19 … yy. */
-function layoutBeautiful(id: string, label: string, b: Look, source: Source, date: '1964' | 'top' | 'split', die: string, legendDie: string, top = 'BEAUTIFUL', extra: Partial<KitRecipe> = {}): KitRecipe {
-  const legends: KitText[] = [T(b, top, 0.5, 0.19, 0.12, legendDie, 'top-legend', 0.44, { spread: top === 'BEAUTIFUL' })];
-  if (date === '1964') legends.push(T(b, 'BRITISH COLUMBIA', 0.43, 0.91, 0.12, legendDie, 'province', 0.72, { spread: true }), T(b, '{yy}', 0.905, 0.91, 0.13, legendDie, 'year', 0.1));
-  else legends.push(T(b, 'BRITISH', 0.27, 0.91, 0.12, legendDie, 'province-left', 0.3), T(b, 'COLUMBIA', 0.73, 0.91, 0.12, legendDie, 'province-right', 0.34),
-    T(b, '{yy}', 0.91, 0.19, 0.13, legendDie, 'year', 0.1));
-  if (date === 'split') legends.push(T(b, '19', 0.09, 0.19, 0.13, legendDie, 'century', 0.1));
-  return recipe(id, label, b, source, { legends, serial: SER(b, 0.5, 0.71, 0.48, 0.92, die, { separator: { kind: 'dot' } }), ...extra });
-}
-/** 1976 base: top word, corner decal boxes formed by L-shaped rules, BRITISH COLUMBIA and a small 76 below. */
-function layout1976(id: string, label: string, b: Look, source: Source, top = 'BEAUTIFUL', serialCap = 0.5): KitRecipe {
-  const x0 = 0.035, y0 = 0.035, bx = 0.17, by = 0.21;
-  const corner = (left: boolean): KitShape[] => {
-    const xs = left ? [x0, bx] : [1 - x0, 1 - bx];
-    return [{ kind: 'line', x1: b.w * xs[0], y1: b.h * by, x2: b.w * xs[1], y2: b.h * by, strokeWidth: 1.3 },
-      { kind: 'line', x1: b.w * xs[1], y1: b.h * by, x2: b.w * xs[1], y2: b.h * y0, strokeWidth: 1.3 }];
-  };
-  return recipe(id, label, b, source, {
-    shapes: [...corner(true), ...corner(false)],
-    legends: [T(b, top, 0.5, 0.18, 0.11, 'bc-legend-1973', 'top-legend', 0.5, { spread: top === 'BEAUTIFUL' }),
-      T(b, 'BRITISH COLUMBIA', 0.47, 0.91, 0.11, 'bc-legend-1973', 'province', 0.72, { spread: true }),
-      T(b, '76', 0.92, 0.93, 0.09, 'bc-legend-1973', 'base-year', 0.08)],
-    serial: SER(b, 0.5, 0.75, serialCap, 0.93, 'bc-oakalla-1973', { separator: { kind: 'dot' } }),
-    decal: { x: b.w * (1 - bx) + 1, y: b.h * y0 + 1, width: b.w * (bx - x0) - 2, height: b.h * (by - y0) - 2, rx: 1 },
-  });
-}
-/** 1979 base (as the blue passenger base): top word, BRITISH [decal box] COLUMBIA along the bottom. */
-function layout1979(id: string, label: string, b: Look, source: Source, top: string, extra: Partial<KitRecipe> = {}): KitRecipe {
-  return recipe(id, label, b, source, {
-    legends: [T(b, top, 0.5, 0.19, 0.11, 'bc-legend-acme', 'top-legend', 0.38, { spread: top === 'BEAUTIFUL' }),
-      T(b, 'BRITISH', 0.165, 0.91, 0.11, 'bc-legend-acme', 'province-left', 0.24), T(b, 'COLUMBIA', 0.835, 0.91, 0.11, 'bc-legend-acme', 'province-right', 0.27)],
-    serial: SER(b, 0.5, 0.67, 0.44, 0.92, 'bc-acme-1979', { separator: { kind: 'dash' } }),
-    decal: box(b, 0.32, 0.71, 0.68, 0.95),
-    ...extra,
-  });
-}
+const on = (id: string, label: string, b: Look, source: Source, layout: Partial<KitRecipe> & Pick<KitRecipe, 'serial' | 'legends'>, extra: Partial<KitRecipe> = {}) =>
+  recipe(id, label, b, source, { ...layout, ...extra });
 const ACME = [{ id: 'bc-acme-1979', label: 'ACME (1979 base)' }, { id: 'bc-hisigns-1982', label: 'Hi-Signs (from 1982)' }];
 
-// ── flag base (1985–), reused from the passenger recipes ────────────────────
-const FLAG = kitRecipe('flag-1985'), FLAG_DUAL = kitRecipe('flag-2013');
-const FLAG_INK = FLAG.ink, FLAG_BG = FLAG.background, FLAG_LEGEND = FLAG.fontLegends?.[0]?.color ?? FLAG.ink;
-function flagClass(id: string, label: string, source: Source, dual: boolean, extra: Partial<KitRecipe> = {}): KitRecipe {
-  return { ...(dual ? FLAG_DUAL : FLAG), id, label, source, note: FLAG_NOTE, ...extra };
-}
-const FLAG_DIES = [{ id: 'bc-astro-3', label: 'Astrographic · non-passenger dies' }, { id: 'bc-astro-4', label: 'Astrographic · Classic' }, { id: 'bc-waldale', label: 'Waldale' }];
+// ── flag base (1985–) ───────────────────────────────────────────────────────
+const FLAG_NOTE = 'Same flag base as passenger plates (no class legend); only the serial format identifies the class. The slogan is outlined from a photograph; flag artwork and paint are approximate.';
+const flagClass = (id: string, label: string, source: Source, dual: boolean, extra: Partial<KitRecipe> = {}): KitRecipe =>
+  flagBase(id, label, source, { dual, extra: { note: FLAG_NOTE, ...extra } });
 const WALDALE = [{ id: 'bc-waldale', label: 'Waldale' }];
-/** Flag plates whose slogan is replaced by a class word, with small serif British / Columbia either side of the well. */
-function flagWorded(id: string, label: string, source: Source, word: string): KitRecipe {
-  const b: Look = { w: FLAG.width, h: FLAG.height, bg: FLAG_BG, ink: FLAG_INK };
-  return flagClass(id, label, source, false, {
-    fontLegends: [F(b, word, 0.5, 0.26, 0.13, 'class-legend', { width: b.w * 0.62, color: FLAG_INK }),
-      F(b, 'British', 0.16, 0.85, 0.1, 'province-left', { color: FLAG_INK }), F(b, 'Columbia', 0.84, 0.85, 0.1, 'province-right', { color: FLAG_INK })],
-    note: `${word} replaces the slogan on this flag base. Typefaces, flag artwork and paint are approximate.`,
-  });
-}
 
 /**
  * Small flag plates (motorcycle, utility trailer, motorcycle dealer). Utility
@@ -191,20 +131,15 @@ function flagWorded(id: string, label: string, source: Source, word: string): Ki
  * same 203 mm width is used with the ~1.55:1 photo aspect.
  */
 const SMALL = { w: 203, h: 131 }, UTIL = { w: 203, h: 127 };
-function smallFlag(id: string, label: string, source: Source, size: { w: number; h: number }, wells: 'single' | 'dual' | 'none', fontLegends: (b: Look) => KitFontText[], extra: Partial<KitRecipe> = {}): KitRecipe {
-  const b: Look = { ...size, bg: FLAG_BG, ink: FLAG_INK };
-  const flagH = b.h * 0.2, flagW = flagH * (100 / 76);
-  return recipe(id, label, b, source, {
-    radius: 6, rim: { inset: 3, width: 1, color: FLAG.rim?.color }, holeAt: { x: [0.2, 0.8], y: [0.075, 0.925] },
-    legends: [], fontLegends: fontLegends(b),
-    serial: SER(b, 0.5, 0.645, 0.37, 0.93, 'bc-astro-3', { color: FLAG_INK,
-      separator: { kind: 'art', gap: 1.5, art: { art: 'bc-spirit-flag', x: 0, y: b.h * (0.645 - 0.185) - flagH / 2, width: flagW, height: flagH } } }),
-    decal: wells === 'none' ? null : wells === 'single' ? box(b, 0.27, 0.705, 0.76, 0.945) : box(b, 0.45, 0.705, 0.74, 0.94),
-    extraWells: wells === 'dual' ? [box(b, 0.29, 0.705, 0.42, 0.94)] : [],
-    embossed: true, note: `${SMALL_NOTE} Flag-base slogan typeface and flag artwork are approximate.`, ...extra,
-  });
+const bare = (size: { w: number; h: number }): Look => ({ ...size, bg: '', ink: '' });
+const mcBase = bare(SMALL), utilBase = bare(UTIL);
+/** A small flag plate, painted like the passenger flag shell. */
+function smallFlagPlate(id: string, label: string, source: Source, size: { w: number; h: number }, o: SmallFlagOptions, extra: Partial<KitRecipe> = {}): KitRecipe {
+  const layout = smallFlag(bare(size), o);
+  return recipe(id, label, { ...size, bg: kitRecipe('flag-1985').background, ink: layout.serial.color! }, source, {
+    ...layout, holeAt: { x: [0.2, 0.8], y: [0.075, 0.925] },
+    note: `${SMALL_NOTE} The slogan is outlined from a full-size flag plate; the other serif lettering and flag artwork are approximate.`, ...extra });
 }
-const slogan = (b: Look): KitFontText => F(b, 'Beautiful British Columbia', 0.5, 0.235, 0.11, 'slogan', { width: b.w * 0.86, color: FLAG_LEGEND });
 
 // ── commercial trucks ───────────────────────────────────────────────────────
 const C1936: KitPalette[] = [
@@ -232,6 +167,10 @@ const ORANGE = { bg: '#e6e8e8', ink: '#cf501f' }, GREEN = { bg: '#e8eeee', ink: 
 
 const C_EARLY = '1936–39 slanted dies';
 const cStd = { w: 302, h: 150 };
+/** Six figures typed solid but stamped as two groups of three. */
+const grouped = (serial: string) => serial.replace(/(?<=\d)(\d{3})$/, ' $1');
+/** 1976 farm plates leave a narrow gap after the class letter (F 00·080, A 00·314). */
+const afterPrefix: Partial<KitSerial> = { displayText: (serial) => serial.replace('-', '·').replace(/^[A-Z]/, '$& ') };
 /** C serials up to 9-999; letter blocks used for C10-000 and up in 1936–48 (CA-57, CB-621). */
 const C_LETTERS = 'ABCDEFGHJKLMNP';
 
@@ -275,61 +214,55 @@ const commercial: Spec[] = [
     grammar: g('C1 to CA3-000 (renewals and 1953 new issues)', ['C[1-9]9-999', 'C[1-9]-999', 'C\\A[0-2]-999']),
     description: 'A separate white-on-blue aluminium tab stamped 53 is mounted over the intact 1952 commercial base. The commercial tab is narrower than the passenger one, with the thunderbird, no maple leaf, and a lower-left notch that exposes the final A of COLUMBIA. Tab numbers ran 400,001–485,000; the independent stamped number is not inferred from the plate serial. The 63 × 140 mm tab size is a photographic estimate. New 1953 registrations also received tabs, on bases with a blank date panel; this view represents renewal of an existing 1952 plate.' },
   { id: 'commercial-1955', label: 'Commercial 1955–63', family: 'commercial', era: 'commercial-annual', period: [1955, 1963],
-    recipe: layout1955('commercial-1955', 'Commercial truck 1955–63', lookOf(cStd.w, cStd.h, C1955[0]), SRC.c1957),
+    recipe: on('commercial-1955', 'Commercial truck 1955–63', lookOf(cStd.w, cStd.h, C1955[0]), SRC.c1957, base1955(cStd)),
     palettes: C1955, grammar: g('C9-999, C99-999, CA9-999 / CE / CH / CJ', ['C[1-9]-999', 'C[1-9]9-999', 'C[AEHJ][1-9]-999']),
     description: 'Documented 302 × 150 mm (12 × 6 in) base, a new colour pair each year and the year after BRITISH COLUMBIA along the bottom. 1955 plates show a gap after the C (C 6-407), and a stacked CF prefix appeared in 1960; neither is drawn. 1958 had its own centenary layout.' },
   { id: 'commercial-1958', label: 'Commercial 1958 · centenary', family: 'commercial', era: 'commercial-annual', period: [1958, 1958],
-    recipe: recipe('commercial-1958', 'Commercial truck 1958 centenary', lookOf(cStd.w, cStd.h, C1958), SRC.c1957, {
-      legends: [T({ ...cStd, bg: '', ink: '' }, 'BRITISH COLUMBIA', 0.5, 0.235, 0.12, 'bc-legend-1955', 'province', 0.78, { spread: true }),
-        T({ ...cStd, bg: '', ink: '' }, '1858', 0.1, 0.93, 0.1, 'bc-legend-1955', 'centenary-from', 0.14),
-        T({ ...cStd, bg: '', ink: '' }, 'CENTENARY', 0.5, 0.93, 0.12, 'bc-legend-1955', 'centenary', 0.5, { spread: true }),
-        T({ ...cStd, bg: '', ink: '' }, '1958', 0.9, 0.93, 0.1, 'bc-legend-1955', 'centenary-to', 0.14)],
-      serial: SER({ ...cStd, bg: '', ink: '' }, 0.5, 0.74, 0.46, 0.9, 'bc-oakalla-1955', { separator: { kind: 'dot' } }) }),
+    recipe: on('commercial-1958', 'Commercial truck 1958 centenary', lookOf(cStd.w, cStd.h, C1958), SRC.c1957, base1958(cStd)),
     grammar: g('C9-999, C99-999', ['C[1-9]-999', 'C[1-9]9-999']),
     description: 'The centenary layout: BRITISH COLUMBIA above the number and 1858 CENTENARY 1958 below, green on yellow (C5-174).' },
   { id: 'commercial-1964', label: 'Commercial 1964 · BEAUTIFUL', family: 'commercial', era: 'commercial-annual', period: [1964, 1964],
-    recipe: layoutBeautiful('commercial-1964', 'Commercial truck 1964', lookOf(cStd.w, cStd.h, C1964), SRC.c1964, '1964', 'bc-oakalla-1955', 'bc-legend-1964'),
+    recipe: on('commercial-1964', 'Commercial truck 1964', lookOf(cStd.w, cStd.h, C1964), SRC.c1964, base1964(cStd, 'bc-oakalla-1955', 'low-year')),
     palettes: [C1964], grammar: g('C1 to CJ6-775', ['C[1-9]9-999', 'C[1-9]-999', 'C[EJ][1-9]-999']),
     description: 'The BEAUTIFUL slogan arrives, with BRITISH COLUMBIA 64 along the bottom; blue on white. 1964 was the last year of two-letter prefixes (to CJ6-775).' },
   { id: 'commercial-1965', label: 'Commercial 1965–67', family: 'commercial', era: 'commercial-annual', period: [1965, 1967],
-    recipe: layoutBeautiful('commercial-1965', 'Commercial truck 1965–67', lookOf(cStd.w, cStd.h, C1965[0]), SRC.c1964, 'top', 'bc-oakalla-1955', 'bc-legend-1964'),
+    recipe: on('commercial-1965', 'Commercial truck 1965–67', lookOf(cStd.w, cStd.h, C1965[0]), SRC.c1964, base1964(cStd, 'bc-oakalla-1955', 'top-year')),
     palettes: C1965, grammar: g('C999, C9-999, C99-999; J99-999 after the C series ran out', ['C[1-9]99', 'C[1-9]-999', 'C[1-9]9-999', 'J[1-9]-999', 'J[1-9]9-999']),
     description: 'BEAUTIFUL with the year at top right, BRITISH and COLUMBIA split along the bottom. From 1965 the single prefix J followed the exhausted C series. Three-figure numbers have no dot (C166).' },
   { id: 'commercial-1965-decal', label: 'Commercial 1965 · decal box', family: 'commercial', era: 'commercial-annual', period: [1965, 1965],
-    recipe: layoutBeautiful('commercial-1965-decal', 'Commercial truck 1965 with sticker box', lookOf(cStd.w, cStd.h, C1965[0]), SRC.c1964, 'top', 'bc-oakalla-1955', 'bc-legend-1964', 'BEAUTIFUL', {
+    recipe: on('commercial-1965-decal', 'Commercial truck 1965 with sticker box', lookOf(cStd.w, cStd.h, C1965[0]), SRC.c1964, base1964(cStd, 'bc-oakalla-1955', 'top-year'), {
       shapes: [{ kind: 'rect', x: cStd.w * 0.395, y: cStd.h * 0.79, width: cStd.w * 0.14, height: cStd.h * 0.185, strokeWidth: 1.3 }] }),
     palettes: [C1965[0]], grammar: g('C9-999 (small early bloc)', ['C[1-9]-999']),
     description: 'A small bloc of plates issued early in the 1965 series with a sticker decal box in the bottom centre between BRITISH and COLUMBIA (C4-286). The box size is read from one photo; the different date type is not reproduced.' },
   { id: 'commercial-1968', label: 'Commercial 1968–71', family: 'commercial', era: 'commercial-annual', period: [1968, 1971],
-    recipe: layoutBeautiful('commercial-1968', 'Commercial truck 1968–71', lookOf(cStd.w, cStd.h, C1968[0]), SRC.c1964, 'split', 'bc-oakalla-1955', 'bc-legend-1964'),
+    recipe: on('commercial-1968', 'Commercial truck 1968–71', lookOf(cStd.w, cStd.h, C1968[0]), SRC.c1964, base1964(cStd, 'bc-oakalla-1955', 'split')),
     palettes: C1968, dies: [{ id: 'bc-oakalla-1955', label: 'Oakalla 1955–69 dies' }, { id: 'bc-oakalla-1970', label: 'Oakalla 1970–72 dies' }],
     grammar: g('C9-999, C99-999, J99-999', ['C[1-9]-999', 'C[1-9]9-999', 'J[1-9]9-999']),
     description: '19 at top left, BEAUTIFUL, the year at top right; BRITISH and COLUMBIA split below. Annual colours alternate blue on white and white on blue. 1971 ran from C1 to CK37-000; the CK run is not modelled.' },
   { id: 'commercial-1972', label: 'Commercial 1972 · numeric', family: 'commercial', era: 'commercial-annual', period: [1972, 1972],
-    recipe: layoutBeautiful('commercial-1972', 'Commercial truck 1972', lookOf(cStd.w, cStd.h, C1972), SRC.c1972, 'split', 'bc-oakalla-1970', 'bc-legend-1964'),
+    recipe: on('commercial-1972', 'Commercial truck 1972', lookOf(cStd.w, cStd.h, C1972), SRC.c1972, base1964(cStd, 'bc-oakalla-1970', 'split')),
     palettes: [C1972], grammar: numericGrammar([[730001, 979000]], true),
     description: 'For the first time commercial trucks used the all-numeric block once reserved for passenger cars: 730-001 to 979-000, red on white, on the 1968 layout.' },
   { id: 'commercial-1973', label: 'Commercial 1973 base', family: 'commercial', era: 'commercial-decal', period: [1973, 1975],
-    recipe: layoutBeautiful('commercial-1973', 'Commercial truck 1973 base', lookOf(cStd.w, cStd.h, C1973), SRC.c1972, 'split', 'bc-oakalla-1973', 'bc-legend-1964'),
+    recipe: on('commercial-1973', 'Commercial truck 1973 base', lookOf(cStd.w, cStd.h, C1973), SRC.c1972, base1964(cStd, 'bc-oakalla-1973', 'split')),
     palettes: [C1973], grammar: numericGrammar([[500001, 764000], [30000, 39999]], true),
     description: 'Black on white 1973 base, renewed by decal in 1974 and 1975 (placed between BRITISH and COLUMBIA; there is no embossed box, so none is drawn). Serials 500-001 to 764-000, and a final over-run block 30-000 to 39-999 in 1975.' },
   { id: 'commercial-1973-no-dash', label: 'Commercial 1973 · 900,000 block', family: 'commercial', era: 'commercial-decal', period: [1975, 1975],
-    recipe: layoutBeautiful('commercial-1973-no-dash', 'Commercial truck 1973 base, 900,000 block', lookOf(cStd.w, cStd.h, C1973), SRC.c1972, 'split', 'bc-oakalla-1973', 'bc-legend-1964'),
+    recipe: on('commercial-1973-no-dash', 'Commercial truck 1973 base, 900,000 block', lookOf(cStd.w, cStd.h, C1973), SRC.c1972, base1964(cStd, 'bc-oakalla-1973', 'split', 'BEAUTIFUL', { displayText: grouped })),
     palettes: [C1973], grammar: numericGrammar([[900001, 999999]], false),
     description: 'On the 900,000 block “the dash between the third and fourth character has disappeared” (906 711). Block limits beyond 900,000 are not documented.' },
   { id: 'commercial-1976', label: 'Commercial 1976 · 99·99·AA', family: 'commercial', era: 'commercial-decal', period: [1976, 1978],
-    recipe: layout1976('commercial-1976', 'Commercial truck 1976 base', { ...cStd, ...ORANGE }, SRC.c1976), decals: [1976, 1978],
+    recipe: on('commercial-1976', 'Commercial truck 1976 base', { ...cStd, ...ORANGE }, SRC.c1976, base1976(cStd, 'bc-oakalla-1973')), decals: [1976, 1978],
     grammar: g('99·99·AA, suffixes AA to DN (BB and BC not made)', ['99·99·\\A{s}', '99·99·B{s}', '99·99·C{s}', '99·99·D[A-HJ-N]'], { s: 'ABCDEFGHJKLMNPRSTVWXY' }, (s) => /·B[BC]$/.test(s)),
     description: 'Orange on white with the letters moved to the end and raised dots between the pairs (56·53·CA). BEAUTIFUL at top, BRITISH COLUMBIA and a small 76 below, and L-shaped rules forming renewal boxes in both top corners; the decal went top right. The series started at 00·01·CA and never passed DN. Size assumed 12 × 6 in. The serial is typed with the dots (the kit converts only one dash).' },
   { id: 'commercial-1979', label: 'Commercial 1979 · 99-99-AA', family: 'commercial', era: 'commercial-decal', period: [1979, 1986],
-    recipe: layout1979('commercial-1979', 'Commercial truck 1979 base', { ...cStd, ...GREEN }, SRC.c1979, 'BEAUTIFUL', {
-      serial: SER({...cStd, ...GREEN}, 0.5, 0.67, 0.44, 0.97, 'bc-acme-1979', {spacing: 13,
-        displayText: value => value === '15-17-FB' ? value.replaceAll('-', '·') : value})}), dies: ACME, decals: [1980, 1985],
+    recipe: on('commercial-1979', 'Commercial truck 1979 base', { ...cStd, ...GREEN }, SRC.c1979, base1979(cStd, 'BEAUTIFUL', {
+      displayText: value => value === '15-17-FB' ? value.replaceAll('-', '·') : value }, { baseline: 97, cap: 66, gaps: { dash: 21, dot: 21 } })), dies: ACME, decals: [1980, 1985],
     palettes: [{ id: 'painted', label: 'Painted white base', background: GREEN.bg, ink: GREEN.ink }, { id: 'reflective', label: 'Reflectorized base (early 1980s)', background: '#c4cacb', ink: '#2a8a70' }],
     grammar: g('99-99-AA, suffixes FA to LY', ['99-99-[FGHJKL]{s}'], { s: 'ABCDEFGHJKLMNPRSTVWXY' }),
     description: 'Green on white, the passenger 1979 layout with BEAUTIFUL on top and a bottom-centre decal box. Suffixes ran from F to L. Some plates were on an experimental reflectorized base (FA-5380). Photos show both raised dots and dashes between the pairs. The photographed 15·17·FB uses dots.' },
   { id: 'commercial-flag', label: 'Commercial flag · 9999-AA', family: 'commercial', era: 'commercial-flag', period: [1985, 2009],
-    recipe: flagClass('commercial-flag', 'Commercial truck flag base · 9999-AA', SRC.c1985, false), dies: FLAG_DIES, decals: [1985, 2012],
+    recipe: flagClass('commercial-flag', 'Commercial truck flag base · 9999-AA', SRC.c1985, false), dies: DIES_FLAG, decals: [1985, 2012],
     grammar: g('9999-AA (I, O, Q, U, Z excluded)', ['9999-{s}{s}'], { s: 'ABCDEFGHJKLMNPRSTVWXY' }, (s) => /-(M[ADP]|L[V-Y])$/.test(s)),
     description: 'The ordinary flag plate with no class word; commercial trucks are identified by the numbers-first 9999-AA serial, continuing from the 1979 base at 0000-MB (1985) and cycling back to AA in 1994. MA, MD and MP were skipped; LV–LY were set aside for the Veteran base (not drawn). Astrographic made the plates until about GD, then Waldale.' },
   { id: 'commercial-flag-2008', label: 'Commercial flag 2008 · AA-9999', family: 'commercial', era: 'commercial-flag', period: [2008, 2012],
@@ -351,7 +284,7 @@ const A1955 = [pal(1961, '#e6b3bd', '#4a2028', 'maroon on pink'), ...C1955.filte
 const FARM_ORANGE = { bg: '#ecebe8', ink: '#d86a30' }, FARM_GREEN = { bg: '#eeeef0', ink: '#2a8a5a' };
 /** 1974 base: 19 BEAUTIFUL 74 on top, decal between BRITISH and COLUMBIA (no embossed box). */
 const layout1974 = (id: string, label: string, source: Source, ink: string) =>
-  layoutBeautiful(id, label, { ...cStd, bg: FARM_ORANGE.bg, ink }, source, 'split', 'bc-oakalla-1973', 'bc-legend-1973');
+  on(id, label, { ...cStd, bg: FARM_ORANGE.bg, ink }, source, base1964(cStd, 'bc-oakalla-1973', 'split'));
 const P1974 = (ink: string) => [pal(1974, FARM_ORANGE.bg, ink, 'orange on white')];
 
 const farm: Spec[] = [
@@ -360,11 +293,11 @@ const farm: Spec[] = [
     palettes: [pal(1948, '#1f5a3a', '#e0e0d8', 'white on green')], grammar: g('F-999, F9-999', ['F-[1-9]99', 'F-[1-9]9', 'F[1-9]-999']),
     description: 'The first F plates for farm tractors (1948), on the passenger layout of the year with the year stacked at right and no FARM legend (F-160). Size assumed from the 1947–48 passenger base (287 × 137 mm).' },
   { id: 'farm-tractor-1955', label: 'Farm tractor 1955–63', family: 'farm', era: 'farm-annual', period: [1955, 1963],
-    recipe: layout1955('farm-tractor-1955', 'Farm tractor 1955–63', lookOf(cStd.w, cStd.h, F1955[0]), SRC.farm),
+    recipe: on('farm-tractor-1955', 'Farm tractor 1955–63', lookOf(cStd.w, cStd.h, F1955[0]), SRC.farm, base1955(cStd)),
     palettes: F1955, grammar: g('F999, F9-999, F99-999', ['F[1-9]99', 'F[1-9]-999', 'F[1-9]9-999']),
     description: 'F plates on the 1955–63 layout. Farm plates took the annual colours of other types that year; only 1959 (aqua on maroon, F641) is photographed, the other palettes use the commercial colours of the year.' },
   { id: 'farm-tractor-1968', label: 'Farm tractor 1968–73', family: 'farm', era: 'farm-annual', period: [1968, 1973],
-    recipe: layoutBeautiful('farm-tractor-1968', 'Farm tractor 1968–73', lookOf(cStd.w, cStd.h, F1968[4]), SRC.farm, 'split', 'bc-oakalla-1970', 'bc-legend-1964'),
+    recipe: on('farm-tractor-1968', 'Farm tractor 1968–73', lookOf(cStd.w, cStd.h, F1968[4]), SRC.farm, base1964(cStd, 'bc-oakalla-1970', 'split')),
     palettes: [F1968[4], F1968[5], ...F1968.slice(0, 4)], grammar: g('F9-999, F99-999', ['F[1-9]-999', 'F[1-9]9-999']),
     description: 'F plates on the 19 BEAUTIFUL yy layout; 1972 red on white (F10-495) and 1973 black on white (F10-480) are photographed, 1968–71 use the commercial colours of the year. F was used solely for tractors from 1961.' },
   { id: 'farm-tractor-1974', label: 'Farm tractor 1974 base', family: 'farm', era: 'farm-decal', period: [1974, 1978],
@@ -372,15 +305,15 @@ const farm: Spec[] = [
     grammar: g('F99-999', ['F[1-9]9-999']),
     description: 'Orange on white 19 BEAUTIFUL 74 base (F10-261), renewed by decal between BRITISH and COLUMBIA; there is no embossed box, so none is drawn.' },
   { id: 'farm-tractor-1976', label: 'Farm tractor 1976 base', family: 'farm', era: 'farm-decal', period: [1976, 1978],
-    recipe: layout1976('farm-tractor-1976', 'Farm tractor 1976 base', { ...cStd, ...FARM_ORANGE }, SRC.farm), decals: [1976, 1978],
+    recipe: on('farm-tractor-1976', 'Farm tractor 1976 base', { ...cStd, ...FARM_ORANGE }, SRC.farm, base1976(cStd, 'bc-oakalla-1973', 'BEAUTIFUL', afterPrefix)), decals: [1976, 1978],
     grammar: g('F99-999 (a new-old-stock block F00-080 to F00-091 is known)', ['F[0-5]9-999']),
     description: 'The 1976 layout with corner renewal boxes, BEAUTIFUL on top and 76 bottom right (F00-080). Size assumed 12 × 6 in.' },
   { id: 'farm-tractor-1979', label: 'Farm tractor 1979 base', family: 'farm', era: 'farm-decal', period: [1979, 1986],
-    recipe: layout1979('farm-tractor-1979', 'Farm tractor 1979 base', { ...cStd, ...FARM_GREEN }, SRC.farm, 'BEAUTIFUL'), dies: ACME, decals: [1980, 1985],
+    recipe: on('farm-tractor-1979', 'Farm tractor 1979 base', { ...cStd, ...FARM_GREEN }, SRC.farm, base1979(cStd, 'BEAUTIFUL')), dies: ACME, decals: [1980, 1985],
     grammar: g('F60-000 to F65-999', ['F6[0-5]-999']),
     description: 'Green on white 1979 base (F60-925). 6,000 plates were made but few were issued; the exact start number is not documented.' },
   { id: 'farm-tractor-flag', label: 'Farm tractor flag · F9-9999', family: 'farm', era: 'farm-flag', period: [1985, 2012],
-    recipe: flagClass('farm-tractor-flag', 'Farm tractor flag base · one well', SRC.farm, false), dies: FLAG_DIES, decals: [1985, 2012],
+    recipe: flagClass('farm-tractor-flag', 'Farm tractor flag base · one well', SRC.farm, false), dies: DIES_FLAG, decals: [1985, 2012],
     grammar: g('F6-6000 onward (F9-9999 format)', ['F6-[6-9]999', 'F[7-9]-9999']),
     description: 'The ordinary flag plate with no FARM legend; the serial continues from the 1979 base at F66-000, shown as F6[flag]6000 (F6-6373). Single decal well.' },
   { id: 'farm-tractor-flag-dual', label: 'Farm tractor flag · two wells', family: 'farm', era: 'farm-flag', period: [2013, 2025],
@@ -388,7 +321,7 @@ const farm: Spec[] = [
     grammar: g('F7-0000 onward', ['F[7-9]-9999']),
     description: 'Later farm tractor plates with separate day and month/year wells (F7-1450, 2020); plates beyond F7-0999 use Waldale dies. When the wells changed on this series is not documented.' },
   { id: 'farm-truck-1961', label: 'Farm truck 1961–63 · A', family: 'farm', era: 'farm-annual', period: [1961, 1963],
-    recipe: layout1955('farm-truck-1961', 'Farm truck 1961–63', lookOf(cStd.w, cStd.h, A1955[0]), SRC.farmTruck),
+    recipe: on('farm-truck-1961', 'Farm truck 1961–63', lookOf(cStd.w, cStd.h, A1955[0]), SRC.farmTruck, base1955(cStd)),
     palettes: A1955, grammar: g('A9-999, A99-999', ['\\A[1-9]-999', '\\A[1-9]9-999']),
     description: 'In 1961 farm trucks got their own A prefix, on the annual 1955–63 layout (A7-933, maroon on pink). 1962–63 use the commercial colours of the year.' },
   { id: 'farm-truck-1974', label: 'Farm truck 1974 base', family: 'farm', era: 'farm-decal', period: [1974, 1978],
@@ -396,15 +329,15 @@ const farm: Spec[] = [
     grammar: g('A99-999', ['\\A[1-9]9-999']),
     description: 'Orange on white 19 BEAUTIFUL 74 base (A67-086), renewed by decal between BRITISH and COLUMBIA; no embossed box.' },
   { id: 'farm-truck-1976', label: 'Farm truck 1976 base', family: 'farm', era: 'farm-decal', period: [1976, 1978],
-    recipe: layout1976('farm-truck-1976', 'Farm truck 1976 base', { ...cStd, bg: FARM_ORANGE.bg, ink: '#e06a35' }, SRC.farmTruck), decals: [1976, 1978],
+    recipe: on('farm-truck-1976', 'Farm truck 1976 base', { ...cStd, bg: FARM_ORANGE.bg, ink: '#e06a35' }, SRC.farmTruck, base1976(cStd, 'bc-oakalla-1973', 'BEAUTIFUL', afterPrefix)), decals: [1976, 1978],
     grammar: g('A00-000 to A14-999', ['\\A0[0-9]-999', '\\A1[0-4]-999']),
     description: 'The 1976 corner-box layout (A00-314, with a 77 decal top right). The 1979 series began where this one ended, at A15-000. Size assumed 12 × 6 in.' },
   { id: 'farm-truck-1979', label: 'Farm truck 1979 base', family: 'farm', era: 'farm-decal', period: [1979, 1986],
-    recipe: layout1979('farm-truck-1979', 'Farm truck 1979 base', { ...cStd, bg: FARM_GREEN.bg, ink: '#2a9a5a' }, SRC.farmTruck, 'BEAUTIFUL'), dies: ACME, decals: [1980, 1985],
+    recipe: on('farm-truck-1979', 'Farm truck 1979 base', { ...cStd, bg: FARM_GREEN.bg, ink: '#2a9a5a' }, SRC.farmTruck, base1979(cStd, 'BEAUTIFUL')), dies: ACME, decals: [1980, 1985],
     grammar: g('A15-000 to A74-999', ['\\A1[5-9]-999', '\\A[2-6]9-999', '\\A7[0-4]-999']),
     description: 'Green on white 1979 base (A25-411); the serial ran from A15-000 to A74-999.' },
   { id: 'farm-truck-flag', label: 'Farm truck flag · A9-9999 / G9-9999', family: 'farm', era: 'farm-flag', period: [1985, 2012],
-    recipe: flagClass('farm-truck-flag', 'Farm truck flag base · one well', SRC.farmTruck, false), dies: FLAG_DIES, decals: [1985, 2012],
+    recipe: flagClass('farm-truck-flag', 'Farm truck flag base · one well', SRC.farmTruck, false), dies: DIES_FLAG, decals: [1985, 2012],
     grammar: g('A9-9999 (A75-000 on, then from A00-000), then G0-0000 onward', ['\\A9-9999', 'G9-9999']),
     description: 'The ordinary flag plate with no FARM legend. The A series continued from A75-000 (A8-4688), restarted at A00-000, and about 1999 gave way to G0-0000 (G1-3660). Astrographic dies to about G1-9000, then Waldale.' },
   { id: 'farm-truck-flag-dual', label: 'Farm truck flag · two wells', family: 'farm', era: 'farm-flag', period: [2013, 2025],
@@ -482,26 +415,10 @@ const TR_GREEN = { bg: '#f0f4f0', ink: '#2a9a60' };
 const S_NOZ = 'ABCDEFGHJKLMNPRSTVWXY';
 const trailerSmall = (w: number, h: number, p: KitPalette): Look => lookOf(w, h, p);
 
-function trailer1949(b: Look): KitRecipe {
-  const legends = [T(b, 'TRAILER', 0.42, 0.3, 0.16, 'bc-legend-1940', 'class-legend', 0.56, { spread: true }), T(b, '{yy}', 0.86, 0.3, 0.16, 'bc-legend-1940', 'year', 0.14),
-      ...column(b, 'BC', 0.085, [0.6, 0.86], 0.18, 'bc-legend-1940', 'bc')];
-  return recipe('trailer-1949', 'Trailer 1949–71', b, SRC.trailer, {
-    holeAt: {x: [0.2, 0.8], y: [0.075, 0.925]}, legends,
-    layoutsByYear: {'1949': {legends, serial: SER(b, 0.64, 0.82, 0.355, 0.76, 'bc-early-1940', {spacing: 12})}},
-    serial: SER(b, 0.57, 0.84, 0.44, 0.76, 'bc-early-1940'),
-  });
-}
-function utility1955(id: string, b: Look, stacked: boolean): KitRecipe {
-  return recipe(id, stacked ? 'Utility trailer 1955–69' : 'Utility trailer 1970–73', b, SRC.utility, {
-    holeAt: { x: [0.2, 0.8], y: [0.075, 0.925] },
-    legends: stacked
-      ? [T(b, 'B.C.UTILITY', 0.47, 0.24, 0.13, 'bc-legend-1955', 'class-legend', 0.6), ...stackedYear(b, 0.92, 0.46, 0.68, 0.15, 'bc-legend-1955'),
-        T(b, 'TRAILER', 0.47, 0.91, 0.13, 'bc-legend-1955', 'trailer', 0.46, { spread: true })]
-      : [T(b, 'B.C. UTILITY', 0.44, 0.24, 0.13, 'bc-legend-1964', 'class-legend', 0.6), T(b, '{yy}', 0.87, 0.24, 0.13, 'bc-legend-1964', 'year', 0.12),
-        T(b, 'TRAILER', 0.5, 0.91, 0.13, 'bc-legend-1964', 'trailer', 0.46, { spread: true })],
-    serial: SER(b, stacked ? 0.45 : 0.5, 0.7, 0.37, stacked ? 0.76 : 0.86, stacked ? 'bc-oakalla-1955' : 'bc-oakalla-1970'),
-  });
-}
+const trailer1949 = (b: Look) => recipe('trailer-1949', 'Trailer 1949–71', b, SRC.trailer, {
+  holeAt: { x: [0.2, 0.8], y: [0.075, 0.925] }, ...smallBC(b, 'TRAILER', 'bc-early-1940') });
+const utility1955 = (id: string, b: Look, stacked: boolean) => recipe(id, stacked ? 'Utility trailer 1955–69' : 'Utility trailer 1970–73', b, SRC.utility, {
+  holeAt: { x: [0.2, 0.8], y: [0.075, 0.925] }, ...smallUtility(b, stacked) });
 /** A photographed one-off error; do not infer a full unrecorded over-run range. */
 const utility1968Error = utility1955('trailer-utility-1968-error', trailerSmall(UTIL.w, UTIL.h, U1955[13]), false);
 utility1968Error.label = '1968 utility trailer error · 101105';
@@ -516,19 +433,7 @@ utility1968Error.note = 'Source-specific 1968 over-run/error specimen 101105: si
 const utilityUGrammar = (): SerialGrammar => g('UAA-00A onward (UYM belongs to the Olympic utility type)',
   ['U{first}{s}-99{s}', 'UY{second}-99{s}'],
   {s: S_NOZ, first: S_NOZ.replace('Y', ''), second: S_NOZ.replace('M', '')});
-/** Small 1974 / 1979 bases shared by motorcycles and utility trailers: B.C. at top left, class word along the bottom. */
-function small1974(id: string, label: string, b: Look, source: Source, bottom: string, date: string, extra: Partial<KitRecipe> = {}): KitRecipe {
-  return recipe(id, label, b, source, {
-    holeAt: { x: [0.13, 0.87], y: [0.075, 0.925] },
-    legends: [T(b, 'B.C.', 0.14, 0.26, 0.12, 'bc-legend-1973', 'bc'), ...(date ? [T(b, date, 0.86, 0.26, 0.12, 'bc-legend-1973', 'year')] : []),
-      T(b, bottom, 0.5, 0.91, 0.12, 'bc-legend-1973', 'class-legend', bottom === 'TRAILER' ? 0.46 : 0.66, { spread: true })],
-    serial: SER(b, 0.5, 0.7, 0.36, 0.9, 'bc-oakalla-1973', { separator: { kind: 'dot' } }),
-    ...extra,
-  });
-}
-const small1979 = (id: string, label: string, b: Look, source: Source, bottom: string, extra: Partial<KitRecipe> = {}) =>
-  small1974(id, label, b, source, bottom, '', { decal: box(b, 0.25, 0.045, 0.73, 0.28), serial: SER(b, 0.5, 0.72, 0.36, 0.9, 'bc-acme-1979'), ...extra });
-
+const SMALL_1974_HOLES = { holeAt: { x: [0.165, 0.835], y: [0.09, 0.91] } };
 const floaterLook: Look = { ...cStd, bg: '#f4f4f4', ink: '#202020' };
 /** Early small trailer stamps: BC/date and T/TR are independent of the number. */
 function earlyTrailer(id: string, label: string, w: number, h: number, prefix: boolean): KitRecipe {
@@ -547,6 +452,8 @@ function earlyTrailer(id: string, label: string, w: number, h: number, prefix: b
     note: 'Source-led upright early trailer construction with separate BC/date and smaller T/TR stamps. Shared visible forms do not establish identical physical dies. Smooth contours, dimensions and aged paint colours remain approximate.',
   });
 }
+const floater1983 = base1979(cStd, 'TRLR.FLOATER', { die: 'bc-hisigns-1982' }, { x: 145, gaps: { dash: 29 } });
+floater1983.legends = [across(cStd, '83', 11, 38, 25, 14.4, 'bc-class-1979', 'base-year'), ...floater1983.legends];
 const trailers: Spec[] = [
   { id: 'trailer-1921', label: 'Trailer 1921–22 · monogram', family: 'trailer', era: 'trailer-early', period: [1921, 1922],
     recipe: recipe('trailer-1921', 'Trailer 1921–22', { w: 180, h: 104, bg: '#e0b52c', ink: '#3a3a20' }, SRC.trailer, {
@@ -580,23 +487,23 @@ const trailers: Spec[] = [
     recipe: trailer1949(trailerSmall(205, 130, T1949[0])), palettes: T1949, grammar: numericGrammar([[1, 99999]], false),
     description: 'The full word TRAILER across the top with the year, and B over C at left; numbers without prefix. 205 × 130 mm (approximate, documented). Aluminium in 1952. Commercial trailers kept this plate to 1971; palettes are the photographed years (1949, 1952, 1960, 1971).' },
   { id: 'trailer-comm-1972', label: 'Commercial trailer 1972 · COMM-TLR-', family: 'trailer', era: 'trailer-decal', period: [1972, 1972],
-    recipe: layoutBeautiful('trailer-comm-1972', 'Commercial trailer 1972', { ...cStd, bg: '#f4f8f4', ink: '#d83030' }, SRC.trailer, 'top', 'bc-oakalla-1970', 'bc-legend-1964', 'COMM-TLR-'),
+    recipe: on('trailer-comm-1972', 'Commercial trailer 1972', { ...cStd, bg: '#f4f8f4', ink: '#d83030' }, SRC.trailer, base1964(cStd, 'bc-oakalla-1970', 'top-year', 'COMM-TLR-')),
     palettes: [pal(1972, '#f4f8f4', '#d83030', 'red on white')], grammar: g('999-999', ['[1-9]99-999']),
     description: 'Commercial trailers moved to the standard 12 × 6 in plate in 1972, red on white like the other types that year, with COMM-TLR- and 72 across the top (the page text says COMM-TRL-, but the plates read COMM-TLR-).' },
   { id: 'trailer-comm-1973', label: 'Commercial trailer 1973 base', family: 'trailer', era: 'trailer-decal', period: [1973, 1975],
-    recipe: layoutBeautiful('trailer-comm-1973', 'Commercial trailer 1973 base', { ...cStd, bg: '#ecece8', ink: '#202020' }, SRC.trailer, 'top', 'bc-oakalla-1973', 'bc-legend-1964', 'COMM-TLR-'),
+    recipe: on('trailer-comm-1973', 'Commercial trailer 1973 base', { ...cStd, bg: '#ecece8', ink: '#202020' }, SRC.trailer, base1964(cStd, 'bc-oakalla-1973', 'top-year', 'COMM-TLR-', { displayText: grouped })),
     palettes: [pal(1973, '#ecece8', '#202020', 'black on white')], grammar: numericGrammar([[1000, 999999]], false),
     description: 'Black on white 1973 base with COMM-TLR- 73 (183486, no separator), renewed by decal: lower left in 1974 and lower centre in 1975. No embossed decal box, so none is drawn.' },
   { id: 'trailer-comm-1976', label: 'Commercial trailer 1976 · 999·99A', family: 'trailer', era: 'trailer-decal', period: [1976, 1978],
-    recipe: layout1976('trailer-comm-1976', 'Commercial trailer 1976 base', { ...cStd, bg: '#f0f0f0', ink: '#e06a30' }, SRC.trailer, 'COMM-TLR-'), decals: [1976, 1978],
+    recipe: on('trailer-comm-1976', 'Commercial trailer 1976 base', { ...cStd, bg: '#f0f0f0', ink: '#e06a30' }, SRC.trailer, base1976(cStd, 'bc-oakalla-1973', 'COMM-TLR-')), decals: [1976, 1978],
     grammar: g('999-99A (single-letter suffix, first used in 1976)', ['999-99{s}'], { s: S_NOZ }),
     description: 'Orange on white 1976 layout with COMM-TLR- on top and renewal boxes in both top corners (013-99V; the upper right box was used from 1978). Size assumed 12 × 6 in.' },
   { id: 'trailer-comm-1979', label: 'Commercial trailer 1979 · COMM. TLR.', family: 'trailer', era: 'trailer-decal', period: [1979, 1986],
-    recipe: layout1979('trailer-comm-1979', 'Commercial trailer 1979 base', { ...cStd, ...TR_GREEN }, SRC.trailer, 'COMM. TLR.'), dies: ACME, decals: [1980, 1985],
+    recipe: on('trailer-comm-1979', 'Commercial trailer 1979 base', { ...cStd, ...TR_GREEN }, SRC.trailer, base1979(cStd, 'COMM. TLR.')), dies: ACME, decals: [1980, 1985],
     grammar: g('999-99A from the W suffix', ['999-99[WXY]']),
     description: 'Green on white 1979 base reading COMM. TLR. on top, with the standard bottom-centre decal box; the series restarted at the W suffix (290-76W).' },
   { id: 'trailer-comm-flag', label: 'Commercial trailer flag · 9999-9A', family: 'trailer', era: 'trailer-flag', period: [1985, 2012],
-    recipe: flagClass('trailer-comm-flag', 'Commercial trailer flag base · one well', SRC.trailer, false), dies: FLAG_DIES, decals: [1985, 2012],
+    recipe: flagClass('trailer-comm-flag', 'Commercial trailer flag base · one well', SRC.trailer, false), dies: DIES_FLAG, decals: [1985, 2012],
     grammar: g('9999-9A (Z excluded; U went to the Olympic base)', ['9999-9{s}'], { s: S_NOZ }),
     description: 'The ordinary flag plate: “the first time since 1949 that the plate did not display the word Trailer”. Serial 9999[flag]9A (6400-7Y). From about 2004 commercial trailers carried a non-expiring decal (not drawn as a format).' },
   { id: 'trailer-comm-flag-dual', label: 'Commercial trailer flag · two wells', family: 'trailer', era: 'trailer-flag', period: [2013, 2025],
@@ -623,63 +530,59 @@ const trailers: Spec[] = [
     references: ['1970-99896', '1971-224402', '1972-446888', '1973-412510'].map(name => utilityPhoto(`${name}.jpg`, `Utility trailer ${name} · Ron Garay Collection`)),
     description: 'Top-right two-digit year, B.C. UTILITY above and TRAILER below. Photographed palettes cover 1970 blue/white, 1971 white/blue, 1972 red/white and 1973 black/white. Both five- and six-digit numbers are supported. Published blocks are 25001–159000 (1970), 100001–240000 (1971), 300001–460000 (1972) and 300001–467000 (1973); validation uses their union, not an actual registration or a guarantee for the selected year. The same arrangement is already photographed in 1969 Type II. Nominal 5 × 8 in.' },
   { id: 'trailer-utility-1974', label: 'Utility trailer 1974 base', family: 'trailer', era: 'trailer-decal', period: [1974, 1978],
-    recipe: small1974('trailer-utility-1974', 'Utility trailer 1974 base', { ...UTIL, bg: '#f2f2f2', ink: '#e8742a' }, SRC.utility, 'TRAILER', '74',
-      {decal: {...box({...UTIL, bg: '', ink: ''}, 0.415, 0.035, 0.585, 0.3), frame: false}}), decalChoices: UTILITY_1974_DECALS,
+    recipe: on('trailer-utility-1974', 'Utility trailer 1974 base', { ...UTIL, bg: '#f2f2f2', ink: '#e8742a' }, SRC.utility, small1974(utilBase, 'TRAILER', '74'),
+      {...SMALL_1974_HOLES, decal: {...box({...UTIL, bg: '', ink: ''}, 0.415, 0.035, 0.585, 0.3), frame: false}}), decalChoices: UTILITY_1974_DECALS,
     grammar: { ...numericGrammar([[40001, 80000], [100000, 999999]], false), blocks: [{ pattern: '[BC]99-999' }], hint: '40001–80000, six-digit numbers, later B99-999 and C99-999' },
     references: [utilityPhoto('1974-230354(XL).jpg', '1974 utility base 230354 · 1975 renewal at top centre'), utilityPhoto('1978-62872.jpg', '1974 utility base 62872 · 1978 renewal · Tom Lindner Collection'), utilityPhoto('1976-434954(XL).jpg', '1974 utility base 434954 · six-digit 1976 renewal control'), utilityPhoto('1977-C01800(XL).jpg', '1974 utility base C01-800 · 1977 renewal · Ron Garay Collection'), utilityPhoto('1978-499485(XL).jpg', '1974 utility base 499485 · green/yellow 1978 renewal · Ron Garay Collection')],
     description: 'UTILITY was dropped: orange-on-white B.C. / 74 / TRAILER base. Includes six-digit plates, the published 1976 five-digit block 40001–80000 (62872 photographed with a 1978 decal), and B/C letter runs. Photographed 1975–78 M/C TRAILER renewals occupy the top centre without an embossed box; the stamped base year remains 74. These renewals have their own colours, layout and control-digit counts, distinct from the passenger choices. Source filename and renewal year do not establish the plate manufacture date. Nominal 5 × 8 in.' },
   { id: 'trailer-utility-1979', label: 'Utility trailer 1979 base', family: 'trailer', era: 'trailer-decal', period: [1979, 1986],
-    recipe: small1979('trailer-utility-1979', 'Utility trailer 1979 base', { ...UTIL, bg: '#f4f4f4', ink: '#2a9a60' }, SRC.utility, 'TRAILER'), dies: ACME, decals: [1980, 1986],
+    recipe: on('trailer-utility-1979', 'Utility trailer 1979 base', { ...UTIL, bg: '#f4f4f4', ink: '#2a9a60' }, SRC.utility, small1979(utilBase, 'TRAILER'), SMALL_1974_HOLES), dies: ACME, decals: [1980, 1986],
     grammar: g('999-999; later E00-000–E25-999', ['[1-9]99-999', 'E[01]9-999', 'E2[0-5]-999']),
     references: [utilityPhoto('1985-E01846.jpg', 'E01-846 utility trailer · 1985 renewal · Pierre Delacote Collection'), utilityPhoto('1986-E00950.jpg', 'E00-950 utility trailer · 1986 renewal · Ron Garay Collection'), utilityPhoto('1986-E23584.jpg', 'E23-584 utility trailer · 1986 renewal · Ron Garay Collection')],
     description: 'Green-on-white B.C. / TRAILER base, with the upper decal box and numeric 566-474-type serials. The later E-prefix overflow is supported through E25-999, including E00-950, E01-846 and E23-584. Choose the later Hi-Signs die for those E-series references. BCpl8s lists E00-000–E10-999 in 1983 and leaves the later E11-000–E25-999 allotment undated. Nominal 5 × 8 in.' },
   { id: 'trailer-utility-flag', label: 'Utility trailer flag · 999-999', family: 'trailer', era: 'trailer-flag', period: [1985, 2000],
-    recipe: smallFlag('trailer-utility-flag', 'Utility trailer flag base', SRC.utility, UTIL, 'single', (b) => [slogan(b)]), dies: FLAG_DIES, decals: [1985, 2000],
+    recipe: smallFlagPlate('trailer-utility-flag', 'Utility trailer flag base', SRC.utility, UTIL, { wells: 'single' }), dies: DIES_FLAG, decals: [1985, 2000],
     grammar: g('999-999', ['999-999']),
     description: 'Small (5 × 8 in) flag plate with the slogan and the flag between two groups of three figures (354-650), one bottom-centre decal well.' },
   { id: 'trailer-utility-flag-2000-astro', label: 'Utility trailer U-series · Astrographic, one well', family: 'trailer', era: 'trailer-flag', period: [2000, 2004],
-    recipe: smallFlag('trailer-utility-flag-2000-astro', 'Utility U-series · Astrographic, single well', SRC.utility, UTIL, 'single', b => [slogan(b)]),
+    recipe: smallFlagPlate('trailer-utility-flag-2000-astro', 'Utility U-series · Astrographic, single well', SRC.utility, UTIL, { wells: 'single' }),
     dies: [{id: 'bc-astro-3', label: 'Astrographic · non-passenger reconstruction'}], decals: [2000, 2023], grammar: utilityUGrammar(),
     references: [utilityPhoto('2001-UAN14H.jpg', 'UAN-14H · Astrographic · single bottom well'), utilityPhoto('2004-UCR21H.jpg', 'UCR-21H · Astrographic · single bottom well')],
     description: 'The source groups the first lettered utility series under Astrographics, 2000–04. UAN-14H and UCR-21H show a single bottom-centre month/year well; their day stickers sit near the flag, not in a second embossed well. The reused Astrographic alphabet is an approximate family reconstruction, not proof of identical small-plate tooling. Source-caption spans overlap Waldale 2002–16, and renewal dates do not date manufacture. UYM is reserved here for the separate Olympic utility preset.' },
   { id: 'trailer-utility-flag-waldale-single', label: 'Utility trailer U-series · Waldale, one well', family: 'trailer', era: 'trailer-flag', period: [2002, 2016],
-    recipe: smallFlag('trailer-utility-flag-waldale-single', 'Utility U-series · Waldale, single well', SRC.utility, UTIL, 'single', b => [slogan(b)]),
+    recipe: smallFlagPlate('trailer-utility-flag-waldale-single', 'Utility U-series · Waldale, single well', SRC.utility, UTIL, { wells: 'single', place: SMALL_WALDALE }),
     dies: WALDALE, decals: [2002, 2023], grammar: utilityUGrammar(),
     references: [utilityPhoto('2004-UCK18L.jpg', 'UCK-18L · Waldale · single bottom well'), utilityPhoto('2004-UDX26Y.jpg', 'UDX-26Y · Waldale · single bottom well')],
     description: 'UCK-18L and UDX-26Y have Waldale lettering but retain one bottom-centre renewal well, with the day sticker near the flag. This distinct shell must not be replaced by the later dual-well form. The 2002–16 span is the source chapter’s overlapping Waldale caption, not a measured manufacturing interval for single-well plates; the changeover serial/date remains unconfirmed. UYM is the separately implemented Olympic utility type.' },
   { id: 'trailer-utility-flag-2000', label: 'Utility trailer U-series · Waldale, two wells', family: 'trailer', era: 'trailer-flag', period: [2002, 2016],
-    recipe: smallFlag('trailer-utility-flag-2000', 'Utility U-series · Waldale, dual wells', SRC.utility, UTIL, 'dual', b => [slogan(b)]), dies: WALDALE, decals: [2002, 2023],
+    recipe: smallFlagPlate('trailer-utility-flag-2000', 'Utility U-series · Waldale, dual wells', SRC.utility, UTIL, { wells: 'dual', place: SMALL_WALDALE }), dies: WALDALE, decals: [2002, 2023],
     grammar: utilityUGrammar(),
     references: [utilityPhoto('2006-UES03W.jpg', 'UES-03W · Waldale · separate day and month/year wells'), utilityPhoto('2015-UWT90D.jpg', 'UWT-90D · Waldale · dual renewal wells'), {title: 'PlateForge · Olympic utility trailer (UYM)', url: 'https://projects.ahmadjalil.com/plateforge/#/ca-bc/olympic-utility'}],
     description: 'The later Waldale U-series shell has separate bottom day and month/year wells (UES-03W, UWT-90D). The legacy format ID is retained; its date span now follows the source’s 2002–16 Waldale caption. Single-well Waldale and Astrographic versions have their own presets because a decal year cannot establish the shell changeover. UYM is implemented separately as Olympic · utility trailer (olympic-utility).' },
   { id: 'trailer-utility-2016', label: 'Utility trailer 2015– · TRAILER, WAA-00A', family: 'trailer', era: 'trailer-flag', period: [2015, 2026],
-    recipe: smallFlag('trailer-utility-2016', 'Utility trailer flag base · TRAILER', SRC.utility, UTIL, 'dual', (b) => [
-      F(b, 'TRAILER', 0.5, 0.215, 0.11, 'class-legend', { color: FLAG_INK, width: b.w * 0.36 }),
-      F(b, 'British', 0.14, 0.8, 0.075, 'province-left', { color: FLAG_INK }), F(b, 'Columbia', 0.86, 0.8, 0.075, 'province-right', { color: FLAG_INK })]),
+    recipe: smallFlagPlate('trailer-utility-2016', 'Utility trailer flag base · TRAILER', SRC.utility, UTIL, { wells: 'dual', word: 'TRAILER', place: SMALL_WALDALE }),
     dies: WALDALE, decals: [2015, 2023], grammar: g('WAA-00A onward', ['W{s}{s}-99{s}'], { s: S_NOZ }),
     references: [utilityPhoto('2016-WAC07B.jpg', 'WAC-07B · TRAILER heading and two wells; 2016 renewal'), utilityPhoto('2018-WDL87A.jpg', 'WDL-87A · TRAILER heading and two wells')],
     description: 'The source dates the WAA-00A / TRAILER redesign to 2015. It replaces Beautiful British Columbia with TRAILER above and small British / Columbia beside the dual wells. WAC-07B carries a 2016 renewal; that decal does not move the base introduction to 2016. The legacy trailer-utility-2016 ID remains compatible. Nominal 5 × 8 in; current period extends through this review year.' },
   { id: 'trailer-floater-1974', label: 'Trailer floater 1974 base', family: 'trailer', era: 'trailer-decal', period: [1974, 1978],
-    recipe: recipe('trailer-floater-1974', 'Trailer floater 1974 base', floaterLook, SRC.floater, {
-      legends: [T(floaterLook, 'TRAILER', 0.5, 0.22, 0.12, 'bc-legend-1973', 'class-legend', 0.42, { spread: true }), ...column(floaterLook, 'BC', 0.075, [0.5, 0.76], 0.17, 'bc-legend-1973', 'bc'),
-        T(floaterLook, 'FLOATER', 0.47, 0.935, 0.11, 'bc-legend-1973', 'floater', 0.4, { spread: true }), T(floaterLook, '74', 0.9, 0.935, 0.1, 'bc-legend-1973', 'base-year')],
-      serial: SER(floaterLook, 0.55, 0.77, 0.52, 0.82, 'bc-oakalla-1973') }),
+    recipe: on('trailer-floater-1974', 'Trailer floater 1974 base', floaterLook, SRC.floater, {
+      legends: [across(floaterLook, 'TRAILER', 88, 208, 30, 16.5, 'bc-class-1964', 'class-legend'), letter(floaterLook, 'B', 27, 67, 29, 'bc-class-1964', 'bc-0'), letter(floaterLook, 'C', 27, 109, 29, 'bc-class-1964', 'bc-1'),
+        across(floaterLook, 'FLOATER', 85, 216, 137, 17, 'bc-class-1964', 'floater'), across(floaterLook, '74', 257, 290, 137, 17, 'bc-class-1964', 'base-year')],
+      serial: serialOn(floaterLook, { ...OAKALLA_1964, x: 175, baseline: 113, cap: 75, pitch: 46.5, max: 240 }, 'bc-oakalla-1973', { displayText: grouped }) }),
     grammar: numericGrammar([[50001, 55000]], false),
     description: 'TRAILER over the number, FLOATER and 74 below, B over C at left; black on white (50451). 1975 issue: 50-001 to 55-000. Size assumed 12 × 6 in from the photo proportions.' },
   { id: 'trailer-floater-1979', label: 'Trailer floater 1979 base', family: 'trailer', era: 'trailer-decal', period: [1979, 1982],
-    recipe: layout1979('trailer-floater-1979', 'Trailer floater 1979 base', { ...cStd, bg: '#f0f0f0', ink: '#d03040' }, SRC.floater, 'TRLR.FLOATER', {
-      serial: SER({ ...cStd, bg: '', ink: '' }, 0.48, 0.67, 0.49, 0.96, 'bc-acme-1979', {spacing: 14, separator: {kind: 'dot'}}) }), dies: ACME, decals: [1980, 1982],
+    recipe: on('trailer-floater-1979', 'Trailer floater 1979 base', { ...cStd, bg: '#f0f0f0', ink: '#d03040' }, SRC.floater,
+      // Five figures set wide enough to fill the plate.
+      base1979(cStd, 'TRLR.FLOATER', { separator: DOT }, { x: 148, baseline: 103, cap: 74, pitch: 48.5, gaps: { dot: 21 } })), dies: ACME, decals: [1980, 1982],
     grammar: numericGrammar([[55001, 99999]], true),
     description: 'Red on white 1979 layout with TRLR.FLOATER on top (66-358). The number range is not documented.' },
   { id: 'trailer-floater-1983', label: 'Trailer floater 1983 base', family: 'trailer', era: 'trailer-decal', period: [1983, 1986],
-    recipe: layout1979('trailer-floater-1983', 'Trailer floater 1983 base', { ...cStd, bg: '#f4f4f4', ink: '#202020' }, SRC.floater, 'TRLR.FLOATER', {
-      legends: [T({ ...cStd, bg: '', ink: '' }, '83', 0.1, 0.17, 0.1, 'bc-legend-hisigns', 'base-year'), T({ ...cStd, bg: '', ink: '' }, 'TRLR.FLOATER', 0.5, 0.17, 0.1, 'bc-legend-hisigns', 'top-legend', 0.46),
-        T({ ...cStd, bg: '', ink: '' }, 'BRITISH', 0.16, 0.91, 0.11, 'bc-legend-hisigns', 'province-left', 0.26), T({ ...cStd, bg: '', ink: '' }, 'COLUMBIA', 0.84, 0.91, 0.11, 'bc-legend-hisigns', 'province-right', 0.26)],
-      serial: SER({ ...cStd, bg: '', ink: '' }, 0.46, 0.67, 0.44, 0.84, 'bc-hisigns-1982') }), decals: [1983, 1985],
+    recipe: on('trailer-floater-1983', 'Trailer floater 1983 base', { ...cStd, bg: '#f4f4f4', ink: '#202020' }, SRC.floater, floater1983), decals: [1983, 1985],
     grammar: numericGrammar([[55001, 99999]], true),
     description: 'Black on white with 83 at top left and TRLR.FLOATER (76-039). This base is inferred from a single photo; the number range is not documented.' },
   { id: 'trailer-floater-flag', label: 'Trailer floater flag · TF-9999', family: 'trailer', era: 'trailer-flag', period: [1985, 2025],
-    recipe: flagWorded('trailer-floater-flag', 'Trailer floater flag base', SRC.floater, 'TRAILER FLOATER'), dies: FLAG_DIES, decals: [1985, 2012],
+    recipe: flagBase('trailer-floater-flag', 'Trailer floater flag base', SRC.floater, { word: 'TRAILER FLOATER' }), dies: DIES_FLAG, decals: [1985, 2012],
     grammar: g('TF-0000 to TF-9999 (1985), then TG, TH and LF', ['T[FGH]-9999', 'LF-9999']),
     description: 'One of the few flag plates with a class word: TRAILER FLOATER in serif capitals replaces the slogan, with British and Columbia flanking the decal well (TF-1011, LF-0964).' },
 ];
@@ -688,90 +591,71 @@ const trailers: Spec[] = [
 const M1949: KitPalette[] = [pal(1949, '#dba20f', '#3a2c14', 'black on yellow'), pal(1958, '#c4a256', '#2f5a37', 'green on gold'),
   pal(1965, '#0f5a98', '#e0e8f0', 'white on blue'), pal(1971, '#1060b0', '#e8eef4', 'white on blue')];
 const mcSmall = (p: KitPalette): Look => lookOf(SMALL.w, SMALL.h, p);
-function motorcycle1949(id: string, label: string, b: Look, source: Source): KitRecipe {
-  const legends = [T(b, 'MOTORCYCLE', 0.43, 0.31, 0.16, 'bc-legend-1955', 'class-legend', 0.76), T(b, '{yy}', 0.89, 0.31, 0.16, 'bc-legend-1955', 'year', 0.13),
-      ...column(b, 'BC', 0.08, [0.59, 0.86], 0.17, 'bc-legend-1955', 'bc')];
-  return recipe(id, label, b, source, {
-    holeAt: { x: [0.2, 0.8], y: [0.075, 0.925] }, legends,
-    layoutsByYear: {'1949': {legends, serial: SER(b, 0.637, 0.811, 0.351, 0.78, 'bc-oakalla-1955', {profiles: photographedFace('bc-oakalla-1955', 'motorcycle-1949', source)})}},
-    serial: SER(b, 0.57, 0.84, 0.42, 0.76, 'bc-oakalla-1955'),
-  });
-}
-function motorcycle1973(id: string, label: string, b: Look, source: Source): KitRecipe {
-  const photographed = id === 'motorcycle-1973';
+const motorcycle1949 = (id: string, label: string, b: Look, source: Source, layout: Partial<KitRecipe> & Pick<KitRecipe, 'serial' | 'legends'>): KitRecipe =>
+  recipe(id, label, b, source, { holeAt: { x: [0.2, 0.8], y: [0.075, 0.925] }, ...layout });
+/** 1949 numerals keep their photographed faces; later years take the ordinary Oakalla die. */
+const mc1949Faces = smallBC(mcBase, 'MOTORCYCLE', 'bc-oakalla-1955', { x: 191, baseline: 157, cap: 68, pitch: 47 }, { profiles: photographedFace('bc-oakalla-1955', 'motorcycle-1949', SRC.mc) });
+/** 1973: B.C.-73 over a solid number, MOTORCYCLE below. */
+function motorcycle1973(id: string, label: string, b: Look, source: Source, more: Partial<KitSerial> = {}): KitRecipe {
   return recipe(id, label, b, source, {
     holeAt: { x: [0.2, 0.8], y: [0.075, 0.925] },
-    legends: photographed ? [
-      T(b, 'B.C.-73', 0.515, 0.258, 0.119, 'bc-legend-1964', 'bc-year', 0.49, {spacing: 33}),
-      T(b, 'MOTORCYCLE', 0.510, 0.870, 0.14, 'bc-legend-1964', 'class-legend', 0.70, {spacing: -8}),
-    ] : [T(b, 'B.C.-73', 0.5, 0.25, 0.13, 'bc-legend-1964', 'bc-year', 0.4, { spacing: 12 }), T(b, 'MOTORCYCLE', 0.5, 0.9, 0.13, 'bc-legend-1964', 'class-legend', 0.7)],
-    serial: photographed
-      ? SER(b, 0.512, 0.668, 0.347, 0.94, 'bc-oakalla-1973', {profiles: photographedFace('bc-oakalla-1973', 'motorcycle-1973', source)})
-      : SER(b, 0.5, 0.67, 0.36, 0.9, 'bc-oakalla-1973'),
+    legends: [across(b, 'B.C.-73', 80, 228, 52, 24.5, 'bc-class-1964', 'bc-year'), across(b, 'MOTORCYCLE', 48, 254, 168.5, 26.5, 'bc-class-1964', 'class-legend')],
+    serial: serialOn(b, { x: 152, baseline: 130.5, cap: 67, pitch: 44.5, gaps: { space: 18 } }, 'bc-oakalla-1973', more),
   });
 }
 const MC_ORANGE = { bg: '#e9eaf2', ink: '#be582c' }, MC_BLUE = { bg: '#034696', ink: '#e0e8f4' };
-const mcFlagLegends = (b: Look) => [slogan(b), F(b, 'M.C.', 0.13, 0.84, 0.1, 'class-legend', { color: FLAG_INK })];
 
 const motorcycles: Spec[] = [
   { id: 'motorcycle-1949', label: 'Motorcycle 1949–72', family: 'motorcycle', era: 'motorcycle-annual', period: [1949, 1972],
-    recipe: motorcycle1949('motorcycle-1949', 'Motorcycle 1949–72', mcSmall(M1949[0]), SRC.mc), palettes: M1949, grammar: numericGrammar([[1, 9999]], false),
+    recipe: motorcycle1949('motorcycle-1949', 'Motorcycle 1949–72', mcSmall(M1949[0]), SRC.mc, { ...smallBC(mcBase, 'MOTORCYCLE', 'bc-oakalla-1955'), layoutsByYear: { '1949': mc1949Faces } }), palettes: M1949, grammar: numericGrammar([[1, 9999]], false),
     description: 'MOTORCYCLE and the year across the top, B over C at left, and a number without prefix (1949–51: 1 to 5-000). Annual colours; palettes are the photographed years. The page gives no size (“XX mm × XX mm”): 203 mm wide at the ~1.55:1 photo aspect is assumed.' },
   { id: 'motorcycle-1973', label: 'Motorcycle 1973', family: 'motorcycle', era: 'motorcycle-annual', period: [1973, 1973],
-    recipe: motorcycle1973('motorcycle-1973', 'Motorcycle 1973', { ...SMALL, bg: '#eef1f4', ink: '#303747' }, SRC.mc), grammar: numericGrammar([[100001, 140000]], false),
+    recipe: motorcycle1973('motorcycle-1973', 'Motorcycle 1973', { ...SMALL, bg: '#eef1f4', ink: '#303747' }, SRC.mc, { profiles: photographedFace('bc-oakalla-1973', 'motorcycle-1973', SRC.mc) }), grammar: numericGrammar([[100001, 140000]], false),
     description: 'B.C.-73 over a six-figure number (100-001 to 140-000, shown without a separator: 127000) and MOTORCYCLE below; black on white. Size estimated as for 1949–72.' },
   { id: 'motorcycle-1974', label: 'Motorcycle 1974 base', family: 'motorcycle', era: 'motorcycle-decal', period: [1974, 1978],
-    recipe: small1974('motorcycle-1974', 'Motorcycle 1974 base', { ...SMALL, ...MC_ORANGE }, SRC.mc, 'MOTORCYCLE', '74'),
+    recipe: on('motorcycle-1974', 'Motorcycle 1974 base', { ...SMALL, ...MC_ORANGE }, SRC.mc, small1974(mcBase, 'MOTORCYCLE', '74', { x: 154 }), SMALL_1974_HOLES),
     grammar: { ...numericGrammar([[100001, 147300]], false), blocks: [{ pattern: 'N[0-5]9-999' }], hint: '100001–147300 (1974), then N00-001 to N60-000 (1976–78)' },
     description: 'Orange on white: B.C. and 74 at top, MOTORCYCLE below. Six-figure numbers without separator in 1974–75, then an N prefix with a raised dot from 1976 (N28-405). Decals went top centre, with no box. Size estimated.' },
   { id: 'motorcycle-1974-prototype', label: 'Motorcycle 1974 · blue prototype', family: 'motorcycle', era: 'motorcycle-decal', period: [1976, 1976], status: 'prototype',
-    recipe: small1974('motorcycle-1974-prototype', 'Motorcycle 1974 base, blue prototype', { ...SMALL, bg: '#e4e6ea', ink: '#1f3f8f' }, SRC.mc, 'MOTORCYCLE', '74', {
-      serial: SER({ ...SMALL, bg: '', ink: '' }, 0.5, 0.7, 0.36, 0.9, 'bc-oakalla-1973', { separator: { kind: 'gap' } }) }),
+    recipe: on('motorcycle-1974-prototype', 'Motorcycle 1974 base, blue prototype', { ...SMALL, bg: '#e4e6ea', ink: '#1f3f8f' }, SRC.mc,
+      small1974(mcBase, 'MOTORCYCLE', '74', { x: 153, baseline: 125, cap: 66, pitch: 41.6 }, { separator: GAP }), SMALL_1974_HOLES),
     grammar: g('N30 000 (the known prototype)', ['N30-000']),
     description: 'A known prototype, N30 000 in blue on white, thought to show a possible colour combination for the 1974 base; never issued.' },
   { id: 'motorcycle-1979', label: 'Motorcycle 1979 base', family: 'motorcycle', era: 'motorcycle-decal', period: [1978, 1986],
-    recipe: small1979('motorcycle-1979', 'Motorcycle 1979 base', { ...SMALL, ...MC_BLUE }, SRC.mc, 'MOTORCYCLE', { rim: { inset: 3, width: 1.4 } }), dies: ACME, decals: [1980, 1985],
+    recipe: on('motorcycle-1979', 'Motorcycle 1979 base', { ...SMALL, ...MC_BLUE }, SRC.mc, small1979(mcBase, 'MOTORCYCLE'), { ...SMALL_1974_HOLES, rim: { inset: 3, width: 1.4 } }), dies: ACME, decals: [1980, 1985],
     palettes: [{ id: '1979', label: '1979 · white on blue', background: MC_BLUE.bg, ink: MC_BLUE.ink }, { id: '1978-overrun', label: '1978 over-run · orange on white (1974 colours)', background: MC_ORANGE.bg, ink: MC_ORANGE.ink }],
     grammar: g('M99-999, L, K, J prefixes; N6x-xxx 1978 over-run', ['[MLKJ]99-999', 'N6[0-9]-999']),
     description: 'White on blue: B.C. at top left, a decal box across the top and MOTORCYCLE below (M29-909, J13-985). The 1978 over-run was issued on this new layout but in the 1974 colours (second palette). Size estimated.' },
   { id: 'motorcycle-flag', label: 'Motorcycle flag · A9-9999, M.C.', family: 'motorcycle', era: 'motorcycle-flag', period: [1985, 2011],
-    recipe: smallFlag('motorcycle-flag', 'Motorcycle flag base', SRC.mc, SMALL, 'single', mcFlagLegends), dies: FLAG_DIES, decals: [1985, 2011],
+    recipe: smallFlagPlate('motorcycle-flag', 'Motorcycle flag base', SRC.mc, SMALL, { wells: 'single', left: 'M.C.' }), dies: DIES_FLAG, decals: [1985, 2011],
     grammar: g('A9-9999: J, H, N, C, M, E (Astrographic), then K, L, S (Waldale)', ['[JHNCMEKLS]9-9999']),
     description: 'Small flag plate with the slogan, M.C. at bottom left and a letter-figure-flag-four figures serial (H3-5176). Waldale took over in the E series. Veteran (V0–V1) and Olympic (V2 on) bases are not drawn. Size estimated (203 mm at the photo aspect).' },
   { id: 'motorcycle-2011', label: 'Motorcycle 2011 · BC Mark', family: 'motorcycle', era: 'motorcycle-flag', period: [2011, 2025],
-    recipe: smallFlag('motorcycle-2011', 'Motorcycle 2011 base', SRC.mc, SMALL, 'dual', mcFlagLegends, {
-      serial: SER({ ...SMALL, bg: '', ink: '' }, 0.5, 0.655, 0.44, 0.94, 'bc-waldale', { color: FLAG_INK }),
-      art: [{ art: 'bc-logo-wordmark', x: SMALL.w * 0.76, y: SMALL.h * 0.69, width: SMALL.w * 0.18, height: SMALL.h * 0.2, role: 'bc-mark' }],
-      decal: box({ ...SMALL, bg: '', ink: '' }, 0.42, 0.705, 0.72, 0.94), extraWells: [box({ ...SMALL, bg: '', ink: '' }, 0.26, 0.705, 0.39, 0.94)] }),
+    recipe: smallFlagPlate('motorcycle-2011', 'Motorcycle 2011 base', SRC.mc, SMALL, { wells: 'dual', left: 'M.C.' }, {
+      serial: serialOn(mcBase, { x: 151, baseline: 131.7, cap: 79, pitch: 46.4 }, 'bc-waldale', { color: kitRecipe('flag-1985').ink }),
+      art: [sloganArt(mcBase, undefined, 23.5, 23, 262), { art: 'bc-logo-wordmark', x: SMALL.w * 0.76, y: SMALL.h * 0.69, width: SMALL.w * 0.18, height: SMALL.h * 0.2, role: 'bc-mark' }],
+      decal: box(mcBase, 0.42, 0.705, 0.72, 0.94), extraWells: [box(mcBase, 0.26, 0.705, 0.39, 0.94)] }),
     dies: WALDALE, decals: [2011, 2023],
     grammar: g('S59000–S99999 (2011); 0000A1–9999A9 (2023)', ['S[5-9]9999', '9999\\A[1-9]']),
     description: 'In 2011 the characters grew by 3/8, the flag was dropped and the BC Mark moved to the bottom right corner, with two decal wells (S61545). From 2023 serials read 9999A9 (0050A5). The BC Mark is a simplified drawing.' },
   { id: 'motorcycle-dealer-1968', label: 'Motorcycle dealer 1964–72', family: 'motorcycle', era: 'motorcycle-annual', period: [1964, 1972],
-    recipe: motorcycle1949('motorcycle-dealer-1968', 'Motorcycle dealer 1964–72', mcSmall(pal(1968, '#e8ecef', '#2a64b0', '')), SRC.mcDealer),
+    recipe: motorcycle1949('motorcycle-dealer-1968', 'Motorcycle dealer 1964–72', mcSmall(pal(1968, '#e8ecef', '#2a64b0', '')), SRC.mcDealer, smallBC(mcBase, 'MOTORCYCLE', 'bc-oakalla-1955', { x: 171, baseline: 145, pitch: 44 })),
     palettes: [pal(1968, '#e8ecef', '#2a64b0', 'blue on white')], grammar: g('D1 to D999 (1964: D1–D200)', ['D[1-9]', 'D[1-9]9', 'D[1-9]99']),
     description: 'Dealer plates on the motorcycle base with a D prefix (D138, 1968). Only 1968 is photographed. Size estimated as for motorcycles.' },
   { id: 'motorcycle-dealer-1973', label: 'Motorcycle dealer 1973', family: 'motorcycle', era: 'motorcycle-annual', period: [1973, 1973],
-    recipe: motorcycle1973('motorcycle-dealer-1973', 'Motorcycle dealer 1973', { ...SMALL, bg: '#eef0f0', ink: '#202020' }, SRC.mcDealer),
+    recipe: motorcycle1973('motorcycle-dealer-1973', 'Motorcycle dealer 1973', { ...SMALL, bg: '#eef0f0', ink: '#202020' }, SRC.mcDealer, { displayText: serial => serial.replace('D', 'D ') }),
     grammar: g('D999', ['D[1-9]', 'D[1-9]9', 'D[1-9]99']),
     description: 'The 1973 motorcycle layout with a D serial (D278). Size estimated.' },
   { id: 'motorcycle-dealer-1976', label: 'Motorcycle dealer 1976', family: 'motorcycle', era: 'motorcycle-decal', period: [1976, 1978],
-    recipe: small1974('motorcycle-dealer-1976', 'Motorcycle dealer 1976', { ...SMALL, bg: '#e6eaee', ink: '#b04c52' }, SRC.mcDealer, 'MOTORCYCLE', '76', {
-      serial: SER({ ...SMALL, bg: '', ink: '' }, 0.5, 0.7, 0.36, 0.9, 'bc-oakalla-1973') }),
+    recipe: on('motorcycle-dealer-1976', 'Motorcycle dealer 1976', { ...SMALL, bg: '#e6eaee', ink: '#b04c52' }, SRC.mcDealer, mcDealer1976(mcBase), SMALL_1974_HOLES),
     grammar: g('D999, D9999', ['D[1-9]99', 'D[1-9]999']),
     description: 'Red on white, B.C. and 76 at top, MOTORCYCLE below (D1144). Size estimated.' },
   { id: 'motorcycle-dealer-1979', label: 'Motorcycle dealer 1979 · M.C./TRLR.', family: 'motorcycle', era: 'motorcycle-decal', period: [1979, 1986],
-    recipe: small1979('motorcycle-dealer-1979', 'Motorcycle dealer 1979', { ...SMALL, bg: '#e6e6ea', ink: '#8f4642' }, SRC.mcDealer, '', {
-      legends: [T({ ...SMALL, bg: '', ink: '' }, 'B.C.', 0.14, 0.26, 0.12, 'bc-legend-acme', 'bc'),
-        T({ ...SMALL, bg: '', ink: '' }, 'M.C.', 0.46, 0.9, 0.12, 'bc-legend-acme', 'class-legend-left', undefined, { anchor: 'end' }),
-        T({ ...SMALL, bg: '', ink: '' }, 'TRLR.', 0.54, 0.9, 0.12, 'bc-legend-acme', 'class-legend-right', undefined, { anchor: 'start' })],
-      fontLegends: [F({ ...SMALL, bg: '', ink: '' }, '/', 0.5, 0.9, 0.17, 'class-legend-slash', { font: 'sans', weight: 600 })],
-      serial: SER({ ...SMALL, bg: '', ink: '' }, 0.5, 0.72, 0.36, 0.9, 'bc-acme-1979', { separator: { kind: 'dot' } }) }), dies: ACME, decals: [1980, 1985],
+    recipe: on('motorcycle-dealer-1979', 'Motorcycle dealer 1979', { ...SMALL, bg: '#e6e6ea', ink: '#8f4642' }, SRC.mcDealer, small1979(mcBase, 'M.C./TRLR.', { separator: DOT }), SMALL_1974_HOLES), dies: ACME, decals: [1980, 1985],
     grammar: g('D9-999', ['D[1-9]-999']),
-    description: 'Red on white 1979 base for motorcycle (and trailer) dealers: B.C. at top left, a top decal box, and M.C./TRLR. along the bottom (D5-305). The slash is not a die character, so it is set in a typeface. Size estimated.' },
+    description: 'Red on white 1979 base for motorcycle (and trailer) dealers: B.C. at top left, a top decal box, and M.C./TRLR. along the bottom (D5-305). Size estimated.' },
   { id: 'motorcycle-dealer-flag', label: 'Motorcycle dealer flag · DM-9999', family: 'motorcycle', era: 'motorcycle-flag', period: [1985, 2025],
-    recipe: smallFlag('motorcycle-dealer-flag', 'Motorcycle dealer flag base', SRC.mcDealer, SMALL, 'single', (b) => [slogan(b),
-      F(b, 'MC', 0.13, 0.84, 0.1, 'class-legend-left', { color: FLAG_INK }), F(b, 'TRLR', 0.87, 0.84, 0.1, 'class-legend-right', { color: FLAG_INK })],
-      { decal: box({ ...SMALL, bg: '', ink: '' }, 0.26, 0.705, 0.74, 0.945) }), dies: FLAG_DIES, decals: [1985, 2012],
+    recipe: smallFlagPlate('motorcycle-dealer-flag', 'Motorcycle dealer flag base', SRC.mcDealer, SMALL, MC_DEALER_FLAG), dies: DIES_FLAG, decals: [1985, 2012],
     grammar: g('DM-0000 onward (1985: DM-0000 to DM-2119)', ['DM-[0-3]999']),
     description: 'Small flag plate with MC at bottom left and TRLR at bottom right (DM0325; later plates read M.C.). Size estimated.' },
 ];

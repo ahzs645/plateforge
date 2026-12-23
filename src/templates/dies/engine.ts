@@ -32,6 +32,8 @@ export interface DieProfile {
   constructedStroke?: number;
   /** Keep a dedicated source reconstruction when research candidates use incompatible geometry. */
   allowResearchReplacement?: boolean;
+  /** Characters whose research trace is flawed for this use; they stay with the production die, drawn at the traced weight. */
+  researchExcept?: string;
   /** Forward slant in degrees (early italic dies). */
   slant?: number;
   /** Research-merged dies: characters drawn from research outlines rather than the production die. */
@@ -66,6 +68,16 @@ export function dieRunWidth(profile: DieProfile, text: string): number {
   return glyphs.reduce((sum, g) => sum + g.advance, 0) + Math.max(0, glyphs.length - 1) * profile.params.tracking;
 }
 
+/**
+ * Dies mounted on blocks of one width: every letter and digit is centred on its own block, whatever
+ * its painted width, so a 1 takes as much room as an 8. Widths are in cap-height units.
+ */
+export interface DieBlocks {
+  width: number;
+  /** Block of a dot, dash or space; other marks keep their own advance. */
+  separators?: Readonly<Record<string, number>>;
+}
+
 export interface DieTextProps {
   text: string;
   profile: DieProfile;
@@ -82,6 +94,8 @@ export interface DieTextProps {
   letterSpacing?: number;
   /** Pair placement adjustments in cap-height units; glyph outlines and advances stay unchanged. */
   kerning?: Readonly<Record<string, number>>;
+  /** Set the run on die blocks; replaces the die's tracking and `letterSpacing`. */
+  blocks?: DieBlocks;
 }
 
 export interface DieRun { node: SvgNode; width: number; height: number; fit: 'natural' | 'reduced' }
@@ -90,10 +104,14 @@ export function buildDieText(props: DieTextProps): DieRun {
   // Inside a plate render, the role picks the matching research lettering for this format.
   const p = { ...props, profile: researchVariant(props.profile, props.role, props.text) };
   if (!dieSupports(p.profile, p.text)) throw new RangeError(`Die ${p.profile.id} has no glyph for part of “${p.text}”.`);
-  const spacing = p.profile.params.tracking + (p.letterSpacing ?? 0);
-  const glyphs = [...p.text].map((c) => ({ char: c, glyph: dieGlyph(p.profile, c)! }));
+  const spacing = p.blocks ? 0 : p.profile.params.tracking + (p.letterSpacing ?? 0);
+  const glyphs = [...p.text].map((c) => {
+    const glyph = dieGlyph(p.profile, c)!;
+    const advance = p.blocks?.separators?.[c] ?? (p.blocks && /[A-Z0-9]/.test(c) ? p.blocks.width : glyph.advance);
+    return { char: c, glyph, advance, inset: (advance - glyph.advance) / 2 };
+  });
   const pairAdjustments = glyphs.slice(0, -1).map((g, i) => p.kerning?.[g.char + glyphs[i + 1].char] ?? 0);
-  const natural = glyphs.reduce((sum, g) => sum + g.glyph.advance, 0) + Math.max(0, glyphs.length - 1) * spacing
+  const natural = glyphs.reduce((sum, g) => sum + g.advance, 0) + Math.max(0, glyphs.length - 1) * spacing
     + pairAdjustments.reduce((sum, value) => sum + value, 0);
   let scale = p.capHeight / 100;
   const fit = p.maxWidth !== undefined && natural * scale > p.maxWidth ? 'reduced' : 'natural';
@@ -101,16 +119,16 @@ export function buildDieText(props: DieTextProps): DieRun {
   const width = natural * scale, height = 100 * scale;
   const left = p.anchor === 'start' ? p.x : p.anchor === 'end' ? p.x - width : p.x - width / 2;
   let cursor = 0;
-  const children = glyphs.map(({ char, glyph }, i) => {
+  const children = glyphs.map(({ char, glyph, advance, inset }, i) => {
     const skew = p.profile.fallbackSlant && !p.profile.researchChars?.has(char) ? ` skewX(${-p.profile.fallbackSlant})` : '';
-    const item = n('g', { transform: `translate(${round(cursor)} 0)${skew}`, 'data-character': char,
+    const item = n('g', { transform: `translate(${round(cursor + inset)} 0)${skew}`, 'data-character': char,
       ...(p.profile.researchChars?.has(char) ? { 'data-source': 'research', 'data-provenance': 'research-candidate', ...(p.profile.researchSourceUnits?.[char] ? { 'data-research-unit': p.profile.researchSourceUnits[char] } : {}) } : { 'data-provenance': p.profile.overrides?.[char] ? 'profile-override' : 'constructed' }), ...(glyph.stroke ? { strokeWidth: glyph.stroke } : {}),
       ...(glyph.cap ? { strokeLinecap: glyph.cap } : {}),
       // Traced outlines are filled shapes, not centrelines.
       ...(glyph.fill ? { fill: p.ink, stroke: p.profile.filledStroke ? p.ink : 'none', fillRule: 'evenodd',
         ...(p.profile.filledStroke ? {strokeWidth:p.profile.filledStroke} : {}) } : {}) },
       ...glyph.paths.map((d) => n('path', { d })));
-    cursor += glyph.advance + spacing + (pairAdjustments[i] ?? 0);
+    cursor += advance + spacing + (pairAdjustments[i] ?? 0);
     return item;
   });
   const slant = p.profile.slant ? ` skewX(${-p.profile.slant})` : '';
