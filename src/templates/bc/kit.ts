@@ -275,7 +275,7 @@ function panel(p: KitPanel, serial: string, id: string, lift?: string): SvgNode 
   const mask = `${id}-${p.role}-body`;
   const body = (fill: string) => p.bodyPath ? n('path', {d: p.bodyPath, fill})
     : n('rect', {width: p.width, height: p.height, rx: p.radius ?? 3, fill});
-  return n('g', { 'data-role': p.role, 'data-piece': p.rim === false || p.role.endsWith('decal') ? 'sticker' : 'tab', transform: `translate(${p.x} ${p.y})`, ...(lift ? {filter: `url(#${lift})`} : {}) },
+  return n('g', { 'data-role': p.role, 'data-piece': !p.role.endsWith('tab') && (p.rim === false || p.role.endsWith('decal')) ? 'sticker' : 'tab', transform: `translate(${p.x} ${p.y})`, ...(lift ? {filter: `url(#${lift})`} : {}) },
     n('defs', {}, n('mask', {id: mask, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: p.width, height: p.height},
       body('white'), ...(p.holes ?? []).map(({cx, cy, r}) => n('circle', {cx, cy, r, fill: 'black', 'data-role': 'tab-hole'})))),
     n('g', {mask: `url(#${mask})`, color: p.ink}, body(p.background),
@@ -283,8 +283,8 @@ function panel(p: KitPanel, serial: string, id: string, lift?: string): SvgNode 
         : n('rect', {x: 2, y: 2, width: p.width - 4, height: p.height - 4, rx: Math.max(1, (p.radius ?? 3) - 1), fill: 'none', stroke: p.ink, strokeWidth: 1, 'data-relief': 'rim'})]),
       ...(p.art ?? []).map((a) => artwork(a.art, {...a, color: a.color ?? p.ink}, a.role ?? 'tab-art')),
       ...(p.shapes ?? []).map((sh) => shape(sh, p.ink)),
-      n('g', {'data-relief': 'raised'}, ...(p.texts ?? []).map((t) => text(t, p.ink))),
-      ...(p.serial && serial ? [text({text: serial.replace('-', ''), ...p.serial, role: 'tab-serial'}, p.ink)] : []),
+      n('g', {'data-relief': 'raised'}, ...(p.texts ?? []).map((t) => text(t, p.ink)),
+        ...(p.serial && serial ? [text({text: serial.replace('-', ''), ...p.serial, role: 'tab-serial'}, p.ink)] : [])),
       ...(p.rivets ?? []).map(([cx, cy]) => n('circle', {cx, cy, r: 2.2, fill: '#8a8a80', stroke: '#3a3a36', strokeWidth: 0.6, 'data-role': 'rivet'}))));
 }
 

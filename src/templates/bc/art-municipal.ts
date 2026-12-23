@@ -40,7 +40,7 @@ for (const [name, d] of Object.entries(SHELLS)) {
 }
 /** The raised and painted edge of the hexagons, in the lettering colour. */
 registerArtwork('municipal-rim-hex', { viewBox: [100, 100], aspect: 'stretch', draw: () => [
-  n('path', { d: SHELLS.hex, fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, transform: 'translate(2.5 2.5) scale(0.95)' }),
+  n('path', { d: SHELLS.hex, fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, transform: 'translate(2.5 2.5) scale(0.95)', 'data-relief': 'rim' }),
 ] });
 // 1923 Vancouver AUTO & TAXI: an ellipse with square side wings.
 registerArtwork('municipal-shell-taxi', { viewBox: [130, 100], aspect: 'stretch', draw: () => [
