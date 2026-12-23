@@ -23,6 +23,17 @@ describe('B.C. official grammars', () => {
     expect(ok('events-royal-1987', 'ROYAL20')).toBeNull();
     expect(ok('events-royal-1987', 'ROYAL21')).not.toBeNull();
   });
+  it('base plates accept their photographed numbers and claim a date only where one is shown', () => {
+    const shown: [string, string][] = [['official-defence-comox-undated', '1059'], ['official-defence-armstrong', '184'],
+      ['official-defence-baldy-hughes', 'A-109'], ['official-defence-kamloops', 'A-93']];
+    for (const [id, serial] of shown) { expect(ok(id, serial), id).toBeNull(); expect(fmt(id).period, id).toBeUndefined(); }
+    for (const id of ['official-defence-jericho-beach', 'official-defence-tofino', 'official-defence-sea-island']) expect(fmt(id).period, id).toBeUndefined();
+    expect(fmt('official-defence-sea-island-1957').period).toEqual([1957, 1957]);
+  });
+  it('the 1931 doctor plate starts with the slanted dies of the photographed 19-067', () => {
+    const die = fmt('official-doctor-1931').fields.find((f) => f.key === 'die')!;
+    expect(die.options!.map((o) => o.value)).toEqual(['bc-tacey-1924', 'bc-straight-1928']);
+  });
   it('every format belongs to a declared family and era', () => {
     const families = new Set(BC_OFFICIAL_FAMILIES.map((f) => f.id));
     const eras = new Map(BC_OFFICIAL_ERAS.map((e) => [e.id, e.family]));

@@ -4,8 +4,11 @@
  * serial documented for that item; none are issued registrations.
  */
 import type { Design, Parts, PlateEra, PlateFamily, PlateFormat, PlateStatus } from '../../core/types';
-import type { KitRecipe } from '../../templates/bc/kit';
+import type { KitRecipe, KitSerial } from '../../templates/bc/kit';
 import '../../templates/bc/art-samples';
+import '../../templates/bc/art-sam-dogwood';
+import { printed } from '../../templates/bc/printed-legends';
+import '../../templates/dies/bc-specialty-dies';
 import { createRng } from '../../core/random';
 import { BC_AK, kitFormat } from './bc-kit';
 
@@ -86,6 +89,9 @@ const SPECS: SampleSpec[] = [
 // ── Unissued designs with their own artwork ───────────────────────────────
 const proto = (id: string, label: string, r: Omit<KitRecipe, 'id' | 'label' | 'width' | 'height' | 'radius' | 'embossed' | 'source' | 'note'>): KitRecipe =>
   ({ id: `proto-${id}`, label, width: 300, height: 150, radius: 7, embossed: true, source: PROTOTYPE, note: 'Unissued prototype, redrawn approximately from a BCpl8s photograph.', ...r });
+const SAM_BLUE = '#164a9c', SAM_GREEN = '#1f8070';
+const samSerial = (color: string): KitSerial => ({ x: 150.8, baseline: 114.6, cap: 66, maxWidth: 292, die: 'bc-sam-dogwood',
+  separator: { kind: 'art', gap: 0.4, art: { art: 'sam-dogwood', x: 0, y: 69.6, width: 44.1, height: 47.65, color } } });
 const PROTOTYPES: PlateFormat[] = [
   kitFormat({ id: 'prototype-super-natural', label: '1980 · “Super, Natural” proposal', family: 'samples', status: 'prototype', period: [1980, 1980],
     recipe: proto('super-natural', '“Super, Natural” proposal', { background: '#f7ddd2', ink: '#3f7a5a', rim: { inset: 4, width: 1.2 }, holes: 'slots', holeAt: { x: [0.21, 0.79], y: [0.1, 0.9] },
@@ -105,6 +111,14 @@ const PROTOTYPES: PlateFormat[] = [
       serial: { x: 151, baseline: 88, cap: 62, maxWidth: 268, die: 'bc-astro-4', separator: { kind: 'gap' }, kerning: { '0 ': 18, ' 0': 18 } } }),
     grammar: { hint: '000 000', blocks: [{ pattern: '000-000' }] },
     description: 'An unissued design with a large yellow dogwood behind a teal 000 000 serial and “British Columbia” in uncial letters (a bold serif stands in for them) over “IS ALL THINGS TO ALL PEOPLE”.' }),
+  kitFormat({ id: 'prototype-sam-dogwood', label: 'SAM 000 dogwood proposal', family: 'samples', status: 'prototype',
+    recipe: proto('sam-dogwood', 'SAM 000 dogwood proposal', { background: '#e6ebf2', ink: SAM_BLUE, rim: { inset: 3, width: 1, color: '#c0cad7' }, holes: 'round', holeAt: { x: [0.204, 0.794], y: [0.107, 0.903] },
+      legends: [], art: [printed('sam-british', { x: 81.4, baseline: 40.4, color: SAM_BLUE, role: 'province-left' }), printed('sam-columbia', { x: 203.9, baseline: 40.4, color: SAM_BLUE, role: 'province-right' })],
+      serial: samSerial(SAM_GREEN), layoutsByYear: { green: { legends: [], serial: samSerial(SAM_GREEN) }, blue: { legends: [], serial: samSerial(SAM_BLUE) } },
+      decal: { x: 11, y: 119, width: 38.5, height: 27.5, rx: 1 }, extraWells: [{ x: 247, y: 119, width: 41, height: 27.5, rx: 1 }] }),
+    palettes: [{ id: 'green', label: 'Green dogwood', background: '#e6ebf2', ink: SAM_BLUE }, { id: 'blue', label: 'Blue dogwood', background: '#ece7dc', ink: SAM_BLUE }],
+    grammar: { hint: 'SAM 000', blocks: [{ pattern: 'S\\AM-000' }] }, references: [{ title: 'BCpl8s photograph · blue dogwood', url: 'https://www.bcpl8s.ca/images/Prototype/BlueDogwood(XL).jpg' }],
+    description: 'An unissued design in blue on white: bold “British Columbia” above SAM 000, with a small line-drawn dogwood as the separator, in green on one plate and blue on another. Two unprinted wells are pressed into the lower corners. The name, serial letters and flower are traced from the photographs. No date is recorded.' }),
   kitFormat({ id: 'prototype-a-new-bc', label: '“A NEW BC” proposal', family: 'samples', status: 'prototype', period: [1990, 1999],
     recipe: proto('a-new-bc', '“A NEW BC” proposal', { background: '#eef1f2', ink: '#1b1f22', rim: { inset: 4, width: 1.2, color: '#c9d0d5' }, holes: 'slots', holeAt: { x: [0.22, 0.785], y: [0.105, 0.9] },
       art: [{ art: 'proto-whale-tail', x: 103, y: 101, width: 104, height: 42 }], legends: [],

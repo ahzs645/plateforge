@@ -1,13 +1,53 @@
 /** Dies seen only on B.C. specialty, consular and official plates, plus the spacing single plates gave a shared die. */
 import type { DieProfile } from './engine';
 import { dieProfile, registerDieProfile } from './profiles';
+import { skeletonGlyph } from './skeleton';
 import prototype91 from './antique-prototype-91.json';
+import antiqueThin from './antique-motorcycle-thin.json';
+import baseOutlines from './base-plate-outlines.json';
 
 const photo = (file: string, title: string) => ({ title: `BCpl8s · ${title}`, url: `https://www.bcpl8s.ca/images/${file}` });
 
 /** A shared die on the pitch one plate set it at: `cell` centre to centre, `separatorCell` for the dash or gap. */
 export const onPitch = (id: string, cell: number, separatorCell?: number): Record<string, DieProfile> =>
   ({ [id]: { ...dieProfile(id), cell, ...(separatorCell === undefined ? {} : { separatorCell }) } });
+/**
+ * A die drawn from its own construction at one stroke weight. The research outlines come from several photographs
+ * whose strokes run from 8% to 13% of the height, so a serial that needs more than one of them mixes weights.
+ */
+export const evenWeight = (id: string, cell: number, stroke: number, m = 1.06): Record<string, DieProfile> => {
+  const base = dieProfile(id);
+  return { [id]: { ...base, params: { ...base.params, stroke }, cell, allowResearchReplacement: false, overrides: { ...base.overrides, ...flatCutLetters({ ...base.params, stroke }, m) } } };
+};
+/**
+ * Waldale's A, M, R, V and Y with their stroke ends cut level, and its 3 with hooked ends, as 005-MAA, UYM-69C,
+ * 731-VBN and G9-0039 show them. The shared construction cuts a diagonal's end square to the stroke.
+ */
+function flatCutLetters(params: DieProfile['params'], m: number): NonNullable<DieProfile['overrides']> {
+  const { width: w, stroke: s } = params, r = skeletonGlyph('R', params);
+  const n = (v: number) => Math.round(v * 100) / 100, c = w / 2, h = s / 2;
+  const poly = (points: number[][]) => `M${points.map(([x, y]) => `${n(x)} ${n(y)}`).join(' L')} Z`;
+  /** Level thickness of a stroke that crosses `dx` while it falls `dy`. */
+  const level = (dx: number, dy: number) => s * Math.hypot(dx, dy) / dy;
+  const mirrored = (left: number[][], width = w) => [...left, ...left.map(([x, y]) => [width - x, y]).reverse()];
+  const v = level(c - h, 100), foot = level(c - h, 100) / 2;
+  const top = s * 0.7, a = level(c - top, 100), inner = (y: number) => a + (c - top) * (100 - y) / 100, bar = [70 - h, 70 + h];
+  const join = 55, y = level(c - h, join);
+  const mw = w * m, vertex = 83, d = level(mw / 2 - s, 70);
+  return {
+    V: { advance: w, fill: true, paths: [poly([[0, 0], [v, 0], [c, 100 * (c - v) / (c - v / 2)], [w - v, 0], [w, 0], [c + foot, 100], [c - foot, 100]])] },
+    // The counter is part of the same path, so the even-odd fill leaves it open.
+    A: { advance: w, fill: true, paths: [`${poly(mirrored([[inner(bar[1]), bar[1]], [a, 100], [0, 100], [c - top, 0]]))
+    } ${poly([[c, 100 - 100 * (c - a) / (c - top)], [w - inner(bar[0]), bar[0]], [inner(bar[0]), bar[0]]])}`] },
+    Y: { advance: w, fill: true, paths: [poly([[0, 0], [y, 0], [c, join * (c - y) / (c - y / 2)], [w - y, 0], [w, 0],
+      [c + h, join * (c - h) / (c - y / 2)], [c + h, 100], [c - h, 100], [c - h, join * (c - h) / (c - y / 2)]])] },
+    M: { advance: mw, fill: true, paths: [poly([[0, 0], [d, 0], [mw / 2, vertex - d * (vertex / (mw / 2 - h))], [mw - d, 0], [mw, 0], [mw, 100], [mw - s, 100],
+      [mw - s, vertex - (mw / 2 - s) * (vertex / (mw / 2 - h))], [mw / 2, vertex], [s, vertex - (mw / 2 - s) * (vertex / (mw / 2 - h))], [s, 100], [0, 100]])] },
+    ...(r ? { R: { ...r, paths: [...r.paths.slice(0, -1), r.paths.at(-1)!.replace(/ L([\d.]+) ([\d.]+)$/, (_, x, bottom) => ` L${x} ${n(+bottom - 5)} V${bottom}`)] } } : {}),
+    3: { advance: w, paths: [`M${n(h)} ${n(h + 15)} C${n(h)} ${n(h + 5)} ${n(c * 0.55)} ${n(h)} ${n(c)} ${n(h)} C${n(w - h - 8)} ${n(h)} ${n(w - h - 1.5)} ${n(h + 8)} ${n(w - h - 1.5)} 27`
+      + ` C${n(w - h - 1.5)} 40 ${n(w - h - 9)} 48.5 ${n(c - 4)} 48.5 M${n(c - 4)} 48.5 C${n(w - h - 7)} 48.5 ${n(w - h)} 58 ${n(w - h)} 72 C${n(w - h)} ${n(88)} ${n(w - h - 9)} ${n(100 - h)} ${n(c)} ${n(100 - h)} C${n(c * 0.5)} ${n(100 - h)} ${n(h)} ${n(95 - h)} ${n(h)} ${n(82 - h)}`] },
+  };
+}
 /**
  * A shared die's construction at another letter width, for plates whose maker used a second set. The personalized
  * plates have narrower letters: 0.44–0.46 of their height wide on BCPL8S, SAMPLE, OL-PAPA and
@@ -59,4 +99,50 @@ registerDieProfile({
   params: { width: 58, stroke: 14, curve: 'stadium', tracking: 10, one: 'plain', two: 'curved', three: 'round', four: 'closed', six: 'curved', seven: 'straight', nine: 'curved', narrow: 0.6, wide: 1.2 },
   evidence: { status: 'legend-approximation', specimens: [photo('Ham/Booster-VE7ANQ(XL).jpg', 'VE7ANQ')],
     notes: 'Low, wide letters: 0.58 of their height wide on a pitch of 0.80, measured on the only pictured booster. Contours are constructed; which works made it is unknown.' },
+});
+
+// ── Armed forces base plates ──
+const BASE_SOURCE = { title: 'BCpl8s · National Defence', url: 'https://www.bcpl8s.ca/NationalDefence.html' };
+const traced = (key: keyof typeof baseOutlines): Partial<DieProfile> => ({ overrides: baseOutlines[key] as NonNullable<DieProfile['overrides']> });
+const baseDie = (id: string, label: string, params: DieProfile['params'], files: [string, string][], notes: string, rest: Partial<DieProfile> = {}): void => registerDieProfile({
+  id, label, maker: 'unestablished', allowResearchReplacement: false, params, ...rest,
+  evidence: { status: rest.overrides ? 'specimen-matched' : 'legend-approximation', specimens: [BASE_SOURCE, ...files.map(([file, title]) => photo(`Military/${file}`, title))],
+    notes: `${notes} ${rest.overrides ? `${Object.keys(rest.overrides).join(', ')} are traced from the photographs; symmetrical letters are evened against their mirror image, and any other character is constructed at the same width and stroke. No font software is used.` : 'Contours are constructed.'}` },
+});
+baseDie('bc-base-plate', 'Base plate block figures', { width: 58, stroke: 17, curve: 'box', boxRadius: 10, tracking: 14, one: 'flag-base', two: 'curved', three: 'round', four: 'closed', six: 'curved', seven: 'straight', nine: 'curved', narrow: 0.7, wide: 1.2, dot: 'square' },
+  [['JerichoBeach-000(XL).jpg', 'Jericho Beach 000'], ['Tofino-000(XL).jpg', 'Tofino 000'], ['SeaIsland-R000(XL).jpg', 'Sea Island R·000'], ['RCAF-A000(XL).jpg', 'Sea Island A·000']],
+  'Heavy rounded-box 0 and R, 0.58 of their height wide with a 0.17 stroke on a 0.74 pitch, the same on the Jericho Beach, Tofino and Sea Island samples. Only 0, R and A are pictured.', { ...traced('base-plate'), cell: 74, separatorCell: 28 });
+baseDie('bc-base-station', 'Station plate figures', { width: 60, stroke: 17, curve: 'stadium', tracking: 12, one: 'flag-base', two: 'curved', three: 'round', four: 'closed', six: 'curved', seven: 'straight', nine: 'curved', narrow: 0.62, wide: 1.2, dash: { width: 13, weight: 11, y: 50 } },
+  [['RCAF-BaldyHughes(XL).jpg', 'Baldy Hughes A-109'], ['RCAFKamloops(XL).jpg', 'Kamloops A-93']],
+  'Round-shouldered figures and A, 0.6 of their height wide with a 0.17 stroke, a based 1 and a very short dash.', { ...traced('station'), cell: 73, separatorCell: 13.5 });
+baseDie('bc-base-armstrong', 'RCAF Armstrong figures', { width: 60, stroke: 20, curve: 'oval', tracking: 8, one: 'flag-base', two: 'curved', three: 'round', four: 'closed', six: 'curved', seven: 'straight', nine: 'curved', narrow: 0.78, wide: 1.2 },
+  [['Armstrong-194(XL).jpg', 'RCAF Armstrong 184']], 'Very heavy display figures: a flagged 1 on a wide foot, an oval 8 and a closed 4. Only 1, 8 and 4 are pictured.', { ...traced('armstrong'), cell: 68 });
+baseDie('bc-base-comox', 'RCAF Comox 1059 figures', { width: 55, stroke: 18.5, curve: 'stadium', tracking: 8, one: 'short-flag', two: 'curved', three: 'round', four: 'closed', six: 'curved', seven: 'straight', nine: 'curved', narrow: 0.42, wide: 1.2 },
+  [['RCAFComox-1059(XL).jpg', 'RCAF Comox 1059']], 'Heavy figures 0.55 of their height wide with a slim, barely flagged 1. The 0 is dented on the plate, so it is constructed.', { ...traced('comox-1059'), cell: 65.4 });
+baseDie('bc-base-station-legend', 'Station plate wide legend', { width: 110, stroke: 22, curve: 'stadium', tracking: 16, one: 'plain', three: 'round', narrow: 0.4, wide: 1.1, dot: 'round' },
+  [['RCAF-BaldyHughes(XL).jpg', 'Baldy Hughes A-109'], ['RCAFKamloops(XL).jpg', 'Kamloops A-93']], 'R.C.A.F. on the long station plates, wider than it is tall and heavier than on the Sea Island plates.');
+baseDie('bc-base-legend', 'Base plate legend', { width: 72, stroke: 21, curve: 'stadium', tracking: 16, one: 'plain', three: 'round', narrow: 0.3, wide: 1.15 },
+  [['SeaIsland-R000(XL).jpg', 'Sea Island R·000'], ['RCAF-BaldyHughes(XL).jpg', 'Baldy Hughes A-109'], ['RCAFKamloops(XL).jpg', 'Kamloops A-93']],
+  'The small station names: letters about 0.72 of their height wide with a 0.2 stroke.');
+baseDie('bc-base-wide-legend', 'Base plate wide legend', { width: 95, stroke: 17, curve: 'stadium', tracking: 16, one: 'flag-base', two: 'curved', three: 'round', four: 'closed', seven: 'curved', nine: 'curved', narrow: 0.6, wide: 1.1, dot: 'round' },
+  [['SeaIsland-R000(XL).jpg', 'Sea Island R·000'], ['1957-SeaIsland-R000(XL).jpg', '1957 Sea Island R·000']],
+  'R.C.A.F. and the stacked 1957, about as wide as they are tall.');
+baseDie('bc-base-tall-legend', 'Jericho Beach legend', { width: 45, stroke: 14.5, curve: 'stadium', tracking: 9, one: 'plain', three: 'round', narrow: 0.4, wide: 1.2 },
+  [['JerichoBeach-000(XL).jpg', 'Jericho Beach 000']], 'Tall condensed capitals, 0.45 of their height wide with a 0.15 stroke.');
+baseDie('bc-base-tofino-legend', 'Tofino legend', { width: 57, stroke: 17, curve: 'stadium', tracking: 9, one: 'plain', three: 'round', narrow: 0.3, wide: 1.2, dash: { width: 38, weight: 13, y: 45 }, dot: 'round' },
+  [['Tofino-000(XL).jpg', 'Tofino 000']], 'Capitals 0.57 of their height wide with a 0.17 stroke; the dash sits high.');
+
+registerDieProfile({
+  id: 'bc-antique-thin', label: 'VINTAGE MOTORCYCLE thin dies (BC 400)', maker: 'unestablished', cell: 55.5, separatorCell: 57, allowResearchReplacement: false,
+  params: { width: 46, stroke: 7.5, curve: 'stadium', tracking: 8, one: 'flag', two: 'curved', three: 'round', four: 'closed', six: 'curved', seven: 'straight', nine: 'curved', narrow: 0.6, wide: 1 },
+  overrides: antiqueThin as NonNullable<DieProfile['overrides']>,
+  evidence: { status: 'specimen-matched', specimens: [photo('Antique/BC400(XL).jpg', 'BC 400'), photo('Antique/BC522(XL).jpg', 'BC 522')],
+    notes: 'B, C, 4 and 0 are the outlines observed on BC 400, 2 and 5 those on BC 522; 1, 3, 6, 7, 8 and 9 are constructed at the same width and stroke. The B and 4 are really heavier than the C and 0 on the plate. No font software is used.' },
+});
+registerDieProfile({
+  id: 'bc-sam-dogwood', label: 'SAM dogwood prototype', maker: 'unestablished', cell: 62, allowResearchReplacement: false,
+  params: { width: 49.5, stroke: 12, curve: 'box', boxRadius: 8, tracking: 9, one: 'flag', two: 'curved', three: 'round', four: 'closed', six: 'curved', seven: 'straight', nine: 'curved', narrow: 0.6, wide: 1.09, a: 'flat' },
+  ...traced('sam-dogwood'),
+  evidence: { status: 'specimen-matched', specimens: [photo('Prototype/GreenDogwood(XL).jpg', 'SAM 000, green dogwood'), photo('Prototype/BlueDogwood(XL).jpg', 'SAM 000, blue dogwood')],
+    notes: 'Rounded-box S and 0 half as wide as they are tall, stroke 0.12, pitch 0.625, measured on both SAM 000 plates; S, A, M and 0, the only characters known, are traced from the blue version, with A, M and 0 evened against their mirror image. No font software is used.' },
 });

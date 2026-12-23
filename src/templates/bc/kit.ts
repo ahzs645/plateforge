@@ -124,7 +124,7 @@ export interface KitRecipe {
   background: string;
   /** Default ink for the serial, legends and rim. */
   ink: string;
-  rim?: { inset: number; width: number; color?: string } | null;
+  rim?: { inset: number; width: number; color?: string; /** Corner radius, where it is rounder than the plate's own corner less the inset. */ radius?: number } | null;
   holes?: 'slots' | 'round' | 'none';
   /** Hole centres as fractions of width/height (default x 0.2/0.8, 9 mm from top and bottom). */
   holeAt?: { x: readonly number[]; y: readonly number[] };
@@ -406,7 +406,7 @@ export function buildKitScene(recipe: KitRecipe, parts: Parts, options: KitScene
     n('g', { mask: `url(#${id}-holes)` },
       n('rect', { width: w, height: h, rx: recipe.radius, fill: bg, 'data-role': 'base' }),
       n('g', { clipPath: `url(#${id}-shell)`, color: ink, 'data-role': 'artwork' }, ...(recipe.art ?? []).map((a) => artwork(a.art, a, a.role ?? 'artwork'))),
-      ...(rim ? [n('rect', { x: rim.inset, y: rim.inset, width: w - 2 * rim.inset, height: h - 2 * rim.inset, rx: Math.max(1, recipe.radius - rim.inset), fill: 'none', stroke: rim.color ?? ink, strokeWidth: rim.width, 'data-relief': 'rim' })] : []),
+      ...(rim ? [n('rect', { x: rim.inset, y: rim.inset, width: w - 2 * rim.inset, height: h - 2 * rim.inset, rx: rim.radius ?? Math.max(1, recipe.radius - rim.inset), fill: 'none', stroke: rim.color ?? ink, strokeWidth: rim.width, 'data-relief': 'rim' })] : []),
       ...wells, ...decalNodes, ...(placement ? [] : appliedNodes), ...fontLegends, ...screenedLegends,
       n('g', { 'data-relief': 'raised', ...(recipe.embossed && parts.finish === 'embossed' ? { filter: `url(#${id}-relief)` } : {}) }, ...inscriptions),
       ...(placement ? appliedNodes : [])),
