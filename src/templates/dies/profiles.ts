@@ -114,7 +114,7 @@ export const DIE_PROFILES: readonly DieProfile[] = [
   },
   {
     id: 'bc-porcelain-1914', label: '1914 porcelain numerals',
-    params: { width: 44, stroke: 14, curve: 'stadium', tracking: 8, one: 'flag-base', two: 'curved', three: 'round', four: 'closed', six: 'curved', seven: 'straight', nine: 'curved', narrow: 0.62, wide: 1.2 },
+    params: { width: 44, stroke: 14, curve: 'stadium', tracking: 12, one: 'flag-base', two: 'curved', three: 'round', four: 'closed', six: 'curved', seven: 'straight', nine: 'curved', narrow: 0.62, wide: 1.2 },
     evidence: { status: 'legend-approximation', specimens: [page('1913-1914')], notes: 'Heavier condensed numerals with a flat-topped 5 (1914 5318).' },
   },
   {
@@ -142,6 +142,17 @@ export const DIE_PROFILES: readonly DieProfile[] = [
     evidence: { status: 'legend-approximation', specimens: [page('1918-1923')], notes: 'Embossed block numerals from Washington-derived dies with a based 1 (1918 12741, 1920 25085).' },
   },
   {
+    id: 'bc-tab-1919', label: '1919–22 renewal tab figures', maker: 'J.R. Tacey & Son',
+    params: { width: 62, stroke: 12, curve: 'oval', tracking: 13, one: 'flag', two: 'curved', three: 'round', four: 'closed', six: 'curved', seven: 'straight', nine: 'curved', narrow: 0.4, wide: 1.1 },
+    evidence: { status: 'legend-approximation', specimens: [page('1918-1923')], notes: 'Small, light, round figures struck on the 1919 green and 1921–22 tabs (1919 7646, 1921 and 1922 2082), not the condensed serial dies.' },
+  },
+  {
+    id: 'bc-card-1919', label: '1919 cardboard wood type',
+    cell: 33,
+    params: { width: 24, stroke: 9, curve: 'stadium', tracking: 6, one: 'flag', two: 'curved', three: 'round', four: 'closed', six: 'curved', seven: 'straight', nine: 'curved', narrow: 0.6, wide: 1.2 },
+    evidence: { status: 'legend-approximation', specimens: [page('1918-1923')], notes: 'Extra-condensed printed figures (W/H about 0.24) on the one surviving 1919 cardboard plate, 21965; constructed from its proportions, not traced.' },
+  },
+  {
     id: 'bc-tacey-1924', label: '1924–27, 1931 slanted dies', maker: 'J.R. Tacey & Son',
     cell: 59, separatorCell: 26,
     params: { width: 46, stroke: 14, curve: 'stadium', tracking: 9, one: 'flag-base', two: 'curved', three: 'round', four: 'closed', six: 'curved', seven: 'straight', nine: 'curved', narrow: 0.62, wide: 1.2, dash: { width: 14 } },
@@ -158,7 +169,7 @@ export const DIE_PROFILES: readonly DieProfile[] = [
   },
   {
     id: 'bc-thompson-1930', label: '1930 one-year dies (Thompson)', maker: 'Thompson Heating & Ventilating',
-    cell: 55.5, separatorCell: 24.5,
+    cell: 53.5, separatorCell: 23,
     params: { width: 49, stroke: 16, curve: 'stadium', tracking: 6, one: 'plain', two: 'curved', three: 'round', four: 'closed', six: 'curved', seven: 'straight', nine: 'curved', narrow: 0.4, wide: 1.2 },
     overrides: BC_THOMPSON_1930,
     evidence: { status: 'photo-averaged', specimens: [page('1930')], notes: 'Dies used only in 1930 (BCpl8s: "one-and-done"), traced from averaged 1930 passenger and doctor plates (1–6 samples per digit). The committed 8 is synthesized from the traced 3 and its mirror image. A newly located photograph of 1930 48·244 supports a separate source-led research candidate; production geometry is unchanged.' },

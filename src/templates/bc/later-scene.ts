@@ -1,18 +1,54 @@
 import type { Parts } from '../../core/types';
 import { isLetteringType, letteringMetadata } from '../../core/lettering';
-import { bcLaterRecipe, BC_LATER_NOTE, laterSerial } from '../../regions/canada/bc-later';
+import { bcLaterRecipe, BC_LATER_NOTE, laterSerial, type BcLaterRecipe } from '../../regions/canada/bc-later';
 import { buildLettering, supportsLettering } from '../lettering';
 import { node as n, type SvgNode } from '../svg-scene';
 import { bcDieSet, dieLabel } from './dies';
+import { between, fourSlots, holeMask, liveText, pressedRim, stamper, type StampedLine } from './passenger-parts';
 import { dieProfile } from '../dies/profiles';
 import { buildDecal, decalBox } from './decal';
 import { BC_DECALS, decalId } from '../../regions/canada/bc-decals';
 import { decalArt } from '../../regions/canada/bc-kit';
 import { applyPhotographedRenewal } from '../../regions/canada/bc-renewal-placements';
-const FAMILY = '"Barlow Condensed", "Arial Narrow", sans-serif';
-function proxyText(value: string, x: number, y: number, size: number, width: number, ink: string, role: string, stretch = false): SvgNode {
-  const estimate = [...value].reduce((v, c) => v + (c === ' ' ? .22 : /[·-]/.test(c) ? .20 : c === '1' ? .28 : .45), 0) * size;
-  return n('text', { x, y, fill: ink, fontFamily: FAMILY, fontSize: size, fontWeight: 700, textAnchor: 'middle', textLength: stretch ? width : Math.min(width, Math.max(size * .3, estimate)), lengthAdjust: 'spacingAndGlyphs', 'data-role': role }, value);
+/** Where each base puts its serial, legends, slots and decal box, mm, measured on rectified photographs. */
+interface LaterLayout {
+  /** Baseline and cap height of the serial. */
+  serial: [baseline: number, cap: number];
+  lines: StampedLine[];
+  /** Distance of the slots from the middle, their two rows and their width. */
+  slots: [half: number, rows: [number, number], width: number];
+  /** Pressed frame for the renewal decal, open into the plate's rim. */
+  box?: { x: number; y: number; width: number; height: number };
+}
+const split = (british: [number, number], columbia: [number, number], baseline: number, cap: number): StampedLine[] =>
+  [between('BRITISH', ...british, baseline, cap, 'province-left'), between('COLUMBIA', ...columbia, baseline, cap, 'province-right')];
+function laterLayout(r: BcLaterRecipe, longDie: boolean): LaterLayout {
+  const { height: h } = r, rim = h - 4;
+  if (r.layout === 'annual-beautiful') {
+    // 1964 555·555, 1965 624·997, 1966 444·444, 1967 719·002, 1968 33·333, 1969 9·999.
+    const yy = String(r.baseYear).slice(2), beautiful = between('BEAUTIFUL', 96.5, 206.5, 27, 14, 'slogan');
+    const slots: LaterLayout['slots'] = [85, [15, 134], 34];
+    const year = (text: string, x: number, role: string): StampedLine => ({ text, x, baseline: 26.5, cap: 15.2, width: 34, role });
+    if (r.datePosition === 'bottom-right') return { serial: [109, 75], slots, lines: [beautiful,
+      // 1964's short legend die, two words; the long 1955–63 die re-appears at random, as it was set in those years.
+      ...(longDie ? [between('BRITISH COLUMBIA', 15, 240, 128.5, 19, 'province', 'bc-legend-1955')] : split([53, 128], [144, 250], 128, 13.5)),
+      between(yy, 256, 288, 133, 18.7, 'base-year')] };
+    return { serial: [108.7, 75], slots, lines: [beautiful, ...split([43, 120], [156, 260], 130, 14.5),
+      year(yy, 271, 'base-year'), ...(r.datePosition === 'split-top' ? [year('19', 28, 'base-century')] : [])] };
+  }
+  if (r.layout === 'bottom-small-decal') return { serial: [113, 77.5], slots: [85, [13.7, 140], 34],
+    lines: [between('BEAUTIFUL', 96.5, 206.5, 27, 14, 'slogan'), ...split([42.6, 117.4], [185.6, 289.6], 134, 13.8)],
+    box: { x: 128.5, y: 120, width: 46.5, height: rim - 120 } };
+  if (r.layout === 'top-right-decal') {
+    const acme = r.id === '1978-acme';
+    return { serial: acme ? [109, 71.5] : [111.8, 75.5], slots: [85, [16, 136], 20], box: { x: 251, y: 4, width: r.width - 255, height: 25 },
+      lines: acme ? [between('BEAUTIFUL', 87, 222, 31, 14, 'slogan'), between('BRITISH COLUMBIA', 53, 250, 129, 14, 'province')]
+        : [between('BEAUTIFUL', 83, 219, 30, 14.5, 'slogan'), between('BRITISH COLUMBIA', 42, 261, 131, 13.3, 'province')] };
+  }
+  // The 1979 base: ACME figures first, then Hi-Signs' smaller ones from 1982.
+  return { serial: r.id === '1982-third' || r.id === '1985-fourth' ? [96.7, 65.5] : [101, 70.5], slots: [85.2, [15.3, 132.5], 20],
+    lines: [between('BEAUTIFUL', 83, 218, 24.5, 14, 'slogan'), ...split([12, 76], [200, 287], 124, 13.5)],
+    box: { x: 80, y: 105.5, width: 113.5, height: rim - 105.5 } };
 }
 export function bcLaterGeometry(design: Record<string, unknown>) {
   const r = bcLaterRecipe(design);
@@ -29,37 +65,20 @@ export function buildBcLaterScene(design: Record<string, unknown>, parts: Parts,
   const visibleSerial = parts.separator === 'gap' ? serial.replace('-', ' ') : serial.replace('-', '·');
   const procedural = isLetteringType(parts.lettering) && supportsLettering(visibleSerial);
   const dies = parts.lettering === 'die' ? bcDieSet(design) : null;
-  const text = (value: string, x: number, y: number, size: number, width: number, color: string, role: string, stretch = false) =>
-    (dies && dieLabel(dies.legend, value, x, y, size, width, color, role, stretch)) || proxyText(value, x, y, size, width, color, role, stretch);
-  const inscriptions: SvgNode[] = [text('BEAUTIFUL', w / 2, 28, 25, 128, ink, 'slogan', true)];
-  inscriptions.push(procedural ? buildLettering({ text: visibleSerial, type: parts.lettering as 'semicircular' | 'squarish' | 'oval' | 'hybrid', centerX: w / 2, baseline: 113, height: 87, maxWidth: w - 28, ink })
-    : (dies && dieLabel(dies.serial, serial.replace('-', parts.separator === 'gap' ? ' ' : dies.separator), w / 2, 112, 112, w - 28, ink, 'serial')) || proxyText(visibleSerial, w / 2, 112, 112, w - 28, ink, 'serial'));
+  const layout = laterLayout(r, parts.legendDie === 'long'), [baseline, cap] = layout.serial, room = w - 28;
+  const stamp = stamper(dies?.legend ?? null);
+  const inscriptions: SvgNode[] = layout.lines.map((line) => stamp(line, ink));
+  inscriptions.push(procedural ? buildLettering({ text: visibleSerial, type: parts.lettering as 'semicircular' | 'squarish' | 'oval' | 'hybrid', centerX: w / 2, baseline, height: cap * 1.1, maxWidth: room, ink })
+    : (dies && dieLabel(dies.serial, serial.replace('-', parts.separator === 'gap' ? ' ' : dies.separator), w / 2, baseline, cap / 0.7, room, ink, 'serial'))
+      || liveText({ text: visibleSerial, x: w / 2, baseline, cap, width: room, role: 'serial' }, ink));
   const decal = BC_DECALS.find((d) => decalId(d) === parts.decal);
   const art = decal ? decalArt(decal, parts) : null;
   if (art) applyPhotographedRenewal(r, {...parts, serial: serial.replace('-', '')}, art);
-  const box = (x: number, y: number, width: number, height: number) => {
-    const well = art?.placement?.well ?? {x, y, width, height};
-    return n('g', {}, n('rect', { ...well, rx: 2, fill: 'none', stroke: ink, strokeWidth: 1, 'data-role': 'blank-renewal-box' }),
-      ...(art ? [buildDecal(art, art.placement?.sticker ?? decalBox(art, well, 1.2))] : []));
-  };
-  if (r.layout === 'annual-beautiful') {
-    const bottomYear = r.datePosition === 'bottom-right';
-    // 1964's short legend die; the long 1955–63 die re-appears at random.
-    const longDie = parts.legendDie === 'long';
-    inscriptions.push((longDie && dies && dieLabel('bc-legend-1955', 'BRITISH COLUMBIA', (w - 42) / 2, 138, 27, w - 50, ink, 'province', true))
-      || text('BRITISH COLUMBIA', bottomYear ? (w - 42) / 2 : w / 2, 136, longDie ? 26 : 23, bottomYear ? w - (longDie ? 54 : 66) : w - 36, ink, 'province', true));
-    inscriptions.push(text(String(r.baseYear).slice(2), w - 23, bottomYear ? 136 : 28, 26, 31, ink, 'base-year'));
-    if (r.datePosition === 'split-top') inscriptions.push(text('19', 23, 28, 26, 31, ink, 'base-century'));
-  } else if (r.layout === 'top-right-decal') {
-    inscriptions.push(box(w - 55, 9, 44, 23), text('BRITISH COLUMBIA', w / 2, 136, 23, w - 40, ink, 'province', true));
-  } else {
-    const wide = r.layout === 'bottom-wide-decal', boxWidth = wide ? 64 : 39;
-    const sideWidth = (w - boxWidth) / 2 - 17;
-    inscriptions.push(box((w - boxWidth) / 2, 116, boxWidth, 28),
-      text('BRITISH', (w - boxWidth) / 4, 136, 23, sideWidth, ink, 'province-left', true),
-      text('COLUMBIA', w - (w - boxWidth) / 4, 136, 23, sideWidth, ink, 'province-right', true));
+  if (layout.box) {
+    const well = art?.placement?.well ?? layout.box;
+    inscriptions.push(n('g', {}, n('rect', { ...well, rx: 2, fill: 'none', stroke: ink, strokeWidth: 1.4, 'data-role': 'blank-renewal-box' }),
+      ...(art ? [buildDecal(art, art.placement?.sticker ?? decalBox(art, well, 1.2))] : [])));
   }
-  const slots = [w * .21, w * .79].flatMap((x) => [9, h - 9].map((y) => n('rect', { x: x - 11, y: y - 2.6, width: 22, height: 5.2, rx: 2.6, fill: 'black' })));
   const metadata = { jurisdiction: 'CA-BC', vehicleClass: 'passenger', baseId: r.id, baseYear: r.baseYear, issuePeriod: r.period,
     physicalMm: { width: w, height: h }, material: r.material, serial, parts, source: r.source,
     renewal: r.layout === 'annual-beautiful' ? null : art ? { rendering: 'dated decal', year: decal!.year, style: art.style, accuracy: 'approximate colours and layout' } : { rendering: 'empty placement box only', datedDecalReconstructed: false },
@@ -68,9 +87,9 @@ export function buildBcLaterScene(design: Record<string, unknown>, parts: Parts,
     accuracy: { artwork: 'approximate reconstruction', dies: dies ? dieProfile(dies.serial).evidence.status : 'proxy or category illustration', paint: 'uncalibrated digital approximation', allocations: 'supported subset only' }, note: r.note };
   return n('svg', { xmlns: 'http://www.w3.org/2000/svg', viewBox: `0 0 ${w} ${h}`, width: w, height: h, role: 'img', 'aria-label': `British Columbia ${r.label}: ${serial}` },
     n('title', {}, `British Columbia · ${r.label} · ${serial}`), n('desc', {}, BC_LATER_NOTE), n('metadata', {}, JSON.stringify(metadata)),
-    n('defs', {}, n('mask', { id: `${id}-holes`, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: w, height: h }, n('rect', { width: w, height: h, fill: 'white' }), ...slots),
+    n('defs', {}, holeMask(id, w, h, fourSlots(w, layout.slots[0], layout.slots[1], layout.slots[2])),
       n('filter', { id: `${id}-relief`, x: '-5%', y: '-10%', width: '110%', height: '125%' }, n('feDropShadow', { dx: .6, dy: .7, stdDeviation: .25, floodColor: '#000', floodOpacity: .3 }))),
     n('g', { mask: `url(#${id}-holes)` }, n('rect', { width: w, height: h, rx: 8, fill: bg, 'data-role': 'base' }),
-      n('rect', { x: 4, y: 4, width: w - 8, height: h - 8, rx: 5, fill: 'none', stroke: ink, strokeWidth: 1.5 }),
+      pressedRim(w, h, 5, 2.4, 6, ink),
       n('g', { ...(parts.finish === 'embossed' ? { filter: `url(#${id}-relief)` } : {}) }, ...inscriptions)));
 }

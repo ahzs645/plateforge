@@ -70,6 +70,8 @@ export interface KitSerial {
   color?: string;
   /** Extra spacing between serial characters, relative to a 100-unit cap height. */
   spacing?: number;
+  /** Centre-to-centre room per character, cap-height units, where one plate set the shared die wider or closer. */
+  cell?: number;
   /** Pair spacing for a documented fixed serial wordmark. */
   kerning?: Readonly<Record<string, number>>;
   /** Individually positioned die runs for an exact photographed mixed-die serial.
@@ -174,7 +176,8 @@ export function kitGeometry(recipe: KitRecipe, parts: Parts = {}) {
 }
 
 function textRun(t: KitText, ink: string): DieRun {
-  const profile = dieProfile(t.die);
+  // A spread line has its own even gaps, not the serial blocks of a die it borrows.
+  const profile = t.spread ? { ...dieProfile(t.die), cell: undefined } : dieProfile(t.die);
   let spacing = t.spacing;
   if (t.spread && t.maxWidth) {
     // Measured with the lettering the run will be drawn in, so the spread line really fills its width.
@@ -255,7 +258,8 @@ function serialNodesInContext(recipe: KitRecipe, serial: string, ink: string): S
 function serialProfile(recipe: KitRecipe) {
   const local = recipe.serial.profiles?.[recipe.serial.die];
   if (local) return local;
-  const profile = dieProfile(recipe.serial.die);
+  const { cell } = recipe.serial, base = dieProfile(recipe.serial.die);
+  const profile = cell ? { ...base, cell } : base;
   return serialResearchContext(recipe.serial.die, recipe.serial.researchFormats?.[recipe.serial.die])
     ? {...profile, allowResearchReplacement: false} : profile;
 }

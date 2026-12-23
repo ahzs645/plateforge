@@ -31,7 +31,8 @@ export function bcDieSet(design: Record<string, unknown>): BcDieSet {
  */
 export function dieLabel(profileId: string, value: string, x: number, baseline: number, size: number, maxWidth: number,
   ink: string, role: string, spread = false): SvgNode | null {
-  const profile = dieProfile(profileId);
+  // A spread legend has its own even gaps, not the serial blocks of a die it borrows.
+  const profile = spread ? { ...dieProfile(profileId), cell: undefined } : dieProfile(profileId);
   if (!value || !dieSupports(profile, value)) return null;
   const cap = size * 0.7;
   const natural = (dieRunWidth(profile, value) * cap) / 100;

@@ -19,14 +19,16 @@ function prefixes(sets: [string, string, string], keep: (value: string) => boole
 const A = BC_FIRST_ALPHABET, B = BC_SECOND_ALPHABET;
 const annual = (year: number, max: number): BcLaterRecipe => ({
   id: String(year), label: String(year), year, baseYear: year, period: [year, year], width: year >= 1967 ? 302 : 300, height: 150,
-  ink: year === 1967 ? '#bb2737' : year % 2 ? '#f1f0e7' : '#20538e',
-  background: year === 1967 || year % 2 === 0 ? '#f2f1e9' : '#245993', material: 'steel',
+  // Each year's blue was mixed afresh: 1965 is the light one.
+  ink: { 1964: '#0b4a97', 1966: '#0e64bd', 1967: '#cf1f2e', 1968: '#0c4fac' }[year] ?? '#f3f3ec',
+  background: { 1965: '#157ccb', 1969: '#0a50ae' }[year] ?? '#f2f1eb', material: 'steel',
   layout: 'annual-beautiful', datePosition: year === 1964 ? 'bottom-right' : year >= 1968 ? 'split-top' : 'top-right',
   min: 1, max, source: source('1964-1969'), note: 'Initial-series subset; source-reported dimensions. BEAUTIFUL is above the serial. Minor legend-die variants are not distinguished.',
 });
 function base(id: string, label: string, baseYear: number, period: [number, number], p: string[], note: string): BcLaterRecipe {
   return { id, label, year: baseYear, baseYear, period, width: baseYear === 1970 ? 302 : 300, height: 150,
-    ink: baseYear === 1979 ? '#efefe7' : '#22558e', background: baseYear === 1979 ? '#285e91' : '#f2f2e9',
+    ink: baseYear === 1979 ? '#eff0ea' : id === '1978-acme' ? '#2a66a6' : baseYear === 1973 ? '#0f4199' : '#0b52a6',
+    background: baseYear === 1979 ? (period[0] >= 1982 ? '#0c4a8c' : '#0e55a2') : '#f2f2eb',
     material: baseYear === 1970 ? 'steel' : 'aluminum', prefixes: p,
     layout: baseYear === 1970 ? 'bottom-small-decal' : baseYear === 1973 ? 'top-right-decal' : 'bottom-wide-decal',
     source: source(baseYear === 1970 ? '1970-1972' : baseYear === 1973 ? '1973-1978' : '1979-1985'), note };
