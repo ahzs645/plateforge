@@ -36,7 +36,8 @@ export interface DieProfile {
   slant?: number;
   /** Width of the die block a serial character sits in, cap-height units, centre to centre. The characters
    *  of one press were cut on equal blocks, so a 1 takes the same room as an 8. A crowded run closes the
-   *  blocks up, as far as the ordinary tracking, before the characters are made any smaller. */
+   *  blocks up, as far as the ordinary tracking, before the characters are made any smaller. Explicit letter
+   *  spacing takes the place of the blocks. */
   cell?: number;
   /** Room taken by a dash or dot between serial groups, when it is more than its own width plus tracking. */
   separatorCell?: number;
@@ -96,6 +97,8 @@ export const dieRunWidth = (profile: DieProfile, text: string): number => layout
 /** How far runs sharing one width must close their die blocks up to fit it: 1 not at all, 0 fully. */
 export function closeBlocks(profile: DieProfile, texts: readonly string[], room: number, letterSpacing = 0, kerning?: Readonly<Record<string, number>>): number {
   const width = (close: number) => texts.reduce((sum, text) => sum + layoutRun(profile, text, profile.params.tracking + letterSpacing, close, kerning).width, 0);
+  // A recipe that gives its own spacing was fitted to a plate character by character, not block by block.
+  if (letterSpacing) return 0;
   if (!profile.cell || width(1) <= room) return 1;
   let [low, high] = [0, 1];
   for (let i = 0; i < 24; i++) { const mid = (low + high) / 2; if (width(mid) > room) high = mid; else low = mid; }
@@ -130,7 +133,7 @@ export function buildDieText(props: DieTextProps): DieRun {
   if (!dieSupports(p.profile, p.text)) throw new RangeError(`Die ${p.profile.id} has no glyph for part of “${p.text}”.`);
   const spacing = p.profile.params.tracking + (p.letterSpacing ?? 0);
   const glyphs = [...p.text].map((c) => ({ char: c, glyph: dieGlyph(p.profile, c)! }));
-  const close = p.close ?? (p.maxWidth === undefined ? 1 : closeBlocks(p.profile, [p.text], (p.maxWidth * 100) / p.capHeight, p.letterSpacing, p.kerning));
+  const close = p.close ?? closeBlocks(p.profile, [p.text], p.maxWidth === undefined ? Infinity : (p.maxWidth * 100) / p.capHeight, p.letterSpacing, p.kerning);
   const { width: natural, offsets } = layoutRun(p.profile, p.text, spacing, close, p.kerning);
   let scale = p.capHeight / 100;
   const fit = p.maxWidth !== undefined && natural * scale > p.maxWidth + 1e-6 ? 'reduced' : 'natural';

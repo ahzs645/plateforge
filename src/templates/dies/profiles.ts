@@ -234,19 +234,16 @@ export const DIE_PROFILES: readonly DieProfile[] = [
   // ── 1970s–80s manufacturers ───────────────────────────────────────────
   {
     id: 'bc-acme-1978', label: 'ACME (1978, Quebec-style)', maker: 'ACME Signalisation',
-    cell: 56, separatorCell: 39,
     params: { width: 41, stroke: 12, curve: 'oval', tracking: 8, one: 'flag', two: 'curved', three: 'flat-top', four: 'closed', fourFoot: true, six: 'curved', seven: 'straight', nine: 'curved', narrow: 0.62, wide: 1.2 },
     evidence: { status: 'specimen-matched', specimens: [page('1973-1978')], notes: `Very condensed oval digits with a flat-topped 3, flagged 1 without a base, closed 4. ${lettersNote}` },
   },
   {
     id: 'bc-acme-1979', label: 'ACME (1979 base)', maker: 'ACME Signalisation',
-    cell: 57, separatorCell: 39,
     params: { width: 41, stroke: 12, curve: 'oval', tracking: 8, one: 'flag', two: 'curved', three: 'flat-top', four: 'closed', fourFoot: true, six: 'curved', seven: 'straight', nine: 'curved', narrow: 0.62, wide: 1.2 },
     evidence: { status: 'specimen-matched', specimens: [page('1979-1985')], notes: `Narrowest of the blue-base dies; heavy strokes, flat-topped 3. ${lettersNote}` },
   },
   {
     id: 'bc-hisigns-1982', label: 'Hi-Signs (“Nova Scotia” dies)', maker: 'Hi-Signs',
-    cell: 64, separatorCell: 44,
     params: { width: 49, stroke: 11, curve: 'stadium', tracking: 9, one: 'flag', two: 'curved', three: 'round', four: 'closed', six: 'curved', seven: 'curved', nine: 'curved', narrow: 0.55, wide: 1.18 },
     evidence: { status: 'specimen-matched', specimens: [page('1979-1985')], notes: `Wider and lighter than ACME; round-topped 3 and slightly curved 7. ${lettersNote}` },
   },

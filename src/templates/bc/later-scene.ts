@@ -69,7 +69,7 @@ export function buildBcLaterScene(design: Record<string, unknown>, parts: Parts,
   const stamp = stamper(dies?.legend ?? null);
   const inscriptions: SvgNode[] = layout.lines.map((line) => stamp(line, ink));
   inscriptions.push(procedural ? buildLettering({ text: visibleSerial, type: parts.lettering as 'semicircular' | 'squarish' | 'oval' | 'hybrid', centerX: w / 2, baseline, height: cap * 1.1, maxWidth: room, ink })
-    : (dies && dieLabel(dies.serial, serial.replace('-', parts.separator === 'gap' ? ' ' : dies.separator), w / 2, baseline, cap / 0.7, room, ink, 'serial'))
+    : (dies && dieLabel(dies.serial, serial.replace('-', parts.separator === 'gap' ? ' ' : dies.separator), w / 2, baseline, cap / 0.7, room, ink, 'serial', false, dies.blocks))
       || liveText({ text: visibleSerial, x: w / 2, baseline, cap, width: room, role: 'serial' }, ink));
   const decal = BC_DECALS.find((d) => decalId(d) === parts.decal);
   const art = decal ? decalArt(decal, parts) : null;

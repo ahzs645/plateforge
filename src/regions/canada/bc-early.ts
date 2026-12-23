@@ -76,7 +76,7 @@ const porcelain1914 = recipe('early-1914', '1914 porcelain', p1914, '1913-1914',
 // three qualities, and its first plates copied MacDonald's wire rim before a plainer edge took over.
 type TinMaker = 'macdonald' | 'tacey';
 type ArmsType = 'fine' | 'crude' | 'bold';
-interface TinOptions { maker: TinMaker; serial: Pick<KitRecipe['serial'], 'x' | 'baseline' | 'cap' | 'maxWidth' | 'cell' | 'spacing'>; arms?: ArmsType; edge: string; id?: string; label?: string }
+interface TinOptions { maker: TinMaker; serial: Pick<KitRecipe['serial'], 'x' | 'baseline' | 'cap' | 'maxWidth' | 'cell'>; arms?: ArmsType; edge: string; id?: string; label?: string }
 const ARMS_ART: Record<ArmsType, string> = { fine: 'bc-arms', crude: 'bc-arms-crude', bold: 'bc-arms-bold' };
 /** Arms, B.C. and year down the left side, mm: [x, y, width, height] of the arms, then [centre, baseline, cap, width] of each line. */
 interface TinMark { arms: [number, number, number, number]; bc: [number, number, number, number]; year: [number, number, number, number]; slotX: [number, number]; slot: [number, number, number]; hole: [number, number] }
@@ -241,12 +241,12 @@ const specs: EarlySpec[] = [
   { id: '1916', label: '1916 · tin', period: [1916, 1916], recipe: tin(1916, '1916', { w: 323, h: 146, bg: '#dca51e', ink: '#312b1e' }, { maker: 'macdonald', edge: '#a8780f', serial: { x: 191, baseline: 134.6, cap: 126, maxWidth: 230, cell: 40.6 } }), grammar: plain(9000),
     description: 'Dark on orange-yellow tin by MacDonald Manufacturing, numbers 1–9,000. The over-run above 9,000 is a separate design.' },
   { id: '1916-overrun', label: '1916 · Tacey over-run', period: [1916, 1916],
-    recipe: tin(1916, 'overrun', { w: 342, h: 146, bg: '#e0921f', ink: '#2c261c' }, { maker: 'tacey', edge: '#a8780f', serial: { x: 188, baseline: 129, cap: 108, maxWidth: 230, cell: 48, spacing: -5 }, arms: 'crude', id: 'early-1916-overrun', label: '1916 over-run (Tacey)' }), grammar: plain(9342, 9001),
+    recipe: tin(1916, 'overrun', { w: 342, h: 146, bg: '#e0921f', ink: '#2c261c' }, { maker: 'tacey', edge: '#a8780f', serial: { x: 188.5, baseline: 129, cap: 108, maxWidth: 230, cell: 40 }, arms: 'crude', id: 'early-1916-overrun', label: '1916 over-run (Tacey)' }), grammar: plain(9342, 9001),
     description: 'Nos. 9,001–9,342, issued from late 1916 and most likely made by J.R. Tacey & Sons, who won the 1917 contract: heavier, wider numerals, a cruder coat of arms, and a slightly longer plate (about 342 mm, scaled from the BCpl8s side-by-side photo).' },
   { id: '1917', label: '1917 · tin', period: [1917, 1917], recipe: tin(1917, '1917', { w: 342, h: 139, bg: '#e6e3ca', ink: '#161318' }, { maker: 'tacey', edge: '#c9c5ad', serial: { x: 186.5, baseline: 126.8, cap: 107.5, maxWidth: 242 } }), grammar: plain(9999, 3000),
     description: 'Black on cream tin by J.R. Tacey & Sons, 342 × 139 mm, with the fine (Type 2) coat of arms. BCpl8s places the change-overs between arms types around Nos. 3,000, 10,000 and 12,000, but a gap in photographs from 3,000 to 6,500 leaves them uncertain.' },
   { id: '1917-early', label: '1917 · early (Type 1 arms)', period: [1917, 1917],
-    recipe: tin(1917, '1917-early', { w: 342, h: 139, bg: '#e6e3ca', ink: '#161318' }, { maker: 'tacey', arms: 'crude', edge: '#a9a48b', serial: { x: 203, baseline: 121, cap: 102.6, maxWidth: 236, cell: 55.5, spacing: -4 }, id: 'early-1917-type1', label: '1917 tin, Type 1 arms' }), grammar: plain(2999),
+    recipe: tin(1917, '1917-early', { w: 342, h: 139, bg: '#e6e3ca', ink: '#161318' }, { maker: 'tacey', arms: 'crude', edge: '#a9a48b', serial: { x: 197.5, baseline: 120.5, cap: 102.6, maxWidth: 236 }, id: 'early-1917-type1', label: '1917 tin, Type 1 arms' }), grammar: plain(2999),
     description: 'Low-number 1917 plates: a crude, blotted coat of arms and a wire rim with crimped edging copied from MacDonald. These wore badly within months. The upper number is an estimate.' },
   { id: '1917-late', label: '1917 · late (Type 3 arms)', period: [1917, 1917],
     recipe: tin(1917, '1917-late', { w: 342, h: 139, bg: '#e6e3ca', ink: '#161318' }, { maker: 'tacey', arms: 'bold', edge: '#c9c5ad', serial: { x: 199, baseline: 122.7, cap: 101.5, maxWidth: 239 }, id: 'early-1917-type3', label: '1917 tin, Type 3 arms' }), grammar: plain(13000, 10000),

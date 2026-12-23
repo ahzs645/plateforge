@@ -93,7 +93,7 @@ const PROTOTYPES: PlateFormat[] = [
       fontLegends: [{ text: 'Super, Natural', x: 147, baseline: 20.5, size: 19, width: 122, font: 'serif', weight: 600, color: '#3f7a5a', role: 'slogan' },
         { text: 'British', x: 41, baseline: 126, size: 20, font: 'sans', weight: 600, color: '#3f7a5a', role: 'province-left' },
         { text: 'Columbia', x: 247, baseline: 127, size: 20, font: 'sans', weight: 600, color: '#3f7a5a', role: 'province-right' }],
-      serial: { x: 152, baseline: 105.5, cap: 76, maxWidth: 277, die: 'bc-acme-1979' }, decal: { x: 81, y: 107, width: 93, height: 38, rx: 2 } }),
+      serial: { x: 152, baseline: 105.5, cap: 76, maxWidth: 277, die: 'bc-acme-1979', cell: 57 }, decal: { x: 81, y: 107, width: 93, height: 38, rx: 2 } }),
     grammar: { sets: { a: BC_AK }, hint: 'AAA-999', blocks: [{ pattern: '{a}{a}{a}-999' }] },
     description: 'A 1980 proposal replacing BEAUTIFUL with the “Super, Natural” tourism slogan, green on pale pink with mountain silhouettes (known example CAJ-978). Not issued.' }),
   kitFormat({ id: 'prototype-dogwood', label: 'Dogwood proposal', family: 'samples', status: 'prototype', period: [1985, 1995],
