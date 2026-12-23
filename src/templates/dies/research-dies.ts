@@ -113,14 +113,16 @@ export function subscribeResearchDies(listener: () => void): () => void {
 /** Changes whenever the registry loads or the toggle flips. */
 export const researchDiesVersion = (): number => version;
 
-/** The format a scene is being built for, if any. */
-export const renderingFormat = (): string | null => context;
+let rendering: string | null = null;
+/** The format a scene is being built for, if any, whichever format's lettering it borrows on the way. */
+export const renderingFormat = (): string | null => rendering;
 
 /** Renders `build` with research glyphs for `formatId` (synchronous scene builders only). */
 export function withResearchContext<T>(formatId: unknown, build: () => T): T {
-  const previous = context;
+  const previous = context, outer = rendering;
   context = typeof formatId === 'string' ? formatId : null;
-  try { return build(); } finally { context = previous; }
+  rendering ??= context;
+  try { return build(); } finally { context = previous; rendering = outer; }
 }
 
 /**
@@ -219,6 +221,13 @@ function researchGlyphs(sources: Readonly<Record<string, string>>): Record<strin
   }));
 }
 
+const ownUses = new WeakMap<DieProfile, number>();
+let ownCount = 0;
+function use(base: DieProfile): string {
+  if (base.ownChars && !ownUses.has(base)) ownUses.set(base, ++ownCount);
+  return `${ownUses.get(base) ?? ''}/${base.cell ?? ''}/${base.separatorCell ?? ''}`;
+}
+
 /**
  * The research variant of a production die for the current format, or the die
  * itself when research is off, unloaded, outside a plate, or not bound here.
@@ -241,10 +250,11 @@ export function researchVariant(profile: DieProfile, role?: string, text?: strin
   // the same digit's contour/advance between measurement and the visible run.
   const whole = chars.length && !fixedAlphabet ? ranked.find((u) => chars.every((c) => observes(u, c) || (!/[A-Z0-9]/i.test(c) && c in registry!.units[u].glyphs))) : undefined;
   const { units: chosen, weight } = whole ? { units: [whole], weight: unitWeight(whole).median } : harmonious(ranked, chars, !!fixedAlphabet);
-  const key = `${context}|${base.id}|${role ? roleClass(role) : ''}|${chosen[0]}|${whole ? 'whole' : 'pool'}|${base.researchExcept ?? ''}|${base.filledStroke ?? ''}`;
+  // A recipe may use a shared die with its own letters or closer blocks: that use needs its own merge.
+  const key = `${context}|${base.id}|${use(base)}|${role ? roleClass(role) : ''}|${chosen[0]}|${whole ? 'whole' : 'pool'}`;
   let p = merged.get(key);
   if (!p) {
-    const sources = Object.fromEntries(Object.entries(researchSources(chosen)).filter(([char]) => !base.researchExcept?.includes(char))), glyphs = researchGlyphs(sources);
+    const sources = Object.fromEntries(Object.entries(researchSources(chosen)).filter(([char]) => !base.ownChars?.includes(char) && !base.researchExcept?.includes(char))), glyphs = researchGlyphs(sources);
     const titles = [...new Set(chosen.map((id) => registry!.units[id].title))];
     p = {
       ...base,

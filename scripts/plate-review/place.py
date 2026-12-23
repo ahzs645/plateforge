@@ -134,7 +134,8 @@ for p in json.loads((WORK/f'{NAME}.json').read_text()):
         high = float(np.median([seen[n]['sy'] for n in got]))
         # The search stops at 12 per cent, and a height near 1 is within what a photograph can show.
         high = high if 3 <= len(got) and .04 < abs(high-1) < .125 or len(got) < 3 and .055 < abs(high-1) < .125 else 1.
-        old = table.get(key, {}).get(name, [0, 0])
+        anchor, was_at = elements[ns[0]]['anchor'], table.get(key, {}).get(name)
+        old = was_at[1:] if was_at and np.allclose(was_at[0], anchor, atol=.31) else [0, 0]
         was = old[5] if len(old) == 6 else 0
         words = old[6] if len(old) > 6 and old[5] == text else [0]*len(chars)
         old = (old+[1, 0, 1][len(old)-2:])[:5]
@@ -161,6 +162,6 @@ for p in json.loads((WORK/f'{NAME}.json').read_text()):
             each = [round(w+float(v), 1) for w, v in zip(words, letters)]
             if any(abs(v) > .6 for v in each):
                 row = (row+[1, 0, 1][len(row)-2:])+[text, each]
-        table.setdefault(key, {})[name] = row
+        table.setdefault(key, {})[name] = [anchor]+row
 TABLE.write_text('{\n'+',\n'.join(f'{json.dumps(k)}:{json.dumps(dict(sorted(v.items())), separators=(",", ":"), ensure_ascii=False)}' for k, v in sorted(table.items()))+'\n}\n')
 print(dict(tally), 'moved', moved, '| error before, 1/300 of width: median %.2f, 90%% %.2f, 98%% %.2f' % tuple(np.quantile(left, [.5, .9, .98])))

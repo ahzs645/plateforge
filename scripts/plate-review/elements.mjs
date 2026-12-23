@@ -1,6 +1,6 @@
 /**
  * Every letter a plate draws, as a label image: <id>.labels.png paints each one a flat colour of its own,
- * and <id>.elements.json lists them ({n, char, text, role, die, line, i, frame, turn, box}) in that order. A character struck
+ * and <id>.elements.json lists them ({n, char, text, role, die, line, anchor, i, frame, turn, box}) in that order. A character struck
  * from a die is one element; a line of printed artwork or of a font is one element as a whole.
  *   node scripts/plate-review/elements.mjs <renders> [width=1440] [format ids…]
  */
@@ -30,7 +30,7 @@ await Promise.all(Array.from({length:4},async()=>{const p=await b.newPage({viewp
     keep.add(e);let role='';for(let a=e;a&&a!==svg&&!role;a=a.parentElement)role=a.getAttribute('data-role')||'';
     list.push({n,colour:colour.match(/\d+/g).map(Number),char:e.getAttribute('data-character')??'',text:e.getAttribute('aria-label')??e.querySelector?.('[aria-label]')?.getAttribute('aria-label')??e.textContent.trim(),
      role,die:run?.getAttribute('data-die')??(e.tagName==='text'?'font:'+getComputedStyle(e).fontFamily.split(',')[0].replaceAll('"',''):'art:'+e.getAttribute('data-art')),run:run?[...svg.querySelectorAll('[data-die]')].indexOf(run):-n,
-     line:run?.getAttribute('aria-label')??'',i:run?[...run.querySelectorAll('[data-character]')].indexOf(e):0,
+     line:run?.getAttribute('aria-label')??'',anchor:run?.getAttribute('data-anchor')?.split(' ').map(Number)??null,i:run?[...run.querySelectorAll('[data-character]')].indexOf(e):0,
      // Pixels per unit of the recipe's own frame, turned and scaled as the line is.
      frame:run?(m=>[m.a,m.b,m.c,m.d].map(v=>+v.toFixed(5)))(run.parentElement.getScreenCTM()):null,
      turn:(m=>+(Math.atan2(m.b,m.a)*180/Math.PI).toFixed(1))(e.getScreenCTM()),box:[c.x-o.x,c.y-o.y,c.width,c.height].map(v=>+v.toFixed(2))});}

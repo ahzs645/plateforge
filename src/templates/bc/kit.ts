@@ -76,6 +76,8 @@ export interface KitSerial {
   cell?: number;
   /** Die blocks, mm at the full `cap`: characters are centred on blocks of one width, replacing tracking. */
   blocks?: DieBlocks;
+  /** Room for a mark or an empty place, in the same units. */
+  separatorCell?: number;
   /** Pair spacing for a documented fixed serial wordmark. */
   kerning?: Readonly<Record<string, number>>;
   /** Individually positioned die runs for an exact photographed mixed-die serial.
@@ -109,7 +111,7 @@ export interface KitPanel {
   holes?: readonly {cx: number; cy: number; r: number}[];
   texts?: readonly KitText[]; art?: readonly KitArt[]; shapes?: readonly KitShape[];
   /** Serial repeated in miniature on the tab. */
-  serial?: { x: number; baseline: number; cap: number; maxWidth: number; die: string };
+  serial?: { x: number; baseline: number; cap: number; maxWidth: number; die: string; displayText?: (serial: string) => string };
   rivets?: readonly (readonly [number, number])[];
   role: string;
 }
@@ -145,8 +147,10 @@ export interface KitRecipe {
   serial: KitSerial;
   /** The lettering is struck into the sheet, not raised: its relief is marked as a groove. Frames stay raised. */
   incised?: boolean;
+  /** A plate struck with the dies of another format, e.g. the year's passenger plate: its reviewed lettering is used throughout. */
+  researchFormat?: string;
   /** Annuals sharing a format may move the date or change the stamping layout. */
-  layoutsByYear?: Readonly<Record<string, Pick<KitRecipe, 'legends' | 'serial'> & Pick<Partial<KitRecipe>, 'art'>>>;
+  layoutsByYear?: Readonly<Record<string, Pick<KitRecipe, 'legends' | 'serial'> & Partial<Pick<KitRecipe, 'art' | 'holeGeometry' | 'researchFormat'>>>>;
   /** Renewal wells; several for bases with a separate day sticker. */
   decal?: KitDecal | null;
   extraWells?: readonly KitDecal[];
@@ -159,6 +163,8 @@ export interface KitRecipe {
   renewalPanel?: KitPanel;
   /** Stamped relief vs. flat screened/printed characters. */
   embossed: boolean;
+  /** Recorded sheet metal, for the 3D model; left out when the record does not say. */
+  material?: 'steel' | 'aluminum';
   status?: string;
   artworkAccuracy?: string;
   source: { title: string; url: string };
@@ -270,8 +276,8 @@ function serialNodesInContext(recipe: KitRecipe, serial: string, ink: string): S
 function serialProfile(recipe: KitRecipe) {
   const local = recipe.serial.profiles?.[recipe.serial.die];
   if (local) return local;
-  const { cell } = recipe.serial, base = dieProfile(recipe.serial.die);
-  const profile = cell ? { ...base, cell } : base;
+  const { cell, separatorCell } = recipe.serial, base = dieProfile(recipe.serial.die);
+  const profile = cell || separatorCell ? { ...base, ...(cell ? { cell } : {}), ...(separatorCell ? { separatorCell } : {}) } : base;
   return serialResearchContext(recipe.serial.die, recipe.serial.researchFormats?.[recipe.serial.die])
     ? {...profile, allowResearchReplacement: false} : profile;
 }
@@ -296,7 +302,7 @@ function panel(p: KitPanel, serial: string, id: string, lift?: string): SvgNode 
       ...(p.art ?? []).map((a) => artwork(a.art, {...a, color: a.color ?? p.ink}, a.role ?? 'tab-art')),
       ...(p.shapes ?? []).map((sh) => shape(sh, p.ink)),
       n('g', {'data-relief': 'raised'}, ...(p.texts ?? []).map((t) => text(t, p.ink)),
-        ...(p.serial && serial ? [text({text: serial.replace('-', ''), ...p.serial, role: 'tab-serial'}, p.ink)] : [])),
+        ...(p.serial && serial ? [text({...p.serial, text: p.serial.displayText?.(serial) ?? serial.replace('-', ''), role: 'tab-serial'}, p.ink)] : [])),
       ...(p.rivets ?? []).map(([cx, cy]) => n('circle', {cx, cy, r: 2.2, fill: '#8a8a80', stroke: '#3a3a36', strokeWidth: 0.6, 'data-role': 'rivet'}))));
 }
 
@@ -318,6 +324,11 @@ export function buildKitScene(recipe: KitRecipe, parts: Parts, options: KitScene
   });
   const annual = recipe.layoutsByYear?.[parts.palette ?? ''];
   if (annual) recipe = {...recipe, ...annual};
+  const drawn = recipe;
+  return drawn.researchFormat ? withResearchContext(drawn.researchFormat, () => drawKitScene(drawn, parts, options)) : drawKitScene(drawn, parts, options);
+}
+
+function drawKitScene(recipe: KitRecipe, parts: Parts, options: KitSceneOptions): SvgNode {
   const die = parts.die || recipe.serial.dieForSerial?.(parts.serial ?? '') || recipe.serial.die;
   if (die !== recipe.serial.die) recipe = {...recipe, serial: {...recipe.serial, die}};
   const w = recipe.width, h = recipe.height;
@@ -396,7 +407,7 @@ export function buildKitScene(recipe: KitRecipe, parts: Parts, options: KitScene
     ...(recipe.dimensionEvidence === 'provisional'
       ? {drawingUnits: {width: w, height: h}, dimensionEvidence: 'provisional; physical dimensions not measured'}
       : {physicalMm: {width: w, height: h}}),
-    serial, parts, source: recipe.source, construction: recipe.embossed ? 'embossed' : 'flat',
+    serial, parts, source: recipe.source, construction: recipe.embossed ? 'embossed' : 'flat', ...(recipe.material ? {material: recipe.material} : {}),
     dies: { serial: profile.id, evidence: serialEvidence, fit,
       ...(specimenRuns ? {rendering: 'documented-specimen-runs', specimenRuns} : {}),
       ...(prefixed ? {prefix: {die: recipe.serial.prefix!.die, capMm: recipe.serial.prefix!.cap, numericCapMm: recipe.serial.cap}} : {}),

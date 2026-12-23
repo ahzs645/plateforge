@@ -41,8 +41,8 @@ export const WHAT_IF: Record<MaterialId, Construction> = { leather: LEATHER, por
 /** Designs whose recorded material is not told by the drawing being pressed or flat. */
 const RECORDED: readonly [RegExp, Partial<Construction> & { base: Construction }][] = [
   [/^1904-leather/, { base: LEATHER, label: 'Leather with nickel house numerals' }],
-  [/^(1908-porcelain|1913|1914|trade-dealer-1913|official-victoria-1913|municipal-victoria-1913)$/, { base: PORCELAIN }],
-  [/^191[567]/, { base: FLAT, label: 'Flat tin, lithographed', thickness: 0.4, round: 0.1, reverse: 'tin' }],
+  [/^(1908-porcelain|1913|1914|trade-dealer-191[34]|motorcycle-191[34]|official-victoria-1913|municipal-victoria-1913)$/, { base: PORCELAIN }],
+  [/^(trade-dealer-|motorcycle-)?191[567]/, { base: FLAT, label: 'Flat tin, lithographed', thickness: 0.4, round: 0.1, reverse: 'tin' }],
   [/^1919-cardboard$/, { base: FLAT, label: 'Printed cardboard', thickness: 2, round: 0.3, face: 'board', reverse: 'board' }],
   [/^bicycle-nelson-194[34]$/, { base: PRESSED, label: 'Pressed fibreboard', thickness: 1.6, round: 0.3, relief: 0.7, rim: 0.6, face: 'board', reverse: 'board' }],
   [/^bicycle-williams-lake/, { base: PRESSED, label: 'Moulded plastic', thickness: 1.8, round: 0.5, relief: 0.8, rim: 0.7, shoulder: 0.5, back: 'flat', face: 'plastic', reverse: 'plastic' }],

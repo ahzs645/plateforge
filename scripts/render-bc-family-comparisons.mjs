@@ -29,6 +29,7 @@ try {
   const {samplePlate} = await server.ssrLoadModule('/src/ui/samples.ts');
   const {bcTemplate} = await server.ssrLoadModule('/src/templates/bc.tsx');
   const {installResearchRegistry} = await server.ssrLoadModule('/src/templates/dies/research-dies.ts');
+  (await server.ssrLoadModule('/src/templates/dies/placements.ts')).auditAnchors(true);
   installResearchRegistry(JSON.parse(await readFile('src/templates/dies/research-registry.json', 'utf8')));
   const rows = [];
   for (const family of regionFamilies(region)) {

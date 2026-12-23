@@ -6,7 +6,7 @@
 import { node as n, type SvgNode } from '../svg-scene';
 import { skeletonGlyph, type SkeletonGlyph, type SkeletonParams } from './skeleton';
 import { researchVariant } from './research-dies';
-import { isMark, placementOf, spreadRun } from './placements';
+import { anchorNote, isMark, placementOf, spreadRun } from './placements';
 
 export interface DieEvidence {
   /** `specimen-matched`: proportions and diagnostic shapes read from BCpl8s die comparisons.
@@ -44,6 +44,8 @@ export interface DieProfile {
   cell?: number;
   /** Room taken by a dash or dot between serial groups, when it is more than its own width plus tracking. */
   separatorCell?: number;
+  /** Characters measured for this use of the die, which research lettering must not replace. */
+  ownChars?: string;
   /** Research-merged dies: characters drawn from research outlines rather than the production die. */
   researchChars?: ReadonlySet<string>;
   /** Exact winning registry unit for each research character. Never inferred from the family name. */
@@ -164,7 +166,7 @@ export function buildDieText(props: DieTextProps): DieRun {
   const fit = p.maxWidth !== undefined && natural * scale > p.maxWidth + 1e-6 ? 'reduced' : 'natural';
   if (fit === 'reduced') scale = p.maxWidth! / natural;
   const width = natural * scale, height = 100 * scale;
-  const placed = placementOf(p.role, p.text);
+  const placed = placementOf(p.role, p.text, [p.x, p.baseline, p.capHeight]);
   const offsets = placed ? spreadRun(glyphs.map((g) => g.char), glyphs.map((g) => g.glyph.advance), laid, natural, placed) : laid;
   const left = p.anchor === 'start' ? p.x : p.anchor === 'end' ? p.x - width : p.x - width / 2;
   const children = glyphs.map(({ char, glyph }, i) => {
@@ -181,7 +183,7 @@ export function buildDieText(props: DieTextProps): DieRun {
   const slant = p.profile.slant ? ` skewX(${-p.profile.slant})` : '';
   // Reduced runs keep the baseline; the cap height shrinks with the width.
   const tall = placed?.height ?? 1, x = left + (placed?.x ?? 0) + (width - width * tall) / 2, y = p.baseline + (placed?.y ?? 0) - height * tall;
-  const node = n('g', { 'data-role': p.role, 'data-die': p.profile.id, 'data-fit': fit, ...(p.profile.filledStroke ? {'data-filled-stroke':p.profile.filledStroke,'data-ink-padding':round(p.profile.filledStroke*scale/2,5)} : {}), role: 'img', 'aria-label': p.text },
+  const node = n('g', { 'data-role': p.role, 'data-die': p.profile.id, 'data-fit': fit, ...anchorNote(p.x, p.baseline, p.capHeight), ...(p.profile.filledStroke ? {'data-filled-stroke':p.profile.filledStroke,'data-ink-padding':round(p.profile.filledStroke*scale/2,5)} : {}), role: 'img', 'aria-label': p.text },
     n('title', {}, p.text),
     n('g', { transform: `translate(${round(x)} ${round(y)}) scale(${round(scale * tall, 5)})${slant}`,
       fill: 'none', stroke: p.ink, strokeWidth: p.profile.params.stroke, strokeLinecap: 'square', strokeLinejoin: 'round' }, ...children));
