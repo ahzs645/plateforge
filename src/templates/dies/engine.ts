@@ -41,6 +41,8 @@ export interface DieProfile {
   cell?: number;
   /** Room taken by a dash or dot between serial groups, when it is more than its own width plus tracking. */
   separatorCell?: number;
+  /** Characters measured for this use of the die, which research lettering must not replace. */
+  ownChars?: string;
   /** Research-merged dies: characters drawn from research outlines rather than the production die. */
   researchChars?: ReadonlySet<string>;
   /** Exact winning registry unit for each research character. Never inferred from the family name. */

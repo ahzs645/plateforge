@@ -13,15 +13,15 @@ import { bcLeatherFormats } from './bc-leather';
 const chapter = (period: string) => ({ title: `BCpl8s · Passenger ${period.replace('-', '–')}`, url: `https://www.bcpl8s.ca/Passenger-${period}.html` });
 const NOTE = 'Early-plate reconstruction from BCpl8s photographs: layout proportions and colours are approximate, and the numerals are die reconstructions read from gallery photos. Validation checks the documented number range, not a real registration.';
 
-interface Base { w: number; h: number; bg: string; ink: string }
-const stacked = (chars: string, x: number, from: number, step: number, cap: number, die: string, role: string): KitText[] =>
+export interface Base { w: number; h: number; bg: string; ink: string }
+export const stacked = (chars: string, x: number, from: number, step: number, cap: number, die: string, role: string): KitText[] =>
   [...chars].map((c, i) => ({ text: c, x, baseline: from + i * step, cap, die, role: `${role}-${i}` }));
 
-type Hole = NonNullable<KitRecipe['holeGeometry']>[number];
+export type Hole = NonNullable<KitRecipe['holeGeometry']>[number];
 const slot = (cx: number, cy: number, width: number, height: number): Hole => ({ cx, cy, width, height, rx: Math.min(width, height) / 2 });
-const slots = (xs: number[], ys: number[], width: number, height: number): Hole[] => ys.flatMap((y) => xs.map((x) => slot(x, y, width, height)));
+export const slots = (xs: number[], ys: number[], width: number, height: number): Hole[] => ys.flatMap((y) => xs.map((x) => slot(x, y, width, height)));
 /** Small round holes near the corners, `dx`/`dy` in from the edges. */
-const corners = (b: Base, dx: number, dy: number, r = 2.2, rows: Array<'top' | 'bottom'> = ['top', 'bottom']): Hole[] =>
+export const corners = (b: Base, dx: number, dy: number, r = 2.2, rows: Array<'top' | 'bottom'> = ['top', 'bottom']): Hole[] =>
   rows.flatMap((row) => [dx, b.w - dx].map((cx) => ({ cx, cy: row === 'top' ? dy : b.h - dy, r })));
 
 function recipe(id: string, label: string, b: Base, period: string, rest: Partial<KitRecipe> & Pick<KitRecipe, 'serial' | 'legends'>): KitRecipe {
@@ -61,8 +61,8 @@ const porcelain1913 = recipe('early-1913', '1913 porcelain', p1913, '1913-1914',
   ],
   serial: { x: 158.5, baseline: 144.3, cap: 127.5, maxWidth: 206, cell: 36, die: 'bc-porcelain-1913' },
 });
-const p1914: Base = { w: 305, h: 167, bg: '#f0eeea', ink: '#1d1c1b' };
-const porcelain1914 = recipe('early-1914', '1914 porcelain', p1914, '1913-1914', {
+export const p1914: Base = { w: 305, h: 167, bg: '#f0eeea', ink: '#1d1c1b' };
+export const porcelain1914 = recipe('early-1914', '1914 porcelain', p1914, '1913-1914', {
   embossed: false, rim: null, holeGeometry: [...slots([67.5, 237.5], [10.5], 34, 7), ...corners(p1914, 8.5, 9)],
   art: [{ art: 'bc-monogram-1914', x: 5, y: 28, width: 54.5, height: 82, color: p1914.ink }],
   legends: [{ text: '1914', x: 31.8, baseline: 142, cap: 24.5, maxWidth: 49.5, die: 'bc-porcelain-1914', role: 'year', spread: true }],
@@ -80,7 +80,7 @@ interface TinOptions { maker: TinMaker; serial: Pick<KitRecipe['serial'], 'x' | 
 const ARMS_ART: Record<ArmsType, string> = { fine: 'bc-arms', crude: 'bc-arms-crude', bold: 'bc-arms-bold' };
 /** Arms, B.C. and year down the left side, mm: [x, y, width, height] of the arms, then [centre, baseline, cap, width] of each line. */
 interface TinMark { arms: [number, number, number, number]; bc: [number, number, number, number]; year: [number, number, number, number]; slotX: [number, number]; slot: [number, number, number]; hole: [number, number] }
-const TIN_MARKS: Record<'1915' | '1916' | 'overrun' | '1917' | '1917-early' | '1917-late', TinMark> = {
+export const TIN_MARKS: Record<'1915' | '1916' | 'overrun' | '1917' | '1917-early' | '1917-late', TinMark> = {
   // MacDonald: 1915 from Nos. 1825 and 228, 1916 from Nos. 4123 and 7195.
   1915: { arms: [6, 13, 50, 52.5], bc: [33, 101.8, 20.5, 47], year: [31.7, 138, 29, 52], slotX: [54.6, 267.5], slot: [6, 37, 6.5], hole: [9.6, 9.8] },
   1916: { arms: [10, 11.5, 49, 51], bc: [34, 95.3, 20.5, 47], year: [32.8, 131.8, 28, 52], slotX: [54.6, 266.5], slot: [6, 37, 6.5], hole: [9.6, 9.8] },
@@ -90,7 +90,7 @@ const TIN_MARKS: Record<'1915' | '1916' | 'overrun' | '1917' | '1917-early' | '1
   '1917-early': { arms: [31, 14, 37, 39.5], bc: [50, 84, 21, 47], year: [50, 125, 37, 40], slotX: [66.5, 275], slot: [7, 27, 7], hole: [16, 17] },
   '1917-late': { arms: [17, 15, 49.5, 52], bc: [42, 88, 21, 47], year: [42, 129.6, 37, 44], slotX: [66.5, 278], slot: [14, 31, 8], hole: [11, 11] },
 };
-function tin(year: number, mark: keyof typeof TIN_MARKS, b: Base, o: TinOptions): KitRecipe {
+export function tin(year: number, mark: keyof typeof TIN_MARKS, b: Base, o: TinOptions): KitRecipe {
   const m = TIN_MARKS[mark], panel = year === 1915;
   const [ax, ay, aw, ah] = m.arms;
   const line = (text: string, [x, baseline, cap, maxWidth]: TinMark['bc'], die: string, role: string): KitText => ({ text, x, baseline, cap, maxWidth, die, role });
@@ -120,7 +120,7 @@ const STEEL_MARKS: Record<1918 | 1920 | 1923, SteelMark> = {
     holes: [...slots([121.5, 321.5], [12.5], 27, 6.5), ...[51, 91.5].flatMap((cy) => [15.3, 97.6].map((cx) => ({ cx, cy, r: 2.2 })))] },
   1923: { mark: 'letters', year: [60, 119, 21, 80], holes: [...slots([63.6, 296.5], [12.8], 27, 6.5), ...corners(s1923, 12, 13)] },
 };
-function steel(year: number, base: keyof typeof STEEL_MARKS, tab?: Omit<KitPanel, 'role'>): KitRecipe {
+export function steel(year: number, base: keyof typeof STEEL_MARKS, tab?: Omit<KitPanel, 'role'>): KitRecipe {
   const b = { 1918: s1918, 1920: s1920, 1923: s1923 }[base], m = STEEL_MARKS[base];
   const [x, baseline, cap, maxWidth] = m.year;
   const legends: KitText[] = [{ text: String(base), x, baseline, cap, maxWidth, die: 'bc-block-1918', role: 'year', spread: true }];
@@ -135,7 +135,7 @@ function steel(year: number, base: keyof typeof STEEL_MARKS, tab?: Omit<KitPanel
   });
 }
 /** Thin steel tabs: the number in small round figures, the monogram, and the year spread along the foot. No printed edge. */
-function renewalTab(year: number, x: number, y: number, width: number, height: number, background: string, ink: string, rivets: boolean): Omit<KitPanel, 'role'> {
+export function renewalTab(year: number, x: number, y: number, width: number, height: number, background: string, ink: string, rivets: boolean): Omit<KitPanel, 'role'> {
   return { x, y, width, height, background, ink, radius: 4, rim: false,
     serial: { x: width / 2, baseline: height * 0.275, cap: 24.5, maxWidth: width * 0.8, die: 'bc-tab-1919' },
     art: [{ art: 'bc-monogram', x: width * 0.2, y: height * 0.32, width: width * 0.6, height: height * 0.42, color: ink }],
@@ -144,7 +144,7 @@ function renewalTab(year: number, x: number, y: number, width: number, height: n
 }
 
 // ── 1924–1935: serial with a small year at right, BRITISH COLUMBIA below ───
-function annual1924(year: number, b: Base, die: string, dashYear: boolean, leadingBar: boolean, long = false): KitRecipe {
+export function annual1924(year: number, b: Base, die: string, dashYear: boolean, leadingBar: boolean, long = false): KitRecipe {
   const thompson = year === 1930;
   // Slots sit 95 mm either side of the middle on the long bases, at 0.195/0.805 of the ordinary ones.
   const slotXs = long ? [b.w / 2 - 95.5, b.w / 2 + 95.5] : [b.w * 0.195, b.w * 0.805];
@@ -166,7 +166,7 @@ function annual1924(year: number, b: Base, die: string, dashYear: boolean, leadi
 }
 
 // ── 1936–1939: year stacked at the far right ────────────────────────────────
-function annual1936(year: number, b: Base): KitRecipe {
+export function annual1936(year: number, b: Base): KitRecipe {
   const yy = String(year).slice(2);
   return recipe(`early-${year}`, String(year), b, '1936-1939', {
     radius: 8, holeGeometry: slots([b.w / 2 - 82, b.w / 2 + 82], [13.6, b.h - 14], 25, 7), rim: { inset: 3.7, width: 2.6 },
@@ -184,7 +184,7 @@ interface EarlySpec { id: string; label: string; period: [number, number]; recip
 const plain = (hi: number, lo = 1) => numericGrammar([[lo, hi]], false);
 const dashed = (hi: number, lo = 1) => numericGrammar([[lo, hi]], true);
 
-const annual: Array<[number, Base, string, boolean, boolean, number]> = [
+export const annual: Array<[number, Base, string, boolean, boolean, number]> = [
   [1924, { w: 343, h: 149, bg: '#2b3031', ink: '#dba212' }, 'bc-tacey-1924', true, false, 45000],
   [1925, { w: 340, h: 147, bg: '#1d1c1e', ink: '#ece7d0' }, 'bc-tacey-1924', false, false, 58500],
   [1926, { w: 338, h: 148, bg: '#e9dec4', ink: '#1e1a16' }, 'bc-tacey-1924', true, false, 69000],
@@ -215,7 +215,7 @@ const longBases: Array<[number, Base, string, number, number]> = [
   [1931, { w: 355, h: 148, bg: '#ece2cc', ink: '#2b2c2e' }, 'bc-tacey-1924', 100000, 115000],
   [1935, { w: 360, h: 149, bg: '#e6e8e2', ink: '#1a344f' }, 'bc-straight-1928', 100000, 105000],
 ];
-const late: Array<[number, Base, number]> = [
+export const late: Array<[number, Base, number]> = [
   [1936, { w: 292, h: 142, bg: '#21523f', ink: '#f0e9c7' }, 90000],
   [1937, { w: 292, h: 142, bg: '#f5e2ad', ink: '#2f2c28' }, 95000],
   [1938, { w: 286, h: 136, bg: '#4d362f', ink: '#f6ebb0' }, 90000],

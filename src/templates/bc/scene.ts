@@ -13,7 +13,8 @@ import { totemEmblemSymbol } from './totem-emblem';
 import { bcDieSet, dieLabel } from './dies';
 import { dieProfile } from '../dies/profiles';
 import { buildDieText, dieRunWidth } from '../dies/engine';
-import { between, fourSlots, holeMask, liveText, PASSENGER_FAMILY, pressedRim, slot, stamper, type StampedLine, type Stamper } from './passenger-parts';
+import { CENTENARY_1958, STACKED_SLOTS, stackedYearLayout, standardLayout, TOTEM_1952, TOTEM_TAB as TAB } from './passenger-layouts';
+import { hole, holeMask, liveText, PASSENGER_FAMILY, pressedRim, stamper, type Stamper } from './passenger-parts';
 
 export interface BcDesign {
   [key: string]: unknown;
@@ -30,17 +31,11 @@ export interface BcDesign {
  * top of the plate as many 1951 motorists did. */
 export type BcRenewalMount = 'on-plate' | 'base-only' | 'blank-base' | 'loose' | 'top';
 export const BC_RENEWAL_YEARS = [1951, 1953, 1954] as const;
-const TAB = { width: 90, height: 140 };
 const STRIP_HEIGHT = 36;
-/** Tab holes, digits and emblem centre about 41.5 mm across, left of the tab's middle: only the right side has a rim
- *  (measured from BCpl8s 1953/54 tab photos). */
-const TAB_CX = 41.6;
-const TAB_HOLE_YS = [14.5, 126];
 /** Strip bolt holes sit this far down the strip, matching the base's lower slots (1951 217·639: strip top 94.4 mm). */
 const STRIP_HOLE_Y = 30;
-/** 1940–51 bases: slot centres sit 82 mm either side of the middle on both widths, 12.6 mm in from the edges. */
-const SLOT_HALF = 82, SLOT_INSET = 12.6;
-const slotXs = (w: number) => [w / 2 - SLOT_HALF, w / 2 + SLOT_HALF];
+const SLOT_INSET = STACKED_SLOTS.inset;
+const slotXs = (w: number) => [w / 2 - STACKED_SLOTS.half, w / 2 + STACKED_SLOTS.half];
 
 export function bcRenewalMount(year: number, parts: Parts = {}): BcRenewalMount | null {
   if (!(BC_RENEWAL_YEARS as readonly number[]).includes(year)) return null;
@@ -131,10 +126,10 @@ function renewalTab(year: number, emblem: string, parts: Parts, withHoles: boole
     n('path', { d: rightRim(3.2, w - 6.4, h - 6.4, 7), fill: 'none', stroke: tabInk, strokeWidth: 2.4, strokeLinecap: 'butt', 'data-relief': 'rim' }),
     // 32.5 mm digits as a close pair either side of the top hole (14–70 mm across).
     // Live text can't add letter spacing without stretching the glyphs, so a space opens the pair instead.
-    stamp({ text: die ? `5${year % 10}` : `5 ${year % 10}`, x: TAB_CX + 0.5, baseline: 52, cap: 32.5, width: 55.4, role: 'renewal-year', spread: true, die: 'bc-tab-1953' }, tabInk),
+    stamp({ text: die ? `5${year % 10}` : `5 ${year % 10}`, x: TAB.cx + 0.5, baseline: 52, cap: 32.5, width: 55.4, role: 'renewal-year', spread: true, die: 'bc-tab-1953' }, tabInk),
     n('use', { href: `#${emblem}`, x: 4.8, y: 46.5, width: 71.4, height: 69.6, color: tabInk, 'data-role': 'tab-emblem', 'data-accuracy': 'approximate' }),
     ...(parts.tabSerial ? [liveText({ text: parts.tabSerial, x: 69, baseline: 129.5, cap: 5.6, width: 28, role: 'tab-serial' }, tabInk, { ...STAMP, opacity: 0.75 })] : []),
-    ...(withHoles ? TAB_HOLE_YS.map((cy) => n('circle', { cx: TAB_CX, cy, r: 3, fill: 'black', 'data-role': 'tab-hole' })) : []),
+    ...(withHoles ? TAB.holeYs.map((cy) => n('circle', { cx: TAB.cx, cy, r: 3, fill: 'black', 'data-role': 'tab-hole' })) : []),
   ];
 }
 
@@ -207,16 +202,10 @@ export function buildBcScene(design: BcDesign, parts: Parts, scope = 'bc-plate')
   const renewed = r.year === 1953 || r.year === 1954;
   const fitted = mount === 'on-plate' || mount === 'top';
   const blank = mount === 'blank-base';
-  // 1952 base: a hole on the left and a pair on the right, for different bumper spacings, and two more ready for the
-  // next years' tabs (1952 42-289).
-  const holes: SvgNode[] = totem
-    ? [...[96, 245, 258].flatMap((cx) => [12.4, h - 11.3].map((cy) => n('circle', { cx, cy, r: 3.2, fill: 'black' }))),
-      ...TAB_HOLE_YS.map((cy) => n('circle', { cx: w - TAB.width + TAB_CX, cy, r: 3, fill: 'black' }))]
-    : stacked ? fourSlots(w, SLOT_HALF, [SLOT_INSET, h - SLOT_INSET], 25)
-      // Slots moved 8 mm outward in 1958.
-      : fourSlots(w, r.year >= 1958 ? 87.5 : 79.5, centenary ? [11, h - 11.5] : [15.3, h - 15.7], 24.5);
-  // 1955–57 bases were also ready for a renewal tab at lower right that was never issued.
-  if (r.year >= 1955 && r.year <= 1957) holes.push(n('circle', { cx: 237.7, cy: 119.3, r: 1.9, fill: 'black' }), slot(289.7, 119.6, 3.5, 12));
+  const yy = String(r.baseYear).slice(2);
+  const layout = totem ? TOTEM_1952 : centenary ? CENTENARY_1958
+    : standard ? standardLayout(r.year, typeof design.dateDie === 'string' ? design.dateDie : undefined) : stackedYearLayout(w, h, [yy[0], yy[1]], long);
+  const holes = layout.holes.map(hole);
   const defs = n('defs', {},
     holeMask(id, w, h, holes),
     ...(totem && !blank ? [totemEmblemSymbol(`${id}-totem`)] : []),
@@ -225,8 +214,7 @@ export function buildBcScene(design: BcDesign, parts: Parts, scope = 'bc-plate')
     n('filter', { id: `${id}-relief`, x: '-5%', y: '-10%', width: '110%', height: '125%' },
       n('feDropShadow', { dx: 0.6, dy: 0.7, stdDeviation: 0.25, floodColor: '#000000', floodOpacity: 0.3 })),
   );
-  // 1940–54 plates carry the raised rim right at the edge; from 1955 it is set in a little.
-  const rim = stacked || totem ? pressedRim(w, h, 2.8, 3.2, 7, ink) : pressedRim(w, h, 5, 2.8, 7, ink);
+  const rim = pressedRim(w, h, layout.rim.inset, layout.rim.width, layout.rim.rx, ink);
   const base: SvgNode[] = [n('rect', { width: w, height: h, rx: 9, fill: background, 'data-role': 'base' }), rim];
   const serialFont: SvgNode['attrs'] = {
     fontFamily: typeof design.serialFontFamily === 'string' ? design.serialFontFamily : PASSENGER_FAMILY,
@@ -234,38 +222,11 @@ export function buildBcScene(design: BcDesign, parts: Parts, scope = 'bc-plate')
     fontWeight: standard || centenary ? 700 : 600,
     'data-die-profile': standard || centenary ? 'oakalla-block-proxy' : 'oakalla-rounded-proxy',
   };
-  const inscriptions: SvgNode[] = [];
-  const province = (left: number, right: number, baseline: number, cap: number) => between('BRITISH COLUMBIA', left, right, baseline, cap, 'province');
-  const lines: StampedLine[] = [];
-  const yy = String(r.baseYear).slice(2);
-  if (totem) {
-    // Measured from 1952 42-289: 75 mm serial over 15–260 mm, 19.5 mm legend beneath it, 34 mm 52 paired at 275–330 mm
-    // with the leaf's tip rising between the digits.
-    inscriptions.push(serialLine(137, 95.5, 75, 246));
-    lines.push(province(15, 259, 123.3, 19.5));
-    // Late 1953/54 over-run bases left this panel empty, pre-drilled for the tab.
-    if (!blank) lines.push({ text: '52', x: w - 47.4, baseline: 55, cap: 34, width: 55, role: 'base-year', spread: true, die: 'bc-year-1952' });
-    if (!blank) inscriptions.push(n('use', { href: `#${id}-totem`, x: w - 85.2, y: 50.2, width: 69.4, height: 67.6, color: ink, 'data-role': 'base-emblem', 'data-accuracy': 'approximate' }));
-  } else if (centenary) {
-    // Measured from 1958 No. 1858.
-    inscriptions.push(serialLine(150.5, 117, 76, 268));
-    lines.push(province(35.7, 273, 35, 18.5), between('1858', 11.7, 52, 137.5, 15, 'centenary-from'),
-      between('CENTENARY', 80.7, 231.7, 139.5, 17.5, 'centenary'), between('1958', 253, 293, 137.5, 15, 'centenary-to'));
-  } else if (standard) {
-    // Measured from 1955 222·222, 1959 426·335, 1961 444·444 and 1963 No. 425: 75 mm figures standing above a legend
-    // that stops well short of the year at lower right. No dot follows COLUMBIA.
-    inscriptions.push(serialLine(150, 99, 75, 270));
-    lines.push(province(15, 230, 127.7, 19), { text: yy, x: 268, baseline: 130, cap: 22, width: 35, role: 'base-year', ...(typeof design.dateDie === 'string' ? { die: design.dateDie } : {}) });
-  } else {
-    // Measured from 1940 99·830, 1949 71·064 / 121·464 and 1950 230·229: a 71 mm serial spanning about 13 mm to
-    // w − 29 mm; 31 mm year digits stacked 16.5 mm from the right edge, level with the serial's top and baseline;
-    // and a 21 mm legend with ordinary letter spacing whose word gap widens to fill the plate.
-    inscriptions.push(serialLine((w - 16) / 2, 89.2, 71, w - 42));
-    lines.push(long ? province(23, w - 23, 119.5, 21) : province(17.5, w - 15.5, 119.5, 21));
-    const year = (digit: string, baseline: number, role: string): StampedLine => ({ text: digit, x: w - 16.5, baseline, cap: 31, width: 17, role, die: 'bc-year-1940' });
-    lines.push(year(yy[0], 48.5, 'base-year-tens'), year(yy[1], 87.7, 'base-year-ones'));
-  }
-  inscriptions.push(...lines.map((line) => stamp(line, ink)));
+  const { x, baseline, cap, width } = layout.serial;
+  const inscriptions: SvgNode[] = [serialLine(x, baseline, cap, width)];
+  // Late 1953/54 over-run bases left the year's panel empty, pre-drilled for the tab.
+  if (totem && !blank) inscriptions.push(n('use', { href: `#${id}-totem`, ...TOTEM_1952.emblem, color: ink, 'data-role': 'base-emblem', 'data-accuracy': 'approximate' }));
+  inscriptions.push(...layout.lines.filter((line) => !(blank && line.role === 'base-year')).map((line) => stamp(line, ink)));
   // Renewal pieces were separately issued; they sit above the base rather than
   // replacing its artwork, so the retained base date and emblem stay underneath.
   const overlays: SvgNode[] = [];
@@ -281,7 +242,7 @@ export function buildBcScene(design: BcDesign, parts: Parts, scope = 'bc-plate')
   if (fitted && renewed) {
     overlays.push(n('g', { 'data-role': 'renewal-tab', 'data-piece': 'tab', 'data-year': r.year, 'data-mount': mount, transform: `translate(${w - TAB.width} 0)`, filter: `url(#${id}-lift)` },
       ...renewalTab(r.year, `${id}-totem`, parts, false, stamp, !!dies)));
-    overlays.push(...TAB_HOLE_YS.map((cy) => bolt(w - TAB.width + TAB_CX, cy)));
+    overlays.push(...TAB.holeYs.map((cy) => bolt(w - TAB.width + TAB.cx, cy)));
   }
   const metadata = {
     jurisdiction: 'CA-BC', vehicleClass: 'passenger', year: r.year, baseYear: r.baseYear,

@@ -39,11 +39,10 @@ export const stamper = (legendDie: string | null): Stamper => (line, ink, extra)
 export const between = (text: string, left: number, right: number, baseline: number, cap: number, role: string, die?: string): StampedLine =>
   ({ text, x: (left + right) / 2, baseline, cap, width: right - left, role, spread: true, ...(die ? { die } : {}) });
 
-export const slot = (cx: number, cy: number, width: number, height: number): SvgNode =>
-  n('rect', { x: cx - width / 2, y: cy - height / 2, width, height, rx: Math.min(width, height) / 2, fill: 'black' });
-/** The usual four slots: `half` mm either side of the middle, on two rows. */
-export const fourSlots = (w: number, half: number, rows: readonly [number, number], width: number, height = 7): SvgNode[] =>
-  [w / 2 - half, w / 2 + half].flatMap((cx) => rows.map((cy) => slot(cx, cy, width, height)));
+/** A mounting hole: round, or a slot. */
+export type HoleSpec = { cx: number; cy: number; r: number } | { cx: number; cy: number; width: number; height: number; rx: number };
+export const hole = (h: HoleSpec): SvgNode => 'r' in h ? n('circle', { cx: h.cx, cy: h.cy, r: h.r, fill: 'black' })
+  : n('rect', { x: h.cx - h.width / 2, y: h.cy - h.height / 2, width: h.width, height: h.height, rx: h.rx, fill: 'black' });
 
 /** Pressed rim: a painted band whose middle runs `inset` mm inside the edge. */
 export const pressedRim = (w: number, h: number, inset: number, width: number, rx: number, ink: string): SvgNode =>
