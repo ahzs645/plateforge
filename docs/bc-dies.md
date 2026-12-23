@@ -13,6 +13,8 @@ A die profile is a set of monoline glyph skeletons (`src/templates/dies/skeleton
 
 `src/templates/dies/engine.ts` places glyphs at their own advances and scales a run **uniformly**. If a run cannot fit, the whole run is reduced and marked `data-fit="reduced"`; glyphs are never stretched individually. Legends that were stamped across the full plate width are spread with letter spacing, not by widening letters.
 
+Serial characters of one press were cut on equal blocks, so a profile can give a `cell`: the centre-to-centre room each character takes. A narrow 1 sits in the middle of the same block as an 8, which is why runs such as 1929 41-311, 1949 121·464 or 2025 A17·5AA are as long as any other number. `separatorCell` does the same for the dash or dot. A crowded run (the six-figure long bases) first closes its blocks up, as far as the ordinary tracking, and is only then reduced. A recipe with its own `spacing` was fitted character by character and does not use blocks; one with `cell` overrides the die's. ACME and Hi-Signs blocks apply to the passenger bases only (`src/templates/bc/dies.ts`), since their ham, carrier and dealer plates are set closer. Cells were measured on the rectified photographs.
+
 The serial remains an editable string. The drawing is vector paths, and the text is kept in `<title>`, `aria-label` and the SVG metadata.
 
 ## Evidence levels

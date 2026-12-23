@@ -8,7 +8,7 @@ import type { Parts } from '../../core/types';
 import { node as n, type SvgNode } from '../svg-scene';
 import { buildLeatherScene } from './leather-scene';
 import { leatherGeometry } from './leather-specimens';
-import { buildDieText, dieRunWidth, dieSupports, type DieProfile, type DieRun } from '../dies/engine';
+import { buildDieText, closeBlocks, dieRunWidth, dieSupports, type DieProfile, type DieRun } from '../dies/engine';
 import { dieProfile } from '../dies/profiles';
 import { researchVariant, serialResearchContext, withResearchContext } from '../dies/research-dies';
 import { artwork } from './art';
@@ -70,6 +70,8 @@ export interface KitSerial {
   color?: string;
   /** Extra spacing between serial characters, relative to a 100-unit cap height. */
   spacing?: number;
+  /** Centre-to-centre room per character, cap-height units, where one plate set the shared die wider or closer. */
+  cell?: number;
   /** Pair spacing for a documented fixed serial wordmark. */
   kerning?: Readonly<Record<string, number>>;
   /** Individually positioned die runs for an exact photographed mixed-die serial.
@@ -174,7 +176,8 @@ export function kitGeometry(recipe: KitRecipe, parts: Parts = {}) {
 }
 
 function textRun(t: KitText, ink: string): DieRun {
-  const profile = dieProfile(t.die);
+  // A spread line has its own even gaps, not the serial blocks of a die it borrows.
+  const profile = t.spread ? { ...dieProfile(t.die), cell: undefined } : dieProfile(t.die);
   let spacing = t.spacing;
   if (t.spread && t.maxWidth) {
     // Measured with the lettering the run will be drawn in, so the spread line really fills its width.
@@ -231,17 +234,19 @@ function serialNodesInContext(recipe: KitRecipe, serial: string, ink: string): S
   const sep = s.separator ?? { kind: 'dash' };
   if (sep.kind === 'art' && serial.includes('-')) {
     const [left, right] = serial.split('-', 2);
-    const measure = (value: string) => buildDieText({ text: value, profile, x: 0, baseline: s.baseline, capHeight: s.cap, ink: color, role: 'x', letterSpacing: s.spacing, kerning: s.kerning }).width;
+    const run = { profile, baseline: s.baseline, ink: color, letterSpacing: s.spacing, kerning: s.kerning, anchor: 'start' as const,
+      close: closeBlocks(researchVariant(profile, 'serial-left'), [left, right], ((s.maxWidth - sep.art.width - 2 * sep.gap) * 100) / s.cap, s.spacing, s.kerning) };
+    const measure = (value: string) => buildDieText({ ...run, text: value, x: 0, capHeight: s.cap, role: 'x' }).width;
     const natural = measure(left) + measure(right) + sep.art.width + 2 * sep.gap;
     const k = Math.min(1, s.maxWidth / natural);
     const cap = s.cap * k, total = natural * k;
     let x = s.x - total / 2;
-    const l = buildDieText({ text: left, profile, x, baseline: s.baseline, capHeight: cap, anchor: 'start', ink: color, role: 'serial-left', letterSpacing: s.spacing, kerning: s.kerning });
+    const l = buildDieText({ ...run, text: left, x, capHeight: cap, role: 'serial-left' });
     x += l.width + sep.gap * k;
     const separatorCenterX = x + sep.art.width * k / 2;
     const artNode = artwork(sep.art.art, { x, y: sep.art.y + (sep.art.height * (1 - k)) / 2, width: sep.art.width * k, height: sep.art.height * k, color: sep.art.color ?? color }, 'serial-separator');
     x += sep.art.width * k + sep.gap * k;
-    const r = buildDieText({ text: right, profile, x, baseline: s.baseline, capHeight: cap, anchor: 'start', ink: color, role: 'serial-right', letterSpacing: s.spacing, kerning: s.kerning });
+    const r = buildDieText({ ...run, text: right, x, capHeight: cap, role: 'serial-right' });
     return { nodes: [n('g', { 'data-role': 'serial', 'aria-label': serial }, l.node, artNode, r.node)], fit: k < 1 ? 'reduced' : 'natural', separatorCenterX };
   }
   const shown = s.displayText ? s.displayText(serial) : sep.kind === 'dot' ? serial.replace('-', '·') : sep.kind === 'gap' ? serial.replace('-', ' ') : sep.kind === 'none' || sep.kind === 'art' ? serial.replace('-', '') : serial;
@@ -253,7 +258,8 @@ function serialNodesInContext(recipe: KitRecipe, serial: string, ink: string): S
 function serialProfile(recipe: KitRecipe) {
   const local = recipe.serial.profiles?.[recipe.serial.die];
   if (local) return local;
-  const profile = dieProfile(recipe.serial.die);
+  const { cell } = recipe.serial, base = dieProfile(recipe.serial.die);
+  const profile = cell ? { ...base, cell } : base;
   return serialResearchContext(recipe.serial.die, recipe.serial.researchFormats?.[recipe.serial.die])
     ? {...profile, allowResearchReplacement: false} : profile;
 }

@@ -64,7 +64,7 @@ describe('B.C. later passenger bases', () => {
     expect(validateLaterSerial('700-001', recipe)).toBeNull();
     expect(validateLaterSerial('700-000', recipe)).not.toBeNull();
     expect(validateLaterSerial('720-001', recipe)).not.toBeNull();
-    expect(byRole(buildBcLaterScene({ year: 1964 }, { serial: '123456' }), 'base-year')[0].attrs.y).toBe(136);
+    expect(byRole(buildBcLaterScene({ year: 1964 }, { serial: '123456' }), 'base-year')[0].attrs.y).toBe(133);
   });
   it('checks letter-block membership and does not accept zero or malformed serials', () => {
     const first = bcLaterRecipe({ baseId: '1970-1972' });
