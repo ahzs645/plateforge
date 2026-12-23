@@ -9,12 +9,10 @@
 import '../../templates/dies/bc-class-legends';
 import '../../templates/dies/early-trailer';
 import './bc-flag'; // registers the passenger flag shell reused below
-import type {KitArt, KitDecal, KitRecipe, KitSerial, KitShape, KitText} from '../../templates/bc/kit';
+import type {KitDecal, KitRecipe, KitSerial, KitShape, KitText} from '../../templates/bc/kit';
 import {dieProfile} from '../../templates/dies/profiles';
-import {registerArtwork} from '../../templates/bc/art';
-import {node as svgNode} from '../../templates/svg-scene';
+import {flagSlogan} from '../../templates/dies/flag-slogan';
 import {kitRecipe} from './bc-kit';
-import flagSlogan from '../../templates/bc/industrial-flag-slogan.json';
 
 /** Plate size and paint. Heights only matter to layouts placed by fractions. */
 export interface Base { w: number; h: number; bg: string; ink: string }
@@ -26,7 +24,7 @@ export const units = (b: Sized, value: number) => value * b.w / 300;
 
 /** A strip legend filling the photographed span `from`…`to`; letters are spaced out, never stretched. */
 export function across(b: Sized, text: string, from: number, to: number, baseline: number, cap: number, die: string, role: string, more: More = {}): KitText {
-  return {text, x: units(b, (from + to) / 2), baseline: units(b, baseline), cap: units(b, cap), maxWidth: units(b, to - from), die, role, spread: true, ...more};
+  return {text, x: units(b, (from + to) / 2), baseline: units(b, baseline), cap: units(b, cap), maxWidth: units(b, to - from), die, role, spread: true, closeStops: true, ...more};
 }
 /** A single character (stacked B over C, stacked years) centred on x. */
 export const letter = (b: Sized, text: string, x: number, baseline: number, cap: number, die: string, role: string): KitText =>
@@ -95,7 +93,7 @@ export function base1958(b: Sized, more: Partial<KitSerial> = {}): Layout {
 
 const splitProvince = (b: Sized, boxed = false) => [across(b, 'BRITISH', boxed ? 47 : 44, boxed ? 123 : 118, 128.8, 14.6, L64, 'province-left'), across(b, 'COLUMBIA', boxed ? 184 : 156, boxed ? 286 : 260, 128.8, 14.6, L64, 'province-right')];
 const topYear = (b: Sized) => across(b, '{yy}', 256, 288, 27.5, 15.5, Y64, 'year');
-const topCentury = (b: Sized) => across(b, '19', 15, 46, 27.5, 15.5, Y64, 'century');
+const topCentury = (b: Sized) => across(b, '19', 17, 40, 27.5, 15.5, L64, 'century');
 /** Spans of the words that take the BEAUTIFUL strip’s place on this base. */
 const TOP_1964: Spans = {BEAUTIFUL: [96, 207], 'COMM-TLR-': [86, 202], REPAIRER: [99, 201], PRORATE: [92, 208]};
 
@@ -131,11 +129,11 @@ export function base1976(b: Sized, die: string, top = 'BEAUTIFUL', more: Partial
   };
 }
 /** Manufacturer, Transporter (1964–78) and Floater (1974): B over C at left, class word and year along the bottom. */
-export function baseStackedBC(b: Sized, word: string, die: string): Layout {
+export function baseStackedBC(b: Sized, word: string, die: string, x = 163): Layout {
   return {
     legends: [letter(b, 'B', 36, 63.5, 29.5, L64, 'bc-0'), letter(b, 'C', 36, 105, 29.5, L64, 'bc-1'),
       across(b, word, word === 'MANUFACTURER' ? 31 : 26, word === 'MANUFACTURER' ? 229 : 208, 131.5, 17, L64, 'class-word'), across(b, '{yy}', 254, 286, 133, 18, Y64, 'year')],
-    serial: serialOn(b, {...OAKALLA_1964, x: 163, baseline: 106, cap: 73.5, max: 236}, die, {separator: DOT}),
+    serial: serialOn(b, {...OAKALLA_1964, x, baseline: 106, cap: 73.5, max: 236}, die, {separator: DOT}),
   };
 }
 
@@ -151,7 +149,7 @@ const TOP_1979: Spans = {BEAUTIFUL: [85, 222], DEMONSTRATION: [80, 223], MANUFAC
 export const well1979 = (b: Sized) => wellAt(b, 85, 106.5, 110, 38.5, {strokeWidth: 1.6});
 export function base1979(b: Sized, top: string | null, more: Partial<KitSerial> = {}, place: Partial<SerialPlace> = {}): Layout & Required<Pick<KitRecipe, 'decal'>> {
   return {
-    legends: [...(top ? [across(b, top, TOP_1979[top][0], TOP_1979[top][1], 22.8, 14.4, L79, 'top-legend')] : []),
+    legends: [...(top ? [across(b, top, TOP_1979[top][0], TOP_1979[top][1], 22.8, 14.4, top.startsWith('DEC') ? L64 : L79, 'top-legend')] : []),
       across(b, 'BRITISH', 10, 77, 125, 14.6, L79, 'province-left'), across(b, 'COLUMBIA', 203, 290, 125, 14.6, L79, 'province-right')],
     serial: serialOn(b, {...ACME_1979, ...place}, 'bc-acme-1979', {separator: {kind: 'dash'}, ...more}),
     decal: well1979(b),
@@ -160,11 +158,9 @@ export function base1979(b: Sized, top: string | null, more: Partial<KitSerial> 
 
 // ── Flag base, 1985– ─────────────────────────────────────────────────────────
 export const FLAG_BLUE = '#2563ae';
-registerArtwork('industrial-flag-slogan', {viewBox: [flagSlogan.width, flagSlogan.height],
-  draw: () => [svgNode('path', {d: flagSlogan.path, fill: 'currentColor', fillRule: 'evenodd', 'aria-label': 'Beautiful British Columbia'})]});
-/** The screened slogan, outlined from Industrial Vehicle X1-0265. */
-export const sloganArt = (b: Sized, color = FLAG_BLUE, y = 19, x = 27.5, width = 246): KitArt => ({art: 'industrial-flag-slogan', x: units(b, x), y: units(b, y),
-  width: units(b, width), height: units(b, width * flagSlogan.height / flagSlogan.width), color, role: 'slogan'});
+/** The slogan as the small plates print it: heavier, and wider set for its height. */
+export const smallSlogan = (b: Sized, from: number, to: number, baseline: number, color = FLAG_BLUE): KitText =>
+  printed(b, 'Beautiful British Columbia', from, to, baseline, 14.4, 'bc-flag-slogan-heavy', 'slogan', color);
 export interface FlagPlace extends SerialPlace { flag: {y: number; width: number; height: number; gap: number} }
 export const FLAG_SERIAL: FlagPlace = {x: 151, baseline: 108.5, cap: 65.5, pitch: 39.6, max: 294, flag: {y: 62, width: 41, height: 30, gap: 3}};
 /** Serial split by the screened flag; `gap` is the space between the flag and the neighbouring die blocks. */
@@ -195,13 +191,13 @@ export const DIES_FLAG_CLASSIC = [DIES_FLAG[1], DIES_FLAG[0], DIES_FLAG[2]];
 
 /** Flat screened lettering over a photographed span. */
 export const printed = (b: Sized, text: string, from: number, to: number, baseline: number, cap: number, die: string, role: string, color: string): KitText =>
-  across(b, text, from, to, baseline, cap, die, role, {color, screened: true});
+  across(b, text, from, to, baseline, cap, die, role, {color, screened: true, closeStops: false});
 /** Printed spans of the words that take the slogan’s place. */
 const FLAG_WORDS: Spans = {DEMONSTRATION: [52, 236], TRANSPORTER: [74, 229], REPAIRMAN: [86, 216], REPAIRER: [92, 210],
   MANUFACTURER: [59, 243], 'TRAILER FLOATER': [58, 246], APPORTIONED: [66, 233]};
 /** British and Columbia either side of the renewal well. */
 export const flanks = (b: Sized, color = FLAG_BLUE, baseline = 124.5): KitText[] => [
-  printed(b, 'British', 20, 71, baseline, 11.5, 'bc-class-serif-bold', 'province-left', color), printed(b, 'Columbia', 212, 287, baseline, 11.5, 'bc-class-serif-bold', 'province-right', color)];
+  printed(b, 'British', 20, 71, baseline, 11.5, 'bc-flag-slogan-bold', 'province-left', color), printed(b, 'Columbia', 212, 287, baseline, 11.5, 'bc-flag-slogan-bold', 'province-right', color)];
 
 export interface FlagOptions {
   /** Separate day and month/year wells (from about 2008–13). */
@@ -217,8 +213,8 @@ export function flagBase(id: string, label: string, source: KitRecipe['source'],
   const shell = kitRecipe(o.dual ? 'flag-2013' : 'flag-1985'), b = {w: shell.width};
   return {
     ...shell, id, label, source, ink: o.serialColor ?? shell.ink, fontLegends: [],
-    legends: o.word ? [printed(b, o.word, FLAG_WORDS[o.word][0], FLAG_WORDS[o.word][1], 37.5, 15.2, 'bc-class-serif', 'class-word', FLAG_BLUE), ...flanks(b)] : [],
-    art: o.word ? [] : [sloganArt(b, o.sloganColor)],
+    legends: o.word ? [printed(b, o.word, FLAG_WORDS[o.word][0], FLAG_WORDS[o.word][1], 37.5, 15.2, 'bc-flag-slogan', 'class-word', FLAG_BLUE), ...flanks(b)] : [flagSlogan(o.sloganColor ?? FLAG_BLUE)],
+    art: [],
     serial: flagSerial(b, o.die ?? 'bc-astro-3', FLAG_ALPHABET),
     ...(o.dual ? {} : {decal: wellAt(b, 94, 113, 112, 32)}),
     note: 'Flag-base reconstruction: flat screened legends and flag, embossed serial. The slogan and class words are outlined from photographs. Flag artwork, paint and dies are approximate. Validation checks the documented format, not a real registration.',
@@ -279,6 +275,10 @@ export interface SmallFlagOptions {
   wells: 'single' | 'dual' | 'none';
   /** Small serif class letters either side of the well. */
   left?: string; right?: string;
+  /** Printed span and baseline of the slogan, where a class differs. */
+  slogan?: readonly [from: number, to: number, baseline: number];
+  /** Baseline of the class letters beside the well. */
+  lettersAt?: number;
   /** Printed word in place of the slogan, with British / Columbia at the sides. */
   word?: string;
   place?: Partial<FlagPlace>;
@@ -286,12 +286,13 @@ export interface SmallFlagOptions {
 }
 /** Small flag plate: slogan, serial split by the flag, wells at bottom centre. */
 export function smallFlag(b: Base, o: SmallFlagOptions): Pick<KitRecipe, 'legends' | 'fontLegends' | 'art' | 'serial' | 'decal' | 'extraWells' | 'rim' | 'radius'> {
-  const shell = kitRecipe('flag-1985'), d = lower(b), side = (text: string, from: number, to: number, role: string) => printed(b, text, from, to, 159 + d / 2, 14, 'bc-class-serif-semi', role, FLAG_BLUE);
+  const shell = kitRecipe('flag-1985'), d = lower(b), [from, to, baseline] = o.slogan ?? [21, 281, 41 + d];
+  const side = (text: string, left: number, right: number, role: string) => printed(b, text, left, right, o.lettersAt ?? 156 + d, 13.2, 'bc-flag-slogan-heavy', role, FLAG_BLUE);
   return {
     radius: 6, rim: {inset: 3, width: 1, color: shell.rim?.color}, fontLegends: [],
-    art: o.word ? [] : [sloganArt(b, FLAG_BLUE, 22 + d / 2, 23, 262)],
-    legends: [...(o.word ? [printed(b, o.word, 97, 208, 46.5, 16, 'bc-class-serif', 'class-legend', FLAG_BLUE),
-      printed(b, 'British', 20, 56, 149, 8, 'bc-class-serif-bold', 'province-left', FLAG_BLUE), printed(b, 'Columbia', 237, 288, 149, 8, 'bc-class-serif-bold', 'province-right', FLAG_BLUE)] : []),
+    art: [],
+    legends: [...(o.word ? [printed(b, o.word, 97, 208, 46.5, 16, 'bc-flag-slogan', 'class-legend', FLAG_BLUE),
+      printed(b, 'British', 20, 56, 149, 8, 'bc-flag-slogan-bold', 'province-left', FLAG_BLUE), printed(b, 'Columbia', 237, 288, 149, 8, 'bc-flag-slogan-bold', 'province-right', FLAG_BLUE)] : [smallSlogan(b, from, to, baseline)]),
       ...(o.left ? [side(o.left, 19, o.left === 'MC' ? 52 : 64, 'class-legend-left')] : []), ...(o.right ? [side(o.right, 227, 283, 'class-legend-right')] : [])],
     serial: flagSerial(b, o.die ?? 'bc-astro-3', {...FLAG_ALPHABET, profiles: {...FLAG_ALPHABET.profiles, 'bc-waldale': WALDALE_SMALL}, researchFormats: {'bc-astro-3': '1985-flag', 'bc-astro-4': '1985-flag'}, color: shell.ink}, {...SMALL_FLAG, baseline: SMALL_FLAG.baseline + d / 2, ...o.place}),
     decal: o.wells === 'none' ? null : o.wells === 'single' ? wellAt(b, 79, 133 + d, 148, 45) : wellAt(b, 135, 133 + d, 87, 44),
@@ -299,10 +300,32 @@ export function smallFlag(b: Base, o: SmallFlagOptions): Pick<KitRecipe, 'legend
   };
 }
 
-// ── Motorcycle and trailer dealers: listed under both Motorcycle and Dealer ──
-/** 1976: MOTORCYCLE runs wider than on the rider’s plate and the serial sits left of centre. */
-export function mcDealer1976(b: Base, year = '76'): Layout {
-  const {legends, serial} = small1974(b, 'MOTORCYCLE', year, {x: 146.5, baseline: 127.5});
-  return {serial, legends: [...legends.slice(0, 2), across(b, 'MOTORCYCLE', 46, 254, 164.5, 26.5, L64, 'class-legend')]};
-}
-export const MC_DEALER_FLAG: SmallFlagOptions = {wells: 'single', left: 'MC', right: 'TRLR', place: {baseline: 126.5}};
+// ── Motorcycle and trailer dealers ───────────────────────────────────────────
+/**
+ * Listed under both Motorcycle and Dealer, so each plate is one recipe with two ids. The three
+ * photographed shells measure 1.59 : 1, the 8 × 5 in size of the utility-trailer plates.
+ */
+const MC_DEALER_SIZE = {w: 203, h: 127};
+type Dealer = Omit<KitRecipe, 'id' | 'label'>;
+const mcDealer = (bg: string, ink: string, rest: Partial<KitRecipe> & Layout): Dealer => ({
+  width: MC_DEALER_SIZE.w, height: MC_DEALER_SIZE.h, radius: 6, background: bg, ink, rim: {inset: 3, width: 1.4}, holes: 'slots', holeAt: {x: [0.18, 0.82], y: [0.1, 0.9]}, embossed: true,
+  source: {title: 'BCpl8s · Motorcycle Dealer', url: 'https://www.bcpl8s.ca/Dealer-Motorcycle.htm'},
+  note: 'Small-format plate, 8 × 5 in as the photographed proportions suggest. Layout is measured from the photographs, colours are read from aged plates and dies are the nearest passenger die of the period. Validation checks the documented serial format, not a real registration.', ...rest,
+});
+const dealerBase: Base = {...MC_DEALER_SIZE, bg: '', ink: ''};
+/** D1144 (1976): MOTORCYCLE runs wider than on the rider’s plate and the serial sits left of centre. */
+const mcDealer1976 = (): Layout => {
+  const {legends, serial} = small1974(dealerBase, 'MOTORCYCLE', '76', {x: 146.5, baseline: 124.3, cap: 63.5});
+  return {serial, legends: [legends[0], across(dealerBase, '76', 232, 271, 50, 24, L64, 'year'), across(dealerBase, 'MOTORCYCLE', 46, 254, 160, 25.5, L64, 'class-legend')]};
+};
+/** D5-863 (1983) and D5-305 (1984): the D stands on a wider block and the dash is a short bar. */
+const mcDealer1979 = () => {
+  const base = small1979(dealerBase, 'M.C./TRLR.', {separator: {kind: 'dash'}, kerning: Object.fromEntries([...'0123456789'].map(figure => [`D${figure}`, 7]))});
+  return {...base, serial: {...base.serial, x: units(dealerBase, 147), baseline: units(dealerBase, 133.6), cap: units(dealerBase, 68.3)}};
+};
+export const MC_DEALER: Readonly<Record<'1976' | '1979' | 'flag', Dealer>> = {
+  '1976': mcDealer('#dfe5ea', '#c33339', mcDealer1976()),
+  '1979': mcDealer('#e4e2e8', '#a8283a', mcDealer1979()),
+  flag: mcDealer(kitRecipe('flag-1985').background, kitRecipe('flag-1985').ink, smallFlag(dealerBase, {wells: 'single', left: 'MC', right: 'TRLR',
+    slogan: [19.5, 278, 43.5], lettersAt: 151.5, place: {x: 148.7, baseline: 125.6, cap: 69, pitch: 37.3}})),
+};
