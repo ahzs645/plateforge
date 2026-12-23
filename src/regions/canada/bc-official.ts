@@ -73,6 +73,21 @@ function base1924(id: string, label: string, b: Size, source: typeof SRC.md, die
     serial: { x: b.w * 0.442, baseline: b.h * 0.665, cap: b.h * 0.55, maxWidth: b.w * 0.725, die, separator: { kind: 'dash' }, ...serial }, ...extra,
   });
 }
+/** The doctors' block took each year's passenger dies and date stamp (bc-early.ts annual1924): slanted to 1932, straight after. */
+function doctor1931(): KitRecipe {
+  const b = size1924, layout = (year: number): Pick<KitRecipe, 'legends' | 'serial'> => {
+    const slanted = year <= 1932;
+    return {
+      legends: [
+        { text: '{yy}', x: b.w * 0.898, baseline: b.h * 0.53, cap: b.h * 0.262, maxWidth: b.w * 0.14, die: `bc-date-${year}`, role: 'year' },
+        { text: 'BRITISH COLUMBIA', x: b.w * 0.5, baseline: b.h * 0.9, cap: b.h * (year === 1931 ? 0.14 : 0.165), maxWidth: b.w * 0.91, die: slanted ? 'bc-legend-1924' : 'bc-legend-1928', role: 'province', spread: true },
+      ],
+      serial: { x: b.w * 0.434, baseline: b.h * 0.67, cap: b.h * 0.55, maxWidth: b.w * 0.79, die: slanted ? 'bc-tacey-1924' : 'bc-straight-1928', separator: { kind: 'dash' }, researchFormats: { 'bc-tacey-1924': '1931' } },
+    };
+  };
+  return { ...base1924('official-doctor-1931', '1931–35 doctor', b, SRC.md, 'bc-tacey-1924', '{yy}', layout(1931)),
+    layoutsByYear: Object.fromEntries([1931, 1932, 1933, 1934, 1935].map((year) => [String(year), layout(year)])) };
+}
 /** In 1930 the number is stamped lower and narrower to leave room for the dash before the date (19-033). */
 const DATE_1930: Partial<KitSerial> = { baseline: 103.7, maxWidth: 225 };
 /** 1936–39 (bc-early.ts annual1936): year stacked at the far right. */
@@ -215,7 +230,7 @@ export const BC_OFFICIAL_ERAS: PlateEra[] = [
 ];
 
 interface Spec {
-  id: string; label: string; family: 'ham-radio' | 'official' | 'events'; era: string; period: [number, number];
+  id: string; label: string; family: 'ham-radio' | 'official' | 'events'; era: string; /** Left out when neither the plate nor its source gives a date. */ period?: [number, number];
   recipe: KitRecipe; grammar: SerialGrammar; description: string; status?: PlateStatus;
   references?: readonly {title: string; url: string}[];
   palettes?: KitPalette[]; dies?: { id: string; label?: string }[]; decals?: [number, number];
@@ -293,6 +308,16 @@ const COMOX: KitText[] = [{ text: 'RCAF', x: 85, baseline: 39, cap: 22, maxWidth
   { text: 'COMOX', x: 205.5, baseline: 39, cap: 22, maxWidth: 91, die: 'bc-legend-1964', role: 'base' }];
 const COMOX_SERIAL: KitSerial = { x: 147.5, baseline: 138, cap: 78, maxWidth: 240, die: 'bc-oakalla-1955', profiles: atWidth('bc-oakalla-1955', 69, 58) };
 
+// Base plates of the armed forces. BCpl8s: "generally issued to military members stationed at the bases", many known only as makers' samples.
+const BASE_PLATE = { family: 'official', era: 'official-prefix-1938', status: 'uncertain' } as const;
+const UNDATED = `${NOTE} Date unknown; size follows the photograph's proportions, as the plate's real size is not stated.`;
+const slotHoles = (xs: number[], ys: number[], width: number, height: number) => ys.flatMap((cy) => xs.map((cx) => ({ cx, cy, width, height, rx: height / 2 })));
+const roundHoles = (xs: number[], ys: number[], r: number) => ys.flatMap((cy) => xs.map((cx) => ({ cx, cy, r })));
+/** R.C.A.F. over SEA ISLAND, at the places of either Sea Island layout. */
+const seaIsland = (x1: number, y1: number, x2: number, y2: number): KitText[] => [
+  { text: 'R.C.A.F.', x: x1, baseline: y1, cap: 26.5, maxWidth: 155, die: 'bc-base-wide-legend', role: 'service', spread: true },
+  { text: 'SEA ISLAND', x: x2, baseline: y2, cap: 20, maxWidth: 187, die: 'bc-base-legend', role: 'base', spread: true }];
+
 const officialSpecs: Spec[] = [
   { id: 'official-victoria-1913', label: 'Victoria 1913 · hired vehicle', family: 'official', era: 'official-early', period: [1913, 1914],
     recipe: recipe('official-victoria-1913', 'Victoria 1913 hired vehicle', { w: 203, h: 127 }, SRC.victoria, {
@@ -317,10 +342,10 @@ const officialSpecs: Spec[] = [
     palettes: years(P1924, [1930]), grammar: listed('19-000 … 19-999', [0, 999, d19]),
     description: 'From 1930 doctors were identified by numbers in the 19-000 block on the regular passenger plate: yellow on maroon with a -30 date.' },
   { id: 'official-doctor-1931', label: '1931–35 · doctor 19-000', family: 'official', era: 'official-early', period: [1931, 1935],
-    recipe: base1924('official-doctor-1931', '1931–35 doctor', size1924, SRC.md, 'bc-straight-1928', '{yy}'),
+    recipe: doctor1931(),
     palettes: years(P1924, range(1931, 1935)), grammar: listed('19-000 … 19-999', [0, 999, d19]),
-    dies: [{ id: 'bc-straight-1928', label: 'Straight dies (1932–35)' }, { id: 'bc-tacey-1924', label: 'Slanted dies (1931)' }],
-    description: 'The 19-000 doctors’ block on each year’s passenger plate (1934: white on dark blue). Choose the slanted dies for 1931.' },
+    dies: [{ id: 'bc-tacey-1924', label: 'Slanted dies (1931–32)' }, { id: 'bc-straight-1928', label: 'Straight dies (1933–35)' }],
+    description: 'The 19-000 doctors’ block on each year’s passenger plate (1934: white on dark blue). The date and province name follow the year. The number starts in the slanted dies of 1931–32, as on the photographed 19-067; choose the straight dies for 1933–35.' },
   { id: 'official-doctor-1936', label: '1936–37 · doctor 19-000', family: 'official', era: 'official-early', period: [1936, 1937],
     recipe: base1936('official-doctor-1936', '1936–37 doctor', { w: 292, h: 142 }, SRC.md, { kind: 'dash' }), palettes: years(P1924, [1936, 1937]),
     grammar: listed('19-000 … 19-999', [0, 999, d19]), description: 'The 19-000 block on the smaller 1936–37 passenger plates with the stacked year; no doctor specimen from these two years is pictured.' },
@@ -401,7 +426,7 @@ const officialSpecs: Spec[] = [
       serial: { x: 132, baseline: 111.5, cap: 76, maxWidth: 232, die: 'bc-pcmr-71', separator: { kind: 'none' }, kerning: {'P.': -7, '.C': 22, 'C.': -7, '.M': 7, 'M.': -5, '.R': 9, 'R.': -5} } }),
     grammar: { blocks: [{ pattern: 'P.C.M.R.' }], hint: 'P.C.M.R.' },
     description: 'Painted plates of the wartime Pacific Coast Militia Rangers; this is company 71 (Penticton). Their legal status is not recorded and designs vary by company.' },
-  { id: 'official-defence-esquimalt', label: 'Esquimalt Garrison · D.N.D.', family: 'official', era: 'official-prefix-1938', period: [1956, 1957], status: 'uncertain',
+  { id: 'official-defence-esquimalt', label: 'Esquimalt Garrison · D.N.D.', family: 'official', era: 'official-prefix-1938', status: 'uncertain',
     recipe: recipe('official-esquimalt', 'Esquimalt Garrison base plate', { w: 300, h: 165 }, SRC.nd, {
       radius: 6, background: '#ae1f28', ink: '#e8d8b8', holes: 'round', holeAt: { x: [0.07, 0.93], y: [0.12, 0.89] }, rim: { inset: 4, width: 3 }, note: `${NOTE} Size and dates unknown.`,
       shapes: [{ kind: 'rect', x: 89, y: 57.5, width: 123, height: 54, rx: 3, strokeWidth: 1.6 }],
@@ -418,7 +443,71 @@ const officialSpecs: Spec[] = [
       serial: COMOX_SERIAL }),
     palettes: [pal(1956, '#17202e', '#f0efe8', 'white on dark blue'), { id: 'undated', label: 'Undated · black on white', background: '#f0efe8', ink: '#151515' }],
     grammar: { blocks: [{ pattern: '999' }, { pattern: '[1-9]999' }], hint: '999 or 9999' },
-    description: 'RCAF Comox station plates: No. 532 is white on dark blue with 1956 down both sides; No. 1059 is black on white without a year, and is listed beside it only because its date is unknown. Purpose and dates unconfirmed.' },
+    description: 'RCAF Comox station plates: No. 532 is white on dark blue with 1956 down both sides; No. 1059 is black on white without a year. Its own drawing, with slots and heavier figures, is “RCAF Comox base plate · no year”; the undated colours here keep older links working. Purpose and dates unconfirmed.' },
+  // ── Station plates with no date on them: no period is given, and sizes follow the photographs' proportions. ──
+  { id: 'official-defence-comox-undated', label: 'RCAF Comox base plate · no year', ...BASE_PLATE,
+    recipe: recipe('official-comox-undated', 'RCAF Comox base plate, no year', { w: 300, h: 165 }, SRC.nd, {
+      radius: 6, background: '#f0efe8', ink: '#151515', holeGeometry: slotHoles([24, 276], [14, 152], 24, 8), rim: { inset: 4.6, width: 1.8, radius: 6 }, note: UNDATED,
+      legends: [{ text: 'RCAF', x: 85.5, baseline: 42.5, cap: 22.5, maxWidth: 80, die: 'bc-legend-1964', role: 'service', spread: true }, { text: 'COMOX', x: 206.5, baseline: 42.5, cap: 22.5, maxWidth: 91, die: 'bc-legend-1964', role: 'base', spread: true }],
+      serial: { x: 149, baseline: 141, cap: 76.5, maxWidth: 240, die: 'bc-base-comox', kerning: { 10: -8 } } }),
+    grammar: { blocks: [{ pattern: '999' }, { pattern: '[1-9]999' }], hint: '999 or 9999' },
+    description: 'No. 1059: black on white, RCAF COMOX above the number and no year anywhere. The dated Comox plate (532, with 1956 down both sides) is a separate layout.' },
+  { id: 'official-defence-jericho-beach', label: 'Jericho Beach · H.Q. B.C. Area', ...BASE_PLATE,
+    recipe: recipe('official-jericho-beach', 'Jericho Beach base plate', { w: 300, h: 191 }, SRC.nd, {
+      radius: 8, background: '#e3e6ea', ink: '#1a1b1e', holeGeometry: roundHoles([19, 282], [16.5, 173.5], 3.6), rim: { inset: 8, width: 5, radius: 5 }, note: UNDATED,
+      legends: [{ text: 'JERICHO BEACH', x: 148, baseline: 55.5, cap: 35.5, maxWidth: 250, die: 'bc-base-tall-legend', role: 'base', spread: true },
+        { text: 'H.Q. B.C. AREA', x: 150, baseline: 168, cap: 26, maxWidth: 240, die: 'bc-legend-1955', role: 'command', spread: true }],
+      serial: { x: 151.5, baseline: 124.5, cap: 55.5, cell: 76, maxWidth: 160, die: 'bc-base-plate' } }),
+    grammar: { blocks: [{ pattern: '999' }], hint: '999' },
+    description: 'JERICHO BEACH over the number and H.Q. B.C. AREA below, black on silver-white. Only the 000 sample is pictured. BCpl8s gives no date.' },
+  { id: 'official-defence-tofino', label: 'R.C.A.F. Tofino base plate', ...BASE_PLATE,
+    recipe: recipe('official-tofino', 'R.C.A.F. Tofino base plate', { w: 300, h: 204 }, SRC.nd, {
+      radius: 11, background: '#a11f2c', ink: '#ece1b9', holeGeometry: slotHoles([151], [183.5], 56, 11.5), rim: null, note: UNDATED,
+      shapes: [{ kind: 'rect', x: 9, y: 10, width: 279, height: 142.5, rx: 7, strokeWidth: 5 }],
+      legends: [{ text: 'R.C.A.F.-TOFINO', x: 149, baseline: 58, cap: 29, maxWidth: 250, die: 'bc-base-tofino-legend', role: 'base', kerning: { '.-': 14, '-T': 14 } }],
+      serial: { x: 148, baseline: 140, cap: 70, maxWidth: 200, die: 'bc-base-plate' } }),
+    grammar: { blocks: [{ pattern: '999' }], hint: '999' },
+    description: 'Cream on red. The border and lettering fill the upper part; a plain flange with one long slot hangs below. Only the 000 sample is pictured, and BCpl8s gives no date.' },
+  { id: 'official-defence-sea-island-1957', label: '1957 · R.C.A.F. Sea Island', ...BASE_PLATE, period: [1957, 1957],
+    recipe: recipe('official-sea-island-1957', '1957 R.C.A.F. Sea Island base plate', { w: 300, h: 172 }, SRC.nd, {
+      radius: 9, background: '#262220', ink: '#e6e9ec', holeGeometry: slotHoles([33, 266], [20, 151.5], 23, 9), rim: { inset: 10, width: 7, radius: 7 }, note: `${NOTE} Size follows the photograph's proportions; the plate's real size is not stated.`,
+      legends: [...seaIsland(173.5, 53.5, 175, 82), ...column([...'1957'], 45.5, 50, 31.5, 21, 'bc-base-wide-legend', 'year')],
+      serial: { x: 170.5, baseline: 145.5, cap: 55, cell: 72.5, maxWidth: 200, die: 'bc-base-plate', separator: { kind: 'dot' } } }),
+    grammar: { blocks: [{ pattern: 'R-999' }], hint: 'R-999, shown with a raised dot' },
+    description: 'White on black, dated 1957 down the left side: R.C.A.F. over SEA ISLAND over R·000. Only the sample is pictured.' },
+  { id: 'official-defence-sea-island', label: 'R.C.A.F. Sea Island · no year', ...BASE_PLATE,
+    recipe: recipe('official-sea-island', 'R.C.A.F. Sea Island base plate, no year', { w: 300, h: 175 }, SRC.nd, {
+      radius: 9, background: '#f0ebd4', ink: '#1a2b46', holeGeometry: slotHoles([33, 268.5], [21.5, 153.5], 24, 9), rim: { inset: 11, width: 6.5, radius: 8 }, note: UNDATED,
+      legends: seaIsland(151.5, 57.5, 151, 86.5),
+      serial: { x: 147.3, baseline: 148.7, cap: 55, cell: 72.5, maxWidth: 200, die: 'bc-base-plate', separator: { kind: 'dot' } } }),
+    palettes: [{ id: 'cream', label: 'Navy on cream (R·000)', background: '#f0ebd4', ink: '#1a2b46' },
+      { id: 'turquoise', label: 'Black on turquoise (A·000)', background: '#208a9d', ink: '#121417' },
+      { id: 'navy', label: 'Cream on navy (O·000)', background: '#1c1e34', ink: '#ecdab6' }],
+    grammar: { blocks: [{ pattern: 'R-999' }, { pattern: '\\A-999' }, { pattern: 'O-999' }], hint: 'R-999, A-999 or O-999, shown with a raised dot' },
+    description: 'The Sea Island layout without a year. Three samples are pictured, each letter in its own colours: R·000 navy on cream, A·000 black on turquoise and one cream on navy that reads as O·000 or 0·000. What the letters mean is not recorded.' },
+  { id: 'official-defence-armstrong', label: 'RCAF Armstrong base plate', ...BASE_PLATE,
+    recipe: recipe('official-armstrong', 'RCAF Armstrong base plate', { w: 300, h: 179 }, SRC.nd, {
+      radius: 9, background: '#141a2c', ink: '#e7e5c8', holeGeometry: [{ cx: 150.5, cy: 13.5, r: 5.5 }, { cx: 149, cy: 164.5, r: 5.5 }], rim: { inset: 6, width: 5, radius: 8 }, note: UNDATED,
+      legends: [{ text: 'RCAF ARMSTRONG', x: 148, baseline: 160.5, cap: 25, maxWidth: 253, die: 'bc-legend-1955', role: 'base', spread: true }],
+      serial: { x: 147.5, baseline: 130, cap: 110, maxWidth: 230, die: 'bc-base-armstrong' } }),
+    grammar: { blocks: [{ pattern: '999' }], hint: '999' },
+    description: 'Cream on dark blue: one very large number over RCAF ARMSTRONG, with a bolt hole top and bottom centre. The plate reads 184 although BCpl8s names its picture 194. No date is given.' },
+  { id: 'official-defence-baldy-hughes', label: 'R.C.A.F. Stn. Baldy Hughes', ...BASE_PLATE,
+    recipe: recipe('official-baldy-hughes', 'R.C.A.F. Station Baldy Hughes base plate', { w: 300, h: 125 }, SRC.nd, {
+      radius: 8, background: '#a51f22', ink: '#ece6da', holeGeometry: slotHoles([33, 266], [14.5, 111.5], 16, 9), rim: { inset: 5.5, width: 5, radius: 7 }, note: UNDATED,
+      legends: [{ text: 'R.C.A.F.', x: 151, baseline: 37, cap: 23, maxWidth: 171, die: 'bc-base-station-legend', role: 'service', spread: true },
+        { text: 'STN. BALDY HUGHES', x: 149.5, baseline: 63.5, cap: 20.5, maxWidth: 269, die: 'bc-base-legend', role: 'base', spread: true }],
+      serial: { x: 151, baseline: 111.5, cap: 40.5, maxWidth: 180, die: 'bc-base-station' } }),
+    grammar: { blocks: [{ pattern: '\\A-[1-9]9' }, { pattern: '\\A-[1-9]99' }], hint: 'A-99 or A-999' },
+    description: 'A long, low plate in cream on red: R.C.A.F., STN. BALDY HUGHES, then A-109. No date is given.' },
+  { id: 'official-defence-kamloops', label: 'R.C.A.F. Stn. Kamloops', ...BASE_PLATE,
+    recipe: recipe('official-kamloops', 'R.C.A.F. Station Kamloops base plate', { w: 300, h: 125 }, SRC.nd, {
+      radius: 8, background: '#5fa9bd', ink: '#35262d', holeGeometry: slotHoles([33, 268], [12.5, 110.5], 16.5, 10), rim: { inset: 5, width: 2.4, radius: 8 }, note: UNDATED,
+      legends: [{ text: 'R.C.A.F.', x: 153, baseline: 32.5, cap: 21.5, maxWidth: 172, die: 'bc-base-station-legend', role: 'service', spread: true },
+        { text: 'STN. KAMLOOPS', x: 149, baseline: 60.5, cap: 19.5, maxWidth: 263, die: 'bc-base-legend', role: 'base', spread: true }],
+      serial: { x: 152, baseline: 110, cap: 40.5, maxWidth: 180, die: 'bc-base-station' } }),
+    grammar: { blocks: [{ pattern: '\\A-[1-9]9' }, { pattern: '\\A-[1-9]99' }], hint: 'A-99 or A-999' },
+    description: 'The same long layout as Baldy Hughes in dark brown on blue (A-93), with a thin border. No date is given.' },
   { id: 'official-parks-1927', label: '1927–35 · red-bordered (Golden)', family: 'official', era: 'official-early', period: [1927, 1935],
     recipe: base1924('official-parks-1927', '1927–35 red-bordered', size1924, SRC.parks, 'bc-straight-1928', '{yy}', { rim: RED_RIM }),
     palettes: years(P1924, [1927, 1928, 1931, 1932, 1933, 1934, 1935]), grammar: numericGrammar(parksRanges, true),
@@ -630,7 +719,7 @@ const eventSpecs: Spec[] = [
 
 export const BC_OFFICIAL_FORMATS: PlateFormat[] = [...hamSpecs, ...officialSpecs, ...eventSpecs].map((s) => {
   const format=kitFormat({
-  id: s.id, label: s.label, family: s.family, era: s.era, period: s.period, ...(s.status ? { status: s.status } : {}),
+  id: s.id, label: s.label, family: s.family, era: s.era, ...(s.period ? { period: s.period } : {}), ...(s.status ? { status: s.status } : {}),
   recipe: s.recipe, grammar: s.grammar, description: s.description,
   ...(s.references ? {references: s.references} : {}),
   ...(s.palettes ? { palettes: s.palettes } : {}), ...(s.dies ? { dies: s.dies } : {}), ...(s.decals ? { decals: s.decals } : {}),

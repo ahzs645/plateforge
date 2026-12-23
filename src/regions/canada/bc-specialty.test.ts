@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createRng } from '../../core/random';
 import { BC_SPECIALTY_ERAS, BC_SPECIALTY_FAMILIES, BC_SPECIALTY_FORMATS } from './bc-specialty';
 import { britishColumbia } from './index';
+import { kitRecipe } from './bc-kit';
 
 const byId = (id: string) => BC_SPECIALTY_FORMATS.find((f) => f.id === id)!;
 const check = (id: string, serial: string) => { const f = byId(id); return f.validate?.({ ...f.generate(createRng(id)), serial }) ?? null; };
@@ -34,12 +35,21 @@ describe('B.C. specialty and consular plates', () => {
       'memorial-passenger': ['MC112R'], 'memorial-truck': ['MC1000'], 'memorial-keepsake': ['MC000R'],
       'collector-passenger': ['B00-195', 'B55-228'], 'collector-passenger-dual': ['B31-865', '0M1-138'], 'collector-multi': ['B6-0565'],
       'collector-motorcycle': ['B8-0764', '0P-1186'], 'collector-motorcycle-multi': ['B7-5024'],
-      'antique-1966': ['524', '88', '7'], 'antique-1975': ['1036', '1961'], 'antique-1975-open-hubs': ['3112', '9535'], 'antique-prototype-91': ['91'], 'antique-motorcycle': ['BC 5', 'BC 136', 'BC 630'],
+      'antique-1966': ['524', '88', '7'], 'antique-1975': ['1036', '1961'], 'antique-1975-open-hubs': ['3112', '9535'], 'antique-prototype-91': ['91'], 'antique-motorcycle': ['BC 5', 'BC 136', 'BC 630'], 'antique-motorcycle-later': ['BC 400', 'BC 522', 'BC 630'],
       'personalized-waldale': ['BCPL8S', 'OL-PAPA', 'ALL4ME'], 'personalized-sample': ['SAMPLE'], 'personalized-motorcycle-prototype': ['123678'],
       'consular-1967': ['554', '622'], 'consular-1973': ['252', '500'], 'consular-1979': ['004', '851'], 'consular-flag': ['178', 'A02', 'D17'],
       'consular-red': ['DL-000A', 'CS-008A', 'SR-001A'],
     };
     for (const [id, serials] of Object.entries(seen)) for (const serial of serials) expect(check(id, serial), `${id} ${serial}`).toBeNull();
+  });
+
+  it('draws the Olympic and veteran numbers at one stroke weight, spaced on equal blocks', () => {
+    for (const f of BC_SPECIALTY_FORMATS.filter((x) => /^(olympic|veteran)-/.test(x.id))) {
+      const serial = kitRecipe(String(f.design!.kit)).serial, die = serial.profiles?.['bc-waldale'];
+      expect(die?.allowResearchReplacement, f.id).toBe(false);
+      expect(die?.cell, f.id).toBeGreaterThanOrEqual(60);
+      expect(die?.overrides?.A?.advance, f.id).toBe(die?.params.width);
+    }
   });
 
   it('rejects serials outside the documented blocks', () => {

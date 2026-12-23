@@ -7,11 +7,12 @@
  */
 import type { PlateFormat } from '../../core/types';
 import type { KitDecal, KitRecipe } from '../../templates/bc/kit';
+import { flagSlogan } from '../../templates/dies/flag-slogan';
 import { BC_AK, BC_LX, kitFormat } from './bc-kit';
 
 const source = (period: string) => ({ title: `BCpl8s · Passenger ${period.replace('-', '–')}`, url: `https://www.bcpl8s.ca/Passenger-${period}.html` });
 const SERIAL_BLUE = '#1a45a0', LEGEND_BLUE = '#2b7cd1', SHEETING = '#eef2f5', RIM = '#c5cfda';
-const FLAG_NOTE = 'Flag-base reconstruction: flat screened slogan and flag, embossed serial. The slogan uses a serif typeface as a stand-in; flag artwork, paint and dies are approximate. Validation checks the documented block pattern, not a real registration.';
+const FLAG_NOTE = 'Flag-base reconstruction: flat screened slogan and flag, embossed serial. The slogan is traced from photographs and shared with the other flag-base classes; flag artwork, paint and dies are approximate. Validation checks the documented block pattern, not a real registration.';
 
 const singleWell: KitDecal = { x: 93.5, y: 111.5, width: 114.5, height: 34, rx: 2 };
 const dayWell: KitDecal = { x: 96, y: 113, width: 36, height: 32.5, rx: 2 };
@@ -25,8 +26,7 @@ function flagRecipe(id: string, label: string, die: string, period: string, dual
   return {
     id, label, width: 300, height: 150, radius: 7, background: SHEETING, ink: SERIAL_BLUE,
     rim: { inset: 4.5, width: 1.2, color: RIM }, holes: 'slots', holeGeometry: dualWells ? NARROW_SLOTS : WIDE_SLOTS,
-    legends: [],
-    fontLegends: [{ text: 'Beautiful British Columbia', x: 150, baseline: 37.5, size: 21.3, width: 244, font: 'serif', color: LEGEND_BLUE, role: 'slogan' }],
+    legends: [flagSlogan(LEGEND_BLUE, { x: 150, baseline: 37.5, cap: 15.8 })],
     serial: { x: 151.5, baseline: 108.3, cap: 65.5, maxWidth: 273, die, color: SERIAL_BLUE,
       researchFormats: { 'bc-astro-4': '1985-flag', 'bc-waldale': '2001-flag' },
       separator: { kind: 'art', gap: 3.3, art: { art: 'bc-spirit-flag', x: 0, y: 63, width: 40, height: 30.4 } } },

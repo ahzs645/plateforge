@@ -14,7 +14,7 @@ import type { PlateEra, PlateFamily, PlateFormat } from '../../core/types';
 import type { KitArt, KitDecal, KitRecipe, KitSerial, KitText } from '../../templates/bc/kit';
 import { PERSONALIZED_BRITISH, PERSONALIZED_COLUMBIA, PERSONALIZED_DOGWOOD, PERSONALIZED_FRAME } from '../../templates/bc/personalized-art';
 import { printed, printedWithShadow } from '../../templates/bc/printed-legends';
-import { atWidth, onPitch } from '../../templates/dies/bc-specialty-dies';
+import { atWidth, evenWeight, onPitch } from '../../templates/dies/bc-specialty-dies';
 import { FLAG_SLOGAN_PROFILE, flagSlogan } from '../../templates/dies/flag-slogan';
 import { BC_AK, BC_LX, kitFormat, numericGrammar, type SerialGrammar } from './bc-kit';
 
@@ -128,7 +128,7 @@ function olympicRecipe(id: string, label: string, size: Size): KitRecipe {
     : { logo: { x: 25.5, y: 16.5, width: 18.5, height: 12 }, slogan: [104, 24.4, 110], left: [24.5, 106, 27.5], right: [177.5, 106, 35], serial: [102, 80.8, 42, 184], emblem: [23.5, 29, 3.5],
       wells: dual(well(47, 93, 34, 25), well(89, 92, 68, 27)) };
   const [sx, sb, scap, smax] = s.serial, [ew, eh, gap] = s.emblem;
-  const serial: KitSerial = { x: sx, baseline: sb, cap: scap, maxWidth: smax, die: 'bc-waldale', profiles: onPitch('bc-waldale', 63), color: '#1a1a1a',
+  const serial: KitSerial = { x: sx, baseline: sb, cap: scap, maxWidth: smax, die: 'bc-waldale', profiles: full ? evenWeight('bc-waldale', 63, 9.4) : evenWeight('bc-waldale', 63, 12.3, 1.14), color: '#1a1a1a',
     separator: { kind: 'art', gap, art: { art: 'bc-olympic-emblem', x: 0, y: sb - scap / 2 - eh / 2, width: ew, height: eh } } };
   // Gold lettering with a hard dark drop shadow; BRITISH / COLUMBIA are small capitals.
   const gold = (id: 'olympic-slogan' | 'olympic-british' | 'olympic-columbia', [x, baseline, width]: number[], role: string) =>
@@ -171,7 +171,7 @@ function veteranRecipe(id: string, label: string, wells: 'single' | 'dual'): Kit
     art: [{ art: 'bc-veteran-memorial', x: 0, y: 0, width: 300, height: 150 }, { art: 'bc-poppy', x: 17, y: 76.5, width: 32, height: 31, role: 'poppy' },
       { art: 'canada-flag', x: 257.5, y: 16.5, width: 29, height: 14.5, role: 'canada-flag' }, printed('veteran-title', { x: 152, baseline: 30.5, color: VET_INK, role: 'legend-top' })],
     legends: [times('British', 66, 127, 11.6, VET_INK, 'legend-left'), times('Columbia', 251.5, 127, 11.6, VET_INK, 'legend-right')],
-    serial: { x: 170, baseline: 109.5, cap: 65.5, maxWidth: 240, die: 'bc-waldale', color: VET_INK },
+    serial: { x: 170, baseline: 109.5, cap: 65.5, maxWidth: 240, die: 'bc-waldale', profiles: evenWeight('bc-waldale', 61.5, 9.4), color: VET_INK },
     ...(wells === 'dual' ? dual(well(93, 115, 43, 29), well(139, 115, 69, 29)) : { decal: well(93, 115, 114, 30) }),
   });
 }
@@ -202,7 +202,7 @@ const veteran: PlateFormat[] = [
       art: [{ art: 'bc-veteran-memorial-small', x: 0, y: 0, width: 203, height: 127 }, { art: 'bc-poppy', x: 8.5, y: 64, width: 28.5, height: 28, role: 'poppy' },
         { art: 'canada-flag', x: 164, y: 19, width: 24.5, height: 12.25, role: 'canada-flag' }, printed('veteran-title', { x: 105, baseline: 27.3, width: 80, color: VET_INK, role: 'legend-top' })],
       legends: [times('British', 182.5, 98.7, 5.7, VET_INK, 'legend-1'), times('Columbia', 182.5, 107.5, 5.7, VET_INK, 'legend-2')],
-      serial: { x: 119.8, baseline: 81.8, cap: 43.3, maxWidth: 156, die: 'bc-waldale', color: VET_INK },
+      serial: { x: 119.8, baseline: 81.8, cap: 43.3, maxWidth: 156, die: 'bc-waldale', profiles: evenWeight('bc-waldale', 60, 12.3), color: VET_INK },
       // One stamped box; the day sticker goes at its left and the month/year sticker beside it (V0-0263).
       shapes: [{ kind: 'rect', x: 46, y: 91, width: 116, height: 30, rx: 2, stroke: '#f6f6f2', strokeWidth: 0.8 }],
       decal: { ...well(83, 92.5, 69, 28), frame: false }, extraWells: [{ ...well(47, 93, 35, 27), frame: false }],
@@ -381,7 +381,21 @@ const antique: PlateFormat[] = [
     }),
     grammar: { hint: 'BC 1 to BC 999 (BC prefix, a space, one to three digits)', blocks: blocks('BC [1-9]', 'BC [1-9]9', 'BC [1-9]99') },
     dies: [{ id: 'bc-oakalla-1973', label: 'Original wide dies (BC 5, BC 136) · stand-in' }, { id: 'bc-waldale', label: 'Waldale dies (BC 630)' }],
-    description: 'Antique motorcycle plate: VINTAGE above and MOTORCYCLE below a “BC 999” number, no car graphic. BCpl8s shows the original (wide dies, raised border), a redesign (BC 400) and a Waldale-die version (BC 630) but gives no dates or ranges, so the period is the program’s.',
+    description: 'Antique motorcycle plate: VINTAGE above and MOTORCYCLE below a “BC 999” number, no car graphic. This is the first design (wide dies, raised border), pictured from BC 5 to BC 264; the redesign seen from BC 400 is a separate plate. BCpl8s gives no dates or ranges, so the period is the program’s.',
+  }),
+  kitFormat({
+    id: 'antique-motorcycle-later', label: 'Antique · VINTAGE MOTORCYCLE (later design)', family: 'specialty', era: 'specialty-antique',
+    recipe: plate('antique-motorcycle-later', 'Antique · VINTAGE MOTORCYCLE, later design', SMALL, SRC.antique, ANT_NOTE, {
+      background: '#e6e6dd', ink: '#141414', radius: 11, rim: { inset: 7.4, width: 1.3 },
+      holeGeometry: [[32, 11.7], [171, 11.7], [33, 114.5], [171.5, 114.5]].map(([cx, cy]) => ({ cx, cy, width: 20, height: 7.5, rx: 3.75 })),
+      art: [printed('antique-mc-vintage', { x: 101.3, baseline: 31.2, color: '#141414', role: 'legend-top' }),
+        printed('antique-mc-motorcycle', { x: 101, baseline: 111.4, color: '#141414', role: 'legend-bottom' })],
+      shapes: [{ kind: 'rect', x: 50.5, y: 90.5, width: 102, height: 28, rx: 1.5, stroke: '#cfcfc4', strokeWidth: 0.7 }],
+      serial: { x: 101.2, baseline: 83, cap: 46.5, maxWidth: 176, die: 'bc-antique-thin', profiles: onPitch('bc-waldale', 56, 63) },
+    }),
+    grammar: { hint: 'BC 400 to BC 999 (BC prefix, a space, three digits)', blocks: blocks('BC [4-9]99') },
+    dies: [{ id: 'bc-antique-thin', label: 'Thin dies (BC 400, BC 522)' }, { id: 'bc-waldale', label: 'Waldale dies (BC 630)' }],
+    description: 'The redesigned antique motorcycle plate: a printed border and printed condensed VINTAGE and MOTORCYCLE, the lower word on a pressed panel, with thin embossed dies. BC 400, 522 and 630 are pictured, the last with Waldale dies. BCpl8s gives no dates, and where the series changed from the first design (BC 264) is not known.',
   }),
 ];
 
@@ -400,11 +414,14 @@ type Graphic = 'acme' | 'astro' | 'reversed' | 'waldale' | 'sample';
 const OCEAN: Record<Graphic, string> = { acme: '#141c28', astro: '#141d33', reversed: '#141d33', waldale: '#0a45a0', sample: '#1a1232' };
 /** Dogwood and BRITISH / COLUMBIA from the artwork frame (1774 × 887), scaled uniformly by the plate width so the
  * lettering is never squashed on the narrower motorcycle plate, and centred where the frame puts them. */
-function personalizedPieces(size: Size, dy: number): KitArt[] {
+/** Centre and scale of the smaller pieces on the 2001 motorcycle prototype (123678), where they clear the corner wells. */
+const PROTOTYPE_PIECES = { dogwood: [14.7, 109, 0.9], british: [35.7, 106, 0.76], columbia: [175.2, 105, 0.75] } as const;
+function personalizedPieces(size: Size, dy: number, moved?: typeof PROTOTYPE_PIECES): KitArt[] {
   const [fw, fh] = PERSONALIZED_FRAME, k = size.w / fw, ky = size.h / fh;
   return ([['dogwood', PERSONALIZED_DOGWOOD.box], ['british', PERSONALIZED_BRITISH.box], ['columbia', PERSONALIZED_COLUMBIA.box]] as const).map(([part, [x0, y0, x1, y1]]) => {
-    const width = (x1 - x0) * k, height = (y1 - y0) * k;
-    return { art: `bc-personalized-${part}`, x: ((x0 + x1) / 2) * k - width / 2, y: ((y0 + y1) / 2) * ky - height / 2 + dy, width, height, color: '#ffffff', role: part };
+    const [cx, cy, scale] = moved?.[part] ?? [((x0 + x1) / 2) * k, ((y0 + y1) / 2) * ky + dy, 1];
+    const width = (x1 - x0) * k * scale, height = (y1 - y0) * k * scale;
+    return { art: `bc-personalized-${part}`, x: cx - width / 2, y: cy - height / 2, width, height, color: '#ffffff', role: part };
   });
 }
 function personalizedRecipe(id: string, label: string, size: Size, graphic: Graphic, o: { ink: string; baseline: number; die: string; dualWells: boolean; mountains: number; sea: number }): KitRecipe {
@@ -414,15 +431,17 @@ function personalizedRecipe(id: string, label: string, size: Size, graphic: Grap
   const specimenRuns = graphic === 'astro' ? { FREE2B: [run('FREE', 102.5), run('2B', 239.5)] } : undefined;
   const wells = full
     ? (o.dualWells ? dual(well(97, 114, 33, 28), well(136, 114, 68, 28)) : { decal: well(97, 114, 110, 29) })
-    : dual(well(62, 98, 22, 20), well(87, 98, 50, 20));
+    : prototype ? dual(well(10.5, 91.5, 48.5, 24.5), well(146, 91.5, 47.5, 24.5)) : dual(well(62, 98, 22, 20), well(87, 98, 50, 20));
   return plate(id, label, size, SRC.personalized, PER_NOTE, {
     background: '#f0f0ee', ink: o.ink, rim: { inset: 1.4, width: 1, color: '#d0d4da' }, holeAt: full ? { x: [0.21, 0.79], y: [0.1, 0.9] } : { x: prototype ? [0.15, 0.84] : [0.22, 0.785], y: [0.1, 0.89] },
     // The mountains and the sea were registered separately, and sit at different heights on each maker's plates.
     art: [{ art: `bc-personalized-${graphic}-mountains`, x: 0, y: o.mountains, width: size.w, height: size.h },
-      { art: `bc-personalized-${graphic}-sea-${full ? 'full' : 'small'}`, x: 0, y: o.sea, width: size.w, height: size.h }, ...personalizedPieces(size, prototype ? o.sea - 5 : o.sea),
+      { art: `bc-personalized-${graphic}-sea-${full ? 'full' : 'small'}`, x: 0, y: o.sea, width: size.w, height: size.h }, ...personalizedPieces(size, o.sea, prototype ? PROTOTYPE_PIECES : undefined),
       full ? printed('personalized-beautiful', { x: 151, baseline: 25, color: ocean, role: 'legend-top' }) : printed('personalized-beautiful-small', { x: 101.5, baseline: prototype ? 17.5 : 22, color: ocean, role: 'legend-top' })],
     serial: full ? { x: 151.5, baseline: o.baseline, cap: 66, maxWidth: 248, die: o.die, profiles: atWidth(o.die, 58), specimenRuns }
-      : { x: 102.5, baseline: o.baseline, cap: o.die === 'bc-waldale' ? 53 : 46.5, maxWidth: 177, die: o.die, profiles: prototype ? onPitch(o.die, 63) : atWidth(o.die, 48) },
+      // The prototype's figures stand in two groups of three: 3 and 6 are 3.4 mm further apart than the other pairs.
+      : prototype ? { x: 105.6, baseline: o.baseline, cap: 46.5, maxWidth: 182, die: o.die, profiles: onPitch(o.die, 63), kerning: { 36: 7.3 } }
+        : { x: 102.5, baseline: o.baseline, cap: 53, maxWidth: 177, die: o.die, profiles: atWidth(o.die, 48) },
     ...wells,
   });
 }

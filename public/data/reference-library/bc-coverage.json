@@ -20,7 +20,7 @@
   "earlyPresets": 25,
   "laterPresets": 17,
   "countsUnit": "Inventory topics and presets, NOT distinct historical plate designs",
-  "registeredPresets": 455
+  "registeredPresets": 465
  },
  "registeredPresets": {
   "passenger": [
@@ -130,7 +130,8 @@
    "reproduction-1920",
    "prototype-super-natural",
    "prototype-dogwood",
-   "prototype-a-new-bc"
+   "prototype-a-new-bc",
+   "prototype-sam-dogwood"
   ],
   "commercial": [
    "commercial-1924",
@@ -327,7 +328,8 @@
    "personalized-waldale",
    "personalized-sample",
    "personalized-motorcycle",
-   "personalized-motorcycle-prototype"
+   "personalized-motorcycle-prototype",
+   "antique-motorcycle-later"
   ],
   "consular": [
    "consular-1967",
@@ -378,7 +380,15 @@
    "official-parks-1930",
    "official-parks-1936",
    "official-lt-governor-arms",
-   "official-lt-governor-crest"
+   "official-lt-governor-crest",
+   "official-defence-comox-undated",
+   "official-defence-jericho-beach",
+   "official-defence-tofino",
+   "official-defence-sea-island-1957",
+   "official-defence-sea-island",
+   "official-defence-armstrong",
+   "official-defence-baldy-hughes",
+   "official-defence-kamloops"
   ],
   "events": [
    "events-royal-1951",
