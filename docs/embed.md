@@ -10,8 +10,9 @@ this repository as a git submodule at `vendor/plateforge`.
 |---|---|---|
 | `plateforge/bc` | `src/embed/bc.ts` | Registers the B.C. template and region only, and exports `BRITISH_COLUMBIA`. |
 | `plateforge` | `src/embed/index.ts` | The component and data API (below). It registers nothing itself. |
+| `plateforge/model` | `src/embed/model.ts` | Builds a plate in 3D from its drawing (see "Plates in 3D"). Needs the host's `three`; import it lazily. |
 
-There is no package build. A host aliases those two specifiers to the source files, as PofBC's
+There is no package build. A host aliases those specifiers to the source files, as PofBC's
 `vite.config.js` does, and Vite compiles the TypeScript. A region entry has to be imported before
 any plate renders, so the host bundles only the templates, region data and fonts it draws. Another
 region would get its own entry (`src/embed/<region>.ts`) that registers its template and region.
@@ -69,6 +70,42 @@ example, `carrier-mc-1972` contains `bc-carrier-1972-2-816`. To apply the photog
 The photo URL is resolved from the library's asset at build time, including in a subpath deployment;
 hosts should not copy it into their own public directory. Provisional physical dimensions, inferred
 lettering and unknown serial meaning remain explicit in the specimen's limits and SVG metadata.
+
+## Plates in 3D
+
+`plateforge/model` turns a plate's own SVG into a solid: a sheet of the recorded material with the
+lettering raised from it, and any renewal tab, strip, bolt or attached letter as a separate piece.
+There is no second description of the plate, so an edited serial or a corrected die shows in 3D too.
+
+```js
+import { createPlateModel, modelPlate, plateConstruction } from 'plateforge/model'
+
+// Mount the plate without its drawn shading; the element must be laid out (off screen is fine).
+<div ref={holder}><PlateView plate={modelPlate(plate)} /></div>
+
+const model = await createPlateModel(holder.querySelector('svg'), plate)          // as it was made
+const other = await createPlateModel(svg, plate, { material: 'porcelain' })       // or remade in
+                                                                                  // leather, porcelain, pressed, flat
+const { group, textures } = model.build()   // a THREE.Group in millimetres; dispose of both together
+const file = model.stl()                    // one solid with a flat back, millimetres, for printing
+```
+
+How it works, in `src/model3d/`:
+
+1. `pieces.ts` splits the exported SVG by the marks the scene builders put on it: `data-piece`
+   (`tab`, `sticker`, `letters`, `fastener`) on a separately made part, `data-relief` (`raised`,
+   `rim`, `groove`) on what stands up or is cut in.
+2. `raster.ts` paints each piece once in colour and once per mark as plain coverage.
+3. `field.ts` turns coverage into distance from the edge, and distance into the slope of a pressed
+   letter. The painted shape is the flat top, as a roller leaves it.
+4. `sheet.ts` meshes the outline and height into a closed solid, with bolt holes as real openings.
+   `assemble.ts` stacks the pieces, and `three.ts` gives them materials.
+
+`construction.ts` says what each design was made of: leather with nickel numerals, porcelain, tin,
+cardboard, fibreboard, brass, plastic, or pressed or flat metal. The material comes from the design's
+record. **Thickness, relief height and the back are typical of the material, not measured**, and
+`construction.note` says so; show it beside the model. The leather plates' drawings have no physical
+size, so their models have no true size either.
 
 ## React and fonts
 

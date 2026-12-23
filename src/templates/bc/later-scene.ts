@@ -71,6 +71,6 @@ export function buildBcLaterScene(design: Record<string, unknown>, parts: Parts,
     n('defs', {}, n('mask', { id: `${id}-holes`, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: w, height: h }, n('rect', { width: w, height: h, fill: 'white' }), ...slots),
       n('filter', { id: `${id}-relief`, x: '-5%', y: '-10%', width: '110%', height: '125%' }, n('feDropShadow', { dx: .6, dy: .7, stdDeviation: .25, floodColor: '#000', floodOpacity: .3 }))),
     n('g', { mask: `url(#${id}-holes)` }, n('rect', { width: w, height: h, rx: 8, fill: bg, 'data-role': 'base' }),
-      n('rect', { x: 4, y: 4, width: w - 8, height: h - 8, rx: 5, fill: 'none', stroke: ink, strokeWidth: 1.5 }),
-      n('g', { ...(parts.finish === 'embossed' ? { filter: `url(#${id}-relief)` } : {}) }, ...inscriptions)));
+      n('rect', { x: 4, y: 4, width: w - 8, height: h - 8, rx: 5, fill: 'none', stroke: ink, strokeWidth: 1.5, 'data-relief': 'rim' }),
+      n('g', { 'data-relief': 'raised', ...(parts.finish === 'embossed' ? { filter: `url(#${id}-relief)` } : {}) }, ...inscriptions)));
 }

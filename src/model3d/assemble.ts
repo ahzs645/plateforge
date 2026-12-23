@@ -1,0 +1,98 @@
+/**
+ * Turns the masks of a plate's pieces into solids stacked in the order they were fixed on. No DOM and
+ * no three.js. Millimetres; the base's painted face is z = 0 and lettering stands above it.
+ */
+import { WHAT_IF, type Construction, type Surface } from './construction';
+import { reliefField, signedDistance, type Field, type Mask, type Relief } from './field';
+import type { PieceKind } from './pieces';
+import { buildSheet, type Sheet } from './sheet';
+
+export interface PieceMasks { kind: PieceKind; role: string; outline: Mask; raised?: Mask; rim?: Mask; groove?: Mask; studs?: Mask }
+export interface Solid {
+  kind: PieceKind; role: string; sheet: Sheet;
+  /** Height of the piece's own face above the base's, mm. */
+  z: number;
+  face: Surface; reverse: Surface;
+  /** The part of the drawing the piece covers, mm: x, y, width, height. Its texture coordinates run over this box. */
+  box: [number, number, number, number];
+}
+export interface AssembleOptions {
+  /** Size of the drawing, mm. */
+  width: number; height: number;
+  construction: Construction;
+  /** Grid spacing, mm. */
+  step?: number;
+  /** One solid block with no hollows or gaps, for a 3D printer. */
+  printable?: boolean;
+}
+
+/** Fine enough for a small tag, and light enough for a full-size plate. */
+export const gridStep = (width: number, height: number): number => Math.min(0.8, Math.max(0.3, Math.max(width, height) / 420));
+
+const SMALL: Record<'sticker' | 'fastener', { thickness: number; face: Surface }> = { sticker: { thickness: 0.15, face: 'paint' }, fastener: { thickness: 0.8, face: 'steel' } };
+
+export function assemble(pieces: readonly PieceMasks[], { width, height, construction, step = gridStep(width, height), printable = false }: AssembleOptions): Solid[] {
+  const solids: Solid[] = [];
+  /** Highest point so far at each mask pixel. */
+  let top: Float32Array | null = null;
+  for (const piece of pieces) {
+    // A renewal tab was pressed metal whatever it was fixed to.
+    const c = piece.kind === 'tab' && /leather|porcelain/.test(construction.material) ? WHAT_IF.pressed : construction;
+    const { outline: mask } = piece, outline = signedDistance(mask), covered = (i: number) => mask.data[i] > 127;
+    const reliefs: Relief[] = [], add = (m: Mask | undefined, rest: Omit<Relief, 'mask'>) => { if (m && rest.depth !== 0) reliefs.push({ mask: m, ...rest }); };
+    const plate = piece.kind === 'base' || piece.kind === 'tab';
+    if (plate) {
+      add(piece.raised, { depth: c.relief, shoulder: c.shoulder });
+      add(piece.rim, { depth: c.rim, shoulder: c.shoulder });
+      add(piece.groove, { depth: -0.9, shoulder: 0.8 });
+    }
+    if (piece.kind === 'fastener') add(mask, { depth: 1.9, shoulder: 3.6, profile: 'domed' });
+    else add(piece.studs, { depth: 1, shoulder: 2, profile: 'domed' });
+    const relief: Field = reliefField(reliefs, mask.width, mask.height, mask.scale);
+
+    const attached = piece.kind === 'letters' ? c.attached : undefined;
+    const small = piece.kind === 'sticker' || piece.kind === 'fastener' ? SMALL[piece.kind] : undefined;
+    let thickness = attached?.thickness ?? small?.thickness ?? c.thickness, z = 0;
+    let x0 = mask.width, y0 = mask.height, x1 = -1, y1 = -1, under = 0;
+    for (let i = 0; i < mask.data.length; i++) if (covered(i)) {
+      const x = i % mask.width, y = (i / mask.width) | 0;
+      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+      if (top && top[i] > under) under = top[i];
+    }
+    if (x1 < 0) continue; // nothing drawn
+    // A tab off a plate hangs clear of it; the sheet it rests on lifts everything else.
+    if (top) z = under + thickness;
+    if (printable) thickness = top ? z + 0.2 : Math.max(1.6, c.thickness);
+    top ??= new Float32Array(mask.data.length);
+    for (let i = 0; i < top.length; i++) if (covered(i)) top[i] = Math.max(top[i], z + relief.data[i]);
+
+    const sheet = buildSheet({ width, height, outline, relief, thickness, step, round: attached?.round ?? (small ? 0 : c.round), back: plate && !printable ? c.back : 'flat' });
+    const pad = 1, box: Solid['box'] = piece.kind === 'base' ? [0, 0, width, height]
+      : [Math.max(0, x0 / mask.scale - pad), Math.max(0, y0 / mask.scale - pad), 0, 0];
+    if (piece.kind !== 'base') { box[2] = Math.min(width, (x1 + 1) / mask.scale + pad) - box[0]; box[3] = Math.min(height, (y1 + 1) / mask.scale + pad) - box[1]; }
+    const { uvs, positions } = sheet;
+    for (let v = 0; v < uvs.length / 2; v++) { uvs[v * 2] = (positions[v * 3] - box[0]) / box[2]; uvs[v * 2 + 1] = 1 - (height - positions[v * 3 + 1] - box[1]) / box[3]; }
+    const face = attached?.surface ?? small?.face ?? c.face;
+    solids.push({ kind: piece.kind, role: piece.role, sheet, z, face, reverse: attached || small ? face : c.reverse, box });
+  }
+  return solids;
+}
+
+/** Binary STL of the solids, in millimetres, standing on z = 0. */
+export function stl(solids: readonly Solid[], name = 'plate'): ArrayBuffer {
+  const triangles = solids.reduce((sum, { sheet }) => sum + sheet.indices.length / 3, 0);
+  const buffer = new ArrayBuffer(84 + triangles * 50), view = new DataView(buffer);
+  [...`${name} (mm)`.slice(0, 79)].forEach((ch, i) => view.setUint8(i, ch.charCodeAt(0) & 127));
+  view.setUint32(80, triangles, true);
+  let floor = Infinity;
+  for (const { sheet: { positions }, z } of solids) for (let i = 2; i < positions.length; i += 3) floor = Math.min(floor, positions[i] + z);
+  let at = 84;
+  for (const { sheet: { positions: p, indices: q }, z } of solids) for (let n = 0; n < q.length; n += 3) {
+    const v = [0, 1, 2].map((k) => { const i = q[n + k] * 3; return [p[i], p[i + 1], p[i + 2] + z - floor]; });
+    const [a, b, d] = v, ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], wx = d[0] - a[0], wy = d[1] - a[1], wz = d[2] - a[2];
+    const nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx, l = Math.hypot(nx, ny, nz) || 1;
+    for (const value of [nx / l, ny / l, nz / l, ...a, ...b, ...d]) { view.setFloat32(at, value, true); at += 4; }
+    at += 2;
+  }
+  return buffer;
+}

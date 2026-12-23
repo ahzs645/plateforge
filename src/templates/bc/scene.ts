@@ -109,7 +109,7 @@ function stripLegendDies(width: number, ink: string): SvgNode {
     x += natural[i] * k + ([...r.text].length - 1) * extra + join * k + extra;
     return node;
   });
-  return n('g', { 'data-role': 'renewal-legend', 'data-die': profile.id, role: 'img', 'aria-label': 'BRITISH·51·COLUMBIA' }, ...nodes);
+  return n('g', { 'data-role': 'renewal-legend', 'data-relief': 'raised', 'data-die': profile.id, role: 'img', 'aria-label': 'BRITISH·51·COLUMBIA' }, ...nodes);
 }
 
 /** 1951 blue-on-white strip in its own coordinates (0,0 top-left). Photographed strips show a white enamel face with a
@@ -120,7 +120,7 @@ function renewalStrip(width: number, holeXs: number[], parts: Parts, withHoles: 
   return [
     n('rect', { width, height: STRIP_HEIGHT, rx: 2.5, fill: STRIP.face, stroke: STRIP.edge, strokeWidth: 0.8, 'data-role': 'strip-face' }),
     // Pressed edge: a light highlight with a soft shadow just inside it.
-    n('rect', { x: 1.8, y: 1.8, width: width - 3.6, height: STRIP_HEIGHT - 3.6, rx: 1.8, fill: 'none', stroke: '#ffffff', strokeWidth: 1.1, opacity: 0.85 }),
+    n('rect', { x: 1.8, y: 1.8, width: width - 3.6, height: STRIP_HEIGHT - 3.6, rx: 1.8, fill: 'none', stroke: '#ffffff', strokeWidth: 1.1, opacity: 0.85, 'data-relief': 'rim' }),
     n('rect', { x: 2.7, y: 2.7, width: width - 5.4, height: STRIP_HEIGHT - 5.4, rx: 1.4, fill: 'none', stroke: STRIP.edge, strokeWidth: 0.45, opacity: 0.7 }),
     // A separately manufactured strip keeps its lettering when the base serial font changes.
     stripLegendDies(width, STRIP.ink),
@@ -147,7 +147,7 @@ function renewalTab(year: number, emblem: string, parts: Parts, withHoles: boole
     // Sheared straight on the left where it meets the base; rounded on the outer edge.
     n('path', { d: rightRounded(0, 0, w, h, 9), fill: tabBackground, 'data-role': 'tab-shell' }),
     // Raised rim runs top, right and bottom only; the sheared left edge has none.
-    n('path', { d: rightRim(3.2, w - 6.4, h - 6.4, 7), fill: 'none', stroke: tabInk, strokeWidth: 2.4, strokeLinecap: 'butt' }),
+    n('path', { d: rightRim(3.2, w - 6.4, h - 6.4, 7), fill: 'none', stroke: tabInk, strokeWidth: 2.4, strokeLinecap: 'butt', 'data-relief': 'rim' }),
     // 32.5 mm digits as a close pair either side of the top hole (14–70 mm across).
     (die && dieLabel('bc-tab-1953', `5${year % 10}`, TAB_CX + 0.5, 52, 46.4, 55.4, tabInk, 'renewal-year', true))
       // Live text can't add letter spacing without stretching the glyphs, so a space opens the pair instead.
@@ -158,7 +158,7 @@ function renewalTab(year: number, emblem: string, parts: Parts, withHoles: boole
   ];
 }
 
-const bolt = (cx: number, cy: number): SvgNode => n('g', { 'data-role': 'fastener' },
+const bolt = (cx: number, cy: number): SvgNode => n('g', { 'data-role': 'fastener', 'data-piece': 'fastener' },
   n('circle', { cx, cy, r: 4.4, fill: '#6b4a33' }),
   n('circle', { cx: cx - 1, cy: cy - 1, r: 2.2, fill: '#8d6a4c' }),
   n('path', { d: `M${cx - 3} ${cy} H${cx + 3}`, stroke: '#3d2a1d', strokeWidth: 1 }));
@@ -256,8 +256,8 @@ export function buildBcScene(design: BcDesign, parts: Parts, scope = 'bc-plate')
   // 1940–54 plates have a heavy raised rim right at the edge; later ones a finer one set in.
   const heavyRim = stacked || totem;
   const rim = heavyRim
-    ? n('rect', { x: 2.8, y: 2.8, width: w - 5.6, height: h - 5.6, rx: 7, fill: 'none', stroke: ink, strokeWidth: 3.2, 'data-role': 'rim' })
-    : n('rect', { x: 4, y: 4, width: w - 8, height: h - 8, rx: 6, fill: 'none', stroke: ink, strokeWidth: 1.6, 'data-role': 'rim' });
+    ? n('rect', { x: 2.8, y: 2.8, width: w - 5.6, height: h - 5.6, rx: 7, fill: 'none', stroke: ink, strokeWidth: 3.2, 'data-role': 'rim', 'data-relief': 'rim' })
+    : n('rect', { x: 4, y: 4, width: w - 8, height: h - 8, rx: 6, fill: 'none', stroke: ink, strokeWidth: 1.6, 'data-role': 'rim', 'data-relief': 'rim' });
   const base: SvgNode[] = [n('rect', { width: w, height: h, rx: 9, fill: background, 'data-role': 'base' }), rim];
   const inscriptions: SvgNode[] = [];
   const serialFont: SvgNode['attrs'] = {
@@ -304,12 +304,12 @@ export function buildBcScene(design: BcDesign, parts: Parts, scope = 'bc-plate')
     const x = (w - stripWidth) / 2;
     const slotY = mount === 'top' ? slotInset(h) : h - slotInset(h);
     const holeXs = slotXs(w);
-    overlays.push(n('g', { 'data-role': 'renewal-strip', 'data-year': 1951, 'data-mount': mount, transform: `translate(${x} ${slotY - STRIP_HOLE_Y})`, filter: `url(#${id}-lift)` },
+    overlays.push(n('g', { 'data-role': 'renewal-strip', 'data-piece': 'tab', 'data-year': 1951, 'data-mount': mount, transform: `translate(${x} ${slotY - STRIP_HOLE_Y})`, filter: `url(#${id}-lift)` },
       ...renewalStrip(stripWidth, holeXs.map((cx) => cx - x), parts, false)));
     overlays.push(...holeXs.map((cx) => bolt(cx, slotY)));
   }
   if (fitted && renewed) {
-    overlays.push(n('g', { 'data-role': 'renewal-tab', 'data-year': r.year, 'data-mount': mount, transform: `translate(${w - TAB.width} 0)`, filter: `url(#${id}-lift)` },
+    overlays.push(n('g', { 'data-role': 'renewal-tab', 'data-piece': 'tab', 'data-year': r.year, 'data-mount': mount, transform: `translate(${w - TAB.width} 0)`, filter: `url(#${id}-lift)` },
       ...renewalTab(r.year, `${id}-totem`, parts, false, L, !!dies)));
     overlays.push(...TAB_HOLE_YS.map((cy) => bolt(w - TAB.width + TAB_CX, cy)));
   }
@@ -325,7 +325,7 @@ export function buildBcScene(design: BcDesign, parts: Parts, scope = 'bc-plate')
   };
   const plate = [
     n('g', { mask: `url(#${id}-holes)` }, ...base,
-      n('g', { ...(embossed ? { filter: `url(#${id}-relief)` } : {}), 'data-role': 'inscriptions' }, ...inscriptions)),
+      n('g', { ...(embossed ? { filter: `url(#${id}-relief)` } : {}), 'data-role': 'inscriptions', 'data-relief': 'raised' }, ...inscriptions)),
     ...overlays,
   ];
   return n('svg', { xmlns: 'http://www.w3.org/2000/svg', viewBox: `0 0 ${w} ${fullHeight}`, width: w, height: fullHeight, role: 'img', 'aria-label': `British Columbia ${r.year}: ${serial}` },
