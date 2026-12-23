@@ -151,7 +151,7 @@ function decalBase(id: string, label: string, source: typeof SRC.md, w: number, 
     rim: kind === 'acme' ? { inset: 4, width: 1 } : { inset: 4, width: 1.5 }, decal: at.decal,
     legends: [line('BEAUTIFUL', at.slogan, 'slogan'), ...(at.province ? [line('BRITISH COLUMBIA', at.province, 'province')] : []),
       ...(at.left ? [line('BRITISH', at.left, 'province-left')] : []), ...(at.right ? [line('COLUMBIA', at.right, 'province-right')] : [])],
-    serial: { x: at.serial[0], baseline: at.serial[1], cap: at.serial[2], maxWidth: at.serial[3], die: serialDie, separator: sep,
+    serial: { x: at.serial[0], baseline: at.serial[1], cap: at.serial[2], maxWidth: at.serial[3], die: serialDie, ...(kind === '1979' ? { cell: 57 } : {}), separator: sep,
       ...(kind === 'acme' ? {profiles: photographedFace(serialDie, 'ham-radio-1977-acme', source), kerning: {'7A': 7}, spacing: -3, maxWidth: 279} : {}) },
   });
 }

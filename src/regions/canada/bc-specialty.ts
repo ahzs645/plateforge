@@ -514,7 +514,7 @@ const consular: PlateFormat[] = [
       background: '#013f88', ink: '#f0f0f0', radius: 5, rim: { inset: 3, width: 1.4 }, holeAt: { x: [0.2, 0.8], y: [0.07, 0.93] },
       legends: [die('BEAUTIFUL', 154, 22.5, 14.5, 'bc-legend-acme', 'legend-top', { maxWidth: 137, spread: true }),
         die('BRITISH', 44.5, 122.5, 14.5, 'bc-legend-acme', 'legend-left', { maxWidth: 69, spread: true }), die('COLUMBIA', 245.5, 122, 14.5, 'bc-legend-acme', 'legend-right', { maxWidth: 88, spread: true }), consulLegend(86, 84, 42, 'bc-acme-1979', 132)],
-      serial: { x: 213, baseline: 97, cap: 69, maxWidth: 112, die: 'bc-acme-1979' },
+      serial: { x: 213, baseline: 97, cap: 69, maxWidth: 112, die: 'bc-acme-1979', cell: 57 },
       decal: well(84, 107, 111, 37),
     }),
     grammar: paddedGrammar([[2, 100], [601, 999]]), decals: [1979, 1986],

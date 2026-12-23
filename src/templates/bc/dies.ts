@@ -8,8 +8,8 @@ import { dieProfile } from '../dies/profiles';
 import type { SvgNode } from '../svg-scene';
 
 /** Room per character and per separator, cap-height units, where only the passenger plates of a maker are block-set. */
-export interface DieBlocks { cell: number; separatorCell: number }
-export interface BcDieSet { serial: string; legend: string; separator: '·' | '-'; blocks?: DieBlocks }
+export interface DieCells { cell: number; separatorCell: number }
+export interface BcDieSet { serial: string; legend: string; separator: '·' | '-'; blocks?: DieCells }
 
 export function bcDieSet(design: Record<string, unknown>): BcDieSet {
   const year = Number(design.year);
@@ -32,7 +32,7 @@ export function bcDieSet(design: Record<string, unknown>): BcDieSet {
  * letter spacing to reach the slot width instead of stretching.
  */
 export function dieLabel(profileId: string, value: string, x: number, baseline: number, size: number, maxWidth: number,
-  ink: string, role: string, spread = false, blocks?: DieBlocks): SvgNode | null {
+  ink: string, role: string, spread = false, blocks?: DieCells): SvgNode | null {
   // A spread legend has its own even gaps, not the serial blocks of a die it borrows.
   const profile = spread ? { ...dieProfile(profileId), cell: undefined } : { ...dieProfile(profileId), ...blocks };
   if (!value || !dieSupports(profile, value)) return null;

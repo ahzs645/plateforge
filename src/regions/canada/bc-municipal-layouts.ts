@@ -433,7 +433,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['.', 'box-heavy', 'across', 14.6, 86.5, 16.6, 89.6],
       ['VICTORIA', 'box-heavy', 10, 84.7, 6, 92.4, 91],
     ],
-    serial: ['200', 'bc-porcelain-1914', 22.3, 30.4, 75.1, 90.5, 1.6],
+    serial: ['200', 'bc-porcelain-1914', 22.3, 30.4, 75.1, 90.5, -2.4],
     holes: [['slot', [27.2, 72.5], [8.5], 16]],
     rules: [[17, 0, 100], [81.8, 0, 100]],
   },
