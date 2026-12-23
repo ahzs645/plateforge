@@ -65,11 +65,11 @@ const serial: DieProfile = {
 
 const overrun: DieProfile = {
   id:'bc-carrier-overrun-1974',label:'Motor Carrier · 1974 overrun large serial (approximation)',
-  params:{width:58,stroke:9,curve:'box',boxRadius:12,tracking:16,narrow:.8,wide:1,
-    one:'flag-base',two:'curved',three:'round',four:'open',six:'curved',seven:'straight',nine:'straight',dash:{width:27,y:50,weight:10}},
+  params:{width:53,stroke:14,curve:'box',boxRadius:20,tracking:10,narrow:.8,wide:1,
+    one:'flag-base',two:'curved',three:'round',four:'closed',six:'curved',seven:'straight',nine:'straight',dash:{width:20,y:52,weight:14}},
   allowResearchReplacement:false,
   evidence:{status:'legend-approximation',specimens:[{title:'BCpl8s · 1974 overrun 19-435 (Dave Hollins Collection)',url:'https://www.bcpl8s.ca/images/MotorCarrier/1974-19435(mid).jpg'}],
-    notes:'Geometric approximation of the large, lighter serial on the full-size 1974 overrun layout. The photographed 19-435 establishes arrangement and relative scale; all glyphs remain constructed, without a recovered alphabet, exact contour, measured physical size or manufacturer attribution. This does not reuse the small heavy 1972 serial as if it were the same tooling.'},
+    notes:'Geometric approximation of the large serial on the full-size 1974 overrun layout. The photographed 19-435 establishes arrangement and relative scale; all glyphs remain constructed, without a recovered alphabet, exact contour, measured physical size or manufacturer attribution. This does not reuse the small heavy 1972 serial as if it were the same tooling.'},
 };
 
 export const BC_CARRIER_1970S_PROFILES: readonly DieProfile[] = [province,motor,classLetters,commission,serial,overrun];

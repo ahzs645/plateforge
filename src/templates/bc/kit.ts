@@ -221,7 +221,7 @@ function serialNodesInContext(recipe: KitRecipe, serial: string, ink: string): S
       textAnchor: 'middle', 'data-role': 'serial', 'data-lettering': 'typeface-proxy' }, serial.replace('-', ''))], fit: 'natural' };
   }
   if (s.prefix) {
-    const match = /^([A-Z]+)(\d+)$/.exec(serial);
+    const match = /^([A-Z]+)-?(\d+)$/.exec(serial);
     if (match) {
       const prefix = buildDieText({text: match[1], profile: dieProfile(s.prefix.die),
         x: s.prefix.x, baseline: s.prefix.baseline, capHeight: s.prefix.cap,

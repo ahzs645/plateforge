@@ -7,6 +7,7 @@
  * BCpl8s photographs: several classes per base, medians where the plates disagree by a unit or two.
  */
 import '../../templates/dies/bc-class-legends';
+import '../../templates/dies/early-trailer';
 import './bc-flag'; // registers the passenger flag shell reused below
 import type {KitArt, KitDecal, KitRecipe, KitSerial, KitShape, KitText} from '../../templates/bc/kit';
 import {dieProfile} from '../../templates/dies/profiles';
@@ -51,12 +52,30 @@ export function serialOn(b: Sized, p: SerialPlace, die: string, more: Partial<Ki
 export const DOT = {kind: 'dot'} as const, GAP = {kind: 'gap'} as const;
 type Layout = Pick<KitRecipe, 'legends' | 'serial'>;
 
+// ── Stacked-year bases, 1936–51 ──────────────────────────────────────────────
+interface Stacked { place: SerialPlace; province: [from: number, to: number, baseline: number, cap: number]; year: [x: number, upper: number, lower: number, cap: number] }
+/** The year stands one figure over the other at the right edge; each length of plate has its own cap height. */
+export const STACKED: Readonly<Record<'1936' | 'short' | 'long' | 'dealer', Stacked>> = {
+  '1936': {place: {x: 138, baseline: 92.5, cap: 68.5, pitch: 49.5, gaps: {dot: 14}, max: 262}, province: [19, 279, 120.5, 17.5], year: [280, 52.5, 78, 18]},
+  short: {place: {x: 141, baseline: 93.5, cap: 74.5, pitch: 50, gaps: {dot: 14}, max: 262}, province: [18, 281, 126, 22], year: [281, 46.3, 92, 27.5]},
+  long: {place: {x: 142, baseline: 81, cap: 64, pitch: 43, gaps: {dot: 15}, max: 272}, province: [21, 280, 107, 18], year: [284, 43, 75, 25]},
+  dealer: {place: {x: 145.5, baseline: 95.6, cap: 72, pitch: 50, max: 262}, province: [20, 285, 124.6, 20], year: [281, 46, 94, 27]},
+};
+export function baseStacked(b: Sized, kind: keyof typeof STACKED, die: string, year: readonly [string, string] = ['{y1}', '{y2}'], more: Partial<KitSerial> = {}): Layout {
+  const {place, province, year: [x, upper, lower, cap]} = STACKED[kind];
+  return {
+    legends: [letter(b, year[0], x, upper, cap, die, 'year-decade'), letter(b, year[1], x, lower, cap, die, 'year-unit'),
+      across(b, 'BRITISH COLUMBIA', ...province, 'bc-legend-1940', 'province')],
+    serial: serialOn(b, place, die, {separator: DOT, ...more}),
+  };
+}
+
 // ── Oakalla annual bases, 1955–78 ────────────────────────────────────────────
 const OAKALLA = {pitch: 44.5, gaps: {dot: 10, dash: 10, space: 10}};
 export const OAKALLA_1955: SerialPlace = {x: 151, baseline: 99.5, cap: 76, ...OAKALLA};
 export const OAKALLA_1964: SerialPlace = {x: 151, baseline: 109.5, cap: 75.5, ...OAKALLA};
 
-const L55 = 'bc-class-1955', L64 = 'bc-class-1964', L79 = 'bc-class-1979';
+const L55 = 'bc-class-1955', L64 = 'bc-class-1964', L79 = 'bc-class-1979', Y64 = 'bc-class-1964-year';
 
 /** 1955–63: BRITISH COLUMBIA and the year on one line under the serial. */
 export function base1955(b: Sized, more: Partial<KitSerial> = {}): Layout {
@@ -74,25 +93,25 @@ export function base1958(b: Sized, more: Partial<KitSerial> = {}): Layout {
   };
 }
 
-const splitProvince = (b: Sized) => [across(b, 'BRITISH', 44, 118, 128.8, 14.6, L64, 'province-left'), across(b, 'COLUMBIA', 156, 260, 128.8, 14.6, L64, 'province-right')];
-const topYear = (b: Sized) => across(b, '{yy}', 256, 288, 27.5, 15.5, L64, 'year');
-const topCentury = (b: Sized) => across(b, '19', 15, 46, 27.5, 15.5, L64, 'century');
+const splitProvince = (b: Sized, boxed = false) => [across(b, 'BRITISH', boxed ? 47 : 44, boxed ? 123 : 118, 128.8, 14.6, L64, 'province-left'), across(b, 'COLUMBIA', boxed ? 184 : 156, boxed ? 286 : 260, 128.8, 14.6, L64, 'province-right')];
+const topYear = (b: Sized) => across(b, '{yy}', 256, 288, 27.5, 15.5, Y64, 'year');
+const topCentury = (b: Sized) => across(b, '19', 15, 46, 27.5, 15.5, Y64, 'century');
 /** Spans of the words that take the BEAUTIFUL strip’s place on this base. */
 const TOP_1964: Spans = {BEAUTIFUL: [96, 207], 'COMM-TLR-': [86, 202], REPAIRER: [99, 201], PRORATE: [92, 208]};
 
-export type Annual = 'low-year' | 'top-year' | 'split' | 'whole';
+export type Annual = 'low-year' | 'top-year' | 'boxed' | 'split' | 'whole';
 /**
  * 1964–78: the top word over the serial. `low-year` (1964) keeps the date beside the province;
- * `top-year` (1965–67) and `split` (1968–75, 19 … yy) part BRITISH from COLUMBIA; `whole` (the 1976
+ * `boxed` (early 1965) leaves room for a stamped sticker box between BRITISH and COLUMBIA; `top-year` (1965–67) and `split` (1968–75, 19 … yy) part BRITISH from COLUMBIA; `whole` (the 1976
  * dealer, repairer and agreement plates) has the split date over an unbroken province.
  */
 export function base1964(b: Sized, die: string, kind: Annual, top = 'BEAUTIFUL', more: Partial<KitSerial> = {}): Layout {
   const [from, to] = kind === 'low-year' ? [91, 211] : TOP_1964[top];
   return {
     legends: [across(b, top, from, to, 27.3, 15, L64, 'top-legend'),
-      ...(kind === 'low-year' ? [across(b, 'BRITISH COLUMBIA', 18, 232, 130.8, 15.6, L64, 'province'), across(b, '{yy}', 255, 288, 132.5, 19, L64, 'year')]
-        : [topYear(b), ...(kind === 'top-year' ? [] : [topCentury(b)]),
-          ...(kind === 'whole' ? [across(b, 'BRITISH COLUMBIA', 39, 261, 129.8, 14.4, L64, 'province')] : splitProvince(b))])],
+      ...(kind === 'low-year' ? [across(b, 'BRITISH COLUMBIA', 18, 232, 130.8, 15.6, L64, 'province'), across(b, '{yy}', 255, 288, 132.5, 19, Y64, 'year')]
+        : [topYear(b), ...(kind === 'top-year' || kind === 'boxed' ? [] : [topCentury(b)]),
+          ...(kind === 'whole' ? [across(b, 'BRITISH COLUMBIA', 39, 261, 129.8, 14.4, L64, 'province')] : splitProvince(b, kind === 'boxed'))])],
     serial: serialOn(b, OAKALLA_1964, die, {separator: DOT, ...more}),
   };
 }
@@ -106,7 +125,7 @@ export function base1976(b: Sized, die: string, top = 'BEAUTIFUL', more: Partial
   return {
     shapes: [...corner(11, 53), ...corner(289, 247)],
     legends: [across(b, top, from, to, 29, 14.4, L64, 'top-legend'), across(b, 'BRITISH COLUMBIA', 26, 247, 129.5, 14, L64, 'province'),
-      across(b, '76', 260, 288, 134, 14, L64, 'base-year')],
+      across(b, '76', 260, 288, 134, 14, Y64, 'base-year')],
     serial: serialOn(b, {...OAKALLA_1964, x: 150.5, baseline: 110.7, cap: 74.5}, die, {separator: DOT, ...more}),
     decal: wellAt(b, 255, 6, 34, 21.5, {rx: 1, frame: false}),
   };
@@ -115,7 +134,7 @@ export function base1976(b: Sized, die: string, top = 'BEAUTIFUL', more: Partial
 export function baseStackedBC(b: Sized, word: string, die: string): Layout {
   return {
     legends: [letter(b, 'B', 36, 63.5, 29.5, L64, 'bc-0'), letter(b, 'C', 36, 105, 29.5, L64, 'bc-1'),
-      across(b, word, word === 'MANUFACTURER' ? 31 : 26, word === 'MANUFACTURER' ? 229 : 208, 131.5, 17, L64, 'class-word'), across(b, '{yy}', 254, 286, 133, 18, L64, 'year')],
+      across(b, word, word === 'MANUFACTURER' ? 31 : 26, word === 'MANUFACTURER' ? 229 : 208, 131.5, 17, L64, 'class-word'), across(b, '{yy}', 254, 286, 133, 18, Y64, 'year')],
     serial: serialOn(b, {...OAKALLA_1964, x: 163, baseline: 106, cap: 73.5, max: 236}, die, {separator: DOT}),
   };
 }
@@ -155,15 +174,24 @@ export function flagSerial(b: Sized, die: string, more: Partial<KitSerial> = {},
     art: {art: 'bc-spirit-flag', x: 0, y: units(b, flag.y), width: units(b, flag.width), height: units(b, flag.height)}}, ...more});
 }
 /**
- * Class plates carry the reviewed passenger alphabets of the flag era, whole. Its traced 4 and B come
- * from blurred photographs and are visibly heavier than their neighbours, so those two are drawn at
- * the alphabet's own weight.
+ * Astrographic cut class plates with two sets of dies: the squarer non-passenger ones (0000-MB,
+ * F6-6373, TR-0826) and the round Classic ones (G1-3660, T0-1942, H3-5176). Each recipe starts from
+ * the set its photographed plate shows. Both use the reviewed passenger-flag alphabet whole; a few of
+ * its traces come from blurred photographs and stand out as heavier or lighter than their neighbours,
+ * so those characters are drawn at the alphabet's own weight.
  */
 export const FLAG_ALPHABET: Pick<KitSerial, 'profiles' | 'researchFormats'> = {
-  profiles: {'bc-astro-3': {...dieProfile('bc-astro-3'), researchExcept: '4B'}},
-  researchFormats: {'bc-astro-3': '1985-flag', 'bc-astro-4': '1985-flag'},
+  profiles: {'bc-astro-3': {...dieProfile('bc-astro-3'), researchExcept: '4B'}, 'bc-astro-4': {...dieProfile('bc-astro-4'), researchExcept: '24M', filledStroke: 1}},
+  researchFormats: {'bc-astro-3': '1985-flag', 'bc-astro-4': '1985-flag', 'bc-waldale': '2001-flag'},
 };
+export type AstroDie = 'bc-astro-3' | 'bc-astro-4';
+/** The round Classic dies. */
+export const CLASSIC: {die: AstroDie} = {die: 'bc-astro-4'};
+/** Waldale's characters on the small plates are painted heavier than on full-size ones; its traced 4 is heavier again. */
+export const WALDALE_SMALL = {...dieProfile('bc-waldale'), researchExcept: '4', filledStroke: 2.5, params: {...dieProfile('bc-waldale').params, stroke: 13}};
 export const DIES_FLAG = [{id: 'bc-astro-3', label: 'Astrographic · non-passenger dies'}, {id: 'bc-astro-4', label: 'Astrographic · Classic'}, {id: 'bc-waldale', label: 'Waldale'}];
+/** The same choice for plates photographed with the Classic dies. */
+export const DIES_FLAG_CLASSIC = [DIES_FLAG[1], DIES_FLAG[0], DIES_FLAG[2]];
 
 /** Flat screened lettering over a photographed span. */
 export const printed = (b: Sized, text: string, from: number, to: number, baseline: number, cap: number, die: string, role: string, color: string): KitText =>
@@ -181,6 +209,7 @@ export interface FlagOptions {
   /** Class word printed in place of the slogan, with British / Columbia beside the well. */
   word?: string;
   sloganColor?: string; serialColor?: string;
+  die?: AstroDie;
   extra?: Partial<KitRecipe>;
 }
 /** The passenger flag shell with a class serial: numbers and letters in any split around the flag. */
@@ -190,7 +219,7 @@ export function flagBase(id: string, label: string, source: KitRecipe['source'],
     ...shell, id, label, source, ink: o.serialColor ?? shell.ink, fontLegends: [],
     legends: o.word ? [printed(b, o.word, FLAG_WORDS[o.word][0], FLAG_WORDS[o.word][1], 37.5, 15.2, 'bc-class-serif', 'class-word', FLAG_BLUE), ...flanks(b)] : [],
     art: o.word ? [] : [sloganArt(b, o.sloganColor)],
-    serial: flagSerial(b, 'bc-astro-3', FLAG_ALPHABET),
+    serial: flagSerial(b, o.die ?? 'bc-astro-3', FLAG_ALPHABET),
     ...(o.dual ? {} : {decal: wellAt(b, 94, 113, 112, 32)}),
     note: 'Flag-base reconstruction: flat screened legends and flag, embossed serial. The slogan and class words are outlined from photographs. Flag artwork, paint and dies are approximate. Validation checks the documented format, not a real registration.',
     ...o.extra,
@@ -253,6 +282,7 @@ export interface SmallFlagOptions {
   /** Printed word in place of the slogan, with British / Columbia at the sides. */
   word?: string;
   place?: Partial<FlagPlace>;
+  die?: AstroDie;
 }
 /** Small flag plate: slogan, serial split by the flag, wells at bottom centre. */
 export function smallFlag(b: Base, o: SmallFlagOptions): Pick<KitRecipe, 'legends' | 'fontLegends' | 'art' | 'serial' | 'decal' | 'extraWells' | 'rim' | 'radius'> {
@@ -263,7 +293,7 @@ export function smallFlag(b: Base, o: SmallFlagOptions): Pick<KitRecipe, 'legend
     legends: [...(o.word ? [printed(b, o.word, 97, 208, 46.5, 16, 'bc-class-serif', 'class-legend', FLAG_BLUE),
       printed(b, 'British', 20, 56, 149, 8, 'bc-class-serif-bold', 'province-left', FLAG_BLUE), printed(b, 'Columbia', 237, 288, 149, 8, 'bc-class-serif-bold', 'province-right', FLAG_BLUE)] : []),
       ...(o.left ? [side(o.left, 19, o.left === 'MC' ? 52 : 64, 'class-legend-left')] : []), ...(o.right ? [side(o.right, 227, 283, 'class-legend-right')] : [])],
-    serial: flagSerial(b, 'bc-astro-3', {...FLAG_ALPHABET, color: shell.ink}, {...SMALL_FLAG, baseline: SMALL_FLAG.baseline + d / 2, ...o.place}),
+    serial: flagSerial(b, o.die ?? 'bc-astro-3', {...FLAG_ALPHABET, profiles: {...FLAG_ALPHABET.profiles, 'bc-waldale': WALDALE_SMALL}, researchFormats: {'bc-astro-3': '1985-flag', 'bc-astro-4': '1985-flag'}, color: shell.ink}, {...SMALL_FLAG, baseline: SMALL_FLAG.baseline + d / 2, ...o.place}),
     decal: o.wells === 'none' ? null : o.wells === 'single' ? wellAt(b, 79, 133 + d, 148, 45) : wellAt(b, 135, 133 + d, 87, 44),
     extraWells: o.wells === 'dual' ? [wellAt(b, 79, 133 + d, 48, 44)] : [],
   };

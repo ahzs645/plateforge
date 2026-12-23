@@ -24,10 +24,12 @@ registerDieProfile(
   classLegend('1964', '1964–78 bases', {width: 72, stroke: 14, curve: 'stadium', tracking: 14, narrow: 0.3, wide: 1.36,
     one: 'plain', three: 'round', four: 'closed', seven: 'straight', dash: {width: 40}},
   [chapter('Commercial Truck 1964–1971', 'CommercialTruck1964-1971.html'), chapter('Repairer', 'Repairer.htm')]),
-  classLegend('1979', '1979 base', {width: 57, stroke: 13, curve: 'stadium', tracking: 16, narrow: 0.36, wide: 1.36,
+  classLegend('1979', '1979 base', {width: 63, stroke: 15, curve: 'stadium', tracking: 15, narrow: 0.36, wide: 1.36,
     one: 'flag', three: 'round', four: 'closed', seven: 'straight', dash: {width: 34}},
   [chapter('Dealer', 'Dealer.htm'), chapter('Commercial Truck 1979–1986', 'CommercialTruck1979-1986.html')],
   {'/': {advance: 40, paths: ['M4 108 L36 -8']}}),
+  classLegend('1964-year', '1964–78 year figures', {width: 94, stroke: 17, curve: 'stadium', tracking: 14, narrow: 0.3, wide: 1.3, one: 'plain', three: 'round', four: 'closed', seven: 'straight'},
+  [chapter('Commercial Truck 1964–1971', 'CommercialTruck1964-1971.html'), chapter('Dealer', 'Dealer.htm')]),
 );
 
 type Outlines = Readonly<Record<string, {advance: number; paths: string[]}>>;
@@ -35,7 +37,7 @@ const filled = (outlines: Outlines): DieProfile['overrides'] => Object.fromEntri
 /** The screened old-style serif of the flag era. A word needing a letter nobody has traced is refused, not patched. */
 function screenedSerif(id: string, label: string, overrides: DieProfile['overrides'], notes: string, filledStroke?: number): DieProfile {
   return {id, label, filledStroke, params: {width: 80, stroke: 12, curve: 'stadium', tracking: 3, narrow: 0.5, wide: 1.2, one: 'plain', three: 'round', four: 'closed', seven: 'straight'},
-    overrides: {' ': {advance: 52, paths: [], fill: true}, ...overrides}, allowConstructedFallback: false, allowResearchReplacement: false,
+    overrides: {' ': {advance: 26, paths: [], fill: true}, ...overrides}, allowConstructedFallback: false, allowResearchReplacement: false,
     evidence: {status: 'specimen-matched', specimens: [chapter('Dealer', 'Dealer.htm'), chapter('Transporter', 'Transporter.htm'), chapter('Floater', 'Floater.htm'), chapter('Manufacturer', 'Manufacturer.htm')],
       notes: `Outlines traced from the printing on photographed plates, not taken from a font. ${notes}`}};
 }
