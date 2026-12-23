@@ -15,7 +15,7 @@ export const PG_DIGITS: DieProfile = {id:'municipal-prince-george-digits',label:
  '5':{advance:68,cap:'round',paths:['M60 0 H8 V48 C23 38 59 34 59 67 C59 110 1 113 2 82']},
  '9':{advance:68,cap:'round',paths:['M58 31 C58 -11 4 -11 4 31 C4 71 58 71 58 31 C58 69 44 100 11 100']},
 },allowResearchReplacement:false,evidence:{status:'legend-approximation',specimens:[pg],notes:'Observed1/5/9 reconstructed as consistent rounded strokes and broad serif1. Other generated serial digits remain geometric candidates; this single specimen does not certify the entire numeral set.'}};
-export const VANCOUVER_SERIAL: DieProfile = {id:'municipal-vancouver-embossed',label:'Vancouver centennial base · embossed serial',params:{width:60,stroke:17,curve:'box',boxRadius:17,tracking:27,one:'flag',seven:'curved',narrow:.65},overrides:{
+export const VANCOUVER_SERIAL: DieProfile = {id:'municipal-vancouver-embossed',label:'Vancouver centennial base · embossed serial',params:{width:58,stroke:13,curve:'box',boxRadius:17,tracking:27,one:'flag',seven:'curved',narrow:.65},overrides:{
  '1':{advance:63,cap:'round',paths:['M12 4 H33 V89 Q33 100 54 100 M4 100 H58']},
  '7':{advance:65,cap:'round',paths:['M2 0 H60 Q64 0 56 13 Q33 45 23 100']},
 },allowResearchReplacement:false,evidence:{status:'legend-approximation',specimens:[{title:'BCpl8s · Vancouver taxi 1996 ·1071',url:'https://www.bcpl8s.ca/images/Municipal/Vancouver/1996-1071(XL).jpg'}],notes:'Embossed1071 has slab-footed1, rounded rectangular0 and curved7; it differs from the screened Frankfurter inscriptions. Observed1/7 are geometric reconstructions; unobserved digits remain construction candidates. Maker and exact tooling unconfirmed.'}};
