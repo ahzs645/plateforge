@@ -60,11 +60,11 @@ export interface PlateFacts {
 /** How the plate was made. Pressed and painted unless the design's record says otherwise. */
 export function constructionOf({ id, description = '', construction, material }: PlateFacts): Construction {
   for (const [ids, { base, ...rest }] of RECORDED) if (ids.test(id)) return { ...base, ...rest };
-  const tag = /^(bicycle|municipal|trade)-/.test(id) && /\b(unpainted (?:round )?tin|brass|(?:bare|die-cut) alumini?um|bare metal)\b/i.exec(description)?.[1].toLowerCase();
+  const tag = /^(bicycle|municipal|trade)-/.test(id) && /\b(unpainted (?:round )?tin|brass(?! tab)|(?:bare|die-cut|round) alumini?um|aluminium plate|bare metal)\b/i.exec(description)?.[1].toLowerCase();
   if (tag) {
     const [label, surface, thickness]: [string, Surface, number] = tag === 'brass' ? ['Stamped brass', 'brass', 1]
       : tag.endsWith('tin') ? ['Stamped tin, unpainted', 'tin', 0.5]
-        : tag.endsWith('um') ? ['Stamped aluminum, unpainted', 'aluminum', 0.8] : ['Stamped metal, unpainted', 'aluminum', 0.8];
+        : tag.includes('alumin') ? ['Stamped aluminum, unpainted', 'aluminum', 0.8] : ['Stamped metal, unpainted', 'aluminum', 0.8];
     return { ...PRESSED, label, thickness, relief: 0.7, shoulder: 0.8, rim: 0.6, face: surface, reverse: surface };
   }
   if (construction === 'flat') return FLAT;

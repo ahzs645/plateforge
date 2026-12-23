@@ -25,7 +25,39 @@ export interface PlateLayout {
   holes?: readonly (readonly ['slot' | 'round', x: readonly number[], y: readonly number[], size: number])[];
   /** Upright rules: x, top, bottom, and thickness when it is not the usual hairline. */
   rules?: readonly (readonly [x: number, top: number, bottom: number, thickness?: number])[];
+  /** Level bars: left, right, y and thickness. */
+  bars?: readonly (readonly [left: number, right: number, y: number, thickness: number])[];
 }
+
+/**
+ * The hexagon of Nelson, Oak Bay and Victoria: name, a pair of figures either side of the hole, number.
+ * The five photographed plates agree on the three rows and the hole to about 1 %, so those are shared
+ * (averages); the faces, the outer edge of the pairs and the height of the number are each plate's own.
+ */
+function hexagon(
+  [name, nameDie, nameLeft, nameRight]: readonly [string, string, number, number],
+  [first, second, pairDie, edge, pairWidth]: readonly [string, string, string, number, number],
+  [number, numberDie, left, right, height]: readonly [string, string, number, number, number],
+  annual = true,
+): PlateLayout {
+  const outer = 99.4 - edge, pair = [second, pairDie, 'across', outer - pairWidth, 37.7, outer, 59.1] as const;
+  return {
+    lines: [
+      [name, nameDie, 'across', nameLeft, 11.5, nameRight, 30.7],
+      [first, pairDie, 'across', edge, 37.7, edge + pairWidth, 59.1],
+      annual ? [...pair, '{yy}'] : pair,
+    ],
+    serial: [number, numberDie, left, 76 - height / 2, right, 76 + height / 2],
+    holes: [['round', [50.3], [50.6], 4]],
+  };
+}
+
+/** The Prince George oval: 19 · number · year on one line between the arched words. */
+const princeGeorge = (year: string, yearDie: string, [number, die, left, right]: readonly [string, string, number, number]): PlateLayout => ({
+  lines: [['19', 'condensed', 'across', 7.3, 41, 21.2, 59], [year, yearDie, 'across', 77.6, 40, 94.2, 58.6]],
+  serial: [number, die, left, 40.1, right, 59.2],
+  holes: [['round', [26, 75], [49], 1.7], ['round', [12.5, 87], [28, 73], 1.3]],
+});
 
 export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
   'municipal-prov-1963': {
@@ -785,24 +817,8 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
     serial: ['38', 'block', 45.3, 36.1, 70.4, 66],
     holes: [['slot', [18.5, 81.7], [10.5], 8.7], ['round', [5.8, 94], [9, 88], 1.2]],
   },
-  'bicycle-nelson-hex-1956': {
-    lines: [
-      ['NELSON', 'wide', 'across', 16.2, 12, 81.9, 30],
-      ['19', 'wide', 'across', 12.4, 37.4, 34.2, 58.5],
-      ['56', 'wide', 'across', 64, 36.5, 85.1, 60.7, '{yy}'],
-    ],
-    serial: ['475', 'clarendon', 30.4, 62.5, 67.3, 89.1],
-    holes: [['round', [50], [49], 4]],
-  },
-  'bicycle-nelson-hex-1974': {
-    lines: [
-      ['NELSON', 'wide', 'across', 15.3, 10.6, 82.8, 28.4],
-      ['19', 'serial-bold', 'across', 10.2, 36.5, 28.5, 59.2],
-      ['74', 'serial-bold', 'across', 69.7, 35.6, 90.1, 58.8, '{yy}'],
-    ],
-    serial: ['32', 'serial-bold', 37.9, 64.9, 59.2, 86.2],
-    holes: [['round', [50.3], [50.5], 4]],
-  },
+  'bicycle-nelson-hex-1956': hexagon(['NELSON', 'wide', 15.8, 82], ['19', '56', 'wide', 13.4, 21.4], ['475', 'clarendon', 30.4, 67.3, 26]),
+  'bicycle-nelson-hex-1974': hexagon(['NELSON', 'wide', 15.5, 82.5], ['19', '74', 'serial-bold', 10, 19.4], ['32', 'serial-bold', 38.5, 59.8, 22]),
   'bicycle-oak-bay-1948': {
     lines: [
       ['BICYCLE LICENSE', 'condensed', 'across', 9.4, 16.3, 91.1, 36],
@@ -813,15 +829,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
     serial: ['1460', 'serial-bold', 32.8, 41.8, 67, 61.8],
     holes: [['round', [27, 73.5], [51], 2.8]],
   },
-  'bicycle-oak-bay-hex': {
-    lines: [
-      ['OAK BAY', 'medium', 'across', 17.5, 13.5, 81.9, 30.9],
-      ['19', 'wide', 'across', 13.9, 38.2, 35, 57.1],
-      ['55', 'wide', 'across', 64.9, 37.1, 85.7, 59.2, '{yy}'],
-    ],
-    serial: ['1618', 'clarendon', 26, 62.2, 73.7, 88.2],
-    holes: [['round', [50.7], [51.5], 4]],
-  },
+  'bicycle-oak-bay-hex': hexagon(['OAK BAY', 'medium', 17.5, 81.9], ['19', '55', 'wide', 13.9, 21], ['1618', 'clarendon', 26, 73.7, 26]),
   'bicycle-oak-bay-shield': {
     lines: [
       ['OAK', 'light', 'across', 7.5, 14.8, 31.1, 28.8],
@@ -870,30 +878,9 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
     serial: ['30', 'light-wide', 40.8, 32.3, 62.8, 44.8],
     holes: [['round', [13.3, 87.5], [44], 3]],
   },
-  'bicycle-prince-george-1953': {
-    lines: [
-      ['19', 'condensed', 'across', 7.1, 41.7, 21.3, 59.5],
-      ['53', 'date-box', 'across', 77.5, 39.6, 93.8, 59],
-    ],
-    serial: ['580', 'clarendon', 35, 40.7, 64.4, 59.5],
-    holes: [['round', [26, 75], [49], 1.7], ['round', [12.5, 87], [28, 73], 1.3]],
-  },
-  'bicycle-prince-george-1958': {
-    lines: [
-      ['19', 'condensed', 'across', 7.6, 40.9, 21.1, 59.1],
-      ['58', 'condensed', 'across', 77.9, 40.9, 93.9, 58.6],
-    ],
-    serial: ['333', 'clarendon', 36, 40.4, 64.5, 59.1],
-    holes: [['round', [26, 75], [49], 1.7], ['round', [12.5, 87], [28, 73], 1.3]],
-  },
-  'bicycle-prince-george-1959': {
-    lines: [
-      ['19', 'condensed', 'across', 7.1, 40.5, 21.3, 58.4],
-      ['59', 'date-box', 'across', 77.5, 39.4, 95, 57.9],
-    ],
-    serial: ['86', 'serial-bold', 40.5, 39.1, 60.6, 59.1],
-    holes: [['round', [26, 75], [49], 1.7], ['round', [12.5, 87], [28, 73], 1.3]],
-  },
+  'bicycle-prince-george-1953': princeGeorge('53', 'date-box', ['580', 'clarendon', 35, 64.4]),
+  'bicycle-prince-george-1958': princeGeorge('58', 'condensed', ['333', 'clarendon', 36, 64.5]),
+  'bicycle-prince-george-1959': princeGeorge('59', 'date-box', ['86', 'serial-bold', 40.5, 60.6]),
   'bicycle-trail-1935': {
     lines: [
       ['BICYCLE LICENSE', 'condensed', 'across', 9.9, 16, 90.4, 33.5],
@@ -976,24 +963,8 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
     holes: [['slot', [10.5, 89.5], [9.5, 90], 11]],
     rules: [[76, 11, 95, 1.6]],
   },
-  'bicycle-victoria-1946': {
-    lines: [
-      ['VICTORIA', 'condensed', 'across', 18.1, 10.3, 82.4, 32.4],
-      ['46', 'wide', 'across', 10.2, 38.1, 34.4, 59.3],
-      ['47', 'wide', 'across', 66.2, 38.1, 88.7, 59.3],
-    ],
-    serial: ['4289', 'serial-bold', 25.8, 63.2, 73.5, 87.1],
-    holes: [['round', [50.3], [48], 4]],
-  },
-  'bicycle-victoria-1952': {
-    lines: [
-      ['VICTORIA', 'wide', 'across', 14.4, 11, 82.6, 31.7],
-      ['19', 'wide', 'across', 13.8, 38, 36.2, 59.3],
-      ['52', 'wide', 'across', 64.5, 39.4, 86, 59.1],
-    ],
-    serial: ['5171', 'clarendon', 26, 63.3, 73.5, 89.9],
-    holes: [['round', [50], [54], 4]],
-  },
+  'bicycle-victoria-1946': hexagon(['VICTORIA', 'condensed', 18.1, 82.4], ['46', '47', 'wide', 10.7, 23.2], ['4289', 'serial-bold', 25.8, 73.5, 24], false),
+  'bicycle-victoria-1952': hexagon(['VICTORIA', 'wide', 15, 82.4], ['19', '52', 'wide', 13.9, 21.9], ['5171', 'clarendon', 26, 73.5, 26], false),
   'bicycle-west-vancouver-licence': {
     lines: [
       ['BICYCLE', 'light', 'across', 21.9, 11.9, 81.8, 28],
@@ -1004,12 +975,12 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
     serial: ['852', 'didone', 27.8, 42.5, 76, 65.3],
     holes: [['round', [7, 87], [43], 3]],
   },
-  'bicycle-west-vancouver-license': {
+  'bicycle-west-vancouver-license-two-hole': {
     lines: [
       ['BICYCLE', 'light', 'across', 19.2, 12.6, 79.9, 26.8],
       ['LICENSE', 'light', 'across', 30.1, 29.5, 68.6, 38.5],
       ['WEST', 'light', 'across', 37.6, 62.5, 61.4, 70.8],
-      ['VANCOUVER', 'light', 'across', 23.5, 73.9, 74.8, 83.2],
+      ['VANCOUVER', 'tall-light', 'across', 23.5, 73.9, 74.8, 83.2],
       ['B.C.', 'light', 'across', 39.9, 85.4, 57.8, 93.7],
     ],
     serial: ['2397', 'light-wide', 27, 44.8, 69.9, 57.3],

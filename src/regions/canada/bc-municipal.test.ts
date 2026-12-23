@@ -15,6 +15,8 @@ describe('B.C. municipal and bicycle grammars', () => {
     ok('municipal-vancouver-taxi-1956', 'D 489');
     for (const s of ['00']) { ok('municipal-city-trail', s); ok('municipal-city-chilliwack', s); }
     ok('municipal-city-powell-river', '000');
+    for (const id of ['chilliwack-1935', 'chilliwack-1937', 'mission-1937', 'alberni-1953']) ok(`municipal-city-${id}`, '00');
+    for (const id of ['motor-cycle-1951', 'trailer-1953']) ok(`municipal-vancouver-${id}`, '00');
     for (const s of ['K220', 'P251', 'S127', '096C']) ok('bicycle-vancouver-1940s', s);
   });
   it('rejects out-of-format serials', () => {
@@ -60,10 +62,12 @@ describe('source-specific municipal components',()=>{
  });
 });
 
-import {MUNICIPAL_LAYOUTS} from './bc-municipal-layouts';
+import {MUNICIPAL_LAYOUTS as FIRST_LAYOUTS} from './bc-municipal-layouts';
+import {MORE_MUNICIPAL_LAYOUTS} from './bc-municipal-more-layouts';
 import {MUNICIPAL_STAMPS} from '../../templates/dies/municipal-stamps';
 import {createRng} from '../../core/random';
 import {buildDieText,dieRunWidth} from '../../templates/dies/engine';
+const MUNICIPAL_LAYOUTS={...FIRST_LAYOUTS,...MORE_MUNICIPAL_LAYOUTS};
 describe('measured municipal and bicycle layouts',()=>{
  const full=(key:string)=>MUNICIPAL_STAMPS.some(p=>p.id===`municipal-stamp-${key}`)?`municipal-stamp-${key}`:key;
  it('measures only formats that exist, with dies that hold every character',()=>{
@@ -83,7 +87,9 @@ describe('measured municipal and bicycle layouts',()=>{
  });
  it('keeps numbers of every length clear of holes, rules and the lettering beside them',()=>{
   for(const f of BC_MUNICIPAL_FORMATS){
-   const r=kitRecipe(f.id),s=r.serial,die=dieProfile(s.die),y0=s.baseline-s.cap,y1=s.baseline;
+   const base=kitRecipe(f.id),issues=['',...Object.keys(base.layoutsByYear??{})];
+   for(const issue of issues){
+   const r={...base,...base.layoutsByYear?.[issue]},s=r.serial,die=dieProfile(s.die),y0=s.baseline-s.cap,y1=s.baseline;
    const wide=(text:string,profile:string,cap:number,spacing?:number,maxWidth?:number)=>buildDieText({text,profile:dieProfile(profile),x:0,baseline:0,capHeight:cap,maxWidth,letterSpacing:spacing,anchor:'middle',ink:'#000',role:'x'}).width;
    for(let i=0;i<25;i++){
     const value=f.generate(createRng(`clear:${f.id}:${i}`)).serial;if(!value)continue;
@@ -94,7 +100,27 @@ describe('measured municipal and bicycle layouts',()=>{
     for(const l of r.shapes??[])if(l.kind==='line')clear(l.x1,l.x1,l.y1,l.y2,'a rule');
     for(const t of r.legends??[]){const text=t.text.replace('{yyyy}','1964').replace('{yy}','64'),w=wide(text,t.die!,t.cap,t.spacing)/2;clear(t.x-w,t.x+w,t.baseline-t.cap+.3,t.baseline-.3,t.text);}
    }
+   }
   }
+ });
+ it('draws each photographed issue in its own colours and wording',()=>{
+  const svg=(id:string,palette:string,serial='')=>{const c=kitPalette(id,palette);return serializeSvgNode(buildKitScene(kitRecipe(id),{serial,palette},c));};
+  const words=(id:string,palette:string)=>{const r=kitRecipe(id);return (r.layoutsByYear?.[palette]??r).legends!.map(t=>t.text).join(' ');};
+  expect(words('municipal-city-delta-1957','1958-2')).toMatch(/1958.*SECOND HALF/);
+  expect(words('municipal-city-delta-1957','1957-1')).toMatch(/1957.*FIRST HALF/);
+  expect(words('municipal-city-powell-river-1958','1960')).toMatch(/JAN\..*1960/);
+  expect(svg('municipal-city-surrey-1955','1959-2','8')).toContain('#222220');
+  // A die-cut plate has its paint in the shell, so every issue needs its own.
+  expect(svg('bicycle-nelson-hex-1974','1973','8')).toContain('#0c5aac');
+  for(const f of BC_MUNICIPAL_FORMATS)for(const o of f.fields.find(x=>x.key==='palette')?.options??[])expect(()=>svg(f.id,o.value),`${f.id} ${o.value}`).not.toThrow();
+ });
+ it('gives no period to a plate that nothing dates',()=>{
+  for(const id of ['municipal-city-north-vancouver-taxicab','municipal-city-richmond-taxi-cab','municipal-city-richmond-peddler','municipal-tahsis-undated'])expect(format(id).period,id).toBeUndefined();
+ });
+ it('marks lettering struck into bare metal as sunk, and its frames as raised',()=>{
+  const svg=serializeSvgNode(buildKitScene(kitRecipe('municipal-vancouver-vehicle-1940'),{serial:'2442'}));
+  expect(svg).toContain('data-relief="groove"');expect(svg).toContain('data-relief="raised"');
+  expect(serializeSvgNode(buildKitScene(kitRecipe('municipal-vancouver-disc-1924'),{serial:'205'}))).toContain('data-art="municipal-cut-');
  });
  it('never swaps a stamping die for research lettering of another plate',()=>{
   expect(MUNICIPAL_STAMPS.every(p=>p.allowResearchReplacement===false)).toBe(true);

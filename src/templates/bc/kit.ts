@@ -143,8 +143,10 @@ export interface KitRecipe {
   /** Text derived from the selected issue year and registration number. */
   legendTokens?: (parts: Parts, year?: string) => Record<string, string>;
   serial: KitSerial;
+  /** The lettering is struck into the sheet, not raised: its relief is marked as a groove. Frames stay raised. */
+  incised?: boolean;
   /** Annuals sharing a format may move the date or change the stamping layout. */
-  layoutsByYear?: Readonly<Record<string, Pick<KitRecipe, 'legends' | 'serial'>>>;
+  layoutsByYear?: Readonly<Record<string, Pick<KitRecipe, 'legends' | 'serial'> & Pick<Partial<KitRecipe>, 'art'>>>;
   /** Renewal wells; several for bases with a separate day sticker. */
   decal?: KitDecal | null;
   extraWells?: readonly KitDecal[];
@@ -381,7 +383,8 @@ export function buildKitScene(recipe: KitRecipe, parts: Parts, options: KitScene
     ...(t.shadow ? [fontLegend(t, t.x + t.shadow.dx, t.baseline + t.shadow.dy, t.shadow.color, `${t.role}-shadow`)] : []),
     fontLegend(t, t.x, t.baseline, t.color ?? ink, t.role)]);
   const screenedLegends = recipe.legends.filter(t => t.screened).map(t => text({...t, text: fill(t.text)}, ink));
-  const inscriptions = [...(recipe.shapes ?? []).map((sh) => shape(sh, ink)), ...recipe.legends.filter(t => !t.screened).map((t) => text({ ...t, text: fill(t.text) }, ink)), ...serialNode];
+  const frames = recipe.incised ? (recipe.shapes ?? []).filter((sh) => sh.kind !== 'line') : [];
+  const inscriptions = [...(recipe.shapes ?? []).filter((sh) => !recipe.incised || sh.kind === 'line').map((sh) => shape(sh, ink)), ...recipe.legends.filter(t => !t.screened).map((t) => text({ ...t, text: fill(t.text) }, ink)), ...serialNode];
   const panels = [...(recipe.panels ?? []), ...(recipe.renewalPanel && parts.renewal !== 'base-only' ? [recipe.renewalPanel] : [])]
     .map((p, i) => panel(p, serial, `${id}-panel${i}`, `${id}-lift`));
   const specimenRuns = recipe.serial.specimenRuns?.[serial]?.map(run => ({
@@ -418,7 +421,8 @@ export function buildKitScene(recipe: KitRecipe, parts: Parts, options: KitScene
       n('g', { clipPath: `url(#${id}-shell)`, color: ink, 'data-role': 'artwork' }, ...(recipe.art ?? []).map((a) => artwork(a.art, a, a.role ?? 'artwork'))),
       ...(rim ? [n('rect', { x: rim.inset, y: rim.inset, width: w - 2 * rim.inset, height: h - 2 * rim.inset, rx: rim.radius ?? Math.max(1, recipe.radius - rim.inset), fill: 'none', stroke: rim.color ?? ink, strokeWidth: rim.width, 'data-relief': 'rim' })] : []),
       ...wells, ...decalNodes, ...(placement ? [] : appliedNodes), ...fontLegends, ...screenedLegends,
-      n('g', { 'data-relief': 'raised', ...(recipe.embossed && parts.finish === 'embossed' ? { filter: `url(#${id}-relief)` } : {}) }, ...inscriptions),
+      ...(frames.length ? [n('g', { 'data-relief': 'raised' }, ...frames.map((sh) => shape(sh, ink)))] : []),
+      n('g', { 'data-relief': recipe.incised ? 'groove' : 'raised', ...(recipe.embossed && parts.finish === 'embossed' ? { filter: `url(#${id}-relief)` } : {}) }, ...inscriptions),
       ...(placement ? appliedNodes : [])),
     ...panels);
 }

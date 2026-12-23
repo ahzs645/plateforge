@@ -440,6 +440,51 @@
    {
     "smooth": 2
    }
+  ],
+  "mission50": [
+   "municipal-city-mission-1950",
+   [
+    0.123,
+    0.752,
+    0.902,
+    0.909
+   ]
+  ],
+  "half50": [
+   "municipal-city-mission-1950",
+   [
+    0.235,
+    0.638,
+    0.788,
+    0.737
+   ]
+  ],
+  "burnaby37": [
+   "municipal-city-burnaby-1937",
+   [
+    0.36,
+    0.41,
+    0.625,
+    0.596
+   ]
+  ],
+  "mission19": [
+   "municipal-city-mission-1950",
+   [
+    0.094,
+    0.297,
+    0.274,
+    0.557
+   ]
+  ],
+  "mission50y": [
+   "municipal-city-mission-1950",
+   [
+    0.717,
+    0.295,
+    0.912,
+    0.543
+   ]
   ]
  },
  "sets": {
@@ -453,11 +498,8 @@
     0
    ],
    "2": [
-    "n45",
-    0,
-    {
-     "grow": 2.2
-    }
+    "burnaby37",
+    0
    ],
    "3": [
     "trail42",
@@ -954,6 +996,99 @@
    "T": [
     "cp04",
     15
+   ]
+  },
+  "mission": {
+   "M": [
+    "mission50",
+    0
+   ],
+   "I": [
+    "mission50",
+    1
+   ],
+   "S": [
+    "mission50",
+    2,
+    {
+     "clean": 7
+    }
+   ],
+   "O": [
+    "mission50",
+    5
+   ],
+   "N": [
+    "mission50",
+    6
+   ],
+   ",": [
+    "mission50",
+    7
+   ],
+   "B": [
+    "mission50",
+    8
+   ],
+   "C": [
+    "mission50",
+    10
+   ],
+   ".": [
+    "mission50",
+    11
+   ]
+  },
+  "mission-wide": {
+   "F": [
+    "half50",
+    0
+   ],
+   "I": [
+    "half50",
+    1
+   ],
+   "R": [
+    "half50",
+    2
+   ],
+   "S": [
+    "half50",
+    3
+   ],
+   "T": [
+    "half50",
+    4
+   ],
+   "H": [
+    "half50",
+    5
+   ],
+   "A": [
+    "half50",
+    6
+   ],
+   "L": [
+    "half50",
+    7
+   ]
+  },
+  "mission-date": {
+   "1": [
+    "mission19",
+    0
+   ],
+   "9": [
+    "mission19",
+    1
+   ],
+   "5": [
+    "mission50y",
+    0
+   ],
+   "0": [
+    "mission50y",
+    1
    ]
   }
  }

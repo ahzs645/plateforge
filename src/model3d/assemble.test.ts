@@ -57,6 +57,9 @@ describe('plate materials', () => {
     expect(plateConstruction(plate('1964')).material).toBe('pressed');
     expect(plateConstruction(plate('bicycle-esquimalt')).face).toBe('tin');
     expect(plateConstruction(plate('municipal-vancouver-express-dray-1912')).face).toBe('brass');
+    expect(plateConstruction(plate('municipal-tahsis-1966')).face).toBe('paint'); // only its renewal tab was brass
+    expect(plateConstruction(plate('municipal-vancouver-disc-1919')).label).toBe('Stamped aluminum, unpainted');
+    expect(plateConstruction(plate('municipal-vancouver-disc-1924'))).toMatchObject({ label: 'Stamped metal, unpainted', face: 'aluminum' });
     expect(plateConstruction(plate('events-expo86-booster')).material).toBe('flat');
     expect(plateConstruction(plate('1952'), undefined, 'aluminum').reverse).toBe('aluminum');
   });
