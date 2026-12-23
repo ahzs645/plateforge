@@ -1,6 +1,7 @@
 /** Component-specific municipal lettering; dates are specimen labels, not tooling chronology. */
 import type { DieProfile } from './engine';
 import { registerDieProfile } from './profiles';
+import { figuresOf } from './municipal-stamps';
 import glyphs from './municipal-frankfurter.json';
 import pgGeometry from './municipal-prince-george-glyphs.json';
 const pg = {title: 'BCpl8s · Prince George 1959 · 15', url: 'https://www.bcpl8s.ca/images/Municipal/Prince%20George/1959-15(XL).jpg'};
@@ -15,8 +16,5 @@ export const PG_DIGITS: DieProfile = {id:'municipal-prince-george-digits',label:
  '5':{advance:68,cap:'round',paths:['M60 0 H8 V48 C23 38 59 34 59 67 C59 110 1 113 2 82']},
  '9':{advance:68,cap:'round',paths:['M58 31 C58 -11 4 -11 4 31 C4 71 58 71 58 31 C58 69 44 100 11 100']},
 },allowResearchReplacement:false,evidence:{status:'legend-approximation',specimens:[pg],notes:'Observed1/5/9 reconstructed as consistent rounded strokes and broad serif1. Other generated serial digits remain geometric candidates; this single specimen does not certify the entire numeral set.'}};
-export const VANCOUVER_SERIAL: DieProfile = {id:'municipal-vancouver-embossed',label:'Vancouver centennial base · embossed serial',params:{width:58,stroke:13,curve:'box',boxRadius:17,tracking:27,one:'flag',seven:'curved',narrow:.65},overrides:{
- '1':{advance:63,cap:'round',paths:['M12 4 H33 V89 Q33 100 54 100 M4 100 H58']},
- '7':{advance:65,cap:'round',paths:['M2 0 H60 Q64 0 56 13 Q33 45 23 100']},
-},allowResearchReplacement:false,evidence:{status:'legend-approximation',specimens:[{title:'BCpl8s · Vancouver taxi 1996 ·1071',url:'https://www.bcpl8s.ca/images/Municipal/Vancouver/1996-1071(XL).jpg'}],notes:'Embossed1071 has slab-footed1, rounded rectangular0 and curved7; it differs from the screened Frankfurter inscriptions. Observed1/7 are geometric reconstructions; unobserved digits remain construction candidates. Maker and exact tooling unconfirmed.'}};
+export const VANCOUVER_SERIAL: DieProfile = {id:'municipal-vancouver-embossed',label:'Vancouver centennial base · embossed serial',params:{width:60,stroke:16,curve:'box',boxRadius:17,tracking:27,one:'flag',seven:'curved',narrow:.65},overrides:figuresOf({width:.95,stroke:16,bowl:13,one:60,four:'slim'}),allowResearchReplacement:false,evidence:{status:'legend-approximation',specimens:[{title:'BCpl8s · Vancouver taxi 1996 ·1071',url:'https://www.bcpl8s.ca/images/Municipal/Vancouver/1996-1071(XL).jpg'},{title:'BCpl8s · City of Vancouver',url:'https://www.bcpl8s.ca/Municipal-Vancouver.html'}],notes:'Embossed figures of taxi 1071, for-hire 2571 and commercial permits 2455 and 1266: slab-footed 1, boxed bowls, curved 7 and an open 4. They differ from the screened Frankfurter inscriptions. Monoline construction set against those photographs; 3, 8 and 9 are not photographed. Maker and exact tooling unconfirmed.'}};
 registerDieProfile(MUNICIPAL_FRANKFURTER,PG_WIDE,PG_TALL,PG_DIGITS,VANCOUVER_SERIAL);

@@ -20,5 +20,8 @@ The renderer uses those weights to keep a word in one stroke weight: it rejects 
 filled in, borrows letters only from a source of similar weight, and draws anything still missing at the
 weight of the letters beside it. Run it again when the research registry is rebuilt.
 
+`trace-stamps.py` turns characters on squared-up photographs into filled die outlines; `municipal-stamps.json`
+is the spec behind `src/templates/dies/municipal-stamp-outlines.json` (needs `potracer` as well).
+
 A photograph is one plate. Correct a recipe when several plates, or a plate and its neighbours in the
 same die family, agree; do not chase one plate's stamping error.

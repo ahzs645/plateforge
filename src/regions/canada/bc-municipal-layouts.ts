@@ -34,7 +34,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['75', 'medium', 'across', 58.7, 15.1, 74.1, 26.6, '{yy}'],
       ['MUNICIPAL', 'medium', 'across', 24.2, 72.3, 77.4, 84.4],
     ],
-    serial: ['9999', 'bc-oakalla-1955', 22.6, 32.2, 77.9, 65.9, 4.5],
+    serial: ['9999', 'exempt', 22.6, 32.2, 77.9, 65.9],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
   },
   'municipal-prov-1979': {
@@ -60,7 +60,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['MUNICIPAL', 'medium', 'across', 23.9, 71.6, 76.1, 84.2],
       ['63', 'serial', 14, 86, 32, 92.4, 66.6],
     ],
-    serial: ['13739', 'bc-oakalla-1955', 15, 30, 82.3, 66.1, 4.8],
+    serial: ['13739', 'exempt', 15, 30, 82.3, 66.1],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
   },
   'municipal-exempt-1964': {
@@ -69,7 +69,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['MUNICIPAL', 'medium', 'across', 24, 72.6, 76.3, 85],
       ['64', 'serial', 15, 85.7, 31.4, 93, 67.8],
     ],
-    serial: ['25372', 'bc-oakalla-1955', 14.6, 31.4, 84, 67.8, 5.7],
+    serial: ['25372', 'exempt', 14.6, 31.4, 84, 67.8],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
   },
   'municipal-exempt-1965': {
@@ -78,7 +78,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['MUNICIPAL', 'medium', 'across', 23.2, 74.2, 76.3, 87],
       ['65', 'serial', 14.5, 85.9, 34.7, 92.6, 69.5],
     ],
-    serial: ['28591', 'bc-oakalla-1955', 14.3, 33.4, 81.4, 69.2, 6.1],
+    serial: ['28591', 'exempt', 14.3, 33.4, 81.4, 69.2],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
   },
   'municipal-exempt-1966': {
@@ -87,7 +87,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['MUNICIPAL', 'medium', 'across', 24.4, 75, 78.2, 87.6],
       ['66', 'serial', 15, 88.3, 31.9, 95.2, 69],
     ],
-    serial: ['28569', 'bc-oakalla-1955', 15.6, 32.5, 85.5, 68.7, 6.9],
+    serial: ['28569', 'exempt', 15.6, 32.5, 85.5, 68.7],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
   },
   'municipal-exempt-1967': {
@@ -96,7 +96,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['MUNICIPAL', 'medium', 'across', 23.4, 74.2, 76.9, 88.4],
       ['67', 'serial', 15, 86, 32.5, 93.2, 70.3],
     ],
-    serial: ['29433', 'bc-oakalla-1955', 14.2, 32.7, 83, 68.9, 4.8],
+    serial: ['29433', 'exempt', 14.2, 32.7, 83, 68.9],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
   },
   'municipal-exempt-1968': {
@@ -105,7 +105,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['MUNICIPAL', 'medium', 'across', 24.2, 73.8, 76.3, 86.4],
       ['68', 'serial', 13, 86.5, 34.2, 92.9, 68],
     ],
-    serial: ['40466', 'bc-oakalla-1955', 15.1, 33.6, 83.4, 68.8, 7.9],
+    serial: ['40466', 'exempt', 15.1, 33.6, 83.4, 68.8],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
   },
   'municipal-exempt-1969': {
@@ -114,7 +114,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['MUNICIPAL', 'medium', 'across', 24, 76, 76.5, 87],
       ['69', 'serial', 14, 87.6, 34.5, 94.8, 68.9],
     ],
-    serial: ['20010', 'bc-oakalla-1955', 8.3, 34, 77.4, 69.2, 9.9],
+    serial: ['20010', 'exempt', 8.3, 34, 77.4, 69.2],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
   },
   'municipal-exempt-1970': {
@@ -123,7 +123,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['MUNICIPAL', 'medium', 'across', 23.1, 73.8, 76.7, 87.2],
       ['70', 'serial', 14, 86.2, 32, 94.1, 68.5],
     ],
-    serial: ['61078', 'bc-oakalla-1955', 14.6, 32, 83.9, 67.8, 8.7],
+    serial: ['61078', 'exempt', 14.6, 32, 83.9, 67.8],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
   },
   'municipal-exempt-1971': {
@@ -132,7 +132,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['MUNICIPAL', 'medium', 'across', 23.3, 73.3, 78.3, 86.4],
       ['71', 'serial', 14, 87.4, 31.5, 94.4, 68.8],
     ],
-    serial: ['4400', 'bc-oakalla-1955', 18.9, 32, 75.3, 67.5, 8.4],
+    serial: ['4400', 'exempt', 18.9, 32, 75.3, 67.5],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
   },
   'municipal-exempt-1972': {
@@ -141,7 +141,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['MUNICIPAL', 'medium', 'across', 22.5, 74.1, 76.5, 86.5],
       ['72', 'serial', 13, 86.2, 32.7, 93.1, 68.9],
     ],
-    serial: ['21570', 'bc-oakalla-1955', 10.5, 33, 80.2, 67.8, 11.4],
+    serial: ['21570', 'exempt', 10.5, 33, 80.2, 67.8],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
   },
   'municipal-exempt-1973': {
@@ -150,7 +150,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['MUNICIPAL', 'medium', 'across', 22.6, 72.3, 76.5, 85.1],
       ['73', 'serial', 13.5, 86.2, 30.1, 93.4, 67.5],
     ],
-    serial: ['14521', 'bc-oakalla-1955', 13.1, 32, 80.6, 66.7, 9.9],
+    serial: ['14521', 'exempt', 13.1, 32, 80.6, 66.7],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
   },
   'municipal-exempt-1974': {
@@ -160,7 +160,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['74', 'serial-bold', 'across', 71.7, 13.2, 88.3, 26.6, '{yy}'],
       ['EXEMPT', 'medium', 'across', 31.9, 74.4, 68.4, 86.5],
     ],
-    serial: ['5300', 'bc-oakalla-1955', 22.3, 33.1, 78.1, 68.2, 4.5],
+    serial: ['5300', 'exempt', 22.3, 33.1, 78.1, 68.2],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
   },
   'municipal-city-agassiz': {
@@ -182,7 +182,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
   },
   'municipal-city-burnaby': {
     lines: [
-      ['1952', 'serial', 'across', 31, 14.5, 69, 30],
+      ['1952', 'serial-bold', 'across', 31, 14.5, 69, 30],
       ['BURNABY', 'arched', 'across', 14.2, 40.9, 86.8, 59.4],
     ],
     serial: ['1500', 'clarendon', 34.6, 70.5, 68.5, 86.2],
@@ -208,7 +208,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['ST', 'box', 'across', 24.5, 55, 36.5, 66.5],
       ['HALF', 'wide', 'across', 49.7, 56.2, 86.5, 70.6],
     ],
-    serial: ['6', 'serial', 47, 77.5, 52.6, 91],
+    serial: ['6', 'serial', 46.9, 76.5, 52.9, 91.4],
     holes: [['round', [9, 90.5], [14.5, 85], 2]],
   },
   'municipal-city-delta': {
@@ -228,7 +228,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['41', 'date-box', 'across', 74.4, 47.8, 91.4, 67.3],
       ['SECOND HALF', 'box', 'across', 10, 75, 91.1, 87.2],
     ],
-    serial: ['6', 'block-medium', 44.1, 42.9, 57.1, 73.2],
+    serial: ['6', 'block', 44.1, 42.9, 57.1, 73.2],
     holes: [['round', [8.7, 91], [11, 88], 0.8]],
   },
   'municipal-city-maple-ridge': {
@@ -280,7 +280,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['NORTH VANCOUVER', 'condensed', 'across', 5.5, 57, 94.5, 71.5],
       ['1935', 'date-wide-bold', 'across', 27.4, 73.8, 73.1, 88.5],
     ],
-    serial: ['19', 'block-round', 42.6, 30.7, 59.4, 50.6],
+    serial: ['19', 'block-slab', 42.6, 30.7, 59.4, 50.6],
     holes: [['round', [6.5, 94.5], [11, 88], 1.1]],
   },
   'municipal-city-port-alberni': {
@@ -303,7 +303,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['SECOND HALF', 'box', 'across', 9.5, 76, 91, 87.5],
     ],
     serial: ['00', 'block', 36.5, 42.7, 63.4, 72.9],
-    holes: [['slot', [12, 88], [10.5, 86.5], 7.5]],
+    holes: [['slot', [12, 88], [10, 89], 7]],
   },
   'municipal-city-port-moody': {
     lines: [
@@ -324,7 +324,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['OWELL', 'medium', 'across', 33.3, 21.1, 62.2, 32.6],
       ['R', 'condensed-bold', 'across', 67.6, 16.7, 73, 32.5],
       ['IVER', 'condensed', 'across', 76, 21.3, 92.2, 33.4],
-      ['1', 'block-round', 'across', 30, 71, 34, 86.5],
+      ['1', 'block', 'across', 30, 71, 34, 86.5],
       ['ST', 'condensed-bold', 'across', 35.7, 69, 45.8, 81.4],
       ['HALF', 'medium', 'across', 52.3, 69.2, 88.5, 85.3],
     ],
@@ -333,12 +333,12 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
   },
   'municipal-city-prince-george': {
     lines: [
-      ['1959', 'municipal-prince-george-digits', 'up', 8.3, 13.5, 22.1, 85.7],
-      ['PRINCE', 'municipal-prince-george-wide', 'across', 35.4, 8.2, 82.4, 20.1],
-      ['GEORGE', 'municipal-prince-george-wide', 'across', 27.5, 22.5, 91.5, 35.5],
-      ['VEHICLE', 'municipal-prince-george-tall', 'across', 27.8, 67.5, 89.8, 87.7],
+      ['1959', 'serial-bold', 'up', 8.3, 13.5, 22.1, 85.7],
+      ['PRINCE', 'box-heavy', 'across', 35.4, 8.2, 82.4, 20.1],
+      ['GEORGE', 'box-heavy', 'across', 27.5, 22.5, 91.5, 35.5],
+      ['VEHICLE', 'medium', 'across', 27.8, 67.5, 89.8, 87.7],
     ],
-    serial: ['15', 'municipal-prince-george-digits', 51.4, 40.8, 67.5, 57.7],
+    serial: ['15', 'clarendon', 51.4, 40.8, 67.5, 57.7],
     holes: [['round', [6.5, 94], [9.5, 89], 1.6]],
   },
   'municipal-city-prince-george-1962': {
@@ -367,7 +367,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['HALF', 'condensed', 'across', 74.5, 41.3, 93.4, 53.8],
       ['SAANICH', 'medium', 'across', 28.7, 65.7, 82.5, 83.6],
     ],
-    serial: ['232', 'block-round', 38.4, 34.6, 65.5, 61.9],
+    serial: ['232', 'block-flat3', 38.4, 34.6, 65.5, 61.9],
     holes: [['slot', [10, 90], [9.5, 88], 9.5]],
     rules: [[15.5, 14, 82]],
   },
@@ -388,7 +388,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['36', 'date-box', 'across', 74.1, 48.5, 91.7, 66.3],
       ['SECOND HALF', 'box', 'across', 9.9, 74.9, 90.6, 86.7],
     ],
-    serial: ['3', 'block-medium', 44.1, 42.3, 56.2, 72.7],
+    serial: ['3', 'block', 44.1, 42.3, 56.2, 72.7],
     holes: [['round', [9, 91], [10, 87], 0.8]],
   },
   'municipal-city-trail': {
@@ -409,7 +409,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['66208', 'light', 'across', 23.5, 66, 69, 79],
       ['1958', 'date-box', 11.5, 88.8, 24.5, 95.2, 79.2],
     ],
-    serial: ['CAB 111', 'block-round', 20, 38, 80, 61.5],
+    serial: ['CAB 111', 'block-slab', 20, 38, 80, 61.5],
     holes: [['slot', [11, 89], [8, 91.5], 9.5]],
     rules: [[14.3, 23, 76], [84.5, 23, 76]],
   },
@@ -421,7 +421,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['HALF', 'medium', 'across', 74.9, 43.4, 94.2, 58.2],
       ['WEST VANCOUVER', 'condensed', 'across', 19.5, 71, 94, 88],
     ],
-    serial: ['146', 'block-round', 38.3, 34.9, 65.9, 63.9],
+    serial: ['146', 'block-slab', 38.3, 34.9, 65.9, 63.9],
     holes: [['slot', [10.5, 89.5], [9.5, 89.5], 6.5]],
     rules: [[15.5, 13, 84]],
   },
@@ -458,7 +458,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
   'municipal-vancouver-disc-1931': {
     lines: [
       ['LICENSE', 'condensed-bold', 'across', 30.5, 29.6, 70.7, 40.5],
-      ['1931', 'block', 'across', 36.7, 64.2, 63.5, 74.9],
+      ['1931', 'block', 'across', 36.7, 64, 63.5, 75.1],
     ],
     serial: ['1659', 'box-heavy', 21, 43.5, 78.5, 61.1],
     holes: [['round', [10, 90], [49], 1.3]],
@@ -469,7 +469,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['1950', 'serial-bold', 15, 5, 14, 10.5, 87],
       ['VANCOUVER', 'wide', 'across', 21.4, 70.8, 88, 89.7],
     ],
-    serial: ['3133', 'block-round', 29.3, 32, 79.5, 66.3],
+    serial: ['3133', 'block-slab', 29.3, 32, 79.5, 66.3],
     holes: [['slot', [14, 90], [10, 90], 7]],
   },
   'municipal-vancouver-vehicle-1962': {
@@ -497,7 +497,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['CONVEYANCE', 'wide', 'across', 21.2, 13.6, 90.8, 29.2],
       ['VANCOUVER', 'wide', 'across', 24.9, 68.9, 86.9, 82.4],
     ],
-    serial: ['2522', 'block-round', 38.3, 34.9, 75.2, 62],
+    serial: ['2522', 'block-flat3', 38.3, 34.9, 75.2, 62],
     holes: [['slot', [11, 89], [10, 88], 7]],
     rules: [[15.5, 15, 81]],
   },
@@ -548,7 +548,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
   },
   'municipal-vancouver-taxi-1996': {
     lines: [],
-    serial: ['1071', 'municipal-vancouver-embossed', 23.5, 24.6, 75.5, 46.9],
+    serial: ['1071', 'municipal-vancouver-embossed', 23.5, 22.6, 75.6, 49.2],
   },
   'municipal-vancouver-for-hire-1949': {
     lines: [
@@ -556,7 +556,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['VANCOUVER', 'wide', 'across', 13.6, 73.9, 74.5, 88.3],
       ['1949', 'serial-bold', 14, 90.8, 15.9, 95.6, 85.2],
     ],
-    serial: ['86', 'block-round', 33.8, 34.9, 51.5, 66.6],
+    serial: ['86', 'block', 33.8, 34.9, 51.5, 66.6],
     holes: [['slot', [11, 89], [10, 92], 6]],
     rules: [[86, 16, 85]],
   },
@@ -566,13 +566,13 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['VEHICLE FOR HIRE', 'medium', 'across', 19.2, 13.5, 92.6, 29.7],
       ['VANCOUVER', 'wide', 'across', 25, 70.9, 88.3, 84.7],
     ],
-    serial: ['228', 'block-round', 38.9, 35.1, 66.5, 63.5],
+    serial: ['228', 'block', 38.9, 35.1, 66.5, 63.5],
     holes: [['slot', [11, 89], [10, 88.5], 6.5]],
     rules: [[15.5, 15, 81]],
   },
   'municipal-vancouver-for-hire-1995': {
     lines: [],
-    serial: ['2571', 'municipal-vancouver-embossed', 26.5, 23.3, 72.5, 47.9],
+    serial: ['2571', 'municipal-vancouver-embossed', 26.5, 22.6, 72.5, 48.5],
   },
   'municipal-vancouver-commercial-1972': {
     lines: [
@@ -590,7 +590,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['COMMERCIAL PERMIT', 'medium', 'across', 19.3, 21.6, 93.8, 33.2],
       ['VANCOUVER', 'wide-heavy', 'across', 24.9, 65.5, 87.2, 76.6],
     ],
-    serial: ['1745', 'block-round', 38.5, 38.7, 74.9, 60.3],
+    serial: ['1745', 'block-slab', 38.5, 38.7, 74.9, 60.3],
     holes: [['slot', [18, 82], [9, 90.5], 19]],
     rules: [[15, 23.5, 75]],
   },
@@ -629,7 +629,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['JUNK PEDDLER', 'medium', 'across', 20.3, 13.1, 90.7, 32.9],
       ['VANCOUVER', 'wide', 'across', 25, 71, 87.5, 87],
     ],
-    serial: ['8', 'block-medium', 52.8, 36.2, 60.5, 66],
+    serial: ['8', 'block', 52.8, 36.2, 60.5, 66],
     holes: [['slot', [11, 89], [10, 90], 6.5]],
     rules: [[15.7, 16, 85]],
   },
@@ -649,7 +649,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['FUNERAL CAB', 'wide-heavy', 'across', 22, 22.6, 92, 35.4],
       ['VANCOUVER', 'wide-heavy', 'across', 25.3, 65.6, 87.4, 76.9],
     ],
-    serial: ['15', 'block-round', 48.2, 39, 65.8, 60.6],
+    serial: ['15', 'block-slab', 48.2, 39, 65.8, 60.6],
     holes: [['slot', [12.8, 87], [10.5, 87], 6.3]],
     rules: [[15.5, 24, 76, 1.7]],
   },
@@ -678,7 +678,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['FERNIE', 'condensed', 'across', 17.2, 75.5, 51.8, 90.4],
       ['B.C.', 'condensed-bold', 'across', 64.2, 75.2, 83.1, 90],
     ],
-    serial: ['434', 'serial-open', 39, 34.5, 81, 66],
+    serial: ['434', 'serial-open', 36.8, 35, 80.7, 65.5],
     holes: [['round', [20], [50], 4.3], ['slot', [23.5, 77.5], [8.5], 12.5]],
   },
   'bicycle-fernie': {
@@ -687,7 +687,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['1966', 'date-narrow', 'across', 72, 10.5, 92.5, 26, '{yyyy}'],
       ['FERNIE', 'condensed', 'across', 22.9, 74, 75.7, 90.3],
     ],
-    serial: ['41', 'block-round', 43.1, 33.4, 73.1, 65.5],
+    serial: ['41', 'block-slab', 43.1, 33.4, 73.1, 65.5],
     holes: [['round', [20.5], [51.5], 4.3], ['slot', [23.5, 78.5], [8], 12.5]],
   },
   'bicycle-kelowna-1964': {
@@ -696,7 +696,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['BICYCLE', 'arched-wide', 'across', 23.5, 14, 93, 27],
       ['KELOWNA', 'medium', 'across', 25.3, 73.3, 91.1, 87.8],
     ],
-    serial: ['1394', 'block-medium', 32.1, 36.6, 84.7, 64.6],
+    serial: ['1394', 'block', 32.1, 36.6, 84.7, 64.6],
     holes: [['round', [24.3], [48.5], 4.7], ['slot', [18.7, 81], [10], 14], ['round', [50], [10], 1.6]],
   },
   'bicycle-kelowna-1970': {
@@ -705,7 +705,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['BICYCLE', 'arched-wide', 'across', 23.5, 15, 91.9, 29.4],
       ['KELOWNA', 'medium', 'across', 25.1, 73.5, 90.1, 87.5],
     ],
-    serial: ['5', 'block-medium', 53, 36.9, 63.4, 64.7],
+    serial: ['5', 'block', 53, 36.9, 63.4, 64.7],
     holes: [['round', [24.3], [48.5], 4.7], ['slot', [18.7, 81], [10], 14], ['round', [50], [10], 1.6]],
   },
   'bicycle-nelson-1942': {
@@ -773,7 +773,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['BICYCLE', 'medium', 'across', 28.8, 13.2, 90.8, 30],
       ['NELSON', 'medium', 'across', 30.8, 72.8, 91.4, 87.2],
     ],
-    serial: ['424', 'block-round', 39.9, 35.5, 80, 66.8],
+    serial: ['424', 'block-flat3', 39.9, 35.5, 80, 66.8],
     holes: [['slot', [18.5, 81.7], [10.5], 8.7], ['round', [49], [10], 1.5]],
   },
   'bicycle-nelson-1952': {
@@ -782,14 +782,14 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['BICYCLE', 'medium', 'across', 28.1, 12.8, 89.6, 28.8],
       ['NELSON', 'medium', 'across', 29.7, 70.9, 90.3, 86],
     ],
-    serial: ['38', 'block-round', 45.2, 34, 70.3, 65.4],
+    serial: ['38', 'block', 45.3, 36.1, 70.4, 66],
     holes: [['slot', [18.5, 81.7], [10.5], 8.7], ['round', [5.8, 94], [9, 88], 1.2]],
   },
   'bicycle-nelson-hex-1956': {
     lines: [
       ['NELSON', 'wide', 'across', 16.2, 12, 81.9, 30],
-      ['19', 'serial-bold', 'across', 12.4, 37.4, 34.2, 58.5],
-      ['56', 'serial-bold', 'across', 64, 36.5, 85.1, 60.7, '{yy}'],
+      ['19', 'wide', 'across', 12.4, 37.4, 34.2, 58.5],
+      ['56', 'wide', 'across', 64, 36.5, 85.1, 60.7, '{yy}'],
     ],
     serial: ['475', 'clarendon', 30.4, 62.5, 67.3, 89.1],
     holes: [['round', [50], [49], 4]],
@@ -797,7 +797,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
   'bicycle-nelson-hex-1974': {
     lines: [
       ['NELSON', 'wide', 'across', 15.3, 10.6, 82.8, 28.4],
-      ['19', 'serial', 'across', 10.2, 36.5, 28.5, 59.2],
+      ['19', 'serial-bold', 'across', 10.2, 36.5, 28.5, 59.2],
       ['74', 'serial-bold', 'across', 69.7, 35.6, 90.1, 58.8, '{yy}'],
     ],
     serial: ['32', 'serial-bold', 37.9, 64.9, 59.2, 86.2],
@@ -810,14 +810,14 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['48', 'date-narrow', 'across', 77.8, 41.7, 92.2, 59.9],
       ['OAK BAY', 'wide-heavy', 'across', 9.9, 66.1, 88.3, 86.7],
     ],
-    serial: ['1460', 'block-round', 32.8, 41.8, 67, 61.8],
+    serial: ['1460', 'serial-bold', 32.8, 41.8, 67, 61.8],
     holes: [['round', [27, 73.5], [51], 2.8]],
   },
   'bicycle-oak-bay-hex': {
     lines: [
       ['OAK BAY', 'medium', 'across', 17.5, 13.5, 81.9, 30.9],
-      ['19', 'serial-bold', 'across', 13.9, 38.2, 35, 57.1],
-      ['55', 'serial-bold', 'across', 64.9, 37.1, 85.7, 59.2, '{yy}'],
+      ['19', 'wide', 'across', 13.9, 38.2, 35, 57.1],
+      ['55', 'wide', 'across', 64.9, 37.1, 85.7, 59.2, '{yy}'],
     ],
     serial: ['1618', 'clarendon', 26, 62.2, 73.7, 88.2],
     holes: [['round', [50.7], [51.5], 4]],
@@ -848,7 +848,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['BICYCLE', 'medium', 'across', 29, 13.1, 90.3, 30.2],
       ['PENTICTON', 'medium', 'across', 27.6, 72.8, 91.5, 87.2],
     ],
-    serial: ['27', 'block-round', 46.5, 35.6, 71.5, 65.7],
+    serial: ['27', 'block', 46.5, 35.6, 71.5, 65.7],
     holes: [['slot', [24, 76.5], [8.5], 13.5]],
   },
   'bicycle-penticton-1958': {
@@ -857,7 +857,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['BICYCLE', 'medium', 'across', 29, 13, 90.5, 29],
       ['PENTICTON', 'medium', 'across', 28, 73, 91, 87],
     ],
-    serial: ['858', 'block-medium', 39.9, 35.7, 79.7, 64.9],
+    serial: ['858', 'block', 40, 34.7, 81, 64.4],
     holes: [['slot', [23.5, 77.5], [8.5], 14]],
   },
   'bicycle-port-coquitlam': {
@@ -867,16 +867,16 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['COQUITLAM', 'light', 'across', 28.1, 70.2, 78.1, 80.1],
       ['1960', 'light', 'across', 41.8, 82.1, 64.2, 91.1],
     ],
-    serial: ['30', 'light', 40.8, 32.3, 62.8, 44.8],
+    serial: ['30', 'light-wide', 40.8, 32.3, 62.8, 44.8],
     holes: [['round', [13.3, 87.5], [44], 3]],
   },
   'bicycle-prince-george-1953': {
     lines: [
       ['19', 'condensed', 'across', 7.1, 41.7, 21.3, 59.5],
-      ['53', 'date-narrow', 'across', 77.5, 39.6, 93.8, 59],
+      ['53', 'date-box', 'across', 77.5, 39.6, 93.8, 59],
     ],
     serial: ['580', 'clarendon', 35, 40.7, 64.4, 59.5],
-    holes: [['round', [26, 75], [49], 2], ['round', [12.5, 87], [28, 73], 1.3]],
+    holes: [['round', [26, 75], [49], 1.7], ['round', [12.5, 87], [28, 73], 1.3]],
   },
   'bicycle-prince-george-1958': {
     lines: [
@@ -884,15 +884,15 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['58', 'condensed', 'across', 77.9, 40.9, 93.9, 58.6],
     ],
     serial: ['333', 'clarendon', 36, 40.4, 64.5, 59.1],
-    holes: [['round', [26, 75], [49], 2], ['round', [12.5, 87], [28, 73], 1.3]],
+    holes: [['round', [26, 75], [49], 1.7], ['round', [12.5, 87], [28, 73], 1.3]],
   },
   'bicycle-prince-george-1959': {
     lines: [
       ['19', 'condensed', 'across', 7.1, 40.5, 21.3, 58.4],
       ['59', 'date-box', 'across', 77.5, 39.4, 95, 57.9],
     ],
-    serial: ['86', 'block-round', 40.5, 39.1, 60.6, 59.1],
-    holes: [['round', [26, 75], [49], 2], ['round', [12.5, 87], [28, 73], 1.3]],
+    serial: ['86', 'serial-bold', 40.5, 39.1, 60.6, 59.1],
+    holes: [['round', [26, 75], [49], 1.7], ['round', [12.5, 87], [28, 73], 1.3]],
   },
   'bicycle-trail-1935': {
     lines: [
@@ -937,7 +937,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['LICENSE', 'condensed', 'across', 59.2, 13.4, 94.4, 28.7],
       ['TRAIL', 'extended', 'across', 32.6, 73.5, 82.7, 87.5],
     ],
-    serial: ['31', 'block-medium', 45.6, 36.8, 67.6, 64.9],
+    serial: ['31', 'block', 45.6, 36.8, 67.6, 64.9],
     holes: [['round', [24.3], [50], 4.7], ['slot', [18.5, 81], [9.5], 14], ['round', [50], [10], 1.6]],
   },
   'bicycle-valemount': {
@@ -963,7 +963,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
     lines: [
       ['VANCOUVER', 'medium', 'across', 15, 72.1, 85.5, 90.4],
     ],
-    serial: ['K220', 'block', 11.4, 5.4, 87.1, 64.6],
+    serial: ['K220', 'block', 11.4, 6.5, 87.1, 60.5],
     holes: [['round', [10, 90], [79.5], 1.6]],
   },
   'bicycle-vancouver-courier-1989': {
@@ -972,24 +972,24 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['COURIER', 'condensed-bold', 6.5, 79.5, 20.8, 83.1, 85.8],
       ['BICYCLE', 'condensed-bold', 6.5, 87.4, 21.2, 90.8, 86.3],
     ],
-    serial: ['314', 'tall-light', 13.5, 27.3, 63.4, 75.3],
+    serial: ['314', 'tall-light', 13.5, 28.6, 62, 75.1],
     holes: [['slot', [10.5, 89.5], [9.5, 90], 11]],
     rules: [[76, 11, 95, 1.6]],
   },
   'bicycle-victoria-1946': {
     lines: [
       ['VICTORIA', 'condensed', 'across', 18.1, 10.3, 82.4, 32.4],
-      ['46', 'serial-bold', 'across', 10.2, 38.1, 34.4, 59.3],
-      ['47', 'serial-bold', 'across', 66.2, 38.1, 88.7, 59.3],
+      ['46', 'wide', 'across', 10.2, 38.1, 34.4, 59.3],
+      ['47', 'wide', 'across', 66.2, 38.1, 88.7, 59.3],
     ],
-    serial: ['4289', 'block-round', 25.8, 63.2, 73.5, 87.1],
+    serial: ['4289', 'serial-bold', 25.8, 63.2, 73.5, 87.1],
     holes: [['round', [50.3], [48], 4]],
   },
   'bicycle-victoria-1952': {
     lines: [
       ['VICTORIA', 'wide', 'across', 14.4, 11, 82.6, 31.7],
-      ['19', 'serial-bold', 'across', 13.8, 38, 36.2, 59.3],
-      ['52', 'serial-bold', 'across', 64.5, 39.4, 86, 59.1],
+      ['19', 'wide', 'across', 13.8, 38, 36.2, 59.3],
+      ['52', 'wide', 'across', 64.5, 39.4, 86, 59.1],
     ],
     serial: ['5171', 'clarendon', 26, 63.3, 73.5, 89.9],
     holes: [['round', [50], [54], 4]],
@@ -1012,7 +1012,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['VANCOUVER', 'light', 'across', 23.5, 73.9, 74.8, 83.2],
       ['B.C.', 'light', 'across', 39.9, 85.4, 57.8, 93.7],
     ],
-    serial: ['2397', 'light', 27, 44.8, 69.9, 57.3],
+    serial: ['2397', 'light-wide', 27, 44.8, 69.9, 57.3],
     holes: [['round', [13.7, 85.8], [45.5], 3]],
   },
   'bicycle-williams-lake': {
@@ -1022,7 +1022,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['77', 'serial-bold', 'across', 65.4, 28, 80.1, 41.8, '{yy}'],
       ['WILLIAMS LAKE', 'medium', 'across', 14.4, 80.8, 87.5, 89.9],
     ],
-    serial: ['29', 'serial', 36.7, 47.7, 62.7, 76.5],
+    serial: ['29', 'geometric', 36.7, 47.7, 62.7, 76.5],
     holes: [['round', [50], [33], 6], ['slot', [15, 86], [11.5], 20]],
   },
   'municipal-city-nanaimo': {

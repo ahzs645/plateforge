@@ -25,7 +25,7 @@ const LETTER_WIDTH: Record<string, number> = {
   S: 64, T: 64, U: 67, V: 77, W: 95, X: 72, Y: 77, Z: 64, '&': 72, $: 60,
 };
 
-interface Cut {
+export interface Cut {
   /** Width relative to the medium letters (or to a 62-unit figure). */
   width: number;
   stroke: number;
@@ -36,9 +36,15 @@ interface Cut {
   /** Ink width of the 1 with its foot; `plain` drops the foot. */
   one?: number;
   plainOne?: boolean;
+  /** How far the 1's flag drops below the top of the stem. */
+  flag?: number;
   three?: 'flat';
-  /** Short foot under the 4's stem. */
-  fourFoot?: boolean;
+  /** Straight legs on 2, 6 and 9. */
+  leg?: 'straight';
+  /** `flat`: the slope starts from a flat top; `open`: the slope and the short stem do not meet; `slim`: the same, leaning in at the top. Otherwise a closed point. */
+  four?: 'flat' | 'open' | 'slim';
+  /** 3 and 5 end in a cut stroke at the baseline instead of turning up into a hook. */
+  sabre?: boolean;
 }
 
 /** Path builder on one plane; `turn` draws the figure rotated half a turn (a 9 is a turned 6). */
@@ -129,35 +135,42 @@ function figure(char: string, cut: Cut): SkeletonGlyph {
     const i = rx(r - l), j = ry(r - l, b - top);
     return L(r - i, top) + A(i, j, r, top + j) + L(r, b - j) + A(i, j, r - i, b) + L(l + i, b) + A(i, j, l, b - j * 0.8);
   };
+  const SABRE = C(r, 83, x + w * 0.08, b - 1, l, b);
   switch (char) {
     case '0': return g(loop(l, t, r, b));
     case '1': {
       const stem = cut.plainOne ? r : l + (r - l) * 0.52;
-      return g(M(Math.max(l, stem - 17), t + 6) + L(stem, t) + L(stem, b), ...(cut.plainOne ? [] : [M(l, b) + L(r, b)]));
+      return g(M(Math.max(l, stem - 19), t + (cut.flag ?? 4)) + L(stem - 5, t + (cut.flag ?? 4) * 0.6) + L(stem, t) + L(stem, b), ...(cut.plainOne ? [] : [M(l, b) + L(r, b)]));
     }
     case '2': {
       const i = rx(r - l), j = ry(r - l, 52);
-      return g(M(l, t + Math.max(j * 0.8, 10)) + A(i, j, l + i, t) + L(r - i, t) + A(i, j, r, t + j) + C(r, 56, l + w * 0.04, 60, l, b) + L(r, b));
+      if (cut.leg === 'straight') return g(M(l, t + j * 0.85) + A(i, j, l + i, t) + A(i, j, r, t + j) + C(r - w * 0.01, 40, r - w * 0.08, 46, r - w * 0.18, 56) + L(l, b) + L(r, b));
+      if (!round) return g(M(l, t + Math.max(j * 0.8, 10)) + A(i, j, l + i, t) + L(r - i, t) + A(i, j, r, t + j) + L(r, 28) + C(r, 39, r - w * 0.05, 40, r - w * 0.14, 44) + L(l + w * 0.1, 63) + C(l + w * 0.02, 67, l, 71, l, 78) + L(l, b) + L(r, b));
+      return g(M(l, t + Math.max(j * 0.8, 10)) + A(i, j, l + i, t) + L(r - i, t) + A(i, j, r, t + j) + C(r, 42, x + w * 0.12, 45, x - w * 0.06, 54) + C(l + w * 0.06, 62, l, 69, l, b) + L(r, b));
     }
     case '3': {
-      if (cut.three === 'flat') return g(M(l + w * 0.05, t) + L(r - w * 0.04, t) + L(x - w * 0.04, 40) + C(r - w * 0.05, 38, r, 52, r, 67) + C(r, 86, r - w * 0.2, b, x - w * 0.05, b) + C(l + w * 0.12, b, l, b - 7, l, b - 14));
+      if (cut.three === 'flat') return g(M(l + w * 0.05, t) + L(r - w * 0.04, t) + L(x - w * 0.04, 40) + C(r - w * 0.05, 38, r, 52, r, 65) + (cut.sabre ? SABRE : C(r, 86, r - w * 0.2, b, x - w * 0.05, b) + C(l + w * 0.12, b, l, b - 7, l, b - 14)));
       const waist = 48, i = rx(r - l) * (round ? 0.95 : 1), j = ry(r - l, waist - t), right = r - w * 0.03;
       return g(M(l + w * 0.02, t + j * 0.8) + A(i, j, l + w * 0.02 + i, t) + L(right - i, t) + A(i, j, right, t + j) + L(right, waist - j) + A(i, j, right - i, waist) + L(l + w * 0.3, waist), M(l + w * 0.3, waist) + lower(waist));
     }
     case '4': {
-      const stem = r - w * 0.2, bar = 70;
-      return g(M(stem, b) + L(stem, t) + L(l, bar) + L(r, bar), ...(cut.fourFoot ? [M(stem - w * 0.12, b) + L(stem + w * 0.12, b)] : []));
+      const stem = r - w * 0.16, bar = 70;
+      if (cut.four === 'open') return g(M(l + w * 0.18, t) + L(l, bar) + L(r, bar), M(stem, 30) + L(stem, b));
+      if (cut.four === 'slim') return g(M(l + w * 0.56, t) + L(l, bar) + L(r, bar), M(stem, 48) + L(stem, b));
+      if (cut.four === 'flat') return g(M(stem, b) + L(stem, t) + L(l + w * 0.24, t) + L(l, bar) + L(r, bar));
+      return g(M(stem, b) + L(stem, t) + L(l, bar) + L(r, bar));
     }
     case '5': return g(round
-      ? M(r - w * 0.03, t) + L(l + w * 0.06, t) + L(l + w * 0.02, 47) + C(l + w * 0.14, 38, l + w * 0.3, 36, x, 36) + C(r - w * 0.08, 36, r, 50, r, 66) + C(r, 84, r - w * 0.16, b, x - w * 0.04, b) + C(l + w * 0.12, b, l, b - 6, l, b - 14)
-      : M(r - w * 0.02, t) + L(l, t) + L(l, 40) + lower(40));
+      ? M(r - w * 0.03, t) + L(l + w * 0.06, t) + L(l + w * 0.02, 47) + C(l + w * 0.14, 38, l + w * 0.3, 36, x, 36) + C(r - w * 0.08, 38, r, 50, r, 65) + (cut.sabre ? SABRE : C(r, 84, r - w * 0.16, b, x - w * 0.04, b) + C(l + w * 0.12, b, l, b - 6, l, b - 14))
+      : M(r - w * 0.02, t) + L(l + w * 0.05, t) + L(l, 44) + lower(44));
     case '6': case '9': {
-      if (round) return g(loop(l, 40, r, b), M(r - w * 0.03, t + 11) + C(r - w * 0.16, t - 4, l, t - 5, l, 67));
-      const k = rx(r - l), top = 42, j = Math.min(k, (b - top) / 2);
+      if (cut.leg === 'straight') return g(loop(l, 42, r, b), M(r - w * 0.27, t) + L(l + w * 0.06, 58));
+      if (round) return g(loop(l, 47, r, b), M(r - w * 0.04, t + 4) + C(r - w * 0.3, t - 2, l, t + 6, l, 68));
+      const k = rx(r - l), top = 51, j = Math.min(k, (b - top) / 2);
       return g(M(r - w * 0.02, t + k * 0.75) + A(k, k, r - k, t, 0) + L(l + k, t) + A(k, k, l, t + k, 0) + L(l, b - j) + A(k, j, l + k, b, 0) + L(r - k, b) + A(k, j, r, b - j, 0) + L(r, top + j) + A(k, j, r - k, top, 0) + L(l, top));
     }
-    case '7': return g(M(l, t) + L(r, t) + L(l + w * 0.26, b));
-    default: return g(loop(l + w * 0.05, t, r - w * 0.05, 47), loop(l, 47, r, b));
+    case '7': return g(M(l, t) + L(r, t) + C(r - w * 0.24, 38, x - w * 0.06, 66, l + w * 0.32, b));
+    default: return g(loop(l + w * 0.03, t, r - w * 0.03, 47), loop(l, 47, r, b));
   }
 }
 
@@ -174,7 +187,7 @@ function marks(stroke: number, dash = 46): Glyphs {
 
 const lettersOf = (cut: Cut): Glyphs => Object.fromEntries([...LETTERS.filter((c) => c !== 'I').map((c) => [c, letter(c, cut)]),
   ['&', letter('&', cut)], ['$', letter('$', cut)], ['I', { advance: cut.stroke, cap: 'round', paths: [`M${f(cut.stroke / 2)} ${f(cut.stroke / 2)} V${f(100 - cut.stroke / 2)}`] }]]);
-const figuresOf = (cut: Cut): Glyphs => Object.fromEntries(DIGITS.map((c) => [c, figure(c, cut)]));
+export const figuresOf = (cut: Cut): Glyphs => Object.fromEntries(DIGITS.map((c) => [c, figure(c, cut)]));
 
 const photo = (path: string, title: string) => ({ title: `BCpl8s · ${title}`, url: `https://www.bcpl8s.ca/${path}` });
 const CITY = photo('Municipal-City-Issues.htm', 'Municipal city issues'), VAN = photo('Municipal-Vancouver.html', 'City of Vancouver');
@@ -191,7 +204,7 @@ function gothic(key: string, label: string, letters: Cut, figures: Cut, specimen
     { specimens, notes: `Monoline construction with round ends; widths and weight are medians measured on the photographed plates. ${seen} Characters not on those plates follow the same construction.` });
 }
 
-const SERIAL: Cut = { width: 1.05, stroke: 13, bowl: 'round', one: 60 };
+const SERIAL: Cut = { width: 1.08, stroke: 11.5, bowl: 'round', one: 65, three: 'flat', flag: 14 };
 const letters = (width: number, stroke: number, more: Partial<Cut> = {}): Cut => ({ width, stroke, bowl: 'round', ...more });
 
 export const MUNICIPAL_STAMPS: DieProfile[] = [
@@ -200,10 +213,11 @@ export const MUNICIPAL_STAMPS: DieProfile[] = [
   gothic('condensed', 'round gothic, condensed', letters(0.75, 14), { ...SERIAL, width: 0.9, one: 45 }, [CITY, BIKE], 'PORT COQUITLAM, DIST.COQUITLAM, VALEMOUNT, BICYCLE LICENSE of Trail, Nelson and Oak Bay.'),
   gothic('condensed-bold', 'round gothic, condensed bold', letters(0.87, 18), { ...SERIAL, width: 0.95, one: 48 }, [CITY, VAN], 'EXPRESS & DRAY (1934, 1938), NEW WESTMINSTER, WEST VANCOUVER, POWELL RIVER.'),
   gothic('medium', 'round gothic, medium', letters(1, 16), { ...SERIAL, width: 1.05 }, [PROV, CITY, VAN], 'MUNICIPAL and B.C.-EXEMPT of the provincial plates, VEHICLE, MAPLE RIDGE, SAANICH, COMMERCIAL PERMIT, NELSON, KELOWNA.'),
-  gothic('wide', 'round gothic, wide', letters(1.25, 17), { ...SERIAL, width: 1.2 }, [VAN, CITY], 'VANCOUVER (1947–72), ALBERNI, DELTA, TAXI CAB, CONVEYANCE.'),
+  gothic('wide', 'round gothic, wide', letters(1.25, 17), { ...SERIAL, width: 1.25, one: 74 }, [VAN, CITY], 'VANCOUVER (1947–72), ALBERNI, DELTA, TAXI CAB, CONVEYANCE; the year pairs of the Nelson, Oak Bay and Victoria hexagons.'),
   gothic('extended', 'round gothic, extended', letters(1.5, 13.5), { ...SERIAL, width: 1.3 }, [CITY, BIKE], 'MISSION, TRAIL (1955–64), NELSON-B.C. and TRAIL-B.C.'),
   gothic('wide-heavy', 'round gothic, wide heavy', letters(1.25, 24), { ...SERIAL, width: 1.2 }, [VAN, BIKE], 'FUNERAL CAB and VANCOUVER (1982–83), OAK BAY (1948).'),
-  gothic('light', 'light gothic hand stamps', letters(0.76, 9), { ...SERIAL, width: 0.98, one: 50 }, [BIKE], 'Port Coquitlam 1960, West Vancouver and Oak Bay shields; figures 1960, 30 and 2397.'),
+  gothic('light', 'light gothic hand stamps', letters(0.76, 9), { ...SERIAL, width: 0.98, one: 50 }, [BIKE], 'Port Coquitlam 1960, West Vancouver and Oak Bay shields; figures 1960 and 1904.'),
+  gothic('light-wide', 'light gothic hand stamps, wide figures', letters(0.9, 9), { ...SERIAL, width: 1.25, one: 50 }, [BIKE], '30 (Port Coquitlam 1960) and 2397 (West Vancouver).'),
   // ── Flat-topped A ─────────────────────────────────────────────────────────
   gothic('arched', 'arched-A gothic, medium', letters(0.9, 15, { a: 'arch' }), SERIAL, [CITY], 'BURNABY, DIST.SUMAS, MATSQUI.'),
   gothic('arched-wide', 'arched-A gothic, wide', letters(1.2, 14, { a: 'arch' }), { width: 1.2, stroke: 14, bowl: 'round', one: 70 }, [CITY], 'The half-year line 1ST.HALF / 2ND.HALF shared by Delta, Maple Ridge, Matsqui, Mission, Richmond and Sumas; TAHSIS; BICYCLE of Kelowna and Trail 1962, which has no A to tell the two apart.'),
@@ -214,17 +228,18 @@ export const MUNICIPAL_STAMPS: DieProfile[] = [
   // ── Figures ───────────────────────────────────────────────────────────────
   gothic('date-wide', 'wide boxed date figures', letters(1.42, 14, { bowl: 22 }), { width: 1.54, stroke: 14, bowl: 24, one: 94 }, [CITY, BIKE], '1952, 1956, 1957, 1958, 1959 and 1962 across Alberni, Coquitlam, Delta, Matsqui, Mission, Richmond, Sumas and Trail: every figure but 0, 3 and 4.'),
   gothic('date-wide-bold', 'wide boxed date figures, bold', letters(1.42, 19, { bowl: 22 }), { width: 1.5, stroke: 19, bowl: 24, one: 90 }, [CITY, VAN], 'The engraved 1946 of New Westminster, 1935 of North Vancouver and 1659 of the 1931 Vancouver disc.'),
-  gothic('date-box', 'boxed date figures', letters(1, 13.5, { bowl: 18 }), { width: 1.07, stroke: 13.5, bowl: 18, one: 54, fourFoot: true }, [CITY, BIKE], '19/36, 19/41, 19/49 and 19/56 pairs, 1955 (Chilliwhack), 1958 (Victoria).'),
+  gothic('date-box', 'boxed date figures', letters(1, 13.5, { bowl: 18 }), { width: 1.07, stroke: 13.5, bowl: 18, one: 54 }, [CITY, BIKE], '19/36, 19/41, 19/49 and 19/56 pairs, 1955 (Chilliwhack), 1958 (Victoria).'),
   gothic('date-box-plain', 'boxed date figures, plain 1', letters(1, 13.5, { bowl: 18 }), { width: 1.07, stroke: 13.5, bowl: 18, plainOne: true }, [BIKE], 'The turned years 1964 and 1970 of Kelowna and Trail.'),
-  gothic('date-narrow', 'narrow date figures', letters(0.8, 15), { width: 0.9, stroke: 15, bowl: 'round', one: 42, plainOne: true }, [CITY, BIKE], '1947, 1948, 1949, 1953, 1966 and the 19/61, 19/66 pairs.'),
-  gothic('serial', 'round serial figures', letters(1, 13), SERIAL, [CITY, BIKE], '109, 279, 154, 169, 100, 428, 221, 30, 561, 36, and the stacked or turned years.'),
-  gothic('serial-bold', 'round serial figures, bold', letters(1, 16), { ...SERIAL, width: 1.18, one: 70 }, [BIKE], 'Year pairs of the Nelson, Oak Bay and Victoria hexagons and Williams Lake.'),
-  gothic('serial-open', 'large open figures', letters(1, 12), { width: 1.14, stroke: 12, bowl: 'round', one: 45, plainOne: true, three: 'flat', fourFoot: true }, [CITY, BIKE], '33 (Agassiz), 525, 434, 375 and 29: flat-topped 3, open bowls.'),
-  gothic('block', 'heavy block figures', letters(0.92, 18, { bowl: 17 }), { width: 1, stroke: 18, bowl: 18, one: 52, fourFoot: true }, [CITY, VAN, BIKE], '00, 000, 218, D 489, 64 and K220.'),
-  gothic('block-medium', 'block figures', letters(0.92, 14.5, { bowl: 17 }), { width: 1, stroke: 14.5, bowl: 18, one: 40, plainOne: true }, [CITY, VAN, BIKE], '6 (Langley), 3 (Surrey), 8 (Junk Peddler 1965), 1394 and 5 (Kelowna), 858 (Penticton) and 31 (Trail); the 1 has no foot.'),
-  gothic('block-round', 'heavy figures, round bowls', letters(0.95, 15.5), { width: 0.98, stroke: 15.5, bowl: 'round', one: 60, fourFoot: true }, [CITY, VAN, BIKE], '232, 111, 146, 3133, 2522, 86, 228, 1745, 15, 424, 38, 1460, 27 and 4289.'),
-  gothic('block-flat3', 'heavy figures, flat-topped 3', letters(0.87, 15), { width: 0.88, stroke: 15, bowl: 'round', one: 52, three: 'flat', fourFoot: true }, [CITY, VAN], '333 (Port Moody) and 9386 (Vancouver 1962).'),
-  gothic('tall-light', 'tall light figures', letters(0.7, 8), { width: 0.71, stroke: 8, bowl: 'round', one: 42 }, [VAN, BIKE], '7086 on the flat 2004 permit and 314 on the 1989 courier plate; BICYCLE LICENSE of the 1943–44 Nelson shields.'),
+  gothic('date-narrow', 'narrow date figures', letters(0.8, 15), { width: 0.9, stroke: 15, bowl: 'round', one: 42, plainOne: true, three: 'flat' }, [CITY, BIKE], '1947, 1948, 1949, 1953, 1966 and the 19/61, 19/66 pairs.'),
+  gothic('serial', 'round serial figures', letters(1, 11.5), SERIAL, [CITY, BIKE], '109, 279, 154, 169, 100, 428, 221, 30, 561, 36, and the stacked or turned years.'),
+  gothic('serial-bold', 'round serial figures, bold', letters(1, 16), { ...SERIAL, width: 1.09, one: 66 }, [BIKE, CITY], '1460 (Oak Bay), 4289 (Victoria), 30 (Tahsis), stacked years, and the year pair of Williams Lake.'),
+  gothic('serial-open', 'large open figures', letters(1, 12), { width: 1.14, stroke: 12, bowl: 'round', one: 45, plainOne: true, three: 'flat' }, [CITY, BIKE], '33 (Agassiz), 525, 434, 375 and 29: flat-topped 3, open bowls.'),
+  gothic('geometric', 'open figures with straight legs', letters(1, 9.5), { width: 1, stroke: 9.5, bowl: 'round', one: 45, plainOne: true, three: 'flat', leg: 'straight' }, [BIKE], '29 of Williams Lake: 2 and 9 stand on straight diagonals.'),
+  gothic('block', 'heavy block figures', letters(0.92, 16.5, { bowl: 17 }), { width: 1, stroke: 16.5, bowl: 12, one: 40, plainOne: true, flag: 12, four: 'flat' }, [CITY, VAN, BIKE], '00, 000, 6 (Langley), 3 (Surrey), 218, 86, 228, D 489, 64, 8, 5, 1394, 858, 31, 27, 38 and K220; the 1 has no foot.'),
+  gothic('block-slab', 'heavy figures, slab-footed 1', letters(0.95, 17.5), { width: 1, stroke: 18, bowl: 'round', one: 62, four: 'open', sabre: true }, [CITY, VAN, BIKE], '111, 146, 3133, 1745, 15, 19 and 41.'),
+  gothic('block-flat3', 'heavy figures, flat-topped 3', letters(0.87, 17), { width: 0.95, stroke: 17, bowl: 'round', one: 52, three: 'flat', sabre: true }, [CITY, VAN], '333 (Port Moody), 232 (Saanich), 424 (Nelson 1951), 2522 (1958) and 9386 (Vancouver 1962).'),
+  gothic('exempt', 'provincial exempt figures', letters(0.8, 12), { width: 0.88, stroke: 12, bowl: 14, one: 41 }, [PROV], 'The five-figure numbers of the B.C.-EXEMPT MUNICIPAL plates, 1963–73, and 9999 and 5300: the passenger drawing, but every figure about a tenth wider.'),
+  gothic('tall-light', 'tall light figures', letters(0.7, 8.5), { width: 0.71, stroke: 8.5, bowl: 'round', one: 42, four: 'slim' }, [VAN, BIKE], '7086 on the flat 2004 permit and 314 on the 1989 courier plate; BICYCLE LICENSE of the 1943–44 Nelson shields.'),
 ];
 
 // ── Contrast faces traced from photographs ──────────────────────────────────
