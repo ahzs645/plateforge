@@ -33,6 +33,8 @@ for (const section of regionSections(BRITISH_COLUMBIA, { family: family.id })) {
 |---|---|
 | `setupPlates(doc?)` | Declares the bundled faces (a browser fetches a face only when a plate uses it) and starts loading the research lettering. Idempotent. |
 | `PlateView` | Renders any `Plate` through its template as `<div><svg/></div>`. Redraws when fonts or research glyphs arrive. Bring your own CSS; the SVG scales to its container. |
+| `PlateDrawing` | A B.C. plate's drawing, embossed by its own 3D shape (see "Embossed drawings"). `embossed={false}` gives the flat artwork, `detail` the pixels of light along the longer side (1400; use fewer for a thumbnail). Plates of other regions are drawn as by `PlateView`. |
+| `whenLit(svg)` | Settles once that light is on. `exportPlate` waits for it itself. |
 | `samplePlate(region, format)` | A stable, seeded example (the same format always shows the same serial), for thumbnails. |
 | `makePlate`, `generatePlate`, `createRng` | Build a plate from edited parts, or a random one. `format.fields` describes the editable parts; `format.validate(parts)` returns an error message or `null`. |
 | `regionFamilies`, `regionSections`, `gallerySectionsFor`, `buildTimeline`, `stepTimeline`, `formatPeriod`, `statusBadge` | The same family → era → design grouping PlateForge's gallery uses (`src/core/gallery.ts`), with documented gaps kept in place. |
@@ -70,6 +72,25 @@ example, `carrier-mc-1972` contains `bc-carrier-1972-2-816`. To apply the photog
 The photo URL is resolved from the library's asset at build time, including in a subpath deployment;
 hosts should not copy it into their own public directory. Provisional physical dimensions, inferred
 lettering and unknown serial meaning remain explicit in the specimen's limits and SVG metadata.
+
+## Embossed drawings
+
+`PlateDrawing` does not draw embossing by hand. It takes the height map the 3D model is cut from
+(`src/model3d/assemble.ts`, `layPieces`), lights it straight on from the upper left (`light.ts`) and lays that light over
+the flat vector artwork, as one `<image data-role="light">` inside the SVG. Flat metal comes out clear, so paint
+keeps its exact colour and letters stay vectors; only slopes, edges and shadows are lit. The way the plate was
+pressed, its material and its separate tabs all show, because they are the model's. A wrong die, slope or frame
+therefore looks wrong beside the photograph instead of being hidden by drawn shading. `SpecimenEvidence` uses it for
+**Compare overlay**, where **Show only the differences** subtracts the reconstruction from the photograph.
+
+The flat drawing shows until the light is ready, and stays if it cannot be made. Plates are lit one at a time, and the
+code for it loads with the first one. No three.js is involved.
+
+The slope around pressed letters is 2.6 mm, read from photographs of six plates from 1938 to 1967, where the shading fades out 2.5
+to 3.5 mm from the paint. The flag base's field is one raised panel (`data-relief="panel"`, `KitRecipe.panel`), with its
+decal wells as notches in the lower edge; its height is an estimate.
+
+The older drop shadow (`finish: 'embossed'` in `renderBcSvg`) remains for SVGs made without a browser.
 
 ## Plates in 3D
 

@@ -9,34 +9,21 @@
  *   const { group, textures } = model.build()                        for the host's three.js scene
  *   model.stl()                                                      one solid, millimetres, flat back
  */
-import { makePlate, templateFor } from '../core/registry';
 import type { Plate } from '../core/types';
 import { assemble, gridStep, stl, type PieceMasks, type Solid } from '../model3d/assemble';
-import { constructionOf, WHAT_IF, type Construction, type MaterialId } from '../model3d/construction';
+import type { Construction, MaterialId } from '../model3d/construction';
 import { buildDies, levelLine } from '../model3d/dies';
-import { plateDrawings, sheetMetal, struckLines } from '../model3d/pieces';
-import { chosenPressing, isPressed, pressingOf, type Pressing, type PressMethod } from '../model3d/pressing';
+import { isNumber, preparePlate } from '../model3d/prepare';
+import type { Pressing, PressMethod } from '../model3d/pressing';
 import { rasterizePlate } from '../model3d/raster';
 import { diesGroup, plateGroup } from '../model3d/three';
 import { dieProfile, hasDieProfile } from '../templates/dies/profiles';
-import { loadResearchDies, researchDiesEnabled, researchRegistryLoaded } from '../templates/dies/research-dies';
-import { kitRecipe } from '../regions/canada/bc-kit';
-import { serializeSvg } from '../ui/exporting';
-import { nextPaint } from '../ui/font-loading';
 
+export { modelPlate } from '../model3d/finish';
+export { plateConstruction } from '../model3d/prepare';
 export type { Construction, MaterialId } from '../model3d/construction';
 export type { Pressing, PressMethod } from '../model3d/pressing';
 export type { Solid } from '../model3d/assemble';
-
-/** The plate drawn without shading: in 3D the light does that. */
-export const modelPlate = (plate: Plate): Plate => makePlate(plate.region, plate.format, { ...plate.parts, finish: 'flat' });
-
-/** What the plate was made of, or would be in another material. `sheet` is the metal its drawing records, if any. */
-export const plateConstruction = (plate: Plate, material?: MaterialId, sheet?: string): Construction => {
-  const { id, description, design, family, period } = plate.format, kit = typeof design?.kit === 'string' ? kitRecipe(design.kit) : undefined;
-  const made = constructionOf({ id, description, construction: kit && !kit.embossed ? 'flat' : undefined, material: sheet, passengerSince: (family ?? 'passenger') === 'passenger' ? period?.[0] : undefined });
-  return material && material !== made.material ? WHAT_IF[material] : made;
-};
 
 export interface PlateModel {
   construction: Construction;
@@ -64,23 +51,11 @@ export interface PlateDies {
 
 const pause = () => new Promise((resolve) => setTimeout(resolve));
 
-export async function createPlateModel(svg: SVGSVGElement, plate: Plate, { material, pressing: method }: { material?: MaterialId; pressing?: PressMethod } = {}): Promise<PlateModel> {
-  const invalid = plate.format.validate?.(plate.parts);
-  if (invalid) throw new Error(invalid);
-  const holder = svg.parentElement;
-  if (researchDiesEnabled() && !researchRegistryLoaded()) { await loadResearchDies(); await nextPaint(svg.ownerDocument); }
-  const text = await serializeSvg(svg, templateFor(plate.region, plate.format).fonts, { currentSvg: () => holder?.querySelector('svg') ?? svg });
-  const source = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement as unknown as SVGSVGElement;
-  const sheet = sheetMetal(source), original = plateConstruction(plate, undefined, sheet), construction = plateConstruction(plate, material, sheet);
-  const drawings = plateDrawings(source, construction.material);
+export async function createPlateModel(svg: SVGSVGElement, plate: Plate, options: { material?: MaterialId; pressing?: PressMethod } = {}): Promise<PlateModel> {
+  const { drawings, construction, original, struck, pressing, originalPressing } = await preparePlate(svg, plate, options);
   const rasters = await rasterizePlate(drawings);
   await pause();
-  const { width, height } = drawings, pieces: PieceMasks[] = rasters.pieces;
-  const raised = pieces.find((piece) => piece.kind === 'base')?.raised;
-  const struck = raised && isPressed(construction) ? struckLines(holder?.querySelector('svg') ?? svg) : [];
-  const isNumber = (role: string) => role.startsWith('serial');
-  const originalPressing = struck.length ? pressingOf(struck.find((line) => line.die && isNumber(line.role))?.die, plate.parts.serial) : null;
-  const pressing = originalPressing && method && method !== originalPressing.method ? chosenPressing(method) : originalPressing;
+  const { width, height } = drawings, pieces: PieceMasks[] = rasters.pieces, raised = pieces.find((piece) => piece.kind === 'base')?.raised;
   const solids = assemble(pieces, { width, height, construction, press: pressing?.method });
   const name = `${plate.region.code} ${plate.format.id} ${plate.text}`;
   let made: ReturnType<typeof buildDies> | undefined;

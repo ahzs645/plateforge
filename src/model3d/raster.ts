@@ -48,20 +48,27 @@ export function mainColour(canvas: HTMLCanvasElement): string {
   return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? '#888888';
 }
 
-export async function rasterizePlate(drawings: PlateDrawings, { ground = '#30251d', texture = 2400 } = {}): Promise<PlateRasters> {
-  const { width, height, pieces } = drawings, longest = Math.max(width, height);
-  const scale = Math.min(12, 1400 / longest), w = Math.round(width * scale), h = Math.round(height * scale);
+/** The shapes of each piece without its colours, `longest` pixels along the plate's longer side. */
+export async function rasterizeShapes({ width, height, pieces }: PlateDrawings, longest = 1400): Promise<PieceMasks[]> {
+  const scale = Math.min(12, longest / Math.max(width, height)), w = Math.round(width * scale), h = Math.round(height * scale);
   const mask = async (svg: string | undefined): Promise<Mask | undefined> => {
     if (!svg) return undefined;
     const [, context] = await paint(svg, w, h, true), { data } = context.getImageData(0, 0, w, h), out = new Uint8Array(w * h);
     for (let i = 0; i < out.length; i++) out[i] = data[i * 4 + 3];
     return { width: w, height: h, scale, data: out };
   };
-  const k = Math.min(24, texture / longest);
-  return { width, height, pieces: await Promise.all(pieces.map(async (piece) => {
-    const [outline, raised, rim, groove, studs, [colour, context]] = await Promise.all([mask(piece.outline), mask(piece.raised), mask(piece.rim), mask(piece.groove), mask(piece.studs),
-      paint(piece.colour, Math.round(width * k), Math.round(height * k))]);
+  return Promise.all(pieces.map(async ({ kind, role, ...piece }) => {
+    const [outline, raised, rim, panel, groove, studs] = await Promise.all([piece.outline, piece.raised, piece.rim, piece.panel, piece.groove, piece.studs].map(mask));
+    return { kind, role, outline: outline!, raised, rim, panel, groove, studs };
+  }));
+}
+
+export async function rasterizePlate(drawings: PlateDrawings, { ground = '#30251d', texture = 2400 } = {}): Promise<PlateRasters> {
+  const { width, height, pieces } = drawings, k = Math.min(24, texture / Math.max(width, height)), shapes = rasterizeShapes(drawings);
+  const colours = await Promise.all(pieces.map(async (piece) => {
+    const [colour, context] = await paint(piece.colour, Math.round(width * k), Math.round(height * k));
     if (piece.bare) { context.globalCompositeOperation = 'destination-over'; context.fillStyle = ground; context.fillRect(0, 0, colour.width, colour.height); } else bleed(colour, context);
-    return { kind: piece.kind, role: piece.role, outline: outline!, raised, rim, groove, studs, colour, bare: !!piece.bare };
-  })) };
+    return { colour, bare: !!piece.bare };
+  }));
+  return { width, height, pieces: (await shapes).map((piece, n) => ({ ...piece, ...colours[n] })) };
 }

@@ -93,7 +93,7 @@ export const bcLaterFormats: PlateFormat[] = BC_LATER_RECIPES.map((recipe) => wi
   period: recipe.period,
   fields: [{ key: 'serial', label: 'Plate serial', maxLength: 7 },
     ...variantFields(recipe),
-    { key: 'finish', label: 'Rendering', preserveOnGenerate: true, options: [{ value: 'flat', label: 'Flat / editable SVG' }, { value: 'embossed', label: 'Subtle embossed preview' }] }],
+    { key: 'finish', label: 'Rendering', preserveOnGenerate: true, options: [{ value: 'flat', label: 'Flat / editable SVG' }, { value: 'embossed', label: 'Embossed, lit from its 3D shape' }] }],
   generate: (rng): Parts => ({ serial: generateSerial(recipe, rng), ...Object.fromEntries(variantFields(recipe).map((f) => [f.key, f.options![0].value])), finish: 'flat' }),
   validate: (parts) => validateLaterSerial(parts.serial ?? '', recipe)
     ?? (variantFields(recipe).some((f) => parts[f.key] !== undefined && !f.options!.some((o) => o.value === parts[f.key])) ? 'Choose a listed variant.' : null)

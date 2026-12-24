@@ -18,6 +18,9 @@ const singleWell: KitDecal = { x: 93.5, y: 111.5, width: 114.5, height: 34, rx: 
 const dayWell: KitDecal = { x: 96, y: 113, width: 36, height: 32.5, rx: 2 };
 const monthWell: KitDecal = { x: 138, y: 113, width: 66, height: 32.5, rx: 2 };
 
+/** The step from the border up to the field, on NPN-030, 484-AAE and the 2013 and 2014 plates. */
+const PANEL = { inset: [6.5, 6, 5.5, 6.5], radius: 6 } as const;
+
 /** Slots shrank from 20 to 12.5 mm, further apart, with the two-well base of 2013. */
 const slots = (xs: number[], ys: number[], width: number) => ys.flatMap((cy) => xs.map((cx) => ({ cx, cy, width, height: 7, rx: 3.5 })));
 const WIDE_SLOTS = slots([67, 235.5], [15, 132.5], 20), NARROW_SLOTS = slots([63, 238.5], [13.5, 133.5], 12.5);
@@ -25,7 +28,7 @@ const WIDE_SLOTS = slots([67, 235.5], [15, 132.5], 20), NARROW_SLOTS = slots([63
 function flagRecipe(id: string, label: string, die: string, period: string, dualWells: boolean): KitRecipe {
   return {
     id, label, width: 300, height: 150, radius: 7, background: SHEETING, ink: SERIAL_BLUE,
-    rim: { inset: 4.5, width: 1.2, color: RIM }, holes: 'slots', holeGeometry: dualWells ? NARROW_SLOTS : WIDE_SLOTS,
+    rim: { inset: 4.5, width: 1.2, color: RIM }, panel: PANEL, holes: 'slots', holeGeometry: dualWells ? NARROW_SLOTS : WIDE_SLOTS,
     legends: [flagSlogan(LEGEND_BLUE, { x: 150, baseline: 37.5, cap: 15.8 })],
     serial: { x: 151.5, baseline: 108.3, cap: 65.5, maxWidth: 273, die, color: SERIAL_BLUE,
       researchFormats: { 'bc-astro-4': '1985-flag', 'bc-waldale': '2001-flag' },

@@ -154,6 +154,9 @@ export interface KitRecipe {
   /** Renewal wells; several for bases with a separate day sticker. */
   decal?: KitDecal | null;
   extraWells?: readonly KitDecal[];
+  /** The field inside the border is pressed up as one panel, `inset` from the plate's left, top, right and bottom, and
+   * its wells are notches in the panel's lower edge. Takes the place of the rim and the wells' frames. */
+  panel?: { inset: readonly [number, number, number, number]; radius: number };
   /** Applied stickers may sit away from a well or overlap the plate's stamped lettering.
    * Boxes bound the sticker artwork, which keeps its catalogue aspect ratio. */
   placeRenewal?: (parts: Parts, art: DecalArt, separatorCenterX?: number) => { sticker: Box; day?: Box };
@@ -318,6 +321,19 @@ export interface KitSceneOptions {
   title?: string;
 }
 
+/** The pressed panel's outline: a rounded rectangle whose lower edge steps up around each well. */
+export function panelPath({ inset: [left, top, right, bottom], radius: r }: NonNullable<KitRecipe['panel']>, w: number, h: number, wells: readonly Box[]): string {
+  const x1 = w - right, y1 = h - bottom, k = Math.min(4, r);
+  const order = [...wells].sort((a, b) => a.x - b.x);
+  // Beside each other, wells leave a narrow rib of panel between them.
+  const flare = (gap: number | undefined) => gap === undefined ? r : Math.max(0.5, Math.min(r, gap / 2 - 0.5));
+  const steps = order.map(({ x, y, width }, i) => {
+    const to = x + width, a = flare(i ? x - order[i - 1].x - order[i - 1].width : undefined), b = flare(i < order.length - 1 ? order[i + 1].x - to : undefined);
+    return `H${to + b}Q${to} ${y1} ${to} ${y1 - b}V${y + k}Q${to} ${y} ${to - k} ${y}H${x + k}Q${x} ${y} ${x} ${y + k}V${y1 - a}Q${x} ${y1} ${x - a} ${y1}`;
+  }).reverse();
+  return `M${left + r} ${top}H${x1 - r}Q${x1} ${top} ${x1} ${top + r}V${y1 - r}Q${x1} ${y1} ${x1 - r} ${y1}${steps.join('')}H${left + r}Q${left} ${y1} ${left} ${y1 - r}V${top + r}Q${left} ${top} ${left + r} ${top}Z`;
+}
+
 export function buildKitScene(recipe: KitRecipe, parts: Parts, options: KitSceneOptions = {}): SvgNode {
   if (recipe.leatherSpecimen || recipe.id === 'early-1904') return buildLeatherScene(parts, {
     ...options, specimen: recipe.leatherSpecimen ?? '1143',
@@ -366,9 +382,10 @@ function drawKitScene(recipe: KitRecipe, parts: Parts, options: KitSceneOptions)
   const appliedDecal = options.decal;
   const placement = appliedDecal && (appliedDecal.placement ?? recipe.placeRenewal?.(parts, appliedDecal, separatorCenterX));
   const decalNodes: SvgNode[] = [];
-  if (decal && decal.frame !== false && (!appliedDecal || placement)) {
+  if (decal && decal.frame !== false && !recipe.panel) {
+    if (decal.background) decalNodes.push(n('rect', { x: decal.x, y: decal.y, width: decal.width, height: decal.height, rx: decal.rx ?? 2, fill: decal.background }));
     decalNodes.push(n('rect', { x: decal.x, y: decal.y, width: decal.width, height: decal.height,
-      rx: decal.rx ?? 2, fill: decal.background ?? 'none', stroke: recipe.rim?.color ?? ink, strokeWidth: decal.strokeWidth ?? 0.8,
+      rx: decal.rx ?? 2, fill: 'none', 'data-relief': 'rim', stroke: recipe.rim?.color ?? ink, strokeWidth: decal.strokeWidth ?? 0.8,
       'data-role': appliedDecal ? 'renewal-well' : 'blank-renewal-box' }));
   }
   const appliedNodes: SvgNode[] = [];
@@ -383,8 +400,8 @@ function drawKitScene(recipe: KitRecipe, parts: Parts, options: KitSceneOptions)
         width: dayWell.width - 6, height: dayWell.height - 5 }));
     }
   }
-  const wells = (recipe.extraWells ?? []).filter(well => well.frame !== false).map((well) => n('rect', { x: well.x, y: well.y, width: well.width, height: well.height, rx: well.rx ?? 2, fill: 'none', stroke: recipe.rim?.color ?? ink, strokeWidth: 0.8, 'data-role': 'renewal-well' }));
-  const rim = recipe.rim === undefined ? { inset: 4, width: 1.5 } : recipe.rim;
+  const wells = (recipe.extraWells ?? []).filter(well => well.frame !== false && !recipe.panel).map((well) => n('rect', { x: well.x, y: well.y, width: well.width, height: well.height, rx: well.rx ?? 2, fill: 'none', stroke: recipe.rim?.color ?? ink, strokeWidth: 0.8, 'data-role': 'renewal-well', 'data-relief': 'rim' }));
+  const rim = recipe.panel ? null : recipe.rim === undefined ? { inset: 4, width: 1.5 } : recipe.rim;
   const fonts = FONTS;
   const tokens = {...options.tokens, ...recipe.legendTokens?.(parts, options.tokens?.yyyy)};
   const fill = (value: string) => value.replace(/\{(\w+)\}/g, (m, k: string) => tokens[k] ?? m);
@@ -430,6 +447,8 @@ function drawKitScene(recipe: KitRecipe, parts: Parts, options: KitSceneOptions)
       n('filter', { id: `${id}-relief`, x: '-5%', y: '-10%', width: '110%', height: '125%' }, n('feDropShadow', { dx: 0.6, dy: 0.7, stdDeviation: 0.25, floodColor: '#000', floodOpacity: 0.3 }))),
     n('g', { mask: `url(#${id}-holes)` },
       n('rect', { width: w, height: h, rx: recipe.radius, fill: bg, 'data-role': 'base' }),
+      // Its line stands in for the step on a flat drawing; the light replaces it.
+      ...(recipe.panel ? [n('path', { d: panelPath(recipe.panel, w, h, [...(recipe.decal && recipe.decal.frame !== false ? [recipe.decal] : []), ...(recipe.extraWells ?? []).filter((well) => well.frame !== false)]), fill: bg, stroke: recipe.rim?.color ?? ink, strokeWidth: 0.8, 'data-relief': 'panel' })] : []),
       n('g', { clipPath: `url(#${id}-shell)`, color: ink, 'data-role': 'artwork' }, ...(recipe.art ?? []).map((a) => artwork(a.art, a, a.role ?? 'artwork'))),
       ...(rim ? [n('rect', { x: rim.inset, y: rim.inset, width: w - 2 * rim.inset, height: h - 2 * rim.inset, rx: rim.radius ?? Math.max(1, recipe.radius - rim.inset), fill: 'none', stroke: rim.color ?? ink, strokeWidth: rim.width, 'data-relief': 'rim' })] : []),
       ...wells, ...decalNodes, ...(placement ? [] : appliedNodes), ...fontLegends, ...screenedLegends,

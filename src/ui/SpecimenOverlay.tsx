@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
 import {makePlate, resolveDesign, templateFor} from '../core/registry';
 import type {PlateFormat, PlateSpecimen, Region} from '../core/types';
-import {PlateView} from './PlateView';
+import {PlateDrawing} from './PlateDrawing';
 import {samplePlate} from './samples';
 
 /** Rectify the source photo onto the plate plane. Corners follow the physical shell
@@ -23,6 +23,7 @@ export function SpecimenOverlay({region, format, specimen, compare}: {region: Re
   const frame = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [opacity, setOpacity] = useState(50);
+  const [differences, setDifferences] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -38,14 +39,19 @@ export function SpecimenOverlay({region, format, specimen, compare}: {region: Re
       <img src={specimen.image} alt={'Rectified photograph · ' + specimen.imageAlt}
         onLoad={() => setLoaded(true)} onError={() => setFailed(true)}
         style={{transform: width ? photoTransform(specimen.corners!, width, width / ratio) : undefined}}/>
-      {compare && <div className="specimen-overlay__render" style={{opacity: failed ? 1 : opacity / 100}}>
-        <PlateView plate={plate}/>
+      {compare && <div className="specimen-overlay__render" style={failed ? undefined : differences ? {mixBlendMode: 'difference'} : {opacity: opacity / 100}}>
+        <PlateDrawing plate={plate}/>
       </div>}
     </div>
     {failed ? <p role="status">The source photograph could not be loaded.</p> :
-      compare && <label className="specimen-blend">Reconstruction opacity · {opacity}%
-        <input type="range" min="0" max="100" value={opacity} disabled={!loaded}
-          onChange={event => setOpacity(Number(event.target.value))}/>
-      </label>}
+      compare && <>
+        <label className="specimen-blend">Reconstruction opacity · {opacity}%
+          <input type="range" min="0" max="100" value={opacity} disabled={!loaded || differences}
+            onChange={event => setOpacity(Number(event.target.value))}/>
+        </label>
+        <label className="specimen-differences"><input type="checkbox" checked={differences} disabled={!loaded}
+          onChange={event => setDifferences(event.target.checked)}/> Show only the differences</label>
+        {differences && <p>Black is where the photograph and the reconstruction agree. Wear, dirt and the camera’s colours show too.</p>}
+      </>}
   </>;
 }

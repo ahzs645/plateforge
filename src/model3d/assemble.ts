@@ -8,7 +8,7 @@ import type { PieceKind } from './pieces';
 import { slopeOf, type PressMethod } from './pressing';
 import { buildSheet, type Sheet } from './sheet';
 
-export interface PieceMasks { kind: PieceKind; role: string; outline: Mask; raised?: Mask; rim?: Mask; groove?: Mask; studs?: Mask }
+export interface PieceMasks { kind: PieceKind; role: string; outline: Mask; raised?: Mask; rim?: Mask; panel?: Mask; groove?: Mask; studs?: Mask }
 export interface Solid {
   kind: PieceKind; role: string; sheet: Sheet;
   /** Height of the piece's own face above the base's, mm. */
@@ -34,14 +34,26 @@ export const gridStep = (width: number, height: number): number => Math.min(0.8,
 
 const SMALL: Record<'sticker' | 'fastener', { thickness: number; face: Surface }> = { sticker: { thickness: 0.15, face: 'paint' }, fastener: { thickness: 0.8, face: 'steel' } };
 
-export function assemble(pieces: readonly PieceMasks[], { width, height, construction, press = 'steel', step = gridStep(width, height), printable = false }: AssembleOptions): Solid[] {
-  const solids: Solid[] = [];
+/** A piece's shape, before it is cut out as a solid: what the 3D plate and the lit drawing both start from. */
+export interface Layer {
+  piece: PieceMasks;
+  /** Signed distance to its edge, and the height of its face above its own plane. */
+  outline: Field; relief: Field;
+  /** Height of that plane above the base's painted face, mm. */
+  z: number;
+  thickness: number; round: number; face: Surface; reverse: Surface; back: Construction['back'];
+  /** The mask pixels it covers: left, top, right, bottom. */
+  extent: [number, number, number, number];
+}
+
+export function layPieces(pieces: readonly PieceMasks[], { construction, press = 'steel', printable = false }: Pick<AssembleOptions, 'construction' | 'press' | 'printable'>): Layer[] {
+  const layers: Layer[] = [];
   /** Highest point so far at each mask pixel. */
   let top: Float32Array | null = null;
   for (const piece of pieces) {
     // A renewal tab was pressed metal whatever it was fixed to.
     const c = piece.kind === 'tab' && /leather|porcelain/.test(construction.material) ? WHAT_IF.pressed : construction;
-    const { outline: mask } = piece, outline = signedDistance(mask), covered = (i: number) => mask.data[i] > 127;
+    const { outline: mask } = piece, covered = (i: number) => mask.data[i] > 127;
     const reliefs: Relief[] = [], add = (m: Mask | undefined, rest: Omit<Relief, 'mask'>) => { if (m && rest.depth !== 0) reliefs.push({ mask: m, ...rest }); };
     const plate = piece.kind === 'base' || piece.kind === 'tab';
     if (plate) {
@@ -51,7 +63,6 @@ export function assemble(pieces: readonly PieceMasks[], { width, height, constru
     }
     if (piece.kind === 'fastener') add(mask, { depth: 1.9, shoulder: 3.6, profile: 'domed' });
     else add(piece.studs, { depth: 1, shoulder: 2, profile: 'domed' });
-    const relief: Field = reliefField(reliefs, mask.width, mask.height, mask.scale);
 
     const attached = piece.kind === 'letters' ? c.attached : undefined;
     const small = piece.kind === 'sticker' || piece.kind === 'fastener' ? SMALL[piece.kind] : undefined;
@@ -63,22 +74,32 @@ export function assemble(pieces: readonly PieceMasks[], { width, height, constru
       if (top && top[i] > under) under = top[i];
     }
     if (x1 < 0) continue; // nothing drawn
+    const relief = reliefField(reliefs, mask.width, mask.height, mask.scale);
+    if (piece.panel && c.rim) {
+      const { data } = reliefField([{ mask: piece.panel, depth: c.rim * 0.55, shoulder: c.shoulder }], mask.width, mask.height, mask.scale);
+      for (let i = 0; i < data.length; i++) relief.data[i] += data[i];
+    }
     // A tab off a plate hangs clear of it; the sheet it rests on lifts everything else.
     if (top) z = under + thickness;
     if (printable) thickness = top ? z + 0.2 : Math.max(1.6, c.thickness);
     top ??= new Float32Array(mask.data.length);
     for (let i = 0; i < top.length; i++) if (covered(i)) top[i] = Math.max(top[i], z + relief.data[i]);
+    const face = attached?.surface ?? small?.face ?? c.face;
+    layers.push({ piece, outline: signedDistance(mask), relief, z, thickness, round: attached?.round ?? (small ? 0 : c.round), face, reverse: attached || small ? face : c.reverse, back: plate && !printable ? c.back : 'flat', extent: [x0, y0, x1, y1] });
+  }
+  return layers;
+}
 
-    const sheet = buildSheet({ width, height, outline, relief, thickness, step, round: attached?.round ?? (small ? 0 : c.round), back: plate && !printable ? c.back : 'flat' });
+export function assemble(pieces: readonly PieceMasks[], { width, height, construction, press, step = gridStep(width, height), printable }: AssembleOptions): Solid[] {
+  return layPieces(pieces, { construction, press, printable }).map(({ piece, outline, relief, z, thickness, round, face, reverse, back, extent: [x0, y0, x1, y1] }) => {
+    const { scale } = outline, sheet = buildSheet({ width, height, outline, relief, thickness, step, round, back });
     const pad = 1, box: Solid['box'] = piece.kind === 'base' ? [0, 0, width, height]
-      : [Math.max(0, x0 / mask.scale - pad), Math.max(0, y0 / mask.scale - pad), 0, 0];
-    if (piece.kind !== 'base') { box[2] = Math.min(width, (x1 + 1) / mask.scale + pad) - box[0]; box[3] = Math.min(height, (y1 + 1) / mask.scale + pad) - box[1]; }
+      : [Math.max(0, x0 / scale - pad), Math.max(0, y0 / scale - pad), 0, 0];
+    if (piece.kind !== 'base') { box[2] = Math.min(width, (x1 + 1) / scale + pad) - box[0]; box[3] = Math.min(height, (y1 + 1) / scale + pad) - box[1]; }
     const { uvs, positions } = sheet;
     for (let v = 0; v < uvs.length / 2; v++) { uvs[v * 2] = (positions[v * 3] - box[0]) / box[2]; uvs[v * 2 + 1] = 1 - (height - positions[v * 3 + 1] - box[1]) / box[3]; }
-    const face = attached?.surface ?? small?.face ?? c.face;
-    solids.push({ kind: piece.kind, role: piece.role, sheet, z, face, reverse: attached || small ? face : c.reverse, box });
-  }
-  return solids;
+    return { kind: piece.kind, role: piece.role, sheet, z, face, reverse, box };
+  });
 }
 
 /** Binary STL of the solids, in millimetres, standing on z = 0. */

@@ -688,12 +688,12 @@ const prorate1980 = recipe('carrier-prorate-1980', '1980–82 Prorate · DEC PRO
 const prorate1981 = recipe('carrier-prorate-1981', '1981–84 Prorate · DEC yy', B300('#f4f4f4', '#202020'), SRC.cavr, { ...base1979(C300, 'DEC {yy}', { separator: DOT }, { x: 148.3, pitch: 42, gaps: { dot: 31 } }), ...HOLES_1979 });
 const prorateFlag1985 = flagBase('carrier-prorate-flag-1985', '1985–88 Prorate · red flag base', SRC.prorate, { ...CLASSIC, sloganColor: '#c03040', serialColor: '#b82030', extra: {
   fontLegends: [serif('{yy}', 254, 124.5, 13, '#b82030', { width: 15.5, weight: 700, role: 'year' })], decal: null,
-  shapes: [{ kind: 'rect', x: 94, y: 113, width: 112, height: 32, rx: 2, stroke: '#c9cdd2', strokeWidth: 0.8 }] } });
+  extraWells: [{ x: 94, y: 113, width: 112, height: 32 }] } });
 /** The first blue plates of the 1985 series: slogan printed, flag left off, a stamped dash in its place (P4-1186, P4-2829). */
 const prorateDash1985 = flagBase('carrier-prorate-dash-1985', '1985 Prorate · slogan and dash', SRC.prorate, { extra: {
   serial: serialOn(C300, { x: 153.5, baseline: 107.5, cap: 64.5, pitch: 38.5, gaps: { dash: 22 } }, 'bc-astro-3', { ...FLAG_ALPHABET, separator: { kind: 'dash' },
     profiles: Object.fromEntries(Object.entries(FLAG_ALPHABET.profiles!).map(([id, die]) => [id, { ...die, params: { ...die.params, dash: { width: 20, y: 50, weight: 13 } } }])) }), decal: null,
-  shapes: [{ kind: 'rect', x: 94, y: 113, width: 112, height: 32, rx: 2, stroke: '#c9cdd2', strokeWidth: 0.8 }] } });
+  extraWells: [{ x: 94, y: 113, width: 112, height: 32 }] } });
 const prorateFlag1989 = flagBase('carrier-prorate-flag-1989', '1989–95 Prorate · flag', SRC.prorate, CLASSIC);
 const apportioned = flagBase('carrier-prorate-apportioned', 'Apportioned (IRP) · flag', SRC.prorate, { ...CLASSIC, word: 'APPORTIONED' });
 

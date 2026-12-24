@@ -7,6 +7,7 @@
  *
  *   setupPlates()                        once per page: @font-face rules and the research lettering
  *   <PlateView plate={…} />              any plate, through its template; redraws as fonts arrive
+ *   <PlateDrawing plate={…} />           a B.C. plate embossed by its own 3D shape
  *   samplePlate(region, format)          a stable seeded example for a thumbnail
  *   gallerySectionsFor / regionSections  the same family → era → design grouping PlateForge's gallery uses
  *   exportPlate(svg, plate, 'svg'|'png') a portable file with its fonts embedded
@@ -23,6 +24,7 @@ import { installPlateFonts } from '../templates/fonts';
 import { loadResearchDies, researchDiesEnabled, researchRegistryLoaded } from '../templates/dies/research-dies';
 import { download, fileSafe, serializeSvg, svgToPngBlob } from '../ui/exporting';
 import { nextPaint } from '../ui/font-loading';
+import { whenLit } from '../ui/PlateDrawing';
 
 export type { FieldDef, FieldOption, Parts, Plate, PlateEra, PlateFamily, PlateFormat, PlateGap, PlateSpecimen, PlateStatus, PlateSubtype, Region } from '../core/types';
 export type { FormatFilter, SubtypeSummary } from '../core/timeline';
@@ -32,6 +34,7 @@ export { generatePlate, getFormat, getRegion, getRegions, makePlate, templateFor
 export { createRng } from '../core/random';
 export { buildTimeline, familyOf, formatPeriod, formatsForFamily, regionFamilies, regionSubtypes, statusBadge, stepTimeline } from '../core/timeline';
 export { PlateView } from '../ui/PlateView';
+export { PlateDrawing, whenLit } from '../ui/PlateDrawing';
 export { SpecimenEvidence } from '../ui/SpecimenEvidence';
 export { useResearchDiesVersion } from '../ui/ResearchDiesToggle';
 export { samplePlate } from '../ui/samples';
@@ -69,6 +72,7 @@ export async function exportPlate(svg: SVGSVGElement, plate: Plate, kind: 'svg' 
     await loadResearchDies();
     await nextPaint(svg.ownerDocument);
   }
+  await whenLit(svg);
   const text = await serializeSvg(svg, templateFor(plate.region, plate.format).fonts, {
     context: { region: plate.region.id, format: plate.format.id, ...(plate.region.id === 'ca-bc' ? { researchRequested: researchDiesEnabled() } : {}) },
   });

@@ -50,4 +50,4 @@ export const isPressed = (c: Construction): boolean => c.material === 'pressed' 
 
 /** The letter's slope for each method: estimates by eye from the source's close-ups, scaled with the relief. */
 export const slopeOf = (c: Construction, method: PressMethod): { shoulder: number; soft?: number } =>
-  method === 'rubber' ? { shoulder: c.shoulder * 2.6, soft: c.shoulder * 0.55 } : { shoulder: c.shoulder };
+  method === 'rubber' ? { shoulder: c.shoulder * 1.5, soft: c.shoulder * 0.32 } : { shoulder: c.shoulder };

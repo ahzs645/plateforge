@@ -31,7 +31,7 @@ export const bcLeatherFormats: PlateFormat[] = LEATHER_SPECIMENS.map((s):PlateFo
   fields:[
     {key:'serial',label:`Plate serial · reference ${s.id}`,maxLength:4,placeholder:s.id},
     {key:'finish',label:'Rendering',preserveOnGenerate:true,options:[
-      {value:'raised',label:'Attached metal / leather · vector material study'},
+      {value:'raised',label:'Attached metal on leather, lit from its 3D shape'},
       {value:'flat',label:'Flat geometry · editable outlines'},
     ]},
   ],

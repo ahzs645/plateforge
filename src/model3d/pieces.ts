@@ -15,6 +15,8 @@ const RAISED = `[data-relief="raised"],[data-role="renewal-year"],[data-role="ta
 const RIM = '[data-relief="rim"],[data-art="municipal-rim-hex"]';
 /** Cut or struck into the sheet; the names are artwork the scene builders cannot mark. */
 const SUNK = '[data-relief="groove"],[data-art^="municipal-cut-"]';
+/** A whole field pressed up from the border, letters and all. */
+const PANEL = '[data-relief="panel"]';
 /** Printed or stuck on afterwards, though drawn among the pressed lettering. */
 const PRINTED = '[data-role="renewal-decal"],[data-role="day-decal"],[data-role="serial-separator"][data-art]';
 const BODY = '[data-role="base"],[data-role="leather-backing"]';
@@ -28,6 +30,7 @@ export interface PieceDrawing {
   outline: string;
   raised?: string;
   rim?: string;
+  panel?: string;
   groove?: string;
   /** Rivets and nail heads. */
   studs?: string;
@@ -41,6 +44,7 @@ const all = (root: Element, selector: string): Element[] => [...root.querySelect
 export function plateDrawings(source: SVGSVGElement, material: MaterialId): PlateDrawings {
   const [x, y, width, height] = source.getAttribute('viewBox')!.split(/[\s,]+/).map(Number);
   const root = source.cloneNode(true) as SVGSVGElement;
+  all(root, PANEL).forEach((node) => node.setAttribute('stroke', 'none')); // so is the line that stands for its edge
   all(root, '[filter]').forEach((node) => node.removeAttribute('filter')); // drawn shadows; the light casts real ones
   // Letters fixed to leather are their own pieces only while the plate is leather.
   const separate = material === 'leather' ? '[data-piece]' : '[data-piece]:not([data-piece="letters"])';
@@ -73,9 +77,10 @@ export function plateDrawings(source: SVGSVGElement, material: MaterialId): Plat
   // What-if leather: a pressed plate's lettering becomes metal letters, and its paint gives way to hide.
   const remade = material === 'leather' && !all(root, '[data-piece="letters"]').length;
 
-  const lift = (nodes: number[] | null): Pick<PieceDrawing, 'raised' | 'rim' | 'groove' | 'studs'> => ({
+  const lift = (nodes: number[] | null): Pick<PieceDrawing, 'raised' | 'rim' | 'panel' | 'groove' | 'studs'> => ({
     raised: layer(nodes, (piece) => all(piece, RAISED), (piece) => all(piece, PRINTED).filter((node) => !node.matches(PRESSED_ART)), true),
     rim: layer(nodes, (piece) => all(piece, RIM), undefined, true),
+    panel: layer(nodes, (piece) => all(piece, PANEL), undefined, true),
     groove: layer(nodes, (piece) => all(piece, SUNK), undefined, true),
     studs: layer(nodes, (piece) => all(piece, '[data-role="rivet"],[data-role="letter-fasteners"]'), undefined, true),
   });
