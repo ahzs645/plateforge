@@ -22,7 +22,8 @@ import { COMMERCIAL_1952_LEGEND, COMMERCIAL_1952_SERIAL, COMMERCIAL_1952_YEAR } 
 import { PCMR_PROFILE, PCMR_COMPANY_PROFILE } from './pcmr';
 import { researchVariant } from './research-dies';
 import { drawnFromFace } from './faces';
-import { BC_DATES, BC_LEGEND_SLANT, BC_LEGEND_SLIM, BC_LEGEND_STRAIGHT, BC_SLANT_1924, BC_SLIM_1936, BC_STRAIGHT_1928, BC_LEGEND_1940, BC_SERIAL_1940, BC_STRIP_1951, BC_LEGEND_1930, BC_THOMPSON_1930, BC_TIN_MACDONALD, BC_TIN_TACEY, BC_YEAR_1940, BC_YEAR_1952 } from './traced-1940';
+import { BC_DATES, BC_LEGEND_SLANT, BC_LEGEND_SLIM, BC_LEGEND_STRAIGHT, BC_SLANT_1924, BC_SLIM_1936, BC_STRAIGHT_1928, BC_LEGEND_1940, BC_SERIAL_1940, BC_STRIP_1951, BC_LEGEND_1930, BC_TIN_MACDONALD, BC_TIN_TACEY, BC_YEAR_1940, BC_YEAR_1952 } from './traced-1940';
+import { BC_THOMPSON_1930 } from './thompson-1930';
 
 const page = (period: string) => ({ title: `BCpl8s · Passenger ${period.replace('-', '–')}`, url: `https://www.bcpl8s.ca/Passenger-${period}.html` });
 // `cell` and `separatorCell` are centre-to-centre spacings measured on rectified plates (December 2026). Characters

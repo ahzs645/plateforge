@@ -17,7 +17,7 @@ sets = [
   ('BC_YEAR_1940', 'Stacked-year digits at the right of 1940–51 bases.', t['year'], counts['year']),
   ('BC_YEAR_1952', 'The 52 on the 1952 base.', t['year52'], counts['year52']),
   ('BC_STRIP_1951', '1951 renewal strip legend (two high-resolution strips; smoothed more heavily).', t['strip'], counts['strip']),
-  # The 1953/54 tab figures are drawn by hand in renewal-tab-1953.ts.
+  ('BC_TAB_1953', '1953/54 renewal-tab year digits.', t['tab'], counts['tab']),
 ]
 # 1915–17 lithographed tin, one set per maker (tin.py).
 tin = json.load(open('out/traced-tin.json')); tc = json.load(open('out/tin-counts.json'))
