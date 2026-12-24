@@ -99,7 +99,9 @@ MAR and MAY are set narrower as a whole, never letter by letter. JAN sits slight
 
 ## 2008, corrected again
 
-Eleven 2008 months are photographed (JAN 2008.jpg, FEB 41239439, MAR 42276570, APR 43250315, MAY 44062066, JUL 46360287, AUG 47144166, SEP 48291696, OCT 49466240, NOV 93285480, DEC 93742130). Each was squared on the parts every decal shares: BRITISH COLUMBIA and 08. The months share one height, but each has its own width, start and letter gap. MAR, for example, is about 8% narrower than JAN's setting and JUL about 9% wider. Each month is set as a whole; no letter is stretched alone. In the MAR photograph the M is still wider and the R narrower than ours.
+Eleven 2008 months are photographed (JAN 2008.jpg, FEB 41239439, MAR 42276570, APR 43250315, MAY 44062066, JUL 46360287, AUG 47144166, SEP 48291696, OCT 49466240, NOV 93285480, DEC 93742130). Each was squared on the parts every decal shares: BRITISH COLUMBIA and 08. The months share one height, but each has its own width, start and letter gap. MAR, for example, is about 14% narrower than JAN's setting and JUL about 9% wider. Each month is set as a whole; no letter is stretched alone.
+
+Two letters of Archivo Narrow did not fit and are drawn from the photographs. M (MAR, MAY) has the same stems set further apart, straight diagonals and a flat foot. R (MAR, APR) is narrower, and its leg curves down out of the bowl. The two photographs of the R agree to about 1% of its height.
 
 AUG used to have its own face, position and wording. Its photograph shows the same letters, height and wording as the others, so it now follows them. Its G has a straight stem with no notch at the foot, and is drawn that way.
 
@@ -107,4 +109,4 @@ No JUN photograph is known. JUN keeps JAN's width and starts where the photograp
 
 ## 1971 and 1975, COLUMBIA at the edge
 
-Our C was cut by the left edge on both. In the 1975 photograph the word is about 4% narrower and starts inside the edge; ours now matches. In the 1971 photograph the C touches the edge and is a narrower letter than ours. The word is set about 3% narrower as a whole so the C is complete, which leaves the O about 1% of the decal's width too far right.
+Our C was cut by the left edge on both. In the 1975 photograph the word is about 4% narrower and starts inside the edge; ours now matches. In the 1971 photograph the C is about two thirds the width of the O and starts almost at the edge. It is drawn that way, and the other letters keep their places. That photograph is about 190 pixels wide, so the C's fine curves stay uncertain.

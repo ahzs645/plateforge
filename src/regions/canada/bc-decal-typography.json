@@ -62,14 +62,14 @@
           "anchor": "middle"
         },
         {
-          "x": 0.291,
+          "x": 0.2913,
           "baseline": 0.3912,
           "cap": 0.1089,
           "width": 0.6269,
-          "profile": "archivo-900-wdth100",
+          "profile": "decal-1971-columbia-reconstruction",
           "tracking": 13.2,
           "anchor": "middle",
-          "proportion": 1.064
+          "proportion": 1.095
         }
       ],
       "decal-year": [
@@ -3283,7 +3283,7 @@
           "baseline": 0.8157,
           "cap": 0.7143,
           "width": 0.525,
-          "profile": "archivonarrow-700",
+          "profile": "decal-2008-reconstruction",
           "tracking": 0.4,
           "anchor": "start",
           "proportion": 0.648
@@ -3356,7 +3356,7 @@
               "baseline": 0.8157,
               "cap": 0.7143,
               "width": 0.525,
-              "profile": "archivonarrow-700",
+              "profile": "decal-2008-reconstruction",
               "tracking": -0.8,
               "anchor": "start",
               "proportion": 0.661
@@ -3371,14 +3371,14 @@
         "runs": {
           "decal-month": [
             {
-              "x": 0.0425,
+              "x": 0.0321,
               "baseline": 0.8157,
               "cap": 0.7143,
               "width": 0.525,
-              "profile": "archivonarrow-700",
-              "tracking": 3.9,
+              "profile": "decal-2008-reconstruction",
+              "tracking": 5.1,
               "anchor": "start",
-              "proportion": 0.596
+              "proportion": 0.558
             }
           ]
         }
@@ -3390,14 +3390,14 @@
         "runs": {
           "decal-month": [
             {
-              "x": 0.0442,
+              "x": 0.0419,
               "baseline": 0.8157,
               "cap": 0.7143,
               "width": 0.525,
-              "profile": "archivonarrow-700",
-              "tracking": 0.6,
+              "profile": "decal-2008-reconstruction",
+              "tracking": 0.1,
               "anchor": "start",
-              "proportion": 0.619
+              "proportion": 0.629
             }
           ]
         }
@@ -3409,14 +3409,14 @@
         "runs": {
           "decal-month": [
             {
-              "x": 0.0456,
+              "x": 0.0382,
               "baseline": 0.8157,
               "cap": 0.7143,
               "width": 0.525,
-              "profile": "archivonarrow-700",
-              "tracking": 5.7,
+              "profile": "decal-2008-reconstruction",
+              "tracking": 7.1,
               "anchor": "start",
-              "proportion": 0.59
+              "proportion": 0.553
             }
           ]
         }
@@ -3432,7 +3432,7 @@
               "baseline": 0.8157,
               "cap": 0.7143,
               "width": 0.525,
-              "profile": "archivonarrow-700",
+              "profile": "decal-2008-reconstruction",
               "tracking": 0.4,
               "anchor": "start",
               "proportion": 0.648
@@ -3451,7 +3451,7 @@
               "baseline": 0.8157,
               "cap": 0.7143,
               "width": 0.525,
-              "profile": "archivonarrow-700",
+              "profile": "decal-2008-reconstruction",
               "tracking": -1.4,
               "anchor": "start",
               "proportion": 0.706
@@ -3470,7 +3470,7 @@
               "baseline": 0.8157,
               "cap": 0.7143,
               "width": 0.525,
-              "profile": "decal-2008-aug-reconstruction",
+              "profile": "decal-2008-reconstruction",
               "tracking": 2.0,
               "anchor": "start",
               "proportion": 0.57
@@ -3489,7 +3489,7 @@
               "baseline": 0.8157,
               "cap": 0.7143,
               "width": 0.525,
-              "profile": "archivonarrow-700",
+              "profile": "decal-2008-reconstruction",
               "tracking": 1.7,
               "anchor": "start",
               "proportion": 0.66
@@ -3508,7 +3508,7 @@
               "baseline": 0.8157,
               "cap": 0.7143,
               "width": 0.525,
-              "profile": "archivonarrow-700",
+              "profile": "decal-2008-reconstruction",
               "tracking": 4.2,
               "anchor": "start",
               "proportion": 0.65
@@ -3527,7 +3527,7 @@
               "baseline": 0.8157,
               "cap": 0.7143,
               "width": 0.525,
-              "profile": "archivonarrow-700",
+              "profile": "decal-2008-reconstruction",
               "tracking": 3.5,
               "anchor": "start",
               "proportion": 0.619
@@ -3546,7 +3546,7 @@
               "baseline": 0.8157,
               "cap": 0.7143,
               "width": 0.525,
-              "profile": "archivonarrow-700",
+              "profile": "decal-2008-reconstruction",
               "tracking": 1.5,
               "anchor": "start",
               "proportion": 0.627
