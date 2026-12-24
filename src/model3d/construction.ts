@@ -55,10 +55,12 @@ export interface PlateFacts {
   /** From the drawing's metadata: 'embossed' or 'flat', and a recorded sheet metal. */
   construction?: string;
   material?: string;
+  /** Set for a passenger plate: the first year of its design. */
+  passengerSince?: number;
 }
 
 /** How the plate was made. Pressed and painted unless the design's record says otherwise. */
-export function constructionOf({ id, description = '', construction, material }: PlateFacts): Construction {
+export function constructionOf({ id, description = '', construction, material, passengerSince = 0 }: PlateFacts): Construction {
   for (const [ids, { base, ...rest }] of RECORDED) if (ids.test(id)) return { ...base, ...rest };
   const tag = /^(bicycle|municipal|trade)-/.test(id) && /\b(unpainted (?:round )?tin|brass(?! tab)|(?:bare|die-cut|round) alumini?um|aluminium plate|bare metal)\b/i.exec(description)?.[1].toLowerCase();
   if (tag) {
@@ -68,5 +70,6 @@ export function constructionOf({ id, description = '', construction, material }:
     return { ...PRESSED, label, thickness, relief: 0.7, shoulder: 0.8, rim: 0.6, face: surface, reverse: surface };
   }
   if (construction === 'flat') return FLAT;
-  return material === 'aluminum' ? { ...PRESSED, label: 'Pressed aluminum, painted', thickness: 1, reverse: 'aluminum' } : PRESSED;
+  // BCpl8s lists aluminum for every passenger base from 1973; other plates of those years are not all recorded.
+  return material === 'aluminum' || passengerSince >= 1973 ? { ...PRESSED, label: 'Pressed aluminum, painted', thickness: 1, reverse: 'aluminum' } : PRESSED;
 }

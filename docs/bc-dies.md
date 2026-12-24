@@ -120,7 +120,7 @@ The lettering control still offers editable font text and the four procedural co
 ## Limits
 
 - These are reconstructions for illustration, not recovered tooling.
-- Paint spread, wear and die damage are not modelled.
+- Paint spread, wear and die damage are not modelled. The 3D view shows whether letters were pressed into steel or rubber (see [embed.md](embed.md#plates-in-3d)).
 - Several documented variants are available as options:
   - the 1961 late date stamp
   - the 1964 long legend die

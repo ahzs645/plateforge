@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import type { Solid } from './assemble';
 import type { Surface } from './construction';
+import type { DieSolid } from './dies';
 import { grainTile, type Grain } from './grain';
 import { mainColour, type PlateRasters } from './raster';
 
@@ -18,6 +19,44 @@ const FINISH: Record<Surface, Finish> = {
   brass: { metalness: 0.85, roughness: 0.36, colour: '#b9954a' },
   nickel: { metalness: 0.9, roughness: 0.32, colour: '#d6d2c4' },
 };
+
+function geometryOf(sheet: Solid['sheet']): THREE.BufferGeometry {
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(sheet.positions, 3));
+  geometry.setAttribute('normal', new THREE.BufferAttribute(sheet.normals, 3));
+  geometry.setAttribute('uv', new THREE.BufferAttribute(sheet.uvs, 2));
+  geometry.setIndex(new THREE.BufferAttribute(sheet.indices, 1));
+  return geometry;
+}
+
+/** Worked faces are bright and recesses dull, so the letters can be read on bare steel. */
+function steelMap({ width, height, data }: NonNullable<DieSolid['letters']>, light: number, dark: number): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = width; canvas.height = height;
+  const context = canvas.getContext('2d')!, image = context.createImageData(width, height);
+  for (let i = 0; i < data.length; i++) {
+    const tone = dark + (light - dark) * data[i] / 255;
+    image.data.set([tone, tone * 1.02, tone * 1.04, 255], i * 4);
+  }
+  context.putImageData(image, 0, 0);
+  const map = new THREE.CanvasTexture(canvas);
+  map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
+  return map;
+}
+
+/** Dies have no colours of their own: worked steel, and black rubber. */
+export function diesGroup(solids: readonly DieSolid[], width: number, height: number): { group: THREE.Group; textures: THREE.Texture[] } {
+  const group = new THREE.Group(), textures: THREE.Texture[] = [];
+  for (const { role, surface, sheet, z, letters } of solids) {
+    const material = new THREE.MeshStandardMaterial(surface === 'steel' ? { metalness: 0.5, roughness: 0.5 } : { color: '#2b2d2e', metalness: 0, roughness: 0.85 });
+    material.name = role;
+    if (letters) { material.map = role === 'letter-dies' ? steelMap(letters, 226, 128) : steelMap(letters, 84, 172); textures.push(material.map); }
+    const mesh = new THREE.Mesh(geometryOf(sheet), material);
+    mesh.name = role; mesh.position.set(-width / 2, -height / 2, z);
+    group.add(mesh);
+  }
+  return { group, textures };
+}
 
 /** @returns the group and the textures it uses, which the caller disposes of with it. */
 export function plateGroup(solids: readonly Solid[], rasters: PlateRasters, { anisotropy = 8 } = {}): { group: THREE.Group; textures: THREE.Texture[] } {
@@ -46,11 +85,7 @@ export function plateGroup(solids: readonly Solid[], rasters: PlateRasters, { an
   };
   solids.forEach(({ kind, role, sheet, z, face, reverse, box }) => {
     const piece = rasters.pieces.find((one) => one.role === role && one.kind === kind)!;
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute('position', new THREE.BufferAttribute(sheet.positions, 3));
-    geometry.setAttribute('normal', new THREE.BufferAttribute(sheet.normals, 3));
-    geometry.setAttribute('uv', new THREE.BufferAttribute(sheet.uvs, 2));
-    geometry.setIndex(new THREE.BufferAttribute(sheet.indices, 1));
+    const geometry = geometryOf(sheet);
     Object.values(sheet.groups).forEach(([start, count], n) => geometry.addGroup(start, count, n));
     const plain = piece.bare && kind === 'letters';
     let map: THREE.CanvasTexture | undefined;

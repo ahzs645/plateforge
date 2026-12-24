@@ -109,3 +109,31 @@ export function sheetMetal(source: Element): string | undefined {
   }
   return undefined;
 }
+
+export interface StruckLine { /** The die set, unless it is an emblem or other artwork. */ die?: string; role: string; /** One character of the number, on its own block. */ single?: boolean; box: [number, number, number, number] }
+
+/**
+ * What the base's lettering dies struck, measured on the mounted drawing: each character of the number,
+ * and each whole line of wording or emblem, which was cut as one die. Millimetres from the drawing's corner.
+ */
+export function struckLines(svg: SVGSVGElement): StruckLine[] {
+  const origin = svg.getScreenCTM()?.inverse(), [x0, y0] = svg.getAttribute('viewBox')!.split(/[\s,]+/).map(Number), lines: StruckLine[] = [];
+  if (!origin) return lines;
+  const add = (node: Element, role: string, die?: string, single = false) => {
+    const { left, top, right, bottom } = node.getBoundingClientRect();
+    if (right - left <= 0 || bottom - top <= 0) return;
+    const at = (x: number, y: number) => new DOMPoint(x, y).matrixTransform(origin), a = at(left, top), b = at(right, bottom);
+    lines.push({ role, die, single, box: [a.x - x0, a.y - y0, b.x - a.x, b.y - a.y] });
+  };
+  const walk = (node: Element) => {
+    if (/^(defs|title|desc|metadata|style)$/.test(node.localName) || node.matches('[data-piece]') || (node.matches(PRINTED) && !node.matches(PRESSED_ART))) return;
+    const die = node.getAttribute('data-die'), role = node.getAttribute('data-role') ?? '';
+    if (die) { if (/^serial/.test(role)) all(node, '[data-character]').forEach((one) => add(one, role, die, true)); else add(node, role, die); }
+    else if (node.querySelector('[data-die]')) [...node.children].forEach(walk);
+    else if (node.matches('g[data-relief="raised"],g[data-role="serial"]')) [...node.children].forEach(walk);
+    else add(node, role);
+  };
+  const raised = all(svg, RAISED).filter((node) => !node.closest('[data-piece],defs'));
+  raised.filter((node) => !raised.some((other) => other !== node && other.contains(node))).forEach(walk);
+  return lines;
+}

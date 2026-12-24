@@ -123,7 +123,8 @@ export function buildSheet(o: SheetOptions): Sheet {
     const w = Math.min(BLOCK, nx - 1 - i), h = Math.min(BLOCK, ny - 1 - j);
     let flat = w === BLOCK && h === BLOCK;
     const level = high[j * nx + i];
-    for (let y = j; flat && y <= j + h; y++) for (let x = i; x <= i + w; x++) {
+    // One node beyond its border too: a slope starting there would tilt the border's shading across the block.
+    for (let y = Math.max(0, j - 1); flat && y <= Math.min(ny - 1, j + h + 1); y++) for (let x = Math.max(0, i - 1); x <= Math.min(nx - 1, i + w + 1); x++) {
       const k = y * nx + x;
       if (dist[k] >= -round - 1e-3 || Math.abs(high[k] - level) > 1e-4) { flat = false; break; }
     }

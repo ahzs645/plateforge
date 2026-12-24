@@ -88,6 +88,10 @@ const other = await createPlateModel(svg, plate, { material: 'porcelain' })     
                                                                                   // leather, porcelain, pressed, flat
 const { group, textures } = model.build()   // a THREE.Group in millimetres; dispose of both together
 const file = model.stl()                    // one solid with a flat back, millimetres, for printing
+
+model.pressing                              // { method: 'steel' | 'rubber', basis, note, source } or null
+model.dies?.build()                         // the dies that would strike it: same shape as model.build()
+await createPlateModel(svg, plate, { pressing: 'rubber' })   // pressed the other way, for comparison
 ```
 
 How it works, in `src/model3d/`:
@@ -100,6 +104,14 @@ How it works, in `src/model3d/`:
    letter. The painted shape is the flat top, as a roller leaves it.
 4. `sheet.ts` meshes the outline and height into a closed solid, with bolt holes as real openings.
    `assemble.ts` stacks the pieces, and `three.ts` gives them materials.
+
+`pressing.ts` says how the letters were pressed. A raised steel die pushed the sheet into a matching
+hollow die (a narrow step with a clear edge) or into rubber (a wide, rounded slope). BCpl8s names the
+method for Astrographic's four die sets, and describes only the result for ACME and Waldale; for every
+other die it is not recorded, and `pressing.note` says so. It follows the die of the number, so choosing
+another die changes the pressing too. `dies.ts` builds the dies from the same drawing: a block for each
+character of the number, one for each line of wording or emblem, and the hollow set or rubber sheet.
+Block sizes, depths and both slopes are estimates. Metal stretch, paint spread and wear are not modelled.
 
 `construction.ts` says what each design was made of: leather with nickel numerals, porcelain, tin,
 cardboard, fibreboard, brass, plastic, or pressed or flat metal. The material comes from the design's

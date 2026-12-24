@@ -5,6 +5,7 @@
 import { WHAT_IF, type Construction, type Surface } from './construction';
 import { reliefField, signedDistance, type Field, type Mask, type Relief } from './field';
 import type { PieceKind } from './pieces';
+import { slopeOf, type PressMethod } from './pressing';
 import { buildSheet, type Sheet } from './sheet';
 
 export interface PieceMasks { kind: PieceKind; role: string; outline: Mask; raised?: Mask; rim?: Mask; groove?: Mask; studs?: Mask }
@@ -20,6 +21,8 @@ export interface AssembleOptions {
   /** Size of the drawing, mm. */
   width: number; height: number;
   construction: Construction;
+  /** What the letter dies pushed the sheet into. The border and any renewal tab were made with other tools. */
+  press?: PressMethod;
   /** Grid spacing, mm. */
   step?: number;
   /** One solid block with no hollows or gaps, for a 3D printer. */
@@ -31,7 +34,7 @@ export const gridStep = (width: number, height: number): number => Math.min(0.8,
 
 const SMALL: Record<'sticker' | 'fastener', { thickness: number; face: Surface }> = { sticker: { thickness: 0.15, face: 'paint' }, fastener: { thickness: 0.8, face: 'steel' } };
 
-export function assemble(pieces: readonly PieceMasks[], { width, height, construction, step = gridStep(width, height), printable = false }: AssembleOptions): Solid[] {
+export function assemble(pieces: readonly PieceMasks[], { width, height, construction, press = 'steel', step = gridStep(width, height), printable = false }: AssembleOptions): Solid[] {
   const solids: Solid[] = [];
   /** Highest point so far at each mask pixel. */
   let top: Float32Array | null = null;
@@ -42,7 +45,7 @@ export function assemble(pieces: readonly PieceMasks[], { width, height, constru
     const reliefs: Relief[] = [], add = (m: Mask | undefined, rest: Omit<Relief, 'mask'>) => { if (m && rest.depth !== 0) reliefs.push({ mask: m, ...rest }); };
     const plate = piece.kind === 'base' || piece.kind === 'tab';
     if (plate) {
-      add(piece.raised, { depth: c.relief, shoulder: c.shoulder });
+      add(piece.raised, { depth: c.relief, ...slopeOf(c, piece.kind === 'base' ? press : 'steel') });
       add(piece.rim, { depth: c.rim, shoulder: c.shoulder });
       add(piece.groove, { depth: -0.9, shoulder: 0.8 });
     }
@@ -79,7 +82,7 @@ export function assemble(pieces: readonly PieceMasks[], { width, height, constru
 }
 
 /** Binary STL of the solids, in millimetres, standing on z = 0. */
-export function stl(solids: readonly Solid[], name = 'plate'): ArrayBuffer {
+export function stl(solids: readonly Pick<Solid, 'sheet' | 'z'>[], name = 'plate'): ArrayBuffer {
   const triangles = solids.reduce((sum, { sheet }) => sum + sheet.indices.length / 3, 0);
   const buffer = new ArrayBuffer(84 + triangles * 50), view = new DataView(buffer);
   [...`${name} (mm)`.slice(0, 79)].forEach((ch, i) => view.setUint8(i, ch.charCodeAt(0) & 127));
