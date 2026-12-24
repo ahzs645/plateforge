@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { assemble, type PieceMasks } from './assemble';
+import { assemble, layPieces, type PieceMasks } from './assemble';
 import { constructionOf, WHAT_IF } from './construction';
 import { buildDies, dieBlocks, levelLine, withoutFrames, type Box } from './dies';
 import { reliefField, sample, type Mask } from './field';
 import { REGIONS } from '../regions';
 import PHOTOGRAPHED from './photographed-pressing.json';
-import { isPressed, pressingOf, slopeOf } from './pressing';
+import { beadOf, isPressed, pressingOf, slopeOf } from './pressing';
 import { sheetVolume, type Sheet } from './sheet';
 
 const SCALE = 4, W = 120, H = 60;
@@ -63,6 +63,23 @@ describe('how lettering was pressed', () => {
     expect(at('steel', 73)).toBeCloseTo(0, 2);
     expect(at('rubber', 73)).toBeGreaterThan(0.02);
     expect(at('rubber', 69.5)).toBeLessThan(at('steel', 69.5));
+  });
+  it('presses the 1953 tab’s figures as rounded beads, and nothing not marked as one', () => {
+    const outline = rects([0, 0, W, H]), figure = rects([40, 20, 4, 20]), leaf = rects([80, 20, 4, 20]), both = rects([40, 20, 4, 20], [80, 20, 4, 20]);
+    const tab: PieceMasks = { kind: 'tab', role: 'renewal-tab', outline, raised: both, rim: rects([0, 1, 118, 4], [114, 1, 4, 58]) };
+    const heights = (piece: PieceMasks) => { const [{ relief }] = layPieces([piece], { construction: WHAT_IF.pressed }); return (x: number, y = 30) => sample(relief, x, y); };
+    const plain = heights({ ...tab, raised: figure }), marked = heights({ ...tab, beads: figure });
+    expect(marked(42)).toBeGreaterThan(marked(40.3) + 0.2); // the paint covers a curved crest
+    expect(plain(42) - plain(40.3)).toBeLessThan(marked(42) - marked(40.3));
+    expect(marked(46.5)).toBeGreaterThan(0.2); // and the slope reaches further
+    expect(plain(46.5)).toBeLessThan(0.05);
+    expect(marked(48)).toBeLessThan(0.05);
+    const old = heights({ ...tab, raised: leaf });
+    for (const x of [78, 80, 82, 85]) expect(marked(x)).toBeCloseTo(old(x), 5); // leaf and totem keep the ordinary slope
+    // The border comes back to the sheet's level at the outer edge, though not where it was sheared through on the left.
+    expect(marked(119.9, 30)).toBeLessThan(0.25);
+    expect(marked(0.2, 6)).toBeCloseTo(marked(60, 6), 1);
+    expect(beadOf(WHAT_IF.pressed).shoulder).toBeCloseTo(3.2, 1);
   });
   it('bends the letter as one sheet: the curve starts inside the paint, and a narrow stroke or closed centre bends into its neighbours', () => {
     const pressed = (press: 'steel' | 'rubber') => (...boxes: Box[]) => { const field = reliefField([{ mask: rects(...boxes), depth: 2.3, ...slopeOf(WHAT_IF.pressed, press) }], W * SCALE, H * SCALE, SCALE); return (x: number, y = 30) => sample(field, x, y); };

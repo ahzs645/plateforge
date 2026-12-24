@@ -84,7 +84,6 @@ A plate usually carries more than one alphabet: its number, its wording and its 
 | municipal-stamp-print-gothic | 4 |
 | municipal-stamp-roman | 4 |
 | municipal-stamp-spurred | 4 |
-| 1953/54 tab year | 3 |
 | ACME (1978, Quebec-style) | 3 |
 | Slim date, 1937 and 1938 | 3 |
 | Early trailer · separate T/TR stamp | 3 |
@@ -102,6 +101,7 @@ A plate usually carries more than one alphabet: its number, its wording and its 
 | municipal-stamp-box-broad | 3 |
 | Municipal letter stamps, light, wide | 3 |
 | Legend · 1951 renewal strip | 2 |
+| 1953/54 tab year | 2 |
 | Small capitals, Hi-Signs | 2 |
 | 1913 porcelain numerals | 2 |
 | Legend · condensed sans | 2 |
@@ -134,6 +134,7 @@ A plate usually carries more than one alphabet: its number, its wording and its 
 | Date of 1936 | 1 |
 | Date of 1939 | 1 |
 | Commercial 1952 · heavy base date | 1 |
+| 1953 commercial tab year | 1 |
 | 1968 utility error · narrow shouldered 1 | 1 |
 | 1968 utility error · wider horizontal-head 1 | 1 |
 | 1913 motorcycle porcelain year | 1 |
@@ -294,7 +295,7 @@ A plate usually carries more than one alphabet: its number, its wording and its 
 | Commercial 1949–51 · short (`commercial-1949`) | 2 | **Rounded serial, 1936–54**: 4 · 9 · C5·974<br>**Small capitals, 1924–54**: BRITISH COLUMBIA |
 | Commercial 1949–51 · long (`commercial-1949-long`) | 2 | **Rounded serial, 1936–54**: 4 · 9 · C11·020<br>**Small capitals, 1924–54**: BRITISH COLUMBIA |
 | Commercial 1952 · totem (`commercial-1952`) | 3 | **Commercial 1952 · heavy base date**: 52<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Rounded serial, 1936–54**: C13·576 |
-| Commercial 1953 · tab (`commercial-1953-tab`) | 1 | **1953/54 tab year**: 53 |
+| Commercial 1953 · tab (`commercial-1953-tab`) | 1 | **1953 commercial tab year**: 53 |
 | Commercial 1955–63 (`commercial-1955`) | 2 | **Small capitals, 1955–63**: BRITISH COLUMBIA · 57<br>**Oakalla serial, 1955–78**: C16·955 |
 | Commercial 1960 · stacked CF (`commercial-1960-cf`) | 2 | **Small capitals, 1955–63**: BRITISH COLUMBIA · 60 · C · F<br>**Oakalla serial, 1955–78**: 1·571 |
 | Commercial 1958 · centenary (`commercial-1958`) | 3 | **Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Small capitals, 1955–63**: 1858 · CENTENARY · 1958<br>**Oakalla serial, 1955–78**: C5·174 |

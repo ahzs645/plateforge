@@ -69,6 +69,13 @@ export interface Relief {
   shoulder: number;
   /** How far inside the painted edge the slope begins, mm; a fifth of its width unless given. The paint roller also covers the start of the bend. */
   inset?: number;
+  /**
+   * Rounds the top: how far in from the painted edge it levels off, mm. The paint then covers only the crest,
+   * and the slope outside it carries on at the same angle.
+   */
+  crown?: number;
+  /** For a border: distance to the sheet's edge, mm negative inside. The outer slope comes back to the sheet's level there. */
+  edge?: Float32Array;
   /** 'pressed' slopes down outside the shape; 'domed' rises from its edge towards its middle. */
   profile?: 'pressed' | 'domed';
   /** How gently the sheet bends, mm (standard deviation). It rounds the whole letter, so edges, corners, narrow strokes and closed centres curve into each other. */
@@ -95,15 +102,21 @@ export function blur({ width, height, scale, data }: Field, radius: number): Fie
 /** Combined relief: the highest shape wins, and grooves cut below. Shapes that bend alike are one sheet, and bend together. */
 export function reliefField(reliefs: readonly Relief[], width: number, height: number, scale: number): Field {
   const data = new Float32Array(width * height), sheets = new Map<string, { layer: Float32Array; soft?: number; sunk: boolean }>();
-  for (const { mask, depth, shoulder, inset = shoulder * 0.2, profile = 'pressed', soft } of reliefs) {
+  for (const { mask, depth, shoulder, inset = shoulder * 0.2, profile = 'pressed', soft, crown = 0, edge } of reliefs) {
     if (mask.width !== width || mask.height !== height) throw new RangeError('Relief masks must share one raster size');
     const d = signedDistance(mask).data, sunk = depth < 0, key = `${soft ?? 0}/${sunk}`;
     if (!sheets.has(key)) sheets.set(key, { layer: new Float32Array(data.length), soft, sunk });
-    const { layer } = sheets.get(key)!;
+    const { layer } = sheets.get(key)!, flank = 1 / (1 + crown / (2 * shoulder));
     for (let i = 0; i < data.length; i++) {
       const t = profile === 'domed' ? -d[i] / shoulder : 1 - (d[i] + inset) / shoulder;
       if (t <= 0) continue;
-      const h = depth * (profile === 'domed' ? Math.sqrt(1 - (1 - Math.min(1, t)) ** 2) : Math.min(1, t));
+      let share = profile === 'domed' ? Math.sqrt(1 - (1 - Math.min(1, t)) ** 2) : Math.min(1, t);
+      if (crown) {
+        const from = d[i] + inset; // the painted edge, or where the slope begins
+        share = from >= 0 ? flank * t : 1 - (1 - flank) * (1 - Math.min(1, -from / crown)) ** 2;
+        if (edge && from > 0) share = Math.min(share, flank * Math.max(0, -edge[i]) / (Math.max(0, -edge[i]) + from));
+      }
+      const h = depth * share;
       layer[i] = sunk ? Math.min(layer[i], h) : Math.max(layer[i], h);
     }
   }

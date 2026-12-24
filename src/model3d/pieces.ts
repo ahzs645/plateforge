@@ -12,6 +12,8 @@ import type { MaterialId } from './construction';
 const PRESSED_ART = ['bc-monogram', 'municipal-text-', 'trade-pc-triangle', 'vehicles-totem', 'official-totem', 'carrier-dash', 'carrier-cl-box', 'carrier-mc-1988-dash', 'carrier-mc-1995-dash']
   .map((id) => `[data-art^="${id}"]`).join(',');
 const RAISED = `[data-relief="raised"],[data-role="renewal-year"],[data-role="tab-emblem"],${PRESSED_ART}`;
+/** On the 1953 tabs the figures and the border are beads; the leaf and totem have narrower slopes. */
+const BEADS = ['renewal-year', 'tab-year'].map((role) => `[data-relief-profile="bead"] [data-role="${role}"]`).join(',');
 const RIM = '[data-relief="rim"],[data-art="municipal-rim-hex"]';
 /** Cut or struck into the sheet; the names are artwork the scene builders cannot mark. */
 const SUNK = '[data-relief="groove"],[data-art^="municipal-cut-"]';
@@ -29,6 +31,8 @@ export interface PieceDrawing {
   colour: string;
   outline: string;
   raised?: string;
+  /** The part of `raised` pressed as rounded beads, on a piece marked `data-relief-profile="bead"`; its rim is one too. */
+  beads?: string;
   rim?: string;
   panel?: string;
   groove?: string;
@@ -79,8 +83,9 @@ export function plateDrawings(source: SVGSVGElement, material: MaterialId): Plat
   // What-if leather: a pressed plate's lettering becomes metal letters, and its paint gives way to hide.
   const remade = material === 'leather' && !all(root, '[data-piece="letters"]').length;
 
-  const lift = (nodes: number[] | null): Pick<PieceDrawing, 'raised' | 'rim' | 'panel' | 'groove' | 'studs'> => ({
+  const lift = (nodes: number[] | null): Pick<PieceDrawing, 'raised' | 'beads' | 'rim' | 'panel' | 'groove' | 'studs'> => ({
     raised: layer(nodes, (piece) => all(piece, RAISED), (piece) => all(piece, PRINTED).filter((node) => !node.matches(PRESSED_ART)), true),
+    beads: layer(nodes, (piece) => all(piece, BEADS), undefined, true),
     rim: layer(nodes, (piece) => all(piece, RIM), undefined, true),
     panel: layer(nodes, (piece) => all(piece, PANEL), undefined, true),
     groove: layer(nodes, (piece) => all(piece, SUNK), undefined, true),

@@ -17,11 +17,12 @@ import { APEC_SCREENED_LEGENDS_PROFILE } from './apec-screened-legends';
 import { ROYAL_SCREENED_SLOGAN_PROFILE } from './royal-screened-slogan';
 import { COLLECTOR_HARRINGTON_PROFILE } from './collector-harrington';
 import {BC_CORRECTION_PRINTING,APEC_MOTORCADE_SERIAL,APEC_MILITARY_SERIAL,PG_BICYCLE_PROFILES} from './bc-visual-corrections';
+import { COMMERCIAL_TAB_1953, TAB_1953 } from './renewal-tab-1953';
 import { COMMERCIAL_1952_LEGEND, COMMERCIAL_1952_SERIAL, COMMERCIAL_1952_YEAR } from './commercial-1952';
 import { PCMR_PROFILE, PCMR_COMPANY_PROFILE } from './pcmr';
 import { researchVariant } from './research-dies';
 import { drawnFromFace } from './faces';
-import { BC_DATES, BC_LEGEND_SLANT, BC_LEGEND_SLIM, BC_LEGEND_STRAIGHT, BC_SLANT_1924, BC_SLIM_1936, BC_STRAIGHT_1928, BC_LEGEND_1940, BC_SERIAL_1940, BC_STRIP_1951, BC_TAB_1953, BC_LEGEND_1930, BC_THOMPSON_1930, BC_TIN_MACDONALD, BC_TIN_TACEY, BC_YEAR_1940, BC_YEAR_1952 } from './traced-1940';
+import { BC_DATES, BC_LEGEND_SLANT, BC_LEGEND_SLIM, BC_LEGEND_STRAIGHT, BC_SLANT_1924, BC_SLIM_1936, BC_STRAIGHT_1928, BC_LEGEND_1940, BC_SERIAL_1940, BC_STRIP_1951, BC_LEGEND_1930, BC_THOMPSON_1930, BC_TIN_MACDONALD, BC_TIN_TACEY, BC_YEAR_1940, BC_YEAR_1952 } from './traced-1940';
 
 const page = (period: string) => ({ title: `BCpl8s · Passenger ${period.replace('-', '–')}`, url: `https://www.bcpl8s.ca/Passenger-${period}.html` });
 // `cell` and `separatorCell` are centre-to-centre spacings measured on rectified plates (December 2026). Characters
@@ -81,11 +82,8 @@ export const DIE_PROFILES: readonly DieProfile[] = [
     overrides: BC_YEAR_1952,
     evidence: { status: 'photo-averaged', specimens: [page('1952-1954')], notes: 'The 52 at the top right of the 1952 base, traced from 34 averaged samples per digit (W/H about 0.63).' },
   },
-  {
-    id: 'bc-tab-1953', label: '1953/54 tab year', params: { width: 61, stroke: 13, curve: 'stadium', tracking: 10, one: 'plain', three: 'round', four: 'closed', seven: 'straight', narrow: 0.5, wide: 1.2 },
-    overrides: BC_TAB_1953,
-    evidence: { status: 'photo-averaged', specimens: [page('1952-1954')], notes: '5, 3 and 4 traced from averaged tab photos (3–7 samples). Year pair on the 1953/54 renewal tabs: 32.5 mm digits, W/H about 0.6, light stroke about 0.13 (1953 148879 and loose tab, 1954 306142 and loose tab).' },
-  },
+  TAB_1953,
+  COMMERCIAL_TAB_1953,
   {
     id: 'bc-legend-1955', label: 'Legend · 1955–63 long die', params: { width: 55, stroke: 15, curve: 'stadium', tracking: 9, one: 'plain', three: 'round', four: 'open', seven: 'straight', narrow: 0.5, wide: 1.2 },
     evidence: { status: 'legend-approximation', specimens: [page('1955-1963')], notes: 'Long legend die: bold, fairly condensed caps (W/H about 0.55), spread across most of the width.' },

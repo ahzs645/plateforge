@@ -13,8 +13,8 @@
   "current": {
     "sourceTree": {
       "algorithm": "SHA-256 of JSON [relative path, file SHA-256] pairs sorted by path traversal",
-      "files": 558,
-      "sha256": "75477452dbb3b1cad799efafd76522fbe88580176edf419b277bb9d751f87dc7"
+      "files": 560,
+      "sha256": "02bf5e7913e3abdf533568cf0a05ccd4021a045b010d795f860fc0a50018c6a4"
     },
     "registrySha256": "3929f31db1a126911f58e943960c36286935b0a5442f03142b140bf531793743"
   },
@@ -43,8 +43,8 @@
     "totalCases": 773,
     "sampledGlyphOccurrences": 20288,
     "sampledNonWhitespace": 19683,
-    "research": 857,
-    "profileOverride": 17679,
+    "research": 853,
+    "profileOverride": 17683,
     "constructed": 1147,
     "unlabelled": 0,
     "separateArtworkCharacters": 125,
@@ -585,11 +585,11 @@
         },
         {
           "id": "1953/default",
-          "reason": "letter outlines corrected in province, renewal-year (source or fit only), serial (source or fit only)"
+          "reason": "letter outlines corrected in province, renewal-year, serial (source or fit only)"
         },
         {
           "id": "1954/default",
-          "reason": "letter outlines corrected in province, renewal-year (source or fit only), serial"
+          "reason": "letter outlines corrected in province, renewal-year, serial"
         },
         {
           "id": "1955/default",
@@ -1029,7 +1029,7 @@
         },
         {
           "id": "commercial-1953-tab/default",
-          "reason": "letter outlines corrected in province, serial (source or fit only)"
+          "reason": "tab-year moved from bc-tab-1953 to bc-commercial-tab-1953; letter outlines corrected in province, serial (source or fit only)"
         },
         {
           "id": "commercial-1955/default",

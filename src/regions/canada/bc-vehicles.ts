@@ -208,9 +208,10 @@ const commercial: Spec[] = [
         x: 272, y: -1.5, width: 63, height: 140, radius: 10, background: '#244f72', ink: '#eee8da', role: 'renewal-tab',
         // Sheared left edge and lower-left notch allow the base's final A to remain visible.
         bodyPath: 'M0 0 H53 Q63 0 63 10 V130 Q63 140 53 140 H0 V127 H12 Q17 127 15 121 L0 98 Z',
-        rimPath: 'M0 4 H51 Q59 4 59 12 V128 Q59 136 51 136 H0',
+        // Measured on four tabs: a 4.1 mm painted rim, and a smaller, closer 53 than the passenger tab's.
+        rimPath: 'M0 3.1 H48.6 A9.5 9.5 0 0 1 58.1 12.6 V126.2 A9.5 9.5 0 0 1 48.6 135.7 H0', rimWidth: 4.1, bead: true,
         holes: [{cx: 29, cy: 14.5, r: 3}, {cx: 29, cy: 127, r: 3}],
-        texts: [{text: '53', x: 29, baseline: 50, cap: 32.5, maxWidth: 53, die: 'bc-tab-1953', role: 'tab-year'}],
+        texts: [{text: '53', x: 27.5, baseline: 50.4, cap: 32.1, maxWidth: 42.8, die: 'bc-commercial-tab-1953', role: 'tab-year', spread: true}],
         art: [{art: 'vehicles-totem', x: 5, y: 58, width: 46, height: 61, color: '#eee8da', role: 'tab-totem'}],
       },
       note: `${NOTE} Renewed 1952 commercial base with a separate notched white-on-blue 1953 tab. Tab size is estimated as 63 × 140 mm from several photographs; exact dimensions, paint and mounting are unconfirmed. The commercial tab has the thunderbird without the passenger maple leaf. Its independent stamped number is omitted rather than replaced with the plate serial.`,

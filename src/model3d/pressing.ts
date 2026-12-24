@@ -71,3 +71,12 @@ export const isPressed = (c: Construction): boolean => c.material === 'pressed' 
 export const slopeOf = (c: Construction, method: PressMethod): Pick<Relief, 'shoulder' | 'inset' | 'soft'> =>
   method === 'rubber' ? { shoulder: c.shoulder * 1.05, inset: c.shoulder * 0.09, soft: c.shoulder * 0.36 }
     : { shoulder: c.shoulder, inset: c.shoulder * 0.18, soft: c.shoulder * 0.2 };
+
+/**
+ * The figures and border of the aluminium renewal tabs of 1953 and 1954 are rounded beads. The paint covers only the crest: on the
+ * photographs its shading turns evenly from the middle of the line to the edge of the paint, the steepest part lies just
+ * outside, and the foot shows as a line 3.1 to 3.4 mm beyond (100081, 217791, 349016, 351016; commercial 454991, 459961).
+ * The leaf and totem have narrower slopes, about 2.3 and 1.2 mm on 100081, and keep the ordinary one. How high any stand cannot be seen from straight in front; the height is the other plates'.
+ */
+export const beadOf = (c: Construction): Pick<Relief, 'shoulder' | 'inset' | 'soft' | 'crown'> =>
+  ({ shoulder: c.shoulder * 1.45, inset: 0, crown: c.shoulder * 0.9, soft: c.shoulder * 0.2 });

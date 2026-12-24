@@ -61,11 +61,11 @@
     },
     {
       "id": "1953/default",
-      "reason": "letter outlines corrected in province, renewal-year (source or fit only), serial (source or fit only)"
+      "reason": "letter outlines corrected in province, renewal-year, serial (source or fit only)"
     },
     {
       "id": "1954/default",
-      "reason": "letter outlines corrected in province, renewal-year (source or fit only), serial"
+      "reason": "letter outlines corrected in province, renewal-year, serial"
     },
     {
       "id": "1955/default",
@@ -505,7 +505,7 @@
     },
     {
       "id": "commercial-1953-tab/default",
-      "reason": "letter outlines corrected in province, serial (source or fit only)"
+      "reason": "tab-year moved from bc-tab-1953 to bc-commercial-tab-1953; letter outlines corrected in province, serial (source or fit only)"
     },
     {
       "id": "commercial-1955/default",

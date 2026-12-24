@@ -58,8 +58,8 @@ export async function rasterizeShapes({ width, height, pieces }: PlateDrawings, 
     return { width: w, height: h, scale, data: out };
   };
   return Promise.all(pieces.map(async ({ kind, role, ...piece }) => {
-    const [outline, raised, rim, panel, groove, studs] = await Promise.all([piece.outline, piece.raised, piece.rim, piece.panel, piece.groove, piece.studs].map(mask));
-    return { kind, role, outline: outline!, raised, rim, panel, groove, studs };
+    const [outline, raised, beads, rim, panel, groove, studs] = await Promise.all([piece.outline, piece.raised, piece.beads, piece.rim, piece.panel, piece.groove, piece.studs].map(mask));
+    return { kind, role, outline: outline!, raised, beads, rim, panel, groove, studs };
   }));
 }
 

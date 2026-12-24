@@ -67,7 +67,7 @@ Years were struck with their own small figures, which changed separately from th
 | 1936 | Its own, small and heavy |
 | 1937–38 | One slim set |
 | 1939 | Its own; its 3 is not the one of 1937–38 |
-| 1940–51 | One stacked stamp; the 1951 strip, the 1952 base and the 1953–54 tabs have their own |
+| 1940–51 | One stacked stamp; the 1951 strip, the 1952 base, the 1953–54 passenger tabs and the 1953 commercial tab have their own |
 | 1955–62 | Square and narrow, matching the wording. 1961 has a 1 with a foot |
 | 1964–67, and the small 1963 exempt year | Square and wide: flat-sided 6, slanted 4, straight 7 |
 | 1968 on | Round, with a curled 6 and 9 |

@@ -5,10 +5,10 @@
 import { WHAT_IF, type Construction, type Surface } from './construction';
 import { reliefField, signedDistance, type Field, type Mask, type Relief } from './field';
 import type { PieceKind } from './pieces';
-import { slopeOf, type PressMethod } from './pressing';
+import { beadOf, slopeOf, type PressMethod } from './pressing';
 import { buildSheet, type Sheet } from './sheet';
 
-export interface PieceMasks { kind: PieceKind; role: string; outline: Mask; raised?: Mask; rim?: Mask; panel?: Mask; groove?: Mask; studs?: Mask }
+export interface PieceMasks { kind: PieceKind; role: string; outline: Mask; raised?: Mask; /** The part of `raised` pressed as rounded beads. The rim beside them is one too. */ beads?: Mask; rim?: Mask; panel?: Mask; groove?: Mask; studs?: Mask }
 export interface Solid {
   kind: PieceKind; role: string; sheet: Sheet;
   /** Height of the piece's own face above the base's, mm. */
@@ -46,6 +46,18 @@ export interface Layer {
   extent: [number, number, number, number];
 }
 
+/** Distance to a tab's own edge. Its left side was sheared through the border, so that side does not count. */
+function tabEdge({ width, height, scale, data }: Mask): Float32Array {
+  const whole = new Uint8Array(data);
+  for (let row = 0; row < whole.length; row += width) {
+    const first = data.subarray(row, row + width).findIndex((v) => v > 127);
+    if (first > 0) whole.fill(255, row, row + first);
+  }
+  const edge = signedDistance({ width, height, scale, data: whole }).data;
+  // A tab drawn alone fills its drawing, whose sides are then its edges.
+  return edge.map((d, i) => { const x = i % width, y = (i / width) | 0; return Math.max(d, -Math.min(width - x - 0.5, y + 0.5, height - y - 0.5) / scale); });
+}
+
 export function layPieces(pieces: readonly PieceMasks[], { construction, press = 'steel', printable = false }: Pick<AssembleOptions, 'construction' | 'press' | 'printable'>): Layer[] {
   const layers: Layer[] = [];
   /** Highest point so far at each mask pixel. */
@@ -57,8 +69,10 @@ export function layPieces(pieces: readonly PieceMasks[], { construction, press =
     const reliefs: Relief[] = [], add = (m: Mask | undefined, rest: Omit<Relief, 'mask'>) => { if (m && rest.depth !== 0) reliefs.push({ mask: m, ...rest }); };
     const plate = piece.kind === 'base' || piece.kind === 'tab';
     if (plate) {
-      add(piece.raised, { depth: c.relief, ...slopeOf(c, piece.kind === 'base' ? press : 'steel') });
-      add(piece.rim, { depth: c.rim, ...slopeOf(c, 'steel') });
+      const { raised, beads } = piece;
+      add(raised && beads ? { ...raised, data: raised.data.map((v, i) => Math.max(0, v - beads.data[i])) } : raised, { depth: c.relief, ...slopeOf(c, piece.kind === 'base' ? press : 'steel') });
+      add(beads, { depth: c.relief, ...beadOf(c) });
+      add(piece.rim, { depth: c.rim, ...(beads ? { ...beadOf(c), edge: tabEdge(mask) } : slopeOf(c, 'steel')) });
       add(piece.groove, { depth: -0.9, shoulder: 0.8, soft: 0.25 });
     }
     if (piece.kind === 'fastener') add(mask, { depth: 1.9, shoulder: 3.6, profile: 'domed' });

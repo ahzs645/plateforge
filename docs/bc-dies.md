@@ -24,7 +24,7 @@ Each profile records how it was derived (`evidence.status`):
 | Status | Meaning | Profiles |
 |---|---|---|
 | `specimen-matched` | Width, stroke and digit shapes read from BCpl8s straight-on 0–9 digit comparisons (measured ratios ±0.02). | ACME 1978 and 1979, Hi-Signs 1982 |
-| `photo-averaged` | Filled outlines traced from the average of many labelled photo samples (see [scripts/trace-bc-dies](../scripts/trace-bc-dies/README.md)). | 1915–16 MacDonald and 1916–17 Tacey tin numerals; the 1924–39 slanted (1924–27, 1931–32), straight (1928–29, 1933–35) and slimline (1936–39) serial and legend dies; the 1930 Thompson serial and legend; each 1924–39 year's date stamp; the 1940–54 serial digits and A/B/F, BRITISH COLUMBIA legend, 1940–51 stacked year, 1952 52, 1951 strip and 1953/54 tab year; the four Astrographic forms (male/female, neoprene-top, non-passenger, Classic) and Waldale |
+| `photo-averaged` | Filled outlines traced from the average of many labelled photo samples (see [scripts/trace-bc-dies](../scripts/trace-bc-dies/README.md)). | 1915–16 MacDonald and 1916–17 Tacey tin numerals; the 1924–39 slanted (1924–27, 1931–32), straight (1928–29, 1933–35) and slimline (1936–39) serial and legend dies; the 1930 Thompson serial and legend; each 1924–39 year's date stamp; the 1940–54 serial digits and A/B/F, BRITISH COLUMBIA legend, 1940–51 stacked year, 1952 52 and 1951 strip; the 1953/54 passenger and 1953 commercial tab years (centrelines drawn over the averages); the four Astrographic forms (male/female, neoprene-top, non-passenger, Classic) and Waldale |
 | `legend-approximation` | Read from gallery plate photographs; BCpl8s has no digit comparison for these years. | 1913–14 porcelain, 1918–23 block, Oakalla 1955–77, other legend dies, and constructed fallbacks for characters the photos don't cover (most prefix letters) |
 
 Letters on every profile use the same construction as its digits. They were checked against plate photos only, so they are less certain than the digits.
@@ -151,7 +151,10 @@ The 1940–51 stacked-year bases, the 1951 strip, the 1952 base and the 1953/54 
 - **Legend** (`bc-legend-1940`): 20.5–21 mm bold caps with ordinary 3–6 mm gaps. Only the word gap widens on long bases.
 - **Slots and rim**: 1940–51 slot centres are ±80 mm from the middle and 12.5 mm in from the edges, on both widths. The rim is a heavy raised band at the edge.
 - **1951 strip** (`bc-strip-1951`): the strip top sits at about 94.5 mm and the bolts go through the lower slots. The legend has 21 mm caps about 9.5 mm in from each end, with a slightly smaller 51 set about 4 mm higher. The face is white, the ink a mid blue, and the stamped number uses small serif digits.
-- **1953/54 tabs** (`bc-tab-1953`): 32.5 mm year digits paired across 14–70 mm. The holes, digits and leaf centre about 41.5 mm across, because only the right side has a rim. The corners are rounder, and the colours were sampled from the photographs.
+- **1953/54 tabs** (`bc-tab-1953`): 33.5 mm year digits, an even 4 mm line with round ends, from 12.5 mm across to 70 (the 3) or 74 (the 4). The holes, digits and leaf centre about 41.5 mm across, because only the right side has a rim, a painted band of about 4 mm. The corners are rounder, and the colours were sampled from the photographs. Four 1953 tabs and twelve of 1954, numbered from 100,081 to 351,154, show one die: only the last figure changes.
+- **1953 commercial tab** (`bc-commercial-tab-1953`): a different die. Its 53 is smaller (32 mm), narrower, a little heavier and closer together, on all four tabs photographed (443161, 454991, 459961, 483609).
+- **How the tabs were pressed**: the figures and border are rounded beads. Paint covers only the crest, and the slope ends in a clear line 3.1–3.4 mm outside it. `beadOf` in `src/model3d/pressing.ts` draws this for the parts marked `data-relief-profile="bead"`, on these tabs only. The photographs do not show how high the figures stand.
+- **Not yet drawn**: the tab's leaf is less regular than ours and joined to the totem at the feet, and the commercial totem is another cutting. Both emblems are shared with the 1952 bases.
 
 ### Traced glyphs
 

@@ -119,16 +119,19 @@ function renewalTab(year: number, emblem: string, parts: Parts, withHoles: boole
   const tabInk = year === 1953 ? '#eee8da' : '#d6a150';
   const tabBackground = year === 1953 ? '#244f72' : '#1d1e1e';
   const { width: w, height: h } = TAB;
+  // The 5 stands in one place both years; the 4 is wider than the 3 and starts a little further left.
+  const [from, to] = year === 1953 ? [12.5, 70.2] : [12.5, 73.8];
   return [
     // Sheared straight on the left where it meets the base; rounded on the outer edge.
-    n('path', { d: rightRounded(0, 0, w, h, 9), fill: tabBackground, 'data-role': 'tab-shell' }),
-    // Raised rim runs top, right and bottom only; the sheared left edge has none.
-    n('path', { d: rightRim(3.2, w - 6.4, h - 6.4, 7), fill: 'none', stroke: tabInk, strokeWidth: 2.4, strokeLinecap: 'butt', 'data-relief': 'rim' }),
-    // 32.5 mm digits as a close pair either side of the top hole (14–70 mm across).
+    n('path', { d: rightRounded(0, 0, w, h, 12.5), fill: tabBackground, 'data-role': 'tab-shell' }),
+    // Raised rim runs top, right and bottom only; the sheared left edge has none. A 4.1 mm painted band.
+    n('path', { d: rightRim(3.2, w - 6.6, h - 7.5, 10), fill: 'none', stroke: tabInk, strokeWidth: 4.1, strokeLinecap: 'butt', 'data-relief': 'rim' }),
+    // 33.5 mm digits either side of the top hole.
     // Live text can't add letter spacing without stretching the glyphs, so a space opens the pair instead.
-    stamp({ text: die ? `5${year % 10}` : `5 ${year % 10}`, x: TAB.cx + 0.5, baseline: 52, cap: 32.5, width: 55.4, role: 'renewal-year', spread: true, die: 'bc-tab-1953' }, tabInk),
+    stamp({ text: die ? `5${year % 10}` : `5 ${year % 10}`, x: (from + to) / 2, baseline: 52.5, cap: 33.5, width: to - from, role: 'renewal-year', spread: true, die: 'bc-tab-1953' }, tabInk),
     n('use', { href: `#${emblem}`, x: 4.8, y: 46.5, width: 71.4, height: 69.6, color: tabInk, 'data-role': 'tab-emblem', 'data-accuracy': 'approximate' }),
-    ...(parts.tabSerial ? [liveText({ text: parts.tabSerial, x: 69, baseline: 129.5, cap: 5.6, width: 28, role: 'tab-serial' }, tabInk, { ...STAMP, opacity: 0.75 })] : []),
+    // Struck into the 1953 tab unpainted, so it reads darker than the blue (100081).
+    ...(parts.tabSerial ? [liveText({ text: parts.tabSerial, x: 66, baseline: 124.8, cap: 5.2, width: 24, role: 'tab-serial' }, year === 1953 ? '#12273a' : tabInk, { ...STAMP, opacity: 0.75 })] : []),
     ...(withHoles ? TAB.holeYs.map((cy) => n('circle', { cx: TAB.cx, cy, r: 3, fill: 'black', 'data-role': 'tab-hole' })) : []),
   ];
 }
@@ -169,7 +172,7 @@ function buildLooseRenewal(design: BcDesign, parts: Parts, id: string): SvgNode 
     n('defs', {},
       holeMask(id, w, h, holes),
       ...(strip ? [] : [totemEmblemSymbol(`${id}-totem`)])),
-    n('g', { mask: `url(#${id}-holes)`, 'data-role': strip ? 'renewal-strip' : 'renewal-tab', 'data-year': r.year },
+    n('g', { mask: `url(#${id}-holes)`, 'data-role': strip ? 'renewal-strip' : 'renewal-tab', 'data-year': r.year, ...(strip ? {} : { 'data-relief-profile': 'bead' }) },
       ...piece.filter((item) => !holes.includes(item))),
   );
 }
@@ -240,7 +243,7 @@ export function buildBcScene(design: BcDesign, parts: Parts, scope = 'bc-plate')
     overlays.push(...holeXs.map((cx) => bolt(cx, slotY)));
   }
   if (fitted && renewed) {
-    overlays.push(n('g', { 'data-role': 'renewal-tab', 'data-piece': 'tab', 'data-year': r.year, 'data-mount': mount, transform: `translate(${w - TAB.width} 0)`, filter: `url(#${id}-lift)` },
+    overlays.push(n('g', { 'data-role': 'renewal-tab', 'data-piece': 'tab', 'data-relief-profile': 'bead', 'data-year': r.year, 'data-mount': mount, transform: `translate(${w - TAB.width} 0)`, filter: `url(#${id}-lift)` },
       ...renewalTab(r.year, `${id}-totem`, parts, false, stamp, !!dies)));
     overlays.push(...TAB.holeYs.map((cy) => bolt(w - TAB.width + TAB.cx, cy)));
   }
