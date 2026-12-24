@@ -20,6 +20,8 @@ export interface DieEvidence {
 
 export interface DieProfile {
   id: string;
+  /** The listed choice this profile draws, when it keeps a shared alphabet's id to use that alphabet's reviewed lettering. */
+  choice?: string;
   label: string;
   maker?: string;
   params: SkeletonParams;
@@ -184,7 +186,7 @@ export function buildDieText(props: DieTextProps): DieRun {
   const slant = p.profile.slant ? ` skewX(${-p.profile.slant})` : '';
   // Reduced runs keep the baseline; the cap height shrinks with the width.
   const tall = placed?.height ?? 1, x = left + (placed?.x ?? 0) + (width - width * tall) / 2, y = p.baseline + (placed?.y ?? 0) - height * tall;
-  const node = n('g', { 'data-role': p.role, 'data-die': p.profile.id, 'data-fit': fit, ...anchorNote(p.x, p.baseline, p.capHeight), ...(p.profile.filledStroke ? {'data-filled-stroke':p.profile.filledStroke,'data-ink-padding':round(p.profile.filledStroke*scale/2,5)} : {}), role: 'img', 'aria-label': p.text },
+  const node = n('g', { 'data-role': p.role, 'data-die': p.profile.choice ?? p.profile.id, 'data-fit': fit, ...anchorNote(p.x, p.baseline, p.capHeight), ...(p.profile.filledStroke ? {'data-filled-stroke':p.profile.filledStroke,'data-ink-padding':round(p.profile.filledStroke*scale/2,5)} : {}), role: 'img', 'aria-label': p.text },
     n('title', {}, p.text),
     n('g', { transform: `translate(${round(x)} ${round(y)}) scale(${round(scale * tall, 5)})${slant}`,
       fill: 'none', stroke: p.ink, strokeWidth: p.profile.params.stroke, strokeLinecap: 'square', strokeLinejoin: 'round' }, ...children));

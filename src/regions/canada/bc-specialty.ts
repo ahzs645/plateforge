@@ -380,7 +380,7 @@ const antique: PlateFormat[] = [
         specimenRuns: { 'BC 5': [{ text: 'BC', x: 44.5, baseline: 85.5, cap: 43.5, die: 'bc-vintage-motorcycle', role: 'serial-class' }, { text: ' ', x: 86, baseline: 85.5, cap: 43.5, die: 'bc-vintage-motorcycle', role: 'serial-gap' }, { text: '5', x: 116.6, baseline: 85.5, cap: 43.5, die: 'bc-vintage-motorcycle', role: 'serial-number' }] } },
     }),
     grammar: { hint: 'BC 1 to BC 999 (BC prefix, a space, one to three digits)', blocks: blocks('BC [1-9]', 'BC [1-9]9', 'BC [1-9]99') },
-    dies: [{ id: 'bc-oakalla-1973', label: 'Original wide dies (BC 5, BC 136) · stand-in' }, { id: 'bc-waldale', label: 'Waldale dies (BC 630)' }],
+    dies: [{ id: 'bc-vintage-motorcycle', label: 'Original wide dies (BC 5, BC 136)' }, { id: 'bc-waldale', label: 'Waldale dies (BC 630)' }],
     description: 'Antique motorcycle plate: VINTAGE above and MOTORCYCLE below a “BC 999” number, no car graphic. This is the first design (wide dies, raised border), pictured from BC 5 to BC 264; the redesign seen from BC 400 is a separate plate. BCpl8s gives no dates or ranges, so the period is the program’s.',
   }),
   kitFormat({

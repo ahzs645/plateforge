@@ -16,6 +16,7 @@ import { CENTENARY_1958, laterLayout, fourSlots, stackedYearLayout, standardLayo
 import type { StampedLine } from '../../templates/bc/passenger-parts';
 import { bcDieSet } from '../../templates/bc/dies';
 import { dealerDie, type DealerD } from '../../templates/dies/dealer';
+import type { DieProfile } from '../../templates/dies/engine';
 import { bcYear } from './bc-data';
 import { annual, annual1924, annual1936, late, porcelain1914, renewalTab, steel, tin } from './bc-early';
 import './bc-flag'; // registers the 2025 flag recipe reused below
@@ -105,9 +106,11 @@ recipe1915.serial = { ...recipe1915.serial, ...die('bc-tin-macdonald', 'tin'), .
 recipe1915.serial.profiles = { 'bc-tin-macdonald': { ...recipe1915.serial.profiles!['bc-tin-macdonald'], cell: 46.3 } };
 
 // 1918–23 steel: a wide D with a dash up to 999, a narrow D and no dash for four figures.
+/** Reports the D that was picked; the figures still come from the shared passenger alphabet. */
+const chosen = (choice: string, profile: DieProfile): DieProfile => ({ ...profile, choice });
 const STEEL_DIES = [{ id: 'bc-dealer-1918-wide' }, { id: 'bc-dealer-1918-narrow' }];
 const steelSerial = (base: KitRecipe): KitSerial => ({ ...base.serial,
-  profiles: { 'bc-dealer-1918-wide': dealerDie('bc-block-1918', 'steelWide', 27), 'bc-dealer-1918-narrow': dealerDie('bc-block-1918', 'steelNarrow') }, die: 'bc-dealer-1918-wide', dieForSerial: (serial) => (serial.length > 4 ? 'bc-dealer-1918-narrow' : 'bc-dealer-1918-wide'), ...line({ short: (d) => `D-${d}` }) });
+  profiles: { 'bc-dealer-1918-wide': chosen('bc-dealer-1918-wide', dealerDie('bc-block-1918', 'steelWide', 27)), 'bc-dealer-1918-narrow': chosen('bc-dealer-1918-narrow', dealerDie('bc-block-1918', 'steelNarrow')) }, die: 'bc-dealer-1918-wide', dieForSerial: (serial) => (serial.length > 4 ? 'bc-dealer-1918-narrow' : 'bc-dealer-1918-wide'), ...line({ short: (d) => `D-${d}` }) });
 const steelDealer = (id: string, label: string, base: KitRecipe, year: number): KitRecipe => dealer(id, label, base, { serial: steelSerial(base), researchFormat: String(year) });
 const steelTab = (...args: Parameters<typeof renewalTab>) => {
   const tab = renewalTab(...args);
@@ -171,7 +174,7 @@ const closeDot = { ...afterFigure('·', -3), ...beforeFigure('·', -3) };
 /** From 1958 the thousands and hundreds are parted by the passenger dot. */
 const dotted = (digits: string) => `D${digits.slice(0, -3)}·${digits.slice(-3)}`;
 const oakalla = (place?: number): SerialDie =>
-  ({ die: 'bc-oakalla-1955', profiles: { 'bc-oakalla-1955': dealerDie('bc-oakalla-1955', 'box', place), [LITTLE_D.id]: dealerDie('bc-oakalla-1955', 'boxNarrow', place) } });
+  ({ die: 'bc-oakalla-1955', profiles: { 'bc-oakalla-1955': dealerDie('bc-oakalla-1955', 'box', place), [LITTLE_D.id]: chosen(LITTLE_D.id, dealerDie('bc-oakalla-1955', 'boxNarrow', place)) } });
 function serial1955(year: number): Pick<KitSerial, 'die' | 'profiles' | 'displayText' | 'kerning'> {
   const close = beforeFigure('D', 5);
   if (year === 1955) return { ...oakalla(59), ...line({ short: (d) => `D· ${d} `, four: (d) => `D·${d}`, kerning: { 'D·': -13, ...beforeFigure('·', 8), '· ': -22, ...afterFigure(' ', -31) } }) };

@@ -330,7 +330,8 @@ export function buildKitScene(recipe: KitRecipe, parts: Parts, options: KitScene
 
 function drawKitScene(recipe: KitRecipe, parts: Parts, options: KitSceneOptions): SvgNode {
   const die = parts.die || recipe.serial.dieForSerial?.(parts.serial ?? '') || recipe.serial.die;
-  if (die !== recipe.serial.die) recipe = {...recipe, serial: {...recipe.serial, die}};
+  // Specimen lettering belongs to the plate's own die, so another choice must not be hidden behind it.
+  if (die !== recipe.serial.die) recipe = {...recipe, serial: {...recipe.serial, die, specimenRuns: undefined}};
   const w = recipe.width, h = recipe.height;
   const id = (options.scope ?? `kit-${recipe.id}`).replace(/[^a-zA-Z0-9_-]/g, '') || 'kit';
   const canvas = kitCanvas(recipe, parts);
@@ -408,7 +409,7 @@ function drawKitScene(recipe: KitRecipe, parts: Parts, options: KitSceneOptions)
       ? {drawingUnits: {width: w, height: h}, dimensionEvidence: 'provisional; physical dimensions not measured'}
       : {physicalMm: {width: w, height: h}}),
     serial, parts, source: recipe.source, construction: recipe.embossed ? 'embossed' : 'flat', ...(recipe.material ? {material: recipe.material} : {}),
-    dies: { serial: profile.id, evidence: serialEvidence, fit,
+    dies: { serial: profile.choice ?? profile.id, evidence: serialEvidence, fit,
       ...(specimenRuns ? {rendering: 'documented-specimen-runs', specimenRuns} : {}),
       ...(prefixed ? {prefix: {die: recipe.serial.prefix!.die, capMm: recipe.serial.prefix!.cap, numericCapMm: recipe.serial.cap}} : {}),
       ...(serialResearchContext(recipe.serial.die, recipe.serial.researchFormats?.[recipe.serial.die])
