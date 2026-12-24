@@ -25,7 +25,7 @@ Each profile records how it was derived (`evidence.status`):
 |---|---|---|
 | `specimen-matched` | Width, stroke and digit shapes read from BCpl8s straight-on 0–9 digit comparisons (measured ratios ±0.02). | ACME 1978 and 1979, Hi-Signs 1982 |
 | `photo-averaged` | Filled outlines traced from the average of many labelled photo samples (see [scripts/trace-bc-dies](../scripts/trace-bc-dies/README.md)). | 1915–16 MacDonald and 1916–17 Tacey tin numerals; the 1924–39 slanted (1924–27, 1931–32), straight (1928–29, 1933–35) and slimline (1936–39) serial and legend dies; the 1930 Thompson serial and legend; each 1924–39 year's date stamp; the 1940–54 serial digits and A/B/F, BRITISH COLUMBIA legend, 1940–51 stacked year, 1952 52, 1951 strip and 1953/54 tab year; the four Astrographic forms (male/female, neoprene-top, non-passenger, Classic) and Waldale |
-| `legend-approximation` | Read from gallery plate photographs; BCpl8s has no digit comparison for these years. | 1913–14 porcelain, 1918–23 block, Oakalla 1955–77, other legend dies, and constructed fallbacks for characters the photos don't cover (most prefix letters, and the committed, synthesized 1930 8) |
+| `legend-approximation` | Read from gallery plate photographs; BCpl8s has no digit comparison for these years. | 1913–14 porcelain, 1918–23 block, Oakalla 1955–77, other legend dies, and constructed fallbacks for characters the photos don't cover (most prefix letters) |
 
 Letters on every profile use the same construction as its digits. They were checked against plate photos only, so they are less certain than the digits.
 
@@ -189,18 +189,19 @@ The same photo averaging was run over the 1924–39 passenger pages. The results
   four-figure numbers from 1933.
 - **Slimline dies** (`bc-tacey-1936`, legend `bc-legend-1936`): 1936–39, with the date stacked at the right.
 - **1930 Thompson dies** (`bc-thompson-1930`, legend `bc-legend-1930`): made by Thompson Heating & Ventilating and
-  never used again. The average comes from seven plates. None of the original seven shows an 8, so the committed 8 is built from the traced
-  3 and its mirror image. A new October 2026 photograph of 1930 48·244 now provides an observed 8;
-  its source-led research replacement is kept separate in the research archive (`docs/research/bc-lettering/refinement-1930-eight/` in `~/Desktop/research`; see [bc-research-dies.md](bc-research-dies.md)).
+  never used again. The average comes from seven plates. None of them shows an 8;
+  that one is drawn from the single photograph that does, 1930 48·244.
 - **Separators**: a raised dot on 1930 and 1936–39 plates; a dash on the other years.
 - **Date stamps** (`bc-date-<year>`): the small date was struck with its own dies, which changed from year to year,
   so it is not a scaled-down serial die. The photographs of 1924–35 show four sets, not one a year: a plain one
-  (1924, 1926), 1925's own, a ball-ended one (1927–29, 1931–35) and Thompson's of 1930. Each year used to carry a tracing
+  (1924, 1926), 1925's own, a ball-ended one (1927–29, 1931–35) and Thompson's of 1930. The stacked dates are three more:
+  1936's own small, heavy pair, a slim set shared by 1937 and 1938, and 1939's, whose 3 is another one on all six plates checked.
+  1918 and 1920 also share a set, wider and heavier than the serial's figures, though 1920 struck a slimmer 1. Each year used to carry a tracing
   of its own worn plates; `scripts/plate-review/early-figures.py` now draws the shared figures cleanly.
 - **Layout**: serial, legend and date positions are medians measured over the photographed plates
   (`scripts/trace-bc-dies/layout.py`).
 
-The weakest averages have few samples, such as the 1936–39 7 (three photos) and 1924's date 4. The 0–9 die charts for each era, the
+The weakest averages have few samples, such as the 1936–39 serial 7 (three photos) and 1924's date 4. The 0–9 die charts for each era, the
 averaged glyphs with sample counts, and photo overlays are in [research/bc-lettering](research/bc-lettering/README.md); the method is in
 [scripts/trace-bc-dies](../scripts/trace-bc-dies/README.md). The era survey
 across every BCpl8s page is in [bc-font-eras.md](bc-font-eras.md).

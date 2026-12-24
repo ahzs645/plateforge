@@ -50,7 +50,7 @@ the alphabet each plate shows. With `measure` it prints how far every plate's le
 alphabets, as a percentage of the letter height; a plate marked `!!` lies nearer another one than its own.
 `trace-faces.py` leaves these faces alone.
 
-`early-figures.py src/templates/dies` draws the 1924–32 slanted serial, the 1924–35 dates and the 1923 BC, by hand over
+`early-figures.py src/templates/dies` draws the 1924–32 slanted serial, the 1918, 1920 and 1924–39 dates and the 1923 BC, by hand over
 their photographs: too few clean plates survive to average the wear away. `trace-faces.py` leaves these faces alone.
 
 `trace-oakalla.py <work> src/templates/dies/face-outlines.json [proof.png]` draws the Oakalla serials of 1955–78 at three

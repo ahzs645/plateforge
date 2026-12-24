@@ -173,7 +173,7 @@ export const DIE_PROFILES: readonly DieProfile[] = [
     cell: 53.5, separatorCell: 23,
     params: { width: 49, stroke: 16, curve: 'stadium', tracking: 6, one: 'plain', two: 'curved', three: 'round', four: 'closed', six: 'curved', seven: 'straight', nine: 'curved', narrow: 0.4, wide: 1.2 },
     overrides: BC_THOMPSON_1930,
-    evidence: { status: 'photo-averaged', specimens: [page('1930')], notes: 'Dies used only in 1930 (BCpl8s: "one-and-done"), traced from averaged 1930 passenger and doctor plates (1–6 samples per digit). The committed 8 is synthesized from the traced 3 and its mirror image. A newly located photograph of 1930 48·244 supports a separate source-led research candidate; production geometry is unchanged.' },
+    evidence: { status: 'photo-averaged', specimens: [page('1930')], notes: 'Dies used only in 1930 (BCpl8s: "one-and-done"), traced from averaged 1930 passenger and doctor plates (1–6 samples per digit). The 8 is drawn from the one photograph that shows it, 1930 48·244.' },
   },
   {
     id: 'bc-legend-1930', label: 'Legend · 1930 (Thompson)', maker: 'Thompson Heating & Ventilating',
@@ -286,7 +286,13 @@ export const DIE_PROFILES: readonly DieProfile[] = [
     overrides: {}, allowConstructedFallback: false,
     evidence: { status: 'specimen-matched', specimens: [page('1918-1923')], notes: 'The tall, thin B and C beside the 1923 serial, drawn over 1923 17-412. No other letters of the set are known.' },
   },
-  // 1924–39 date stamps. The figures of 1924–35 come from the shared faces in faces.json; those of 1936–39 were traced per year.
+  ...[1918, 1920].map((year): DieProfile => ({
+    id: `bc-date-${year}`, label: `${year} date stamp`,
+    params: { width: 74, stroke: 16, curve: 'stadium', tracking: 14, one: 'plain', three: 'round', four: 'closed', seven: 'straight', narrow: 0.45, wide: 1.2 },
+    overrides: {}, allowConstructedFallback: false,
+    evidence: { status: 'specimen-matched', specimens: [page('1918-1923')], notes: `The small ${year} date, wider and heavier than the serial's figures, drawn over ${year === 1918 ? 'five' : 'three'} photographed plates.` },
+  })),
+  // 1924–39 date stamps. Their figures come from the shared faces in faces.json.
   ...Object.entries(BC_DATES).map(([year, glyphs]): DieProfile => ({
     id: `bc-date-${year}`, label: `${year} date stamp`,
     params: { width: 55, stroke: 15, curve: 'stadium', tracking: 8, one: 'plain', three: 'round', four: 'closed', seven: 'straight', narrow: 0.45, wide: 1.2, dash: { width: 22 } },

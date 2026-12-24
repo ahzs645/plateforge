@@ -21,7 +21,7 @@ Two words are used throughout. A **face** is an alphabet: the shapes of the lett
 |---|---|---|---|
 | Slanted | 1924–27, 1931–32 | Passenger plates | 0 1 2 6 7 8 |
 | Upright | 1928–29, 1933–35 | Passenger plates | 2 4 5 6 7 8 |
-| Thompson | 1930 only | Passenger plates | An earlier tracing; its 8 is made up from its 3 |
+| Thompson | 1930 only | Passenger plates | An earlier tracing; its 8 comes from one photograph, 48·244 |
 | Rounded | 1936–54 | Passenger, commercial, trailer | An earlier tracing; the 1936–39 plates have their own 4 and 6 |
 | Oakalla, full size (stroke about 14%) | 1955–78 | Most plates of the period, and the 1963–81 MUNICIPAL plate | 0–9 and A B C E F G K L M N P R T V X |
 | Oakalla, small (stroke about 11.5%) | 1963–82 | Municipal exempt plates, the 1979–82 MUNICIPAL plate, 1973–74 motorcycles, the 1973 motorcycle dealer plate, the 1975 motor carrier plate | 0–9 and N |
@@ -59,11 +59,14 @@ Years were struck with their own small figures, which changed separately from th
 
 | Years on the plate | Figures |
 |---|---|
+| 1918, 1920 | One wide, square-shouldered set; 1920 has a slimmer 1 |
 | 1924, 1926 | One plain set |
 | 1925 | Its own, with a waved 2 and 5 |
 | 1927–29, 1931–35 | One set with ball ends; 1931 has a wider 3 |
 | 1930 | Thompson's thin figures |
-| 1936–39 | A different small stamp for each year |
+| 1936 | Its own, small and heavy |
+| 1937–38 | One slim set |
+| 1939 | Its own; its 3 is not the one of 1937–38 |
 | 1940–51 | One stacked stamp; the 1951 strip, the 1952 base and the 1953–54 tabs have their own |
 | 1955–62 | Square and narrow, matching the wording. 1961 has a 1 with a foot |
 | 1964–67, and the small 1963 exempt year | Square and wide: flat-sided 6, slanted 4, straight 7 |

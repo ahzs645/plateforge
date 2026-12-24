@@ -123,7 +123,7 @@ const STEEL_MARKS: Record<1918 | 1920 | 1923, SteelMark> = {
 export function steel(year: number, base: keyof typeof STEEL_MARKS, tab?: Omit<KitPanel, 'role'>): KitRecipe {
   const b = { 1918: s1918, 1920: s1920, 1923: s1923 }[base], m = STEEL_MARKS[base];
   const [x, baseline, cap, maxWidth] = m.year;
-  const legends: KitText[] = [{ text: String(base), x, baseline, cap, maxWidth, die: 'bc-block-1918', role: 'year', spread: true }];
+  const legends: KitText[] = [{ text: String(base), x, baseline, cap, maxWidth, die: base === 1923 ? 'bc-block-1918' : `bc-date-${base}`, role: 'year', spread: true }];
   if (m.mark === 'letters') legends.push({ text: 'BC', x: 61.9, baseline: 84.3, cap: 62.2, maxWidth: 78.2, die: 'bc-legend-bc-1923', role: 'legend', spread: true });
   return recipe(`early-${year}${tab ? '-tab' : ''}`, `${year}${tab ? ' renewal tab' : ''}`, b, '1918-1923', {
     radius: 10, rim: { inset: 3.4, width: 2.6 }, holeGeometry: m.holes,

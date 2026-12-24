@@ -244,6 +244,10 @@
       "reason": "legend moved from bc-legend-condensed to bc-legend-1940; letter outlines corrected in year (source or fit only)"
     },
     {
+      "id": "1918/default",
+      "reason": "year moved from bc-block-1918 to bc-date-1918"
+    },
+    {
       "id": "1919-tab/default",
       "reason": "tab-serial, tab-year moved from bc-block-1918 to bc-tab-1919; added lines year “1918”; dropped lines year “1919”"
     },
@@ -253,7 +257,7 @@
     },
     {
       "id": "1920/default",
-      "reason": "letter outlines corrected in serial (source or fit only)"
+      "reason": "year moved from bc-block-1918 to bc-date-1920; letter outlines corrected in serial (source or fit only)"
     },
     {
       "id": "1921-tab/default",
@@ -265,15 +269,15 @@
     },
     {
       "id": "1923/default",
-      "reason": "letter outlines corrected in legend, serial (source or fit only)"
+      "reason": "legend moved from bc-legend-1940 to bc-legend-bc-1923; letter outlines corrected in serial (source or fit only)"
     },
     {
       "id": "1924/default",
-      "reason": "letter outlines corrected in province, serial, year (source or fit only)"
+      "reason": "letter outlines corrected in province, serial, year"
     },
     {
       "id": "1925/default",
-      "reason": "letter outlines corrected in province, serial, year (source or fit only)"
+      "reason": "letter outlines corrected in province, serial, year"
     },
     {
       "id": "1926/default",
@@ -281,67 +285,67 @@
     },
     {
       "id": "1927/default",
-      "reason": "letter outlines corrected in province, serial"
+      "reason": "letter outlines corrected in province, serial, year"
     },
     {
       "id": "1928/default",
-      "reason": "letter outlines corrected in province, serial"
+      "reason": "letter outlines corrected in province, serial, year"
     },
     {
       "id": "1929/default",
-      "reason": "letter outlines corrected in province, serial"
+      "reason": "letter outlines corrected in province, serial, year"
     },
     {
       "id": "1930/default",
-      "reason": "letter outlines corrected in province, year (source or fit only)"
+      "reason": "letter outlines corrected in province, year"
     },
     {
       "id": "1931/default",
-      "reason": "letter outlines corrected in province, serial"
+      "reason": "letter outlines corrected in province, serial, year"
     },
     {
       "id": "1932/default",
-      "reason": "letter outlines corrected in province, serial"
+      "reason": "letter outlines corrected in province, serial, year"
     },
     {
       "id": "1933/default",
-      "reason": "letter outlines corrected in province, serial"
+      "reason": "letter outlines corrected in province, serial, year"
     },
     {
       "id": "1934/default",
-      "reason": "letter outlines corrected in province, serial"
+      "reason": "letter outlines corrected in province, serial, year"
     },
     {
       "id": "1935/default",
-      "reason": "letter outlines corrected in province, serial"
+      "reason": "letter outlines corrected in province, serial, year"
     },
     {
       "id": "1930-long/default",
-      "reason": "letter outlines corrected in province"
+      "reason": "letter outlines corrected in province, year"
     },
     {
       "id": "1931-long/default",
-      "reason": "letter outlines corrected in province, serial"
+      "reason": "letter outlines corrected in province, serial, year"
     },
     {
       "id": "1935-long/default",
-      "reason": "letter outlines corrected in province"
+      "reason": "letter outlines corrected in province, year"
     },
     {
       "id": "1936/default",
-      "reason": "letter outlines corrected in province, serial"
+      "reason": "letter outlines corrected in province, serial, year-0, year-1"
     },
     {
       "id": "1937/default",
-      "reason": "letter outlines corrected in province, serial"
+      "reason": "letter outlines corrected in province, serial, year-0, year-1"
     },
     {
       "id": "1938/default",
-      "reason": "letter outlines corrected in province"
+      "reason": "letter outlines corrected in province, year-0, year-1"
     },
     {
       "id": "1939/default",
-      "reason": "letter outlines corrected in province, serial"
+      "reason": "letter outlines corrected in province, serial, year-0, year-1"
     },
     {
       "id": "sample-1940/default",
@@ -454,6 +458,10 @@
     {
       "id": "prop-flag-xqz/bc-waldale",
       "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "reproduction-1920/default",
+      "reason": "year moved from bc-block-1918 to bc-date-1920"
     },
     {
       "id": "prototype-super-natural/default",
