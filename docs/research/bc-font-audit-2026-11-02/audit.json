@@ -12,7 +12,7 @@
     "sourceTree": {
       "algorithm": "SHA-256 of JSON [relative path, file SHA-256] pairs sorted by path traversal",
       "files": 545,
-      "sha256": "7986f571d63095a4d3d2e56bcb792251b26fe783493234f9ba1892f98bbcc3d7"
+      "sha256": "960b3b602c47ba5745588a148cd96a483f53b7b9a15d4c17519ca5249a7bf33a"
     },
     "registrySha256": "3929f31db1a126911f58e943960c36286935b0a5442f03142b140bf531793743",
     "scriptSha256": "0674cc39699deed9899f28250a304f2a22bab7c7b7aada3facd1cb835abd2724",
@@ -4481,7 +4481,21 @@
             "url": "https://www.bcpl8s.ca/Municipal-Provincial.html"
           }
         ],
-        "notes": "Oakalla serial, small plates, 1963–78: 0123456789N are drawn from the median of all their photographs. Monoline construction with round ends; widths and weight are medians measured on the photographed plates. The five-figure numbers of the B.C.-EXEMPT MUNICIPAL plates, 1963–73, and 9999 and 5300: the passenger drawing, but every figure about a tenth wider. Characters not on those plates follow the same construction."
+        "notes": "Oakalla serial, small plates, 1963–82: 0123456789N are drawn from the median of all their photographs, shared by municipal-stamp-exempt, municipal-stamp-exempt-1973. Monoline construction with round ends; widths and weight are medians measured on the photographed plates. The five-figure numbers of the B.C.-EXEMPT MUNICIPAL plates, 1963–73, and 9999 and 5300: the passenger drawing, but every figure about a tenth wider. Characters not on those plates follow the same construction."
+      }
+    },
+    "municipal-stamp-exempt-1973": {
+      "label": "Municipal stamp · provincial figures from 1973, slab-topped 1",
+      "maker": null,
+      "evidence": {
+        "status": "legend-approximation",
+        "specimens": [
+          {
+            "title": "BCpl8s · Municipal (provincial issue)",
+            "url": "https://www.bcpl8s.ca/Municipal-Provincial.html"
+          }
+        ],
+        "notes": "Oakalla serial, small plates, 1963–82: 0123456789N are drawn from the median of all their photographs, shared by municipal-stamp-exempt, municipal-stamp-exempt-1973. Monoline construction with round ends; widths and weight are medians measured on the photographed plates. The exempt figures with the slab-topped 1 seen on the 1973 plate 14521 and the 1982 plate 019426. Characters not on those plates follow the same construction."
       }
     },
     "municipal-stamp-extended": {
@@ -64337,14 +64351,14 @@
               "character": "1",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "8ede7e815df74732ac5606c3e4f6dab8f2948164a57d57baf8d0d3d23a3eec7f",
+              "outlineSha256": "6cf150aa3b38258bc75bcb5e22baac458e63c878b08f14ebf1e5c9121b7b61f9",
               "index": 0
             },
             {
               "character": "1",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "8ede7e815df74732ac5606c3e4f6dab8f2948164a57d57baf8d0d3d23a3eec7f",
+              "outlineSha256": "6cf150aa3b38258bc75bcb5e22baac458e63c878b08f14ebf1e5c9121b7b61f9",
               "index": 1
             },
             {
@@ -64358,14 +64372,14 @@
               "character": "2",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "cbd5934715abdc80804a6fb1c0d8c309ff62b07f05bc85ed593f9a365ab84974",
+              "outlineSha256": "9adb6870aa1f360609dbff8721cd56219f5b9aff0459956ef65c13d409811d97",
               "index": 3
             },
             {
               "character": "2",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "cbd5934715abdc80804a6fb1c0d8c309ff62b07f05bc85ed593f9a365ab84974",
+              "outlineSha256": "9adb6870aa1f360609dbff8721cd56219f5b9aff0459956ef65c13d409811d97",
               "index": 4
             },
             {
@@ -64563,7 +64577,7 @@
               "character": "1",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "8ede7e815df74732ac5606c3e4f6dab8f2948164a57d57baf8d0d3d23a3eec7f",
+              "outlineSha256": "6cf150aa3b38258bc75bcb5e22baac458e63c878b08f14ebf1e5c9121b7b61f9",
               "index": 0
             },
             {
@@ -64584,7 +64598,7 @@
               "character": "1",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "8ede7e815df74732ac5606c3e4f6dab8f2948164a57d57baf8d0d3d23a3eec7f",
+              "outlineSha256": "6cf150aa3b38258bc75bcb5e22baac458e63c878b08f14ebf1e5c9121b7b61f9",
               "index": 3
             },
             {
@@ -67518,7 +67532,7 @@
               "character": "2",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "cbd5934715abdc80804a6fb1c0d8c309ff62b07f05bc85ed593f9a365ab84974",
+              "outlineSha256": "9adb6870aa1f360609dbff8721cd56219f5b9aff0459956ef65c13d409811d97",
               "index": 2
             },
             {
@@ -106376,7 +106390,7 @@
               "character": "1",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "8ede7e815df74732ac5606c3e4f6dab8f2948164a57d57baf8d0d3d23a3eec7f",
+              "outlineSha256": "6cf150aa3b38258bc75bcb5e22baac458e63c878b08f14ebf1e5c9121b7b61f9",
               "index": 2
             },
             {
@@ -155168,7 +155182,7 @@
       },
       "validationError": null,
       "serialDies": [
-        "municipal-stamp-exempt"
+        "bc-oakalla-1973"
       ],
       "counts": {
         "research": 0,
@@ -155320,7 +155334,7 @@
         {
           "role": "serial",
           "serial": true,
-          "die": "municipal-stamp-exempt",
+          "die": "bc-oakalla-1973",
           "text": "99396",
           "fit": "natural",
           "glyphs": [
@@ -155328,35 +155342,35 @@
               "character": "9",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "5aea696e958fa715982aa29fd9225d3a231fbafb3601f78fb144c6a182353ff3",
+              "outlineSha256": "a17279d2032c2da06f76d4cd9dbdcb81633d2ef8c0e221b1c2939c0f6dcdafce",
               "index": 0
             },
             {
               "character": "9",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "5aea696e958fa715982aa29fd9225d3a231fbafb3601f78fb144c6a182353ff3",
+              "outlineSha256": "a17279d2032c2da06f76d4cd9dbdcb81633d2ef8c0e221b1c2939c0f6dcdafce",
               "index": 1
             },
             {
               "character": "3",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "7b387fee22968bfdfec68995c48177ddda92debf350efb1993ca48816ffd4fa1",
+              "outlineSha256": "252bdafa435f5fdf88370fce3bce50c4bcf7426580be720868f96d17a67af9bd",
               "index": 2
             },
             {
               "character": "9",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "5aea696e958fa715982aa29fd9225d3a231fbafb3601f78fb144c6a182353ff3",
+              "outlineSha256": "a17279d2032c2da06f76d4cd9dbdcb81633d2ef8c0e221b1c2939c0f6dcdafce",
               "index": 3
             },
             {
               "character": "6",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "da802b2f2758bbea9ff48bddef45934071fd632b1a4d5c5a148ace1e476a3ddd",
+              "outlineSha256": "876b76e5ca656955b2646eb1570bf47190d716568b47f47b5c908b2348c908fe",
               "index": 4
             }
           ]
@@ -155388,7 +155402,7 @@
       },
       "validationError": null,
       "serialDies": [
-        "municipal-stamp-exempt"
+        "municipal-stamp-exempt-1973"
       ],
       "counts": {
         "research": 0,
@@ -155533,9 +155547,9 @@
         {
           "role": "serial",
           "serial": true,
-          "die": "municipal-stamp-exempt",
+          "die": "municipal-stamp-exempt-1973",
           "text": "040899",
-          "fit": "reduced",
+          "fit": "natural",
           "glyphs": [
             {
               "character": "0",
@@ -155569,14 +155583,14 @@
               "character": "9",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "5aea696e958fa715982aa29fd9225d3a231fbafb3601f78fb144c6a182353ff3",
+              "outlineSha256": "6fc5cbeebb69e5f75e76d7ac15c73b6f375c671774e160d34cc8e94278740a94",
               "index": 4
             },
             {
               "character": "9",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "5aea696e958fa715982aa29fd9225d3a231fbafb3601f78fb144c6a182353ff3",
+              "outlineSha256": "6fc5cbeebb69e5f75e76d7ac15c73b6f375c671774e160d34cc8e94278740a94",
               "index": 5
             }
           ]
@@ -156297,14 +156311,14 @@
               "character": "2",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "cbd5934715abdc80804a6fb1c0d8c309ff62b07f05bc85ed593f9a365ab84974",
+              "outlineSha256": "9adb6870aa1f360609dbff8721cd56219f5b9aff0459956ef65c13d409811d97",
               "index": 0
             },
             {
               "character": "9",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "5aea696e958fa715982aa29fd9225d3a231fbafb3601f78fb144c6a182353ff3",
+              "outlineSha256": "6fc5cbeebb69e5f75e76d7ac15c73b6f375c671774e160d34cc8e94278740a94",
               "index": 1
             },
             {
@@ -156574,7 +156588,7 @@
               "character": "2",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "cbd5934715abdc80804a6fb1c0d8c309ff62b07f05bc85ed593f9a365ab84974",
+              "outlineSha256": "9adb6870aa1f360609dbff8721cd56219f5b9aff0459956ef65c13d409811d97",
               "index": 1
             },
             {
@@ -156844,7 +156858,7 @@
               "character": "2",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "cbd5934715abdc80804a6fb1c0d8c309ff62b07f05bc85ed593f9a365ab84974",
+              "outlineSha256": "9adb6870aa1f360609dbff8721cd56219f5b9aff0459956ef65c13d409811d97",
               "index": 1
             },
             {
@@ -157370,7 +157384,7 @@
               "character": "9",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "5aea696e958fa715982aa29fd9225d3a231fbafb3601f78fb144c6a182353ff3",
+              "outlineSha256": "6fc5cbeebb69e5f75e76d7ac15c73b6f375c671774e160d34cc8e94278740a94",
               "index": 0
             },
             {
@@ -157634,7 +157648,7 @@
           "serial": true,
           "die": "municipal-stamp-exempt",
           "text": "82496",
-          "fit": "natural",
+          "fit": "reduced",
           "glyphs": [
             {
               "character": "8",
@@ -157647,7 +157661,7 @@
               "character": "2",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "cbd5934715abdc80804a6fb1c0d8c309ff62b07f05bc85ed593f9a365ab84974",
+              "outlineSha256": "9adb6870aa1f360609dbff8721cd56219f5b9aff0459956ef65c13d409811d97",
               "index": 1
             },
             {
@@ -157661,7 +157675,7 @@
               "character": "9",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "5aea696e958fa715982aa29fd9225d3a231fbafb3601f78fb144c6a182353ff3",
+              "outlineSha256": "6fc5cbeebb69e5f75e76d7ac15c73b6f375c671774e160d34cc8e94278740a94",
               "index": 3
             },
             {
@@ -158180,7 +158194,7 @@
               "character": "2",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "cbd5934715abdc80804a6fb1c0d8c309ff62b07f05bc85ed593f9a365ab84974",
+              "outlineSha256": "9adb6870aa1f360609dbff8721cd56219f5b9aff0459956ef65c13d409811d97",
               "index": 0
             },
             {
@@ -158194,7 +158208,7 @@
               "character": "2",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "cbd5934715abdc80804a6fb1c0d8c309ff62b07f05bc85ed593f9a365ab84974",
+              "outlineSha256": "9adb6870aa1f360609dbff8721cd56219f5b9aff0459956ef65c13d409811d97",
               "index": 2
             },
             {
@@ -158509,7 +158523,7 @@
       },
       "validationError": null,
       "serialDies": [
-        "municipal-stamp-exempt"
+        "municipal-stamp-exempt-1973"
       ],
       "counts": {
         "research": 0,
@@ -158712,7 +158726,7 @@
         {
           "role": "serial",
           "serial": true,
-          "die": "municipal-stamp-exempt",
+          "die": "municipal-stamp-exempt-1973",
           "text": "68461",
           "fit": "natural",
           "glyphs": [
@@ -158748,7 +158762,7 @@
               "character": "1",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "9f7eb1d8502cf59e3daef732269a8b48053cb0c08a29df39506979e99758d92a",
+              "outlineSha256": "6cf150aa3b38258bc75bcb5e22baac458e63c878b08f14ebf1e5c9121b7b61f9",
               "index": 4
             }
           ]
@@ -158780,7 +158794,7 @@
       },
       "validationError": null,
       "serialDies": [
-        "municipal-stamp-exempt"
+        "municipal-stamp-exempt-1973"
       ],
       "counts": {
         "research": 0,
@@ -158934,7 +158948,7 @@
         {
           "role": "serial",
           "serial": true,
-          "die": "municipal-stamp-exempt",
+          "die": "municipal-stamp-exempt-1973",
           "text": "76056",
           "fit": "natural",
           "glyphs": [
@@ -167828,7 +167842,7 @@
         {
           "role": "legend-2",
           "serial": false,
-          "die": "municipal-stamp-exempt",
+          "die": "bc-oakalla-1955",
           "text": "1",
           "fit": "natural",
           "glyphs": [
@@ -167836,7 +167850,7 @@
               "character": "1",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "9f7eb1d8502cf59e3daef732269a8b48053cb0c08a29df39506979e99758d92a",
+              "outlineSha256": "32c0213f95ec2d99ee7cccf5a6025db919247c7956c80fc328d2a6495382ea0c",
               "index": 0
             }
           ]
@@ -169938,7 +169952,7 @@
         {
           "role": "legend-2",
           "serial": false,
-          "die": "municipal-stamp-exempt",
+          "die": "bc-oakalla-1955",
           "text": "1937",
           "fit": "natural",
           "glyphs": [
@@ -169946,28 +169960,28 @@
               "character": "1",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "9f7eb1d8502cf59e3daef732269a8b48053cb0c08a29df39506979e99758d92a",
+              "outlineSha256": "32c0213f95ec2d99ee7cccf5a6025db919247c7956c80fc328d2a6495382ea0c",
               "index": 0
             },
             {
               "character": "9",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "5aea696e958fa715982aa29fd9225d3a231fbafb3601f78fb144c6a182353ff3",
+              "outlineSha256": "a17279d2032c2da06f76d4cd9dbdcb81633d2ef8c0e221b1c2939c0f6dcdafce",
               "index": 1
             },
             {
               "character": "3",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "7b387fee22968bfdfec68995c48177ddda92debf350efb1993ca48816ffd4fa1",
+              "outlineSha256": "252bdafa435f5fdf88370fce3bce50c4bcf7426580be720868f96d17a67af9bd",
               "index": 2
             },
             {
               "character": "7",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "383f9f8a0b944460e19e71bf09b6f320a9f775d52c6c058a06a97d0ce3a16db9",
+              "outlineSha256": "c70833239eb54f209ae6903da73db0af33555353b79585dd505eb87bbead4549",
               "index": 3
             }
           ]
@@ -172748,7 +172762,7 @@
         {
           "role": "legend-3",
           "serial": false,
-          "die": "municipal-stamp-exempt",
+          "die": "bc-oakalla-1955",
           "text": "2",
           "fit": "natural",
           "glyphs": [
@@ -172756,7 +172770,7 @@
               "character": "2",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "cbd5934715abdc80804a6fb1c0d8c309ff62b07f05bc85ed593f9a365ab84974",
+              "outlineSha256": "5f6df9e5a657e1a82ab1a180ec827e379fa9b2e364d07517c031f5d520cf9612",
               "index": 0
             }
           ]

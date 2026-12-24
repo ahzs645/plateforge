@@ -1,5 +1,7 @@
 # Plate review
 
+What this work found, what it assumes and how it got there: [B.C. font sets](../../docs/bc-font-sets.md).
+
 Checks every B.C. plate against its photograph. One command renders all the designs, fetches and
 rectifies the photographs, measures layout and stroke weight, and writes contact sheets:
 

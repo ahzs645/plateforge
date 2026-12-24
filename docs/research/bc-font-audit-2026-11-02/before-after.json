@@ -14,7 +14,7 @@
     "sourceTree": {
       "algorithm": "SHA-256 of JSON [relative path, file SHA-256] pairs sorted by path traversal",
       "files": 545,
-      "sha256": "7986f571d63095a4d3d2e56bcb792251b26fe783493234f9ba1892f98bbcc3d7"
+      "sha256": "960b3b602c47ba5745588a148cd96a483f53b7b9a15d4c17519ca5249a7bf33a"
     },
     "registrySha256": "3929f31db1a126911f58e943960c36286935b0a5442f03142b140bf531793743"
   },
@@ -593,71 +593,71 @@
         },
         {
           "id": "1955/default",
-          "reason": "letter outlines corrected in base-year, province, serial (source or fit only)"
+          "reason": "base-year moved from bc-legend-1955 to bc-class-1955; letter outlines corrected in province, serial"
         },
         {
           "id": "1956/default",
-          "reason": "letter outlines corrected in base-year, province, serial"
+          "reason": "base-year moved from bc-legend-1955 to bc-class-1955; letter outlines corrected in province, serial"
         },
         {
           "id": "1957/default",
-          "reason": "letter outlines corrected in base-year, province, serial (source or fit only)"
+          "reason": "base-year moved from bc-legend-1955 to bc-class-1955; letter outlines corrected in province, serial"
         },
         {
           "id": "1958/default",
-          "reason": "province moved from bc-legend-1955 to bc-legend-1940; added lines centenary “CENTENARY”, centenary-from “1858”, centenary-to “1958”; dropped lines centenary “1858   CENTENARY   1958”"
+          "reason": "province moved from bc-legend-1955 to bc-legend-1940; letter outlines corrected in serial; added lines centenary “CENTENARY”, centenary-from “1858”, centenary-to “1958”; dropped lines centenary “1858   CENTENARY   1958”"
         },
         {
           "id": "1959/default",
-          "reason": "letter outlines corrected in base-year, province, serial"
+          "reason": "base-year moved from bc-legend-1955 to bc-class-1955; letter outlines corrected in province, serial"
         },
         {
           "id": "1960/default",
-          "reason": "letter outlines corrected in base-year, province, serial"
+          "reason": "base-year moved from bc-legend-1955 to bc-class-1955; letter outlines corrected in province, serial"
         },
         {
           "id": "1961/default",
-          "reason": "letter outlines corrected in base-year, province, serial"
+          "reason": "base-year moved from bc-legend-1955 to bc-year-1961; letter outlines corrected in province, serial"
         },
         {
           "id": "1962/default",
-          "reason": "letter outlines corrected in base-year, province, serial"
+          "reason": "base-year moved from bc-legend-1955 to bc-class-1955; letter outlines corrected in province, serial"
         },
         {
           "id": "1963/default",
-          "reason": "letter outlines corrected in base-year, province"
+          "reason": "base-year moved from bc-legend-1955 to bc-class-1955; letter outlines corrected in province, serial"
         },
         {
           "id": "1962-no-dash/default",
-          "reason": "letter outlines corrected in base-year, province"
+          "reason": "base-year moved from bc-legend-1955 to bc-class-1955; letter outlines corrected in province, serial"
         },
         {
           "id": "1961-late-date/default",
-          "reason": "letter outlines corrected in province, serial"
+          "reason": "letter outlines corrected in base-year, province, serial"
         },
         {
           "id": "1964/default",
-          "reason": "letter outlines corrected in base-year, slogan; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
+          "reason": "base-year moved from bc-legend-1964 to bc-year-1964; letter outlines corrected in serial, slogan; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
         },
         {
           "id": "1965/default",
-          "reason": "letter outlines corrected in base-year, serial, slogan; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
+          "reason": "base-year moved from bc-legend-1964 to bc-year-1964; letter outlines corrected in serial, slogan; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
         },
         {
           "id": "1966/default",
-          "reason": "letter outlines corrected in base-year, serial, slogan; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
+          "reason": "base-year moved from bc-legend-1964 to bc-year-1964; letter outlines corrected in serial, slogan; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
         },
         {
           "id": "1967/default",
-          "reason": "letter outlines corrected in base-year, serial, slogan; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
+          "reason": "base-year moved from bc-legend-1964 to bc-year-1964; letter outlines corrected in serial, slogan; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
         },
         {
           "id": "1967-overrun/default",
-          "reason": "letter outlines corrected in base-century, base-year, serial, slogan; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
+          "reason": "base-year moved from bc-legend-1964 to bc-year-1964; letter outlines corrected in base-century, serial, slogan; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
         },
         {
           "id": "1968/default",
-          "reason": "letter outlines corrected in base-century, base-year, slogan; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
+          "reason": "letter outlines corrected in base-century, base-year, serial, slogan; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
         },
         {
           "id": "1969/default",
@@ -669,7 +669,7 @@
         },
         {
           "id": "1972-overrun/default",
-          "reason": "letter outlines corrected in province-left, province-right, slogan"
+          "reason": "letter outlines corrected in province-left, province-right, serial, slogan"
         },
         {
           "id": "1973-1974/default",
@@ -677,11 +677,11 @@
         },
         {
           "id": "1975-1977/default",
-          "reason": "letter outlines corrected in province, slogan"
+          "reason": "letter outlines corrected in province, serial, slogan"
         },
         {
           "id": "1977-1978/default",
-          "reason": "letter outlines corrected in province, serial (source or fit only), slogan"
+          "reason": "letter outlines corrected in province, serial, slogan"
         },
         {
           "id": "1978-acme/default",
@@ -873,19 +873,19 @@
         },
         {
           "id": "sample-1955/default",
-          "reason": "letter outlines corrected in base-year, province, serial (source or fit only)"
+          "reason": "base-year moved from bc-legend-1955 to bc-class-1955; letter outlines corrected in province, serial"
         },
         {
           "id": "sample-1964/default",
-          "reason": "letter outlines corrected in base-year, slogan; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
+          "reason": "base-year moved from bc-legend-1964 to bc-year-1964; letter outlines corrected in serial, slogan; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
         },
         {
           "id": "sample-1970-000/default",
-          "reason": "letter outlines corrected in province-left, province-right, slogan"
+          "reason": "letter outlines corrected in province-left, province-right, serial, slogan"
         },
         {
           "id": "souvenir-1970-expo/default",
-          "reason": "letter outlines corrected in province-left, province-right, slogan"
+          "reason": "letter outlines corrected in province-left, province-right, serial, slogan"
         },
         {
           "id": "sample-1973/default",
@@ -945,15 +945,15 @@
         },
         {
           "id": "prototype-1964-colours/default",
-          "reason": "letter outlines corrected in base-year, province, serial (source or fit only)"
+          "reason": "base-year moved from bc-legend-1955 to bc-class-1955; letter outlines corrected in province, serial"
         },
         {
           "id": "prototype-1968-paint/default",
-          "reason": "letter outlines corrected in base-century, base-year, slogan; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
+          "reason": "letter outlines corrected in base-century, base-year, serial, slogan; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
         },
         {
           "id": "prop-1959-repro/default",
-          "reason": "letter outlines corrected in base-year, province, serial (source or fit only)"
+          "reason": "base-year moved from bc-legend-1955 to bc-class-1955; letter outlines corrected in province, serial"
         },
         {
           "id": "prop-flag-xqz/default",
@@ -1025,7 +1025,7 @@
         },
         {
           "id": "commercial-1955/default",
-          "reason": "province, year moved from bc-legend-1955 to bc-class-1955; letter outlines corrected in serial (source or fit only)"
+          "reason": "province, year moved from bc-legend-1955 to bc-class-1955; letter outlines corrected in serial"
         },
         {
           "id": "commercial-1958/default",
@@ -1033,39 +1033,39 @@
         },
         {
           "id": "commercial-1964/default",
-          "reason": "province, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year"
+          "reason": "province, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-year-1964; letter outlines corrected in serial"
         },
         {
           "id": "commercial-1965/default",
-          "reason": "province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+          "reason": "province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-year-1964; letter outlines corrected in serial"
         },
         {
           "id": "commercial-1965-decal/default",
-          "reason": "province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+          "reason": "province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-year-1964; letter outlines corrected in serial"
         },
         {
           "id": "commercial-1968/default",
-          "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+          "reason": "province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; century, year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
         },
         {
           "id": "commercial-1968/bc-oakalla-1955",
-          "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+          "reason": "province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; century, year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
         },
         {
           "id": "commercial-1968/bc-oakalla-1970",
-          "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+          "reason": "province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; century, year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
         },
         {
           "id": "commercial-1972/default",
-          "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+          "reason": "province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; century moved from bc-legend-1964 to bc-year-1972; letter outlines corrected in serial"
         },
         {
           "id": "commercial-1973/default",
-          "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+          "reason": "province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; century moved from bc-legend-1964 to bc-year-1972; letter outlines corrected in serial"
         },
         {
           "id": "commercial-1973-no-dash/default",
-          "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; added lines serial “964 627”; dropped lines serial “964627”"
+          "reason": "province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; century moved from bc-legend-1964 to bc-year-1972; added lines serial “964 627”; dropped lines serial “964627”"
         },
         {
           "id": "commercial-1976/default",
@@ -1109,15 +1109,15 @@
         },
         {
           "id": "farm-tractor-1955/default",
-          "reason": "province, year moved from bc-legend-1955 to bc-class-1955"
+          "reason": "province, year moved from bc-legend-1955 to bc-class-1955; letter outlines corrected in serial"
         },
         {
           "id": "farm-tractor-1968/default",
-          "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+          "reason": "province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; century moved from bc-legend-1964 to bc-year-1972; letter outlines corrected in serial"
         },
         {
           "id": "farm-tractor-1974/default",
-          "reason": "century, province-left, province-right, top-legend moved from bc-legend-1973 to bc-class-1964; year moved from bc-legend-1973 to bc-class-1964-year; letter outlines corrected in serial (source or fit only)"
+          "reason": "province-left, province-right, top-legend moved from bc-legend-1973 to bc-class-1964; year moved from bc-legend-1973 to bc-class-1964-year; century moved from bc-legend-1973 to bc-year-1972; letter outlines corrected in serial"
         },
         {
           "id": "farm-tractor-1976/default",
@@ -1157,11 +1157,11 @@
         },
         {
           "id": "farm-truck-1961/default",
-          "reason": "province, year moved from bc-legend-1955 to bc-class-1955"
+          "reason": "province moved from bc-legend-1955 to bc-class-1955; year moved from bc-legend-1955 to bc-year-1961; letter outlines corrected in serial"
         },
         {
           "id": "farm-truck-1974/default",
-          "reason": "century, province-left, province-right, top-legend moved from bc-legend-1973 to bc-class-1964; year moved from bc-legend-1973 to bc-class-1964-year; letter outlines corrected in serial (source or fit only)"
+          "reason": "province-left, province-right, top-legend moved from bc-legend-1973 to bc-class-1964; year moved from bc-legend-1973 to bc-class-1964-year; century moved from bc-legend-1973 to bc-year-1972; letter outlines corrected in serial"
         },
         {
           "id": "farm-truck-1976/default",
@@ -1253,7 +1253,7 @@
         },
         {
           "id": "trailer-utility-1955/default",
-          "reason": "class-legend, trailer, year-decade, year-unit moved from bc-legend-1955 to bc-class-1955"
+          "reason": "class-legend, trailer, year-decade, year-unit moved from bc-legend-1955 to bc-class-1955; letter outlines corrected in serial"
         },
         {
           "id": "trailer-utility-flag/default",
@@ -1293,7 +1293,7 @@
         },
         {
           "id": "trailer-floater-1983/default",
-          "reason": "base-year moved from bc-legend-hisigns to bc-class-1964-year; province-left, province-right, top-legend moved from bc-legend-hisigns to bc-class-1979; letter outlines corrected in serial"
+          "reason": "base-year, province-left, province-right, top-legend moved from bc-legend-hisigns to bc-class-1979; letter outlines corrected in serial"
         },
         {
           "id": "trailer-floater-flag/default",
@@ -1317,7 +1317,7 @@
         },
         {
           "id": "motorcycle-1974-prototype/default",
-          "reason": "bc, class-legend, year moved from bc-legend-1973 to bc-class-1964; letter outlines corrected in serial (source or fit only)"
+          "reason": "bc, class-legend, year moved from bc-legend-1973 to bc-class-1964; letter outlines corrected in serial"
         },
         {
           "id": "motorcycle-1979/default",
@@ -1353,7 +1353,7 @@
         },
         {
           "id": "motorcycle-dealer-1968/default",
-          "reason": "bc-0, bc-1, class-legend, year moved from bc-legend-1955 to bc-class-1955"
+          "reason": "bc-0, bc-1, class-legend moved from bc-legend-1955 to bc-class-1955; year moved from bc-legend-1955 to bc-class-1964-year; letter outlines corrected in serial"
         },
         {
           "id": "motorcycle-dealer-1973/default",
@@ -1401,31 +1401,31 @@
         },
         {
           "id": "trade-dealer-1968/default",
-          "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+          "reason": "province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; century, year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
         },
         {
           "id": "trade-dealer-1968/bc-oakalla-1970",
-          "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+          "reason": "province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; century, year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
         },
         {
           "id": "trade-dealer-1968/bc-oakalla-1955",
-          "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year"
+          "reason": "province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; century, year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
         },
         {
           "id": "trade-dealer-1968/bc-oakalla-1973",
-          "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+          "reason": "province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; century, year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
         },
         {
           "id": "trade-dealer-1976/default",
-          "reason": "century, top-legend moved from bc-legend-1973 to bc-class-1964; year moved from bc-legend-1973 to bc-class-1964-year; letter outlines corrected in province, serial"
+          "reason": "top-legend moved from bc-legend-1973 to bc-class-1964; year moved from bc-legend-1973 to bc-class-1964-year; century moved from bc-legend-1973 to bc-year-1972; letter outlines corrected in province, serial"
         },
         {
           "id": "trade-dealer-1976/bc-oakalla-1973",
-          "reason": "century, top-legend moved from bc-legend-1973 to bc-class-1964; year moved from bc-legend-1973 to bc-class-1964-year; letter outlines corrected in province, serial"
+          "reason": "top-legend moved from bc-legend-1973 to bc-class-1964; year moved from bc-legend-1973 to bc-class-1964-year; century moved from bc-legend-1973 to bc-year-1972; letter outlines corrected in province, serial"
         },
         {
           "id": "trade-dealer-1976/bc-acme-1978",
-          "reason": "century, top-legend moved from bc-legend-1973 to bc-class-1964; year moved from bc-legend-1973 to bc-class-1964-year; letter outlines corrected in province, serial"
+          "reason": "top-legend moved from bc-legend-1973 to bc-class-1964; year moved from bc-legend-1973 to bc-class-1964-year; century moved from bc-legend-1973 to bc-year-1972; letter outlines corrected in province, serial"
         },
         {
           "id": "trade-dealer-1979/default",
@@ -1457,7 +1457,7 @@
         },
         {
           "id": "trade-dealer-mc-1976/default",
-          "reason": "year moved from bc-legend-1973 to bc-class-1964; added lines bc “B.C.”, class-legend “MOTORCYCLE”; dropped lines class-word “MOTORCYCLE”, province “B.C.”"
+          "reason": "year moved from bc-legend-1973 to bc-class-1964; letter outlines corrected in serial; added lines bc “B.C.”, class-legend “MOTORCYCLE”; dropped lines class-word “MOTORCYCLE”, province “B.C.”"
         },
         {
           "id": "trade-dealer-mc-1979/default",
@@ -1489,19 +1489,19 @@
         },
         {
           "id": "trade-manufacturer-1968/default",
-          "reason": "class-word moved from bc-legend-1964 to bc-class-1955; bc-0, bc-1 moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year"
+          "reason": "class-word moved from bc-legend-1964 to bc-class-1955; bc-0, bc-1 moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
         },
         {
           "id": "trade-manufacturer-1968/bc-oakalla-1970",
-          "reason": "class-word moved from bc-legend-1964 to bc-class-1955; bc-0, bc-1 moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year"
+          "reason": "class-word moved from bc-legend-1964 to bc-class-1955; bc-0, bc-1 moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
         },
         {
           "id": "trade-manufacturer-1968/bc-oakalla-1955",
-          "reason": "class-word moved from bc-legend-1964 to bc-class-1955; bc-0, bc-1 moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year"
+          "reason": "class-word moved from bc-legend-1964 to bc-class-1955; bc-0, bc-1 moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
         },
         {
           "id": "trade-manufacturer-1968/bc-oakalla-1973",
-          "reason": "class-word moved from bc-legend-1964 to bc-class-1955; bc-0, bc-1 moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year"
+          "reason": "class-word moved from bc-legend-1964 to bc-class-1955; bc-0, bc-1 moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
         },
         {
           "id": "trade-manufacturer-1979/default",
@@ -1589,19 +1589,19 @@
         },
         {
           "id": "trade-transporter-1964/default",
-          "reason": "bc-0, bc-1, class-word moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+          "reason": "bc-0, bc-1, class-word moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-year-1964; letter outlines corrected in serial"
         },
         {
           "id": "trade-transporter-1964/bc-oakalla-1970",
-          "reason": "bc-0, bc-1, class-word moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+          "reason": "bc-0, bc-1, class-word moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-year-1964; letter outlines corrected in serial"
         },
         {
           "id": "trade-transporter-1964/bc-oakalla-1955",
-          "reason": "bc-0, bc-1, class-word moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year"
+          "reason": "bc-0, bc-1, class-word moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-year-1964; letter outlines corrected in serial"
         },
         {
           "id": "trade-transporter-1964/bc-oakalla-1973",
-          "reason": "bc-0, bc-1, class-word moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year"
+          "reason": "bc-0, bc-1, class-word moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-year-1964; letter outlines corrected in serial"
         },
         {
           "id": "trade-transporter-1979/default",
@@ -1637,7 +1637,7 @@
         },
         {
           "id": "industrial-logging-1963/default",
-          "reason": "province moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial; added lines expiry “31-8-65”, expiry-word “EXP.”; dropped lines top-legend “EXP. 31-8-65”"
+          "reason": "province moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-year-1964; letter outlines corrected in serial; added lines expiry “31-8-65”, expiry-word “EXP.”; dropped lines top-legend “EXP. 31-8-65”"
         },
         {
           "id": "industrial-logging-flag/default",
@@ -1669,11 +1669,11 @@
         },
         {
           "id": "industrial-sa-1973/default",
-          "reason": "century, province-left, province-right, top-legend moved from bc-legend-1973 to bc-class-1964; year moved from bc-legend-1973 to bc-class-1964-year; letter outlines corrected in serial"
+          "reason": "province-left, province-right, top-legend moved from bc-legend-1973 to bc-class-1964; year moved from bc-legend-1973 to bc-class-1964-year; century moved from bc-legend-1973 to bc-year-1972; letter outlines corrected in serial"
         },
         {
           "id": "industrial-sa-1976/default",
-          "reason": "century, top-legend moved from bc-legend-1973 to bc-class-1964; year moved from bc-legend-1973 to bc-class-1964-year; letter outlines corrected in province"
+          "reason": "top-legend moved from bc-legend-1973 to bc-class-1964; year moved from bc-legend-1973 to bc-class-1964-year; century moved from bc-legend-1973 to bc-year-1972; letter outlines corrected in province, serial"
         },
         {
           "id": "industrial-sa-1979/default",
@@ -1737,15 +1737,15 @@
         },
         {
           "id": "carrier-mc-1982/default",
-          "reason": "class, province, year moved from bc-legend-hisigns to bc-class-1955; letter outlines corrected in serial"
+          "reason": "class, province moved from bc-legend-hisigns to bc-class-1955; year moved from bc-legend-hisigns to bc-class-1979; letter outlines corrected in serial"
         },
         {
           "id": "carrier-mc-1982/bc-hisigns-1982",
-          "reason": "class, province, year moved from bc-legend-hisigns to bc-class-1955; letter outlines corrected in serial"
+          "reason": "class, province moved from bc-legend-hisigns to bc-class-1955; year moved from bc-legend-hisigns to bc-class-1979; letter outlines corrected in serial"
         },
         {
           "id": "carrier-mc-1982/bc-acme-1979",
-          "reason": "class, province, year moved from bc-legend-hisigns to bc-class-1955; letter outlines corrected in serial"
+          "reason": "class, province moved from bc-legend-hisigns to bc-class-1955; year moved from bc-legend-hisigns to bc-class-1979; letter outlines corrected in serial"
         },
         {
           "id": "carrier-mc-1985/default",
@@ -1821,7 +1821,7 @@
         },
         {
           "id": "carrier-fuel-1961/default",
-          "reason": "class, expiry moved from bc-legend-1955 to bc-class-1964"
+          "reason": "class, expiry moved from bc-legend-1955 to bc-class-1964; letter outlines corrected in serial"
         },
         {
           "id": "carrier-fuel-1969/default",
@@ -1829,27 +1829,27 @@
         },
         {
           "id": "carrier-prorate-1962/default",
-          "reason": "province, year moved from bc-legend-1955 to bc-class-1955"
+          "reason": "province, year moved from bc-legend-1955 to bc-class-1955; letter outlines corrected in serial"
         },
         {
           "id": "carrier-prorate-1964/default",
-          "reason": "province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year"
+          "reason": "province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-year-1964; letter outlines corrected in serial"
         },
         {
           "id": "carrier-prorate-1972/default",
-          "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+          "reason": "province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; century moved from bc-legend-1964 to bc-year-1972; letter outlines corrected in serial"
         },
         {
           "id": "carrier-prorate-1972/bc-oakalla-1970",
-          "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+          "reason": "province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; century moved from bc-legend-1964 to bc-year-1972; letter outlines corrected in serial"
         },
         {
           "id": "carrier-prorate-1972/bc-oakalla-1955",
-          "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+          "reason": "province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; century moved from bc-legend-1964 to bc-year-1972; letter outlines corrected in serial"
         },
         {
           "id": "carrier-prorate-1972/bc-oakalla-1973",
-          "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+          "reason": "province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; century moved from bc-legend-1964 to bc-year-1972; letter outlines corrected in serial"
         },
         {
           "id": "carrier-prorate-1979/default",
@@ -1921,11 +1921,11 @@
         },
         {
           "id": "carrier-reciprocity-1963/default",
-          "reason": "class, province moved from bc-legend-1955 to bc-class-1955"
+          "reason": "class, province moved from bc-legend-1955 to bc-class-1955; letter outlines corrected in serial"
         },
         {
           "id": "carrier-reciprocity-1973/default",
-          "reason": "class, province moved from bc-legend-1973 to bc-class-1955; year moved from bc-legend-1973 to bc-class-1964-year"
+          "reason": "class, province moved from bc-legend-1973 to bc-class-1955; year moved from bc-legend-1973 to bc-class-1964-year; letter outlines corrected in serial"
         },
         {
           "id": "carrier-reciprocity-1980/default",
@@ -2057,11 +2057,11 @@
         },
         {
           "id": "antique-1966/default",
-          "reason": "letter outlines corrected in legend-top; added lines legend-bottom “BRITISH”, legend-bottom-right “COLUMBIA”; dropped lines legend-bottom “BRITISH COLUMBIA”"
+          "reason": "letter outlines corrected in legend-top, serial; added lines legend-bottom “BRITISH”, legend-bottom-right “COLUMBIA”; dropped lines legend-bottom “BRITISH COLUMBIA”"
         },
         {
           "id": "antique-1975/default",
-          "reason": "letter outlines corrected in legend-top, serial (source or fit only); added lines legend-bottom “BRITISH”, legend-bottom-right “COLUMBIA”; dropped lines legend-bottom “BRITISH COLUMBIA”"
+          "reason": "letter outlines corrected in legend-top, serial; added lines legend-bottom “BRITISH”, legend-bottom-right “COLUMBIA”; dropped lines legend-bottom “BRITISH COLUMBIA”"
         },
         {
           "id": "antique-1975-open-hubs/default",
@@ -2113,11 +2113,11 @@
         },
         {
           "id": "consular-1967/default",
-          "reason": "legend-consul moved from bc-oakalla-1955 to bc-consul-prefix; letter outlines corrected in legend-top, year-left, year-right; added lines legend-bottom “BRITISH”, legend-bottom-right “COLUMBIA”; dropped lines legend-bottom “BRITISH COLUMBIA”"
+          "reason": "year-right moved from bc-legend-1964 to bc-year-1964; legend-consul moved from bc-oakalla-1955 to bc-consul-prefix; letter outlines corrected in legend-top, serial, year-left; added lines legend-bottom “BRITISH”, legend-bottom-right “COLUMBIA”; dropped lines legend-bottom “BRITISH COLUMBIA”"
         },
         {
           "id": "consular-1973/default",
-          "reason": "legend-consul moved from bc-oakalla-1973 to bc-consul-prefix; letter outlines corrected in legend-bottom, legend-top"
+          "reason": "legend-consul moved from bc-oakalla-1973 to bc-consul-prefix; letter outlines corrected in legend-bottom, legend-top, serial"
         },
         {
           "id": "consular-1979/default",
@@ -2141,15 +2141,15 @@
         },
         {
           "id": "ham-radio-1963/default",
-          "reason": "letter outlines corrected in province, serial, year"
+          "reason": "year moved from bc-legend-1955 to bc-class-1955; letter outlines corrected in province, serial"
         },
         {
           "id": "ham-radio-1964/default",
-          "reason": "letter outlines corrected in province, serial, slogan, year"
+          "reason": "year moved from bc-legend-1964 to bc-year-1964; letter outlines corrected in province, serial, slogan"
         },
         {
           "id": "ham-radio-1965/default",
-          "reason": "letter outlines corrected in province-left, province-right, serial, slogan, year"
+          "reason": "year moved from bc-legend-1964 to bc-year-1964; letter outlines corrected in province-left, province-right, serial, slogan"
         },
         {
           "id": "ham-radio-1968/default",
@@ -2277,15 +2277,15 @@
         },
         {
           "id": "official-defence-1955/default",
-          "reason": "letter outlines corrected in province, year"
+          "reason": "year moved from bc-legend-1955 to bc-class-1955; letter outlines corrected in province, serial"
         },
         {
           "id": "official-defence-1964/default",
-          "reason": "letter outlines corrected in province, slogan, year"
+          "reason": "year moved from bc-legend-1964 to bc-year-1964; letter outlines corrected in province, serial, slogan"
         },
         {
           "id": "official-defence-1965/default",
-          "reason": "letter outlines corrected in province-left, province-right, serial, slogan, year"
+          "reason": "year moved from bc-legend-1964 to bc-year-1964; letter outlines corrected in province-left, province-right, serial, slogan"
         },
         {
           "id": "official-defence-1968/default",
@@ -2373,11 +2373,11 @@
         },
         {
           "id": "municipal-prov-1963/default",
-          "reason": "serial moved from bc-oakalla-1955 to municipal-stamp-exempt; added lines legend-0 “B.C.-”, legend-1 “63”, legend-2 “MUNICIPAL”; dropped lines legend-0 “B.C.-63”, legend-1 “MUNICIPAL”"
+          "reason": "serial moved from bc-oakalla-1955 to bc-oakalla-1973; added lines legend-0 “B.C.-”, legend-1 “63”, legend-2 “MUNICIPAL”; dropped lines legend-0 “B.C.-63”, legend-1 “MUNICIPAL”"
         },
         {
           "id": "municipal-prov-1979/default",
-          "reason": "serial moved from bc-acme-1979 to municipal-stamp-exempt; legend-0, legend-2 moved from bc-legend-1955 to municipal-stamp-medium; legend-1 moved from bc-legend-1955 to municipal-stamp-serial-bold"
+          "reason": "serial moved from bc-acme-1979 to municipal-stamp-exempt-1973; legend-0, legend-2 moved from bc-legend-1955 to municipal-stamp-medium; legend-1 moved from bc-legend-1955 to municipal-stamp-serial-bold"
         },
         {
           "id": "municipal-prov-1983/default",
@@ -2425,11 +2425,11 @@
         },
         {
           "id": "municipal-exempt-1973/default",
-          "reason": "legend-0, legend-1 moved from bc-legend-1955 to municipal-stamp-medium; serial moved from bc-oakalla-1955 to municipal-stamp-exempt; added lines stack-2-0 “7”, stack-2-1 “3”; dropped lines stack-0-0 “7”, stack-0-1 “3”"
+          "reason": "legend-0, legend-1 moved from bc-legend-1955 to municipal-stamp-medium; serial moved from bc-oakalla-1955 to municipal-stamp-exempt-1973; added lines stack-2-0 “7”, stack-2-1 “3”; dropped lines stack-0-0 “7”, stack-0-1 “3”"
         },
         {
           "id": "municipal-exempt-1974/default",
-          "reason": "legend-0, legend-1, legend-3 moved from bc-legend-1955 to municipal-stamp-medium; legend-2 moved from bc-legend-1955 to municipal-stamp-serial-bold; serial moved from bc-oakalla-1955 to municipal-stamp-exempt"
+          "reason": "legend-2 moved from bc-legend-1955 to bc-class-1964-year; legend-0, legend-1, legend-3 moved from bc-legend-1955 to municipal-stamp-medium; serial moved from bc-oakalla-1955 to municipal-stamp-exempt-1973"
         },
         {
           "id": "municipal-city-agassiz/default",

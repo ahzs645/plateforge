@@ -44,7 +44,7 @@ The committed reference snapshot contains 320 parsed BCpl8s pages, including all
 
 Thirty discovered B.C. URLs returned 404. The automated Leeward response did not establish usable series coverage; its article records are therefore link-only rather than falsely reported as a full crawl. External archives, unlinked pages, PDF contents and most individual plate reconstructions are outside the verified import. Exact gaps are retained in `public/data/reference-library/coverage-report.json` and displayed in the UI.
 
-Read [reference-library scope and architecture](docs/reference-library.md), [early B.C. reconstruction notes](docs/british-columbia.md), [B.C. coverage and plate kit](docs/bc-coverage.md), [B.C. die library](docs/bc-dies.md), and [lettering controls and limits](docs/lettering.md).
+Read [reference-library scope and architecture](docs/reference-library.md), [early B.C. reconstruction notes](docs/british-columbia.md), [B.C. coverage and plate kit](docs/bc-coverage.md), [B.C. die library](docs/bc-dies.md), [B.C. font sets: what is known and assumed](docs/bc-font-sets.md), and [lettering controls and limits](docs/lettering.md).
 
 ## Architecture
 

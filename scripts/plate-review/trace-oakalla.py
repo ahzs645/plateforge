@@ -41,8 +41,7 @@ def small(plate, die):
 
 def pool_of(die, char, plate):
     if char in {**FACE['own'], **FINE['own']}.get(die, '') and plate not in FINE['plates']:
-        # The slab-topped 1 of the motorcycles came to the exempt plates in 1973.
-        return SMALL if plate == 'municipal-exempt-1973' else die
+        return die
     return SMALL if small(plate, die) else NAME
 
 

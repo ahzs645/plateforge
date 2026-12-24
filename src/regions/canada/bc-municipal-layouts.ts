@@ -66,7 +66,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['75', 'medium', 'across', 58.7, 15.1, 74.1, 26.6, '{yy}'],
       ['MUNICIPAL', 'medium', 'across', 24.2, 72.3, 77.4, 84.4],
     ],
-    serial: ['9999', 'exempt', 22.6, 32.2, 77.9, 65.9],
+    serial: ['9999', 'bc-oakalla-1973', 22.6, 32.2, 77.9, 65.9],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
   },
   'municipal-prov-1979': {
@@ -75,7 +75,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['82', 'serial-bold', 'across', 77.8, 13.3, 90.7, 25, '{yy}'],
       ['MUNICIPAL', 'medium', 'across', 23.4, 72.3, 76.3, 84.6],
     ],
-    serial: ['019426', 'municipal-stamp-exempt', 6.4, 32.5, 92.4, 66.8],
+    serial: ['019426', 'exempt-1973', 6.4, 32.5, 92.4, 66.8],
     holes: [['slot', [17.7, 82.8], [12, 88], 11.5]],
   },
   'municipal-prov-1983': {
@@ -182,7 +182,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['MUNICIPAL', 'medium', 'across', 22.6, 72.3, 76.5, 85.1],
       ['73', 'bc-class-1964-year', 13.5, 86.2, 30.1, 93.4, 67.5],
     ],
-    serial: ['14521', 'exempt', 13.1, 32, 80.6, 66.7],
+    serial: ['14521', 'exempt-1973', 13.1, 32, 80.6, 66.7],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
   },
   'municipal-exempt-1974': {
@@ -192,7 +192,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['74', 'bc-class-1964-year', 'across', 71.7, 13.2, 88.3, 26.6, '{yy}'],
       ['EXEMPT', 'medium', 'across', 31.9, 74.4, 68.4, 86.5],
     ],
-    serial: ['5300', 'exempt', 22.3, 33.1, 78.1, 68.2],
+    serial: ['5300', 'exempt-1973', 22.3, 33.1, 78.1, 68.2],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
   },
   'municipal-city-agassiz': {
