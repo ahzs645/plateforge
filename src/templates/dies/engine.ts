@@ -148,6 +148,8 @@ export interface DieTextProps {
   letterSpacing?: number;
   /** Pair placement adjustments in cap-height units; glyph outlines and advances stay unchanged. */
   kerning?: Readonly<Record<string, number>>;
+  /** Width of the printed face against the drawn one, the same for every character and gap of the run. */
+  proportion?: number;
   /** Fixed result of `closeBlocks`, for runs drawn in pieces; by default a run closes up to fit `maxWidth`. */
   close?: number;
   /** Set the run on measured blocks, in place of the die's own `cell`, its tracking and `letterSpacing`. */
@@ -162,12 +164,13 @@ export function buildDieText(props: DieTextProps): DieRun {
   if (!dieSupports(p.profile, p.text)) throw new RangeError(`Die ${p.profile.id} has no glyph for part of “${p.text}”.`);
   const spacing = p.profile.params.tracking + (p.letterSpacing ?? 0);
   const glyphs = [...p.text].map((c) => ({ char: c, glyph: dieGlyph(p.profile, c)! }));
-  const close = p.blocks ? 1 : p.close ?? closeBlocks(p.profile, [p.text], p.maxWidth === undefined ? Infinity : (p.maxWidth * 100) / p.capHeight, p.letterSpacing, p.kerning);
+  const face = p.proportion ?? 1;
+  const close = p.blocks ? 1 : p.close ?? closeBlocks(p.profile, [p.text], p.maxWidth === undefined ? Infinity : (p.maxWidth * 100) / p.capHeight / face, p.letterSpacing, p.kerning);
   const { width: natural, offsets: laid } = layoutRun(p.profile, p.text, spacing, close, p.kerning, p.blocks);
   let scale = p.capHeight / 100;
-  const fit = p.maxWidth !== undefined && natural * scale > p.maxWidth + 1e-6 ? 'reduced' : 'natural';
-  if (fit === 'reduced') scale = p.maxWidth! / natural;
-  const width = natural * scale, height = 100 * scale;
+  const fit = p.maxWidth !== undefined && natural * face * scale > p.maxWidth + 1e-6 ? 'reduced' : 'natural';
+  if (fit === 'reduced') scale = p.maxWidth! / (natural * face);
+  const width = natural * face * scale, height = 100 * scale;
   const placed = placementOf(p.role, p.text, [p.x, p.baseline, p.capHeight]);
   const offsets = placed ? spreadRun(glyphs.map((g) => g.char), glyphs.map((g) => g.glyph.advance), laid, natural, placed) : laid;
   const wide = placed?.wide ?? 1;
@@ -188,7 +191,7 @@ export function buildDieText(props: DieTextProps): DieRun {
   const tall = placed?.height ?? 1, x = left + (placed?.x ?? 0) + (width - width * tall) / 2, y = p.baseline + (placed?.y ?? 0) - height * tall;
   const node = n('g', { 'data-role': p.role, 'data-die': p.profile.choice ?? p.profile.id, 'data-fit': fit, ...anchorNote(p.x, p.baseline, p.capHeight), ...(p.profile.filledStroke ? {'data-filled-stroke':p.profile.filledStroke,'data-ink-padding':round(p.profile.filledStroke*scale/2,5)} : {}), role: 'img', 'aria-label': p.text },
     n('title', {}, p.text),
-    n('g', { transform: `translate(${round(x)} ${round(y)}) scale(${round(scale * tall, 5)})${slant}`,
+    n('g', { transform: `translate(${round(x)} ${round(y)}) scale(${face === 1 ? '' : `${round(scale * tall * face, 5)} `}${round(scale * tall, 5)})${slant}`,
       fill: 'none', stroke: p.ink, strokeWidth: p.profile.params.stroke, strokeLinecap: 'square', strokeLinejoin: 'round' }, ...children));
   return { node, width, height, fit };
 }

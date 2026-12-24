@@ -99,6 +99,16 @@ function derived(seed: string, digits: number): string {
   for (let i = 0; i < digits; i++) { h = Math.imul(h ^ (h >>> 13), 1274126177); out += String((h >>> 0) % 10); }
   return out;
 }
+/** Sticker widths in millimetres, from the squared stickers of 60 photographed plates. The 1974 and 1976 stickers were not
+ * seen on a plate and take the size of their neighbours. The commercial-trailer annuals are left to fill their well. */
+function stickerWidth(decal: BcDecal): number | undefined {
+  if (decal.specimen?.system === 'utility-annual') return undefined;
+  const y = decal.year;
+  return y < 1975 ? 39 : y < 1977 ? 29.5 : y === 1977 ? 31.5 : y === 1978 ? 33 : y === 1980 ? 101 : y < 2005 ? 96.5 : 64;
+}
+/** Bases of the classes named on the 1980-84 trade stickers. Every plate of these photographed with a 1980-84 renewal wears one. */
+const TRADE_BASES = new Set(['trade-dealer-1979', 'trade-dealer-mc-1979', 'motorcycle-dealer-1979', 'trade-manufacturer-1979',
+  'trade-repairer-1979', 'trade-transporter-1979', 'trailer-floater-1979', 'industrial-sa-1979']);
 export function decalArt(decal: BcDecal, parts: Record<string, string | undefined>): DecalArt {
   const month = MONTHS.includes(parts.decalMonth as typeof MONTHS[number]) ? parts.decalMonth : 'JAN';
   const seed = parts.serial ?? '';
@@ -108,11 +118,14 @@ export function decalArt(decal: BcDecal, parts: Record<string, string | undefine
     system: decal.specimen?.system, typographyId: decalId(decal),
     ...(decal.variant==='type-ii'?{controlRegular:true}:{}),
     aspect: decal.specimen?.aspect ?? (decal.style === 'annual' ? 1.9 : decal.style === 'solid' && decal.year >= 2005 ? 2.3 : 3.3),
+    widthMm: stickerWidth(decal),
     ...(decal.year === 1980 ? { fullProvincePanel: true } : {}),
     ...(decal.year === 1984 ? {panelLayout:'vertical-sides' as const} : decal.year===1985 ? {panelLayout:'province-bottom' as const} : {}),
     ...(decal.year === 1986 ? {expo86: true} : {}),
-    ...(decal.style === 'panel' ? {panelCentre: {background:[1981,1982].includes(decal.year)?decal.background:'#eef0e4', ink:decal.year===1983?'#111111':[1981,1982].includes(decal.year)?decal.ink:decal.background, serialInk:'#171717', ...([1981,1982].includes(decal.year)?{controlBackground:'#f4f1e7'}:{})}} : {}),
-    ...(decal.year===1999 && decal.variant==='white' || decal.year>=2000 && decal.year<=2003 ? {borderRatio:.025,doubleBorder:true}:{}),
+    // Letters, centre and control panel of the 1980s panel decals are one bare sheeting colour.
+    ...(decal.style === 'panel' ? {panelCentre: [1981,1982].includes(decal.year)
+      ? {background: decal.background, ink: decal.ink, serialInk: decal.serialInk, controlBackground: decal.ink}
+      : {background: decal.ink, ink: decal.year === 1983 ? '#111111' : decal.background, serialInk: decal.serialInk}} : {}),
     ...(decal.year >= 1980 ? { month } : {}), year: decal.year >= 2014 ? String(decal.year) : String(decal.year).slice(2),
     ...(decal.digits ? { serial: enteredControl || derived(`${seed}/${decal.year}`, decal.digits) } : {}),
     ...(decal.year >= 1993 ? { day: String(1 + (Number(derived(seed, 2)) % 28)) } : {}),
@@ -125,6 +138,10 @@ export function kitDecal(recipeId: string, parts: Record<string, string | undefi
   const decal = (registered?.decalChoices ?? BC_DECALS).find((d) => decalId(d) === parts.decal);
   if (!decal) return null;
   const art = decalArt(decal, parts);
+  if (TRADE_BASES.has(recipeId) && !decal.variant && decal.year >= 1980 && decal.year <= 1984) {
+    art.system = 'year-left-trade';
+    art.typographyId = `${decal.year}-trade`;
+  }
   if (registered) applyPhotographedRenewal(registered.recipe, parts, art);
   if (registered?.recipe.placeRenewal && art.day && parts.decalDay && dayNumber.test(parts.decalDay)) {
     art.day = parts.decalDay;

@@ -12,9 +12,11 @@ describe('photographed B.C. renewals', () => {
     const art = kitDecal('trade-dealer-1979', observed)!;
     const svg = serializeSvgNode(buildDecal(art, {x: 0, y: 0, width: 100, height: 30}));
     expect(svg).toContain('data-printing-system="year-left-trade"');
-    expect(svg).toContain('DEMO REPR TRANSP MFGR TRL FLTR');
+    expect(svg).toContain('DEMO.-REPR.-TRANSP.-MFGR.-TRL. FLTR.');
     expect(svg.indexOf('data-role="decal-year"')).toBeLessThan(svg.indexOf('data-role="decal-month"'));
-    expect(kitDecal('trade-dealer-1979', {...observed, decalMonth: 'NOV'})!.system).not.toBe('year-left-trade');
+    // R11-980, CL-764, CL-786 and GR-515 show the same printing, so every 1980–84 sticker on these bases uses it.
+    expect(kitDecal('trade-dealer-1979', {...observed, decalMonth: 'NOV'})!.system).toBe('year-left-trade');
+    expect(kitDecal('flag-1985', observed)?.system).not.toBe('year-left-trade');
   });
 
   it('places day 10 to the right of the 2006 restricted sticker', () => {

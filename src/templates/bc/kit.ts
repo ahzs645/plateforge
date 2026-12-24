@@ -406,7 +406,7 @@ function drawKitScene(recipe: KitRecipe, parts: Parts, options: KitSceneOptions)
   }
   const appliedNodes: SvgNode[] = [];
   if (decal && appliedDecal) {
-    const box = placement ? decalBox(appliedDecal, placement.sticker, 0) : decalBox(appliedDecal, decal);
+    const box = placement ? decalBox({...appliedDecal, widthMm: undefined}, placement.sticker, 0) : decalBox(appliedDecal, decal);
     appliedNodes.push(buildDecal(appliedDecal, box));
     const dayWell = recipe.extraWells?.[0];
     if (appliedDecal.day && placement?.day) {

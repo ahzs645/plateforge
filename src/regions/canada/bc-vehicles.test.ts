@@ -167,7 +167,7 @@ describe('B.C. vehicle-class plates', () => {
     }
     ok(format.validate!({serial: '62872', decal: '1976-utility', decalSerial: '3348710'}));
     equal(kitDecal(id, {decal: '1975'}), null, 'passenger artwork must not silently replace a utility renewal');
-    equal(kitDecal('flag-1985', {decal: '1975'})!.background, '#bc4a3d', 'existing passenger catalogue remains unchanged');
+    equal(kitDecal('flag-1985', {decal: '1975'})!.background, '#bb2c20', 'the passenger sticker keeps its own colour');
   });
 
   it('supports documented E-prefix overflow and keeps U-series makers and well counts distinct', () => {

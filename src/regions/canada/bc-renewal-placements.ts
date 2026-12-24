@@ -16,10 +16,6 @@ for (const item of registrations) {
 export function applyPhotographedRenewal(recipe: Pick<KitRecipe, 'id' | 'width' | 'height'>, parts: Record<string, string | undefined>, art: DecalArt): void {
   const observed = byRecipe.get(recipe.id)?.get(key(parts.serial ?? '', parts.decal ?? '', art.month ?? ''));
   if (!observed) return;
-  if (observed.printing) {
-    art.system = observed.printing;
-    art.typographyId = undefined;
-  }
   if (observed.day) art.day = observed.day;
   if (!observed.box) return;
   const box = ([x, y, w, h]: number[]): Box => ({

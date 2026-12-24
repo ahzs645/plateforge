@@ -282,6 +282,8 @@ export interface SmallFlagOptions {
   die?: AstroDie;
 }
 /** Small flag plate: slogan, serial split by the flag, wells at bottom centre. */
+/** Slot centres measured on 354-650, UAN-14H, UCK-18L, UES-03W, WDL-87A, S61545, DM-0325 and DM-0131. */
+export const SMALL_FLAG_HOLES = {x: [0.16, 0.85], y: [0.1, 0.89]};
 export function smallFlag(b: Base, o: SmallFlagOptions): Pick<KitRecipe, 'legends' | 'fontLegends' | 'art' | 'serial' | 'decal' | 'extraWells' | 'rim' | 'radius'> {
   const shell = kitRecipe('flag-1985'), d = lower(b), [from, to, baseline] = o.slogan ?? [21, 281, 41 + d];
   const side = (text: string, left: number, right: number, role: string) => printed(b, text, left, right, o.lettersAt ?? 156 + d, 13.2, 'bc-flag-slogan-heavy', role, FLAG_BLUE);
@@ -292,8 +294,8 @@ export function smallFlag(b: Base, o: SmallFlagOptions): Pick<KitRecipe, 'legend
       printed(b, 'British', 20, 56, 149, 8, 'bc-flag-slogan-bold', 'province-left', FLAG_BLUE), printed(b, 'Columbia', 237, 288, 149, 8, 'bc-flag-slogan-bold', 'province-right', FLAG_BLUE)] : [smallSlogan(b, from, to, baseline)]),
       ...(o.left ? [side(o.left, 19, o.left === 'MC' ? 52 : 64, 'class-legend-left')] : []), ...(o.right ? [side(o.right, 227, 283, 'class-legend-right')] : [])],
     serial: flagSerial(b, o.die ?? 'bc-astro-3', {profiles: waldaleSmall(), color: shell.ink}, {...SMALL_FLAG, baseline: SMALL_FLAG.baseline + d / 2, ...o.place}),
-    decal: o.wells === 'none' ? null : o.wells === 'single' ? wellAt(b, 79, 133 + d, 148, 45) : wellAt(b, 135, 133 + d, 87, 44),
-    extraWells: o.wells === 'dual' ? [wellAt(b, 79, 133 + d, 48, 44)] : [],
+    decal: o.wells === 'none' ? null : o.wells === 'single' ? wellAt(b, 69, 133 + d, o.right ? 157 : 163, 45) : wellAt(b, 135, 133 + d, 99, 44),
+    extraWells: o.wells === 'dual' ? [wellAt(b, 67, 133 + d, 62, 44)] : [],
   };
 }
 
@@ -323,6 +325,6 @@ const mcDealer1979 = () => {
 export const MC_DEALER: Readonly<Record<'1976' | '1979' | 'flag', Dealer>> = {
   '1976': mcDealer('#dfe5ea', '#c33339', mcDealer1976()),
   '1979': mcDealer('#e4e2e8', '#a8283a', mcDealer1979()),
-  flag: mcDealer(kitRecipe('flag-1985').background, kitRecipe('flag-1985').ink, smallFlag(dealerBase, {wells: 'single', left: 'MC', right: 'TRLR',
-    slogan: [19.5, 278, 43.5], lettersAt: 151.5, place: {x: 148.7, baseline: 125.6, cap: 69, pitch: 37.3}})),
+  flag: mcDealer(kitRecipe('flag-1985').background, kitRecipe('flag-1985').ink, {holeAt: SMALL_FLAG_HOLES, ...smallFlag(dealerBase, {wells: 'single', left: 'MC', right: 'TRLR',
+    slogan: [19.5, 278, 43.5], lettersAt: 151.5, place: {x: 148.7, baseline: 125.6, cap: 69, pitch: 37.3}})}),
 };

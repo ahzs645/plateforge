@@ -1,7 +1,7 @@
 {
   "1970": {
     "system": "annual-outline",
-    "aspect": 1.9,
+    "aspect": 1.94,
     "crop": [
       1,
       1,
@@ -23,7 +23,7 @@
   },
   "1971": {
     "system": "annual-sun",
-    "aspect": 1.9,
+    "aspect": 1.91,
     "crop": [
       1,
       1,
@@ -45,7 +45,7 @@
   },
   "1972": {
     "system": "annual-tall",
-    "aspect": 1.9,
+    "aspect": 1.81,
     "crop": [
       1,
       1,
@@ -67,7 +67,7 @@
   },
   "1974": {
     "system": "annual-stacked",
-    "aspect": 1.9,
+    "aspect": 1.81,
     "crop": [
       1,
       1,
@@ -89,7 +89,7 @@
   },
   "1975": {
     "system": "annual-class",
-    "aspect": 1.49,
+    "aspect": 1.51,
     "crop": [
       1,
       1,
@@ -133,7 +133,7 @@
   },
   "1977": {
     "system": "annual-bc",
-    "aspect": 1.46,
+    "aspect": 1.48,
     "crop": [
       1,
       1,
@@ -155,7 +155,7 @@
   },
   "1978": {
     "system": "annual-combined",
-    "aspect": 1.86,
+    "aspect": 1.88,
     "crop": [
       1,
       1,
@@ -177,7 +177,7 @@
   },
   "1980": {
     "system": "wide-province",
-    "aspect": 3.3,
+    "aspect": 3.4,
     "crop": [
       1,
       1,
@@ -199,7 +199,7 @@
   },
   "1981": {
     "system": "panel-control-below",
-    "aspect": 3.3,
+    "aspect": 3.4,
     "crop": [
       1,
       1,
@@ -221,7 +221,7 @@
   },
   "1982": {
     "system": "panel-control-above",
-    "aspect": 3.3,
+    "aspect": 3.4,
     "crop": [
       1,
       1,
@@ -243,7 +243,7 @@
   },
   "1983": {
     "system": "split-panel",
-    "aspect": 3.3,
+    "aspect": 3.4,
     "crop": [
       1,
       1,
@@ -265,7 +265,7 @@
   },
   "1984": {
     "system": "vertical-sides",
-    "aspect": 3.3,
+    "aspect": 3.4,
     "crop": [
       1,
       1,
@@ -287,7 +287,7 @@
   },
   "1985": {
     "system": "province-bottom",
-    "aspect": 3.3,
+    "aspect": 3.34,
     "crop": [
       1,
       1,
@@ -309,7 +309,7 @@
   },
   "1986": {
     "system": "expo-linked",
-    "aspect": 3.3,
+    "aspect": 3.34,
     "crop": [
       1,
       1,
@@ -331,7 +331,7 @@
   },
   "1987": {
     "system": "split-panel",
-    "aspect": 3.3,
+    "aspect": 3.34,
     "crop": [
       1,
       1,
@@ -353,7 +353,7 @@
   },
   "1988": {
     "system": "split-panel",
-    "aspect": 3.3,
+    "aspect": 3.34,
     "crop": [
       1,
       1,
@@ -375,7 +375,7 @@
   },
   "1989": {
     "system": "bordered",
-    "aspect": 3.3,
+    "aspect": 3.34,
     "crop": [
       1,
       1,
@@ -384,7 +384,7 @@
     ],
     "month": "JAN",
     "control": "30196968",
-    "reviewNote": "Thin outer colour frame; large month/year flank small province and control.",
+    "reviewNote": "Solid square-cornered border; large month and year either side of a small province and control.",
     "photoInspected": true,
     "reviewedOn": "2026-10-06",
     "sourceSha256": "d2fff2fa2dcbc59f043e5ce24a7fd550b57cd0eaebc83c06bd6b1f8d043eec33",
@@ -397,7 +397,7 @@
   },
   "1990": {
     "system": "bordered",
-    "aspect": 3.3,
+    "aspect": 3.34,
     "crop": [
       1,
       1,
@@ -406,7 +406,7 @@
     ],
     "month": "SEP",
     "control": "38688662",
-    "reviewNote": "Thin outer colour frame; large month/year flank small province and control.",
+    "reviewNote": "Solid square-cornered border; large month and year either side of a small province and control.",
     "photoInspected": true,
     "reviewedOn": "2026-10-06",
     "sourceSha256": "75996bbaadef068fde88da3124fb6c49265db345f6dd535a5d307209221875f8",
@@ -419,7 +419,7 @@
   },
   "1991": {
     "system": "bordered",
-    "aspect": 3.3,
+    "aspect": 3.34,
     "crop": [
       1,
       1,
@@ -428,7 +428,7 @@
     ],
     "month": "AUG",
     "control": "57085696",
-    "reviewNote": "Thin outer colour frame; large month/year flank small province and control.",
+    "reviewNote": "Solid square-cornered border; large month and year either side of a small province and control.",
     "photoInspected": true,
     "reviewedOn": "2026-10-06",
     "sourceSha256": "1460bf9808f552bbf2d988d3b24d5c63cc0286abd197b67134fa267f339bfdb5",
@@ -441,7 +441,7 @@
   },
   "1992": {
     "system": "bordered",
-    "aspect": 3.3,
+    "aspect": 3.34,
     "crop": [
       1,
       1,
@@ -450,7 +450,7 @@
     ],
     "month": "JUN",
     "control": "55518579",
-    "reviewNote": "Thin outer colour frame; large month/year flank small province and control.",
+    "reviewNote": "Solid square-cornered border; large month and year either side of a small province and control.",
     "photoInspected": true,
     "reviewedOn": "2026-10-06",
     "sourceSha256": "6a07043027116daabd1fe2818975ecda80121d3eab43542c607fc023a1b13063",
@@ -463,7 +463,7 @@
   },
   "1993": {
     "system": "bordered",
-    "aspect": 3.3,
+    "aspect": 3.34,
     "crop": [
       1,
       1,
@@ -472,7 +472,7 @@
     ],
     "month": "NOV",
     "control": "80299678",
-    "reviewNote": "Thin outer colour frame; large month/year flank small province and control.",
+    "reviewNote": "Solid square-cornered border; large month and year either side of a small province and control.",
     "photoInspected": true,
     "reviewedOn": "2026-10-06",
     "sourceSha256": "a2d0dbd7b986dcdc25ebc674e247d65e6b983b33432dc556754eb95189001d98",
@@ -485,7 +485,7 @@
   },
   "1994": {
     "system": "bordered",
-    "aspect": 3.3,
+    "aspect": 3.34,
     "crop": [
       1,
       1,
@@ -494,7 +494,7 @@
     ],
     "month": "JUL",
     "control": "76868639",
-    "reviewNote": "Thin outer colour frame; large month/year flank small province and control.",
+    "reviewNote": "Solid square-cornered border; large month and year either side of a small province and control.",
     "photoInspected": true,
     "reviewedOn": "2026-10-06",
     "sourceSha256": "131910192f4141d6081cb1c4c39ae17377431af7ec213e2199025f2dcc44c7c6",
@@ -507,7 +507,7 @@
   },
   "1995": {
     "system": "bordered",
-    "aspect": 3.3,
+    "aspect": 3.34,
     "crop": [
       1,
       1,
@@ -516,7 +516,7 @@
     ],
     "month": "AUG",
     "control": "27278280",
-    "reviewNote": "Thin outer colour frame; large month/year flank small province and control.",
+    "reviewNote": "Solid square-cornered border; large month and year either side of a small province and control.",
     "photoInspected": true,
     "reviewedOn": "2026-10-06",
     "sourceSha256": "cdde826384ea0544dacfa18c877dab88bca1714a79880f7a6cb7d7d5b6e4511b",
@@ -529,7 +529,7 @@
   },
   "1996": {
     "system": "bordered",
-    "aspect": 3.3,
+    "aspect": 3.34,
     "crop": [
       1,
       1,
@@ -538,7 +538,7 @@
     ],
     "month": "MAY",
     "control": "24518207",
-    "reviewNote": "Thin outer colour frame; large month/year flank small province and control.",
+    "reviewNote": "Solid square-cornered border; large month and year either side of a small province and control.",
     "photoInspected": true,
     "reviewedOn": "2026-10-06",
     "sourceSha256": "1a531b92c49eb9575667f9078ac3c60799fe4a3bbbdce9c67205ac3a57ebed33",
@@ -551,7 +551,7 @@
   },
   "1996-pink": {
     "system": "bordered",
-    "aspect": 3.3,
+    "aspect": 3.34,
     "crop": [
       1,
       1,
@@ -560,7 +560,7 @@
     ],
     "month": "NOV",
     "control": "82903198",
-    "reviewNote": "Thin outer colour frame; large month/year flank small province and control.",
+    "reviewNote": "Solid square-cornered border; large month and year either side of a small province and control.",
     "photoInspected": true,
     "reviewedOn": "2026-10-06",
     "sourceSha256": "7af3adbfaff4f8170d470b34103357d7fba2a8e40eb7a4974fad2be0c191db41",
@@ -573,7 +573,7 @@
   },
   "1997": {
     "system": "bordered",
-    "aspect": 3.3,
+    "aspect": 3.34,
     "crop": [
       1,
       1,
@@ -582,7 +582,7 @@
     ],
     "month": "JAN",
     "control": "30034563",
-    "reviewNote": "Thin outer colour frame; large month/year flank small province and control.",
+    "reviewNote": "Solid square-cornered border; large month and year either side of a small province and control.",
     "photoInspected": true,
     "reviewedOn": "2026-10-06",
     "sourceSha256": "d79234cb6b7c2cc8236cb3f170eeb29a86afca3ef11f715ddc722d8c53231fcb",
@@ -595,7 +595,7 @@
   },
   "1998": {
     "system": "bordered",
-    "aspect": 3.3,
+    "aspect": 3.34,
     "crop": [
       1,
       1,
@@ -604,7 +604,7 @@
     ],
     "month": "MAR",
     "control": "32526044",
-    "reviewNote": "Thin outer colour frame; large month/year flank small province and control.",
+    "reviewNote": "Solid square-cornered border; large month and year either side of a small province and control.",
     "photoInspected": true,
     "reviewedOn": "2026-10-06",
     "sourceSha256": "3da93c37b1f61ccb1bbbd2a8f38219aca48e890ca5880b0097b7ea8dbe648d57",
@@ -617,7 +617,7 @@
   },
   "1998-type-ii": {
     "system": "bordered",
-    "aspect": 3.3,
+    "aspect": 3.34,
     "crop": [
       1,
       1,
@@ -626,7 +626,7 @@
     ],
     "month": "MAY",
     "control": "34838894",
-    "reviewNote": "Thin outer colour frame; large month/year flank small province and control.",
+    "reviewNote": "Solid square-cornered border; large month and year either side of a small province and control.",
     "photoInspected": true,
     "reviewedOn": "2026-10-06",
     "sourceSha256": "432fd7f851c03d00dde60da02f0d9aa310d4e0ead108cd8f5ada068f6d18d2fc",
@@ -639,7 +639,7 @@
   },
   "1999": {
     "system": "bordered",
-    "aspect": 3.3,
+    "aspect": 3.34,
     "crop": [
       1,
       1,
@@ -648,7 +648,7 @@
     ],
     "month": "MAY",
     "control": "54174570",
-    "reviewNote": "Thin outer colour frame; large month/year flank small province and control.",
+    "reviewNote": "Solid square-cornered border; large month and year either side of a small province and control.",
     "photoInspected": true,
     "reviewedOn": "2026-10-06",
     "sourceSha256": "614acea5c9bad07a30bedba69026b4a7856b8fb1ca15092c1c1f4111e34f413b",
@@ -661,7 +661,7 @@
   },
   "1999-white": {
     "system": "double-outline",
-    "aspect": 3.3,
+    "aspect": 3.56,
     "crop": [
       1,
       1,
@@ -670,7 +670,7 @@
     ],
     "month": "DEC",
     "control": "61152006",
-    "reviewNote": "Thin double outline and large month/year; separate control printing.",
+    "reviewNote": "One fine line inside the rounded edge; large month and year, with the control printed separately.",
     "photoInspected": true,
     "reviewedOn": "2026-10-06",
     "sourceSha256": "90ffd6abc1d0040ad53d63a2067c35fbd9ca3ce046ccdc9eca6c7450ad5016c3",
@@ -683,7 +683,7 @@
   },
   "2000": {
     "system": "double-outline",
-    "aspect": 3.3,
+    "aspect": 3.56,
     "crop": [
       1,
       1,
@@ -692,7 +692,7 @@
     ],
     "month": "JAN",
     "control": "50803178",
-    "reviewNote": "Thin double outline and large month/year; separate control printing.",
+    "reviewNote": "One fine line inside the rounded edge; large month and year, with the control printed separately.",
     "photoInspected": true,
     "reviewedOn": "2026-10-06",
     "sourceSha256": "7aa98d7c02414f59772be19fd3260e5efec7ad1120843d2b4642341d860722bb",
@@ -705,7 +705,7 @@
   },
   "2001": {
     "system": "double-outline",
-    "aspect": 3.3,
+    "aspect": 3.56,
     "crop": [
       7,
       3,
@@ -714,7 +714,7 @@
     ],
     "month": "JUL",
     "control": "76052343",
-    "reviewNote": "Thin double outline and large month/year; separate control printing.",
+    "reviewNote": "One fine line inside the rounded edge; large month and year, with the control printed separately.",
     "photoInspected": true,
     "reviewedOn": "2026-10-06",
     "sourceSha256": "bcbe2038e63830323c34cf33187f57774c4b905094a7c6d3a90897031a382c94",
@@ -727,7 +727,7 @@
   },
   "2002": {
     "system": "double-outline",
-    "aspect": 3.3,
+    "aspect": 3.56,
     "crop": [
       1,
       1,
@@ -736,7 +736,7 @@
     ],
     "month": "NOV",
     "control": "88707872",
-    "reviewNote": "Thin double outline and large month/year; separate control printing.",
+    "reviewNote": "One fine line inside the rounded edge; large month and year, with the control printed separately.",
     "photoInspected": true,
     "reviewedOn": "2026-10-06",
     "sourceSha256": "bba59bab19f61c6e02fb20e480c6c1ddbb7947ea3c58ecac209211fa38a5e96c",
@@ -749,7 +749,7 @@
   },
   "2003": {
     "system": "double-outline",
-    "aspect": 3.3,
+    "aspect": 3.56,
     "crop": [
       1,
       1,
@@ -758,7 +758,7 @@
     ],
     "month": "SEP",
     "control": "86273079",
-    "reviewNote": "Thin double outline and large month/year; separate control printing.",
+    "reviewNote": "One fine line inside the rounded edge; large month and year, with the control printed separately.",
     "photoInspected": true,
     "reviewedOn": "2026-10-06",
     "sourceSha256": "6fbc70a3d98ba8cd70649e24c544c1cc2f783fae01258d188d2e128da04c928b",
@@ -771,7 +771,7 @@
   },
   "2004": {
     "system": "long-solid",
-    "aspect": 3.3,
+    "aspect": 3.56,
     "crop": [
       1,
       1,
@@ -793,7 +793,7 @@
   },
   "2005": {
     "system": "short-solid",
-    "aspect": 2.3,
+    "aspect": 2.36,
     "crop": [
       1,
       1,
@@ -815,7 +815,7 @@
   },
   "2006": {
     "system": "short-solid",
-    "aspect": 2.3,
+    "aspect": 2.36,
     "crop": [
       1,
       1,
@@ -837,7 +837,7 @@
   },
   "2007": {
     "system": "short-solid",
-    "aspect": 2.3,
+    "aspect": 2.36,
     "crop": [
       1,
       1,
@@ -859,7 +859,7 @@
   },
   "2008": {
     "system": "short-solid",
-    "aspect": 2.3,
+    "aspect": 2.36,
     "crop": [
       1,
       1,
@@ -881,7 +881,7 @@
   },
   "2009": {
     "system": "barcode-two-digit",
-    "aspect": 2.3,
+    "aspect": 2.36,
     "crop": [
       1,
       1,
@@ -903,7 +903,7 @@
   },
   "2010": {
     "system": "barcode-two-digit",
-    "aspect": 2.3,
+    "aspect": 2.36,
     "crop": [
       1,
       1,
@@ -925,7 +925,7 @@
   },
   "2011": {
     "system": "barcode-two-digit",
-    "aspect": 2.3,
+    "aspect": 2.36,
     "crop": [
       1,
       1,
@@ -947,7 +947,7 @@
   },
   "2012": {
     "system": "barcode-two-digit",
-    "aspect": 2.3,
+    "aspect": 2.36,
     "crop": [
       1,
       1,
@@ -969,7 +969,7 @@
   },
   "2013": {
     "system": "barcode-two-digit",
-    "aspect": 2.3,
+    "aspect": 2.36,
     "crop": [
       1,
       1,
@@ -991,7 +991,7 @@
   },
   "2014": {
     "system": "barcode-full-year",
-    "aspect": 2.3,
+    "aspect": 2.36,
     "crop": [
       1,
       1,
@@ -1013,7 +1013,7 @@
   },
   "2015": {
     "system": "barcode-full-year",
-    "aspect": 2.3,
+    "aspect": 2.36,
     "crop": [
       1,
       1,
@@ -1035,7 +1035,7 @@
   },
   "2016": {
     "system": "barcode-full-year",
-    "aspect": 2.3,
+    "aspect": 2.36,
     "crop": [
       1,
       1,
@@ -1057,7 +1057,7 @@
   },
   "2017": {
     "system": "barcode-full-year",
-    "aspect": 2.3,
+    "aspect": 2.36,
     "crop": [
       1,
       1,
@@ -1079,7 +1079,7 @@
   },
   "2018": {
     "system": "barcode-full-year",
-    "aspect": 2.3,
+    "aspect": 2.36,
     "crop": [
       3,
       2,
@@ -1101,7 +1101,7 @@
   },
   "2019": {
     "system": "barcode-full-year",
-    "aspect": 2.3,
+    "aspect": 2.36,
     "crop": [
       3,
       2,
@@ -1123,7 +1123,7 @@
   },
   "2020": {
     "system": "barcode-full-year",
-    "aspect": 2.3,
+    "aspect": 2.36,
     "crop": [
       3,
       2,
@@ -1145,7 +1145,7 @@
   },
   "2021": {
     "system": "barcode-full-year",
-    "aspect": 2.3,
+    "aspect": 2.36,
     "crop": [
       1,
       1,
@@ -1167,7 +1167,7 @@
   },
   "2022": {
     "system": "barcode-full-year",
-    "aspect": 2.3,
+    "aspect": 2.36,
     "crop": [
       1,
       1,
@@ -1189,7 +1189,7 @@
   },
   "2023": {
     "system": "barcode-full-year",
-    "aspect": 2.3,
+    "aspect": 2.36,
     "crop": [
       1,
       1,

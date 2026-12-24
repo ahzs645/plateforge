@@ -1,0 +1,523 @@
+{
+  "1980-trade": {
+    "lineBreaks": "DEMO.—REPR.—TRANSP.—MFGR.—TRL.FLTR.",
+    "finding": "Year on the left, month on the right and the five classes on one line, with their own punctuation; measured on the squared sticker of one plate.",
+    "fontEvidence": "Closest of the available outlines, compared letter by letter with the photograph; not an identification of the printer’s typeface.",
+    "source": "https://www.bcpl8s.ca/images/Repairer/1980-R11980(XL).jpg",
+    "sourceSha256": "6a256f71a5afaeaa10e914f1f2b5bd9ea6d006dc6fe7003b30e3f90df578d190",
+    "sourcePixels": [
+      2250,
+      1172
+    ],
+    "reviewedOn": "2026-12-24",
+    "serial": "R11-980",
+    "month": "NOV",
+    "classLine": "DEMO.—REPR.—TRANSP.—MFGR.—TRL.FLTR.",
+    "colours": {
+      "paper": "#d9dbd2",
+      "colour": "#d9dbd2",
+      "ink": "#0f0f0e",
+      "band": "#0f0f0e",
+      "classInk": "#d9dbd2",
+      "provinceInk": "#0f0f0e",
+      "control": "#1a1a1a"
+    },
+    "runs": {
+      "decal-year": [
+        {
+          "x": 0.056,
+          "baseline": 0.698,
+          "cap": 0.613,
+          "width": 0.1865,
+          "profile": "heavy-year",
+          "tracking": 3.2,
+          "anchor": "start",
+          "proportion": 1.015
+        }
+      ],
+      "decal-month": [
+        {
+          "x": 0.671,
+          "baseline": 0.7,
+          "cap": 0.621,
+          "width": 0.32,
+          "profile": "heavy-year-wide",
+          "tracking": 0.8,
+          "anchor": "start",
+          "proportion": 0.909
+        }
+      ],
+      "decal-legend": [
+        {
+          "x": 0.442,
+          "baseline": 0.554,
+          "cap": 0.121,
+          "width": 0.2877,
+          "profile": "province-wide-1981-reconstruction",
+          "tracking": 1.5,
+          "anchor": "middle"
+        },
+        {
+          "x": 0.4401,
+          "baseline": 0.692,
+          "cap": 0.125,
+          "width": 0.3971,
+          "profile": "province-wide-1981-reconstruction",
+          "tracking": 2.8,
+          "anchor": "middle"
+        }
+      ],
+      "decal-serial": [
+        {
+          "x": 0.4282,
+          "baseline": 0.284,
+          "cap": 0.116,
+          "width": 0.2462,
+          "profile": "control",
+          "tracking": 25.6,
+          "anchor": "middle"
+        }
+      ],
+      "decal-class": [
+        {
+          "x": 0.5105,
+          "baseline": 0.894,
+          "cap": 0.098,
+          "width": 0.875,
+          "profile": "class-medium",
+          "tracking": 2,
+          "anchor": "middle"
+        }
+      ]
+    },
+    "layout": {
+      "controlPanel": {
+        "x": 0.253,
+        "y": 0.085,
+        "width": 0.376,
+        "height": 0.296
+      },
+      "controlLine": {
+        "stroke": 0.011,
+        "radius": 0
+      },
+      "classBand": {
+        "y": 0.771,
+        "height": 0.149
+      }
+    }
+  },
+  "1981-trade": {
+    "lineBreaks": "DEMO.—REPR.—TRANSP.—MFGR.—TRL.FLTR.",
+    "finding": "Year on the left, month on the right and the five classes on one line, with their own punctuation; measured on the squared sticker of one plate.",
+    "fontEvidence": "Closest of the available outlines, compared letter by letter with the photograph; not an identification of the printer’s typeface.",
+    "source": "https://www.bcpl8s.ca/images/Special-Agreement/1981-CL764(XL).jpg",
+    "sourceSha256": "a29392048d3129351c956e57fe56f7552a062b6098b37c17cd5b899953e466c7",
+    "sourcePixels": [
+      1500,
+      777
+    ],
+    "reviewedOn": "2026-12-24",
+    "serial": "CL-764",
+    "month": "JUN",
+    "classLine": "DEMO.—REPR.—TRANSP.—MFGR.—TRL.FLTR.",
+    "colours": {
+      "paper": "#ebe8da",
+      "colour": "#cb2a2e",
+      "ink": "#ebe8da",
+      "band": "#ebe8da",
+      "classInk": "#cb2a2e",
+      "provinceInk": "#ebe8da",
+      "control": "#171514"
+    },
+    "runs": {
+      "decal-year": [
+        {
+          "x": 0.043,
+          "baseline": 0.714,
+          "cap": 0.612,
+          "width": 0.1795,
+          "profile": "heavy-month",
+          "tracking": 2.6,
+          "anchor": "start",
+          "proportion": 0.985
+        }
+      ],
+      "decal-month": [
+        {
+          "x": 0.66,
+          "baseline": 0.69,
+          "cap": 0.62,
+          "width": 0.315,
+          "profile": "heavy-month",
+          "tracking": 5.3,
+          "anchor": "start",
+          "proportion": 1.074
+        }
+      ],
+      "decal-legend": [
+        {
+          "x": 0.4365,
+          "baseline": 0.562,
+          "cap": 0.118,
+          "width": 0.2887,
+          "profile": "province-wide-1981-reconstruction",
+          "tracking": 5.2,
+          "anchor": "middle"
+        },
+        {
+          "x": 0.4344,
+          "baseline": 0.711,
+          "cap": 0.124,
+          "width": 0.4019,
+          "profile": "province-wide-1981-reconstruction",
+          "tracking": 5.8,
+          "anchor": "middle"
+        }
+      ],
+      "decal-serial": [
+        {
+          "x": 0.4259,
+          "baseline": 0.322,
+          "cap": 0.141,
+          "width": 0.2539,
+          "profile": "control-bold",
+          "tracking": 10.7,
+          "anchor": "middle"
+        }
+      ],
+      "decal-class": [
+        {
+          "x": 0.498,
+          "baseline": 0.915,
+          "cap": 0.096,
+          "width": 0.878,
+          "profile": "class-medium",
+          "tracking": 2,
+          "anchor": "middle"
+        }
+      ]
+    },
+    "layout": {
+      "controlPanel": {
+        "x": 0.246,
+        "y": 0.088,
+        "width": 0.384,
+        "height": 0.317
+      },
+      "classBand": {
+        "y": 0.78,
+        "height": 0.155
+      }
+    }
+  },
+  "1982-trade": {
+    "lineBreaks": "DEMO.-REPR.-TRANSP.-MFGR.-TRL. FLTR.",
+    "finding": "Year on the left, month on the right and the five classes on one line, with their own punctuation; measured on the squared sticker of one plate.",
+    "fontEvidence": "Closest of the available outlines, compared letter by letter with the photograph; not an identification of the printer’s typeface.",
+    "source": "https://www.bcpl8s.ca/images/Dealer/1982-D52496(XL).jpg",
+    "sourceSha256": "34bd169b31d64dd7a797eb89f5bbd9b45a1550595459c366e35d59b1e3cc3316",
+    "sourcePixels": [
+      2000,
+      1034
+    ],
+    "reviewedOn": "2026-12-24",
+    "serial": "D52-496",
+    "month": "APR",
+    "classLine": "DEMO.-REPR.-TRANSP.-MFGR.-TRL. FLTR.",
+    "colours": {
+      "paper": "#e3e3cb",
+      "colour": "#04806a",
+      "ink": "#e3e3cb",
+      "band": "#e3e3cb",
+      "classInk": "#04806a",
+      "provinceInk": "#e3e3cb",
+      "control": "#141814"
+    },
+    "runs": {
+      "decal-year": [
+        {
+          "x": 0.066,
+          "baseline": 0.9,
+          "cap": 0.553,
+          "width": 0.1641,
+          "profile": "heavy-month",
+          "tracking": 5.1,
+          "anchor": "start",
+          "proportion": 0.971
+        }
+      ],
+      "decal-month": [
+        {
+          "x": 0.651,
+          "baseline": 0.908,
+          "cap": 0.558,
+          "width": 0.29,
+          "profile": "heavy-month",
+          "tracking": 3.8,
+          "anchor": "start",
+          "proportion": 0.994
+        }
+      ],
+      "decal-legend": [
+        {
+          "x": 0.4329,
+          "baseline": 0.792,
+          "cap": 0.086,
+          "width": 0.2118,
+          "profile": "province-wide-1981-reconstruction",
+          "tracking": 6.1,
+          "anchor": "middle"
+        },
+        {
+          "x": 0.4335,
+          "baseline": 0.912,
+          "cap": 0.087,
+          "width": 0.2846,
+          "profile": "province-wide-1981-reconstruction",
+          "tracking": 7.2,
+          "anchor": "middle"
+        }
+      ],
+      "decal-serial": [
+        {
+          "x": 0.4556,
+          "baseline": 0.571,
+          "cap": 0.157,
+          "width": 0.2826,
+          "profile": "numbering",
+          "tracking": 12.4,
+          "anchor": "middle"
+        }
+      ],
+      "decal-class": [
+        {
+          "x": 0.4915,
+          "baseline": 0.245,
+          "cap": 0.086,
+          "width": 0.803,
+          "profile": "class-regular",
+          "tracking": 8,
+          "anchor": "middle"
+        }
+      ]
+    },
+    "layout": {
+      "controlPanel": {
+        "x": 0.236,
+        "y": 0.35,
+        "width": 0.388,
+        "height": 0.303
+      },
+      "classBand": {
+        "y": 0.13,
+        "height": 0.148
+      }
+    }
+  },
+  "1983-trade": {
+    "lineBreaks": "DEMO.-REPR.-TRANSP.-MFGR.-TRL.FLTR.",
+    "finding": "Year on the left, month on the right and the five classes on one line, with their own punctuation; measured on the squared sticker of one plate.",
+    "fontEvidence": "Closest of the available outlines, compared letter by letter with the photograph; not an identification of the printer’s typeface.",
+    "source": "https://www.bcpl8s.ca/images/Special-Agreement/1983-CL786(XL).jpg",
+    "sourceSha256": "ed9d9ce2620a84ab7d721c29a6e1a166d3adcebd6284fc3e444955c8ad38cc7b",
+    "sourcePixels": [
+      900,
+      461
+    ],
+    "reviewedOn": "2026-12-24",
+    "serial": "CL-786",
+    "month": "JUN",
+    "classLine": "DEMO.-REPR.-TRANSP.-MFGR.-TRL.FLTR.",
+    "colours": {
+      "paper": "#ebe4c4",
+      "colour": "#121110",
+      "ink": "#ebe4c4",
+      "band": "#ebe4c4",
+      "classInk": "#121110",
+      "provinceInk": "#121110",
+      "control": "#6f6a55"
+    },
+    "runs": {
+      "decal-year": [
+        {
+          "x": 0.022,
+          "baseline": 0.698,
+          "cap": 0.672,
+          "width": 0.2123,
+          "profile": "modern-year-reconstruction",
+          "tracking": 4.4,
+          "anchor": "start",
+          "proportion": 1.014
+        }
+      ],
+      "decal-month": [
+        {
+          "x": 0.632,
+          "baseline": 0.689,
+          "cap": 0.65,
+          "width": 0.35,
+          "profile": "oswald-600",
+          "tracking": 1.2,
+          "anchor": "start",
+          "proportion": 0.896
+        }
+      ],
+      "decal-legend": [
+        {
+          "x": 0.4113,
+          "baseline": 0.189,
+          "cap": 0.121,
+          "width": 0.2273,
+          "profile": "archivo-900-wdth100",
+          "tracking": -4,
+          "anchor": "middle",
+          "proportion": 0.95
+        },
+        {
+          "x": 0.4061,
+          "baseline": 0.377,
+          "cap": 0.131,
+          "width": 0.3027,
+          "profile": "archivo-900-wdth100",
+          "tracking": -6,
+          "anchor": "middle",
+          "proportion": 0.9
+        }
+      ],
+      "decal-serial": [
+        {
+          "x": 0.3973,
+          "baseline": 0.598,
+          "cap": 0.157,
+          "width": 0.1875,
+          "profile": "needle",
+          "tracking": 0.5,
+          "anchor": "middle",
+          "proportion": 0.75
+        }
+      ],
+      "decal-class": [
+        {
+          "x": 0.4995,
+          "baseline": 0.901,
+          "cap": 0.098,
+          "width": 0.973,
+          "profile": "class-heavy",
+          "tracking": 0,
+          "anchor": "middle"
+        }
+      ]
+    },
+    "layout": {
+      "classBand": {
+        "y": 0.745,
+        "height": 0.255
+      },
+      "field": {
+        "from": 0.235,
+        "to": 0.592
+      }
+    }
+  },
+  "1984-trade": {
+    "lineBreaks": "DEMO.-REPR.-TRANSP.-MFGR.-TRL.FLTR.",
+    "finding": "Year on the left, month on the right and the five classes on one line, with their own punctuation; measured on the squared sticker of one plate.",
+    "fontEvidence": "Closest of the available outlines, compared letter by letter with the photograph; not an identification of the printer’s typeface.",
+    "source": "https://www.bcpl8s.ca/images/Special-Agreement/1984-GR515(XL).jpg",
+    "sourceSha256": "5013f902b0e906a9949d1ba0e3a424b239d7d1fb0f38c4888722752bf5539b90",
+    "sourcePixels": [
+      2000,
+      1026
+    ],
+    "reviewedOn": "2026-12-24",
+    "serial": "GR-515",
+    "month": "JUN",
+    "classLine": "DEMO.-REPR.-TRANSP.-MFGR.-TRL.FLTR.",
+    "colours": {
+      "paper": "#e2dccd",
+      "colour": "#dd5418",
+      "ink": "#e2dccd",
+      "band": "#dd5418",
+      "classInk": "#e2dccd",
+      "provinceInk": "#dd5418",
+      "control": "#66635c"
+    },
+    "runs": {
+      "decal-year": [
+        {
+          "x": 0.149,
+          "baseline": 0.73,
+          "cap": 0.6,
+          "width": 0.222,
+          "profile": "heavy-year-wide",
+          "tracking": 2.5,
+          "anchor": "start"
+        }
+      ],
+      "decal-month": [
+        {
+          "x": 0.447,
+          "baseline": 0.742,
+          "cap": 0.615,
+          "width": 0.42,
+          "profile": "heavy-month-wide",
+          "tracking": 5.8,
+          "anchor": "start",
+          "proportion": 1.054
+        }
+      ],
+      "decal-class": [
+        {
+          "x": 0.4935,
+          "baseline": 0.934,
+          "cap": 0.07,
+          "width": 0.635,
+          "profile": "class-heavy",
+          "tracking": 0,
+          "anchor": "middle"
+        }
+      ],
+      "decal-legend": [
+        {
+          "x": -0.0135,
+          "baseline": -0.0057,
+          "cap": 0.091,
+          "width": 0.5759,
+          "profile": "archivo-900-wdth100",
+          "tracking": -0.1,
+          "proportion": 0.917,
+          "local": true
+        },
+        {
+          "x": -0.0175,
+          "baseline": 0.0173,
+          "cap": 0.091,
+          "width": 0.7835,
+          "profile": "archivo-900-wdth100",
+          "tracking": -2.4,
+          "proportion": 0.967,
+          "local": true
+        }
+      ],
+      "decal-serial": [
+        {
+          "x": 0.0601,
+          "baseline": 0.0983,
+          "cap": 0.196,
+          "width": 0.6602,
+          "profile": "needle",
+          "tracking": -15.6,
+          "proportion": 0.781,
+          "local": true
+        }
+      ]
+    },
+    "layout": {
+      "field": {
+        "from": 0.122,
+        "to": 0.883
+      }
+    }
+  }
+}

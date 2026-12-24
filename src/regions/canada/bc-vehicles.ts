@@ -14,7 +14,7 @@ import type { PlateEra, PlateFamily, PlateFormat, PlateStatus } from '../../core
 import {photographedFace} from '../../templates/dies/bc-family-faces';
 import type { KitDecal, KitRecipe, KitSerial, KitText } from '../../templates/bc/kit';
 import { CLASSIC, type AstroDie, DIES_FLAG, DIES_FLAG_CLASSIC, DOT, GAP, MC_DEALER, OAKALLA_1964, across, base1955, base1958, base1964, base1976, base1979, baseStacked, flagBase, letter, serialOn,
-  small1974, small1979, smallBC, smallFlag, smallUtility, units, wellAt, SMALL_WALDALE, type SerialPlace, type SmallFlagOptions } from './bc-bases';
+  small1974, small1979, smallBC, smallFlag, smallUtility, units, wellAt, SMALL_FLAG_HOLES, SMALL_WALDALE, type SerialPlace, type SmallFlagOptions } from './bc-bases';
 import { dieProfile } from '../../templates/dies/profiles';
 import { kitFormat, kitRecipe, numericGrammar, type KitPalette, type SerialGrammar } from './bc-kit';
 import type { BcDecal } from './bc-decals';
@@ -140,7 +140,7 @@ const mcBase = bare(SMALL), utilBase = bare(UTIL);
 function smallFlagPlate(id: string, label: string, source: Source, size: { w: number; h: number }, o: SmallFlagOptions, extra: Partial<KitRecipe> = {}): KitRecipe {
   const layout = smallFlag(bare(size), o);
   return recipe(id, label, { ...size, bg: kitRecipe('flag-1985').background, ink: layout.serial.color! }, source, {
-    ...layout, holeAt: { x: [0.2, 0.8], y: [0.075, 0.925] },
+    ...layout, holeAt: SMALL_FLAG_HOLES,
     note: `${SMALL_NOTE} The slogan and serif letters are outlined from full-size flag plates; the flag artwork is approximate.`, ...extra });
 }
 
@@ -650,7 +650,8 @@ const motorcycles: Spec[] = [
   { id: 'motorcycle-2011', label: 'Motorcycle 2011 · BC Mark', family: 'motorcycle', era: 'motorcycle-flag', period: [2011, 2025],
     recipe: smallFlagPlate('motorcycle-2011', 'Motorcycle 2011 base', SRC.mc, SMALL, { wells: 'dual', left: 'M.C.' }, {
       serial: serialOn(mcBase, { x: 151, baseline: 131.7, cap: 79, pitch: 46.4 }, 'bc-waldale', { color: kitRecipe('flag-1985').ink, profiles: waldaleSmall() }),
-      art: [{ art: 'bc-logo-wordmark', x: units(mcBase, 243), y: units(mcBase, 135), width: units(mcBase, 42), height: units(mcBase, 35), role: 'bc-mark' }],
+      // S61545 wears the sun and mountains alone, above the slot.
+      art: [{ art: 'bc-logo', x: units(mcBase, 244.5), y: units(mcBase, 137), width: units(mcBase, 41), height: units(mcBase, 27.5), role: 'bc-mark' }],
       decal: wellAt(mcBase, 135, 140, 102, 44), extraWells: [wellAt(mcBase, 67, 140, 62, 44)] }),
     dies: WALDALE, decals: [2011, 2023],
     grammar: g('S59000–S99999 (2011); 0000A1–9999A9 (2023)', ['S[5-9]9999', '9999\\A[1-9]']),

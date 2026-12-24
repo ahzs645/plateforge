@@ -416,6 +416,7 @@
 "parks-purcell":{"serial":{"at":[167.5,110.5,67],"x":-1.393,"y":1.25,"spread":0.967}},
 "personalized-1979":{"serial":{"at":[151.5,107,66],"x":-2.212,"y":-0.275,"spread":0.95}},
 "personalized-astro":{"serial-part|2B":{"at":[239.5,102,66],"x":-0.035,"y":-1.893,"height":0.94},"serial-part|FREE":{"at":[102.5,102,66],"x":-0.962,"y":-1.393,"spread":1.056,"height":0.94,"wide":1.016}},
+"personalized-motorcycle":{"serial":{"at":[101.5,79.5,40.6],"x":0,"y":0,"spread":1.05,"wide":1.05}},
 "personalized-motorcycle-prototype":{"serial":{"at":[105.6,87.3,46.5],"x":-3.684,"y":0.254,"spread":1.037,"wide":1.15}},
 "personalized-sample":{"serial":{"at":[151.5,106,66],"x":0.936,"y":-2.265,"spread":1.042,"height":0.94,"wide":1.064}},
 "personalized-waldale":{"serial":{"at":[151.5,106,66],"x":-0.635,"y":0.479,"spread":1.028,"height":0.94,"wide":1.064}},

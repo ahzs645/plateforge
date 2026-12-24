@@ -415,7 +415,10 @@ const OCEAN: Record<Graphic, string> = { acme: '#141c28', astro: '#141d33', reve
  * lettering is never squashed on the narrower motorcycle plate, and centred where the frame puts them. */
 /** Centre and scale of the smaller pieces on the 2001 motorcycle prototype (123678), where they clear the corner wells. */
 const PROTOTYPE_PIECES = { dogwood: [14.7, 109, 0.9], british: [35.7, 106, 0.76], columbia: [175.2, 105, 0.75] } as const;
-function personalizedPieces(size: Size, dy: number, moved?: typeof PROTOTYPE_PIECES): KitArt[] {
+/** The same on the issued motorcycle plate (NUTBAR), where they stand outside the slots and the shared renewal recess. */
+const MOTORCYCLE_PIECES = { dogwood: [11.2, 107.2, 0.8], british: [29.5, 105.7, 0.69], columbia: [177.5, 105.7, 0.67] } as const;
+type Pieces = Record<'dogwood' | 'british' | 'columbia', readonly [number, number, number]>;
+function personalizedPieces(size: Size, dy: number, moved?: Pieces): KitArt[] {
   const [fw, fh] = PERSONALIZED_FRAME, k = size.w / fw, ky = size.h / fh;
   return ([['dogwood', PERSONALIZED_DOGWOOD.box], ['british', PERSONALIZED_BRITISH.box], ['columbia', PERSONALIZED_COLUMBIA.box]] as const).map(([part, [x0, y0, x1, y1]]) => {
     const [cx, cy, scale] = moved?.[part] ?? [((x0 + x1) / 2) * k, ((y0 + y1) / 2) * ky + dy, 1];
@@ -430,17 +433,17 @@ function personalizedRecipe(id: string, label: string, size: Size, graphic: Grap
   const specimenRuns = graphic === 'astro' ? { FREE2B: [run('FREE', 102.5), run('2B', 239.5)] } : undefined;
   const wells = full
     ? (o.dualWells ? dual(well(97, 114, 33, 28), well(136, 114, 68, 28)) : { decal: well(97, 114, 110, 29) })
-    : prototype ? dual(well(10.5, 91.5, 48.5, 24.5), well(146, 91.5, 47.5, 24.5)) : dual(well(62, 98, 22, 20), well(87, 98, 50, 20));
+    : prototype ? dual(well(10.5, 91.5, 48.5, 24.5), well(146, 91.5, 47.5, 24.5)) : dual(well(45.5, 95, 35, 27), well(83, 93.5, 67.5, 28.5));
   return plate(id, label, size, SRC.personalized, PER_NOTE, {
-    background: '#f0f0ee', ink: o.ink, rim: { inset: 1.4, width: 1, color: '#d0d4da' }, holeAt: full ? { x: [0.21, 0.79], y: [0.1, 0.9] } : { x: prototype ? [0.15, 0.84] : [0.22, 0.785], y: [0.1, 0.89] },
+    background: '#f0f0ee', ink: o.ink, rim: { inset: 1.4, width: 1, color: '#d0d4da' }, holeAt: full ? { x: [0.21, 0.79], y: [0.1, 0.9] } : { x: [0.15, prototype ? 0.84 : 0.85], y: [prototype ? 0.1 : 0.11, 0.89] },
     // The mountains and the sea were registered separately, and sit at different heights on each maker's plates.
     art: [{ art: `bc-personalized-${graphic}-mountains`, x: 0, y: o.mountains, width: size.w, height: size.h },
-      { art: `bc-personalized-${graphic}-sea-${full ? 'full' : 'small'}`, x: 0, y: o.sea, width: size.w, height: size.h }, ...personalizedPieces(size, o.sea, prototype ? PROTOTYPE_PIECES : undefined),
-      full ? printed('personalized-beautiful', { x: 151, baseline: 25, color: ocean, role: 'legend-top' }) : printed('personalized-beautiful-small', { x: 101.5, baseline: prototype ? 17.5 : 22, color: ocean, role: 'legend-top' })],
+      { art: `bc-personalized-${graphic}-sea-${full ? 'full' : 'small'}`, x: 0, y: o.sea, width: size.w, height: size.h }, ...personalizedPieces(size, o.sea, full ? undefined : prototype ? PROTOTYPE_PIECES : MOTORCYCLE_PIECES),
+      full ? printed('personalized-beautiful', { x: 151, baseline: 25, color: ocean, role: 'legend-top' }) : printed('personalized-beautiful-small', { x: 101.5, baseline: prototype ? 17.5 : 19.5, color: ocean, role: 'legend-top' })],
     serial: full ? { x: 151.5, baseline: o.baseline, cap: 66, maxWidth: 248, die: o.die, profiles: onPitch(o.die, 58), specimenRuns }
       // The prototype's figures stand in two groups of three: 3 and 6 are 3.4 mm further apart than the other pairs.
       : prototype ? { x: 105.6, baseline: o.baseline, cap: 46.5, maxWidth: 182, die: o.die, profiles: onPitch(o.die, 63), kerning: { 36: 7.3 } }
-        : { x: 101.5, baseline: o.baseline, cap: 42.2, maxWidth: 177, die: o.die, profiles: waldaleSmall() },
+        : { x: 101.5, baseline: o.baseline, cap: 40.6, maxWidth: 177, die: o.die, profiles: waldaleSmall() },
     ...wells,
   });
 }
@@ -479,7 +482,7 @@ const personalized: PlateFormat[] = [
   }),
   kitFormat({
     id: 'personalized-motorcycle', label: 'Personalized · motorcycle', family: 'specialty', period: [2000, 2026], era: 'specialty-personalized',
-    recipe: personalizedRecipe('personalized-motorcycle', 'Personalized · motorcycle', SMALL, 'waldale', { ink: '#0a45a0', baseline: 82.8, die: 'bc-waldale', dualWells: true, mountains: -8, sea: -2 }),
+    recipe: personalizedRecipe('personalized-motorcycle', 'Personalized · motorcycle', SMALL, 'waldale', { ink: '#0a45a0', baseline: 79.5, die: 'bc-waldale', dualWells: true, mountains: -10, sea: 4 }),
     grammar: vanity, dies: [{ id: 'bc-waldale', label: 'Waldale (late 2002 on)' }, { id: 'bc-astro-3', label: 'Astrographic (2000–02)' }], decals: [2000, 2023],
     description: `${PER_DESC} Personalized plates first appeared on motorcycles in 2000; the same graphic is compressed onto the small plate (NUTBAR, 2016). The maximum length on motorcycles is not stated, so the car rule is used. Colours follow the Waldale plates.`,
   }),
