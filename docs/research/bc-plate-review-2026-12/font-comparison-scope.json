@@ -1,0 +1,2774 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-plate-review-2026-12",
+  "baseRevision": "f7233f88c761e986e9e79c6ecaef8b2b029b4680",
+  "evidence": [
+    "README.md",
+    "../../../src/templates/dies/placements.json"
+  ],
+  "changed": [
+    {
+      "id": "1940/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "1941/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "1942/default",
+      "reason": "letter outlines corrected in province"
+    },
+    {
+      "id": "1943/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "1944/default",
+      "reason": "letter outlines corrected in province"
+    },
+    {
+      "id": "1945/default",
+      "reason": "letter outlines corrected in province"
+    },
+    {
+      "id": "1946/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "1947/default",
+      "reason": "letter outlines corrected in province"
+    },
+    {
+      "id": "1948/default",
+      "reason": "letter outlines corrected in province"
+    },
+    {
+      "id": "1949/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "1950/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "1951/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "1952/default",
+      "reason": "letter outlines corrected in province"
+    },
+    {
+      "id": "1953/default",
+      "reason": "letter outlines corrected in province, renewal-year (source or fit only), serial (source or fit only)"
+    },
+    {
+      "id": "1954/default",
+      "reason": "letter outlines corrected in province, renewal-year (source or fit only), serial"
+    },
+    {
+      "id": "1955/default",
+      "reason": "letter outlines corrected in base-year, province, serial (source or fit only)"
+    },
+    {
+      "id": "1956/default",
+      "reason": "letter outlines corrected in base-year, province, serial"
+    },
+    {
+      "id": "1957/default",
+      "reason": "letter outlines corrected in base-year, province, serial (source or fit only)"
+    },
+    {
+      "id": "1958/default",
+      "reason": "province moved from bc-legend-1955 to bc-legend-1940; added lines centenary “CENTENARY”, centenary-from “1858”, centenary-to “1958”; dropped lines centenary “1858   CENTENARY   1958”"
+    },
+    {
+      "id": "1959/default",
+      "reason": "letter outlines corrected in base-year, province, serial"
+    },
+    {
+      "id": "1960/default",
+      "reason": "letter outlines corrected in base-year, province, serial"
+    },
+    {
+      "id": "1961/default",
+      "reason": "letter outlines corrected in base-year, province, serial"
+    },
+    {
+      "id": "1962/default",
+      "reason": "letter outlines corrected in base-year, province, serial"
+    },
+    {
+      "id": "1963/default",
+      "reason": "letter outlines corrected in base-year, province"
+    },
+    {
+      "id": "1962-no-dash/default",
+      "reason": "letter outlines corrected in base-year, province"
+    },
+    {
+      "id": "1961-late-date/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "1964/default",
+      "reason": "letter outlines corrected in base-year, slogan; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
+    },
+    {
+      "id": "1965/default",
+      "reason": "letter outlines corrected in base-year, serial, slogan; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
+    },
+    {
+      "id": "1966/default",
+      "reason": "letter outlines corrected in base-year, serial, slogan; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
+    },
+    {
+      "id": "1967/default",
+      "reason": "letter outlines corrected in base-year, serial, slogan; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
+    },
+    {
+      "id": "1967-overrun/default",
+      "reason": "letter outlines corrected in base-century, base-year, serial, slogan; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
+    },
+    {
+      "id": "1968/default",
+      "reason": "letter outlines corrected in base-century, base-year, slogan; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
+    },
+    {
+      "id": "1969/default",
+      "reason": "letter outlines corrected in base-century, base-year, serial, slogan; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
+    },
+    {
+      "id": "1970-1972/default",
+      "reason": "letter outlines corrected in province-left, province-right, serial, slogan"
+    },
+    {
+      "id": "1972-overrun/default",
+      "reason": "letter outlines corrected in province-left, province-right, slogan"
+    },
+    {
+      "id": "1973-1974/default",
+      "reason": "letter outlines corrected in province, serial, slogan"
+    },
+    {
+      "id": "1975-1977/default",
+      "reason": "letter outlines corrected in province, slogan"
+    },
+    {
+      "id": "1977-1978/default",
+      "reason": "letter outlines corrected in province, serial (source or fit only), slogan"
+    },
+    {
+      "id": "1978-acme/default",
+      "reason": "letter outlines corrected in province, slogan"
+    },
+    {
+      "id": "1979-first/default",
+      "reason": "letter outlines corrected in province-left, province-right, slogan"
+    },
+    {
+      "id": "1979-second/default",
+      "reason": "letter outlines corrected in province-left, province-right, serial, slogan"
+    },
+    {
+      "id": "1982-third/default",
+      "reason": "letter outlines corrected in province-left, province-right, serial (source or fit only), slogan"
+    },
+    {
+      "id": "1985-fourth/default",
+      "reason": "letter outlines corrected in province-left, province-right, slogan"
+    },
+    {
+      "id": "1985-flag/default",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "1985-flag/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "2001-flag/default",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "2001-flag/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "2001-flag/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "2013-flag-dual/default",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "2014-flag/default",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "2025-flag/default",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "1908-porcelain/default",
+      "reason": "letter outlines corrected in serial"
+    },
+    {
+      "id": "1913/default",
+      "reason": "legend-b, legend-c moved from bc-porcelain-1913 to bc-porcelain-1914; dropped lines legend-dot “.”, legend-dot2 “.”"
+    },
+    {
+      "id": "1915/default",
+      "reason": "legend moved from bc-legend-condensed to bc-legend-1940"
+    },
+    {
+      "id": "1916/default",
+      "reason": "legend moved from bc-legend-condensed to bc-legend-1940"
+    },
+    {
+      "id": "1916-overrun/default",
+      "reason": "legend moved from bc-legend-condensed to bc-legend-1940"
+    },
+    {
+      "id": "1917/default",
+      "reason": "legend moved from bc-legend-condensed to bc-legend-1940; letter outlines corrected in serial (source or fit only), year (source or fit only)"
+    },
+    {
+      "id": "1917-early/default",
+      "reason": "legend moved from bc-legend-condensed to bc-legend-1940; letter outlines corrected in year (source or fit only)"
+    },
+    {
+      "id": "1917-late/default",
+      "reason": "legend moved from bc-legend-condensed to bc-legend-1940; letter outlines corrected in year (source or fit only)"
+    },
+    {
+      "id": "1919-tab/default",
+      "reason": "tab-serial, tab-year moved from bc-block-1918 to bc-tab-1919; added lines year “1918”; dropped lines year “1919”"
+    },
+    {
+      "id": "1919-cardboard/default",
+      "reason": "serial moved from bc-block-1918 to bc-card-1919; year moved from bc-block-1918 to bc-tin-1915; letter outlines corrected in legend"
+    },
+    {
+      "id": "1920/default",
+      "reason": "letter outlines corrected in serial (source or fit only)"
+    },
+    {
+      "id": "1921-tab/default",
+      "reason": "tab-serial, tab-year moved from bc-block-1918 to bc-tab-1919; added lines year “1920”; dropped lines year “1921”"
+    },
+    {
+      "id": "1922-tab/default",
+      "reason": "tab-serial, tab-year moved from bc-block-1918 to bc-tab-1919; added lines year “1920”; dropped lines year “1922”"
+    },
+    {
+      "id": "1923/default",
+      "reason": "letter outlines corrected in legend, serial (source or fit only)"
+    },
+    {
+      "id": "1924/default",
+      "reason": "letter outlines corrected in province, serial, year (source or fit only)"
+    },
+    {
+      "id": "1925/default",
+      "reason": "letter outlines corrected in province, serial, year (source or fit only)"
+    },
+    {
+      "id": "1926/default",
+      "reason": "letter outlines corrected in province, serial, year"
+    },
+    {
+      "id": "1927/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "1928/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "1929/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "1930/default",
+      "reason": "letter outlines corrected in province, year (source or fit only)"
+    },
+    {
+      "id": "1931/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "1932/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "1933/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "1934/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "1935/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "1930-long/default",
+      "reason": "letter outlines corrected in province"
+    },
+    {
+      "id": "1931-long/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "1935-long/default",
+      "reason": "letter outlines corrected in province"
+    },
+    {
+      "id": "1936/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "1937/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "1938/default",
+      "reason": "letter outlines corrected in province"
+    },
+    {
+      "id": "1939/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "sample-1940/default",
+      "reason": "letter outlines corrected in base-year-ones (source or fit only), province"
+    },
+    {
+      "id": "sample-1955/default",
+      "reason": "letter outlines corrected in base-year, province, serial (source or fit only)"
+    },
+    {
+      "id": "sample-1964/default",
+      "reason": "letter outlines corrected in base-year, slogan; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
+    },
+    {
+      "id": "sample-1970-000/default",
+      "reason": "letter outlines corrected in province-left, province-right, slogan"
+    },
+    {
+      "id": "souvenir-1970-expo/default",
+      "reason": "letter outlines corrected in province-left, province-right, slogan"
+    },
+    {
+      "id": "sample-1973/default",
+      "reason": "letter outlines corrected in province, serial, slogan"
+    },
+    {
+      "id": "sample-1979/default",
+      "reason": "letter outlines corrected in province-left, province-right, serial, slogan"
+    },
+    {
+      "id": "sample-flag/default",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "sample-flag/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "sample-flag/bc-astro-1",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "sample-flag/bc-astro-2",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "sample-flag/bc-astro-3",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "sample-flag/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "souvenir-bc0000/default",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "souvenir-bc0000/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "souvenir-bc0000/bc-astro-1",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "souvenir-bc0000/bc-astro-2",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "souvenir-bc0000/bc-astro-3",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "souvenir-bc0000/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "prototype-1964-colours/default",
+      "reason": "letter outlines corrected in base-year, province, serial (source or fit only)"
+    },
+    {
+      "id": "prototype-1968-paint/default",
+      "reason": "letter outlines corrected in base-century, base-year, slogan; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
+    },
+    {
+      "id": "prop-1959-repro/default",
+      "reason": "letter outlines corrected in base-year, province, serial (source or fit only)"
+    },
+    {
+      "id": "prop-flag-xqz/default",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "prop-flag-xqz/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "prop-flag-xqz/bc-astro-1",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "prop-flag-xqz/bc-astro-2",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "prop-flag-xqz/bc-astro-3",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "prop-flag-xqz/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "prototype-super-natural/default",
+      "reason": "letter outlines corrected in serial"
+    },
+    {
+      "id": "prototype-dogwood/default",
+      "reason": "letter outlines corrected in serial"
+    },
+    {
+      "id": "prototype-a-new-bc/default",
+      "reason": "serial moved from bc-waldale to bc-astro-3"
+    },
+    {
+      "id": "commercial-1924/default",
+      "reason": "letter outlines corrected in province, serial, year"
+    },
+    {
+      "id": "commercial-1936/default",
+      "reason": "letter outlines corrected in province, year-unit; added lines serial “CM—35”; dropped lines serial “CM·35”"
+    },
+    {
+      "id": "commercial-1936/bc-tacey-1936",
+      "reason": "letter outlines corrected in province, year-unit; added lines serial “CM—35”; dropped lines serial “CM·35”"
+    },
+    {
+      "id": "commercial-1936/bc-early-1940",
+      "reason": "letter outlines corrected in province, year-unit; added lines serial “CM—35”; dropped lines serial “CM·35”"
+    },
+    {
+      "id": "commercial-1949/default",
+      "reason": "letter outlines corrected in province"
+    },
+    {
+      "id": "commercial-1949-long/default",
+      "reason": "letter outlines corrected in province, serial (source or fit only)"
+    },
+    {
+      "id": "commercial-1952/default",
+      "reason": "letter outlines corrected in province"
+    },
+    {
+      "id": "commercial-1953-tab/default",
+      "reason": "letter outlines corrected in province, serial (source or fit only)"
+    },
+    {
+      "id": "commercial-1955/default",
+      "reason": "province, year moved from bc-legend-1955 to bc-class-1955; letter outlines corrected in serial (source or fit only)"
+    },
+    {
+      "id": "commercial-1958/default",
+      "reason": "centenary, centenary-from, centenary-to moved from bc-legend-1955 to bc-class-1955; province moved from bc-legend-1955 to bc-legend-1940; letter outlines corrected in serial"
+    },
+    {
+      "id": "commercial-1964/default",
+      "reason": "province, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year"
+    },
+    {
+      "id": "commercial-1965/default",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+    },
+    {
+      "id": "commercial-1965-decal/default",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+    },
+    {
+      "id": "commercial-1968/default",
+      "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+    },
+    {
+      "id": "commercial-1968/bc-oakalla-1955",
+      "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+    },
+    {
+      "id": "commercial-1968/bc-oakalla-1970",
+      "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+    },
+    {
+      "id": "commercial-1972/default",
+      "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+    },
+    {
+      "id": "commercial-1973/default",
+      "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+    },
+    {
+      "id": "commercial-1973-no-dash/default",
+      "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; added lines serial “964 627”; dropped lines serial “964627”"
+    },
+    {
+      "id": "commercial-1976/default",
+      "reason": "base-year moved from bc-legend-1973 to bc-class-1964-year; letter outlines corrected in province, serial, top-legend"
+    },
+    {
+      "id": "commercial-1979/default",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "commercial-1979/bc-acme-1979",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "commercial-flag/default",
+      "reason": "sample or options changed; serial-left, serial-right moved from bc-astro-3 to bc-astro-4; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "commercial-flag/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "commercial-flag/bc-astro-3",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "commercial-flag/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "commercial-flag-2008/default",
+      "reason": "sample or options changed; added lines serial-left “DY”, serial-right “5894”, slogan “Beautiful British Columbia”; dropped lines serial-left “AP”, serial-right “9589”; typeface text changed"
+    },
+    {
+      "id": "commercial-flag-2008-dual/default",
+      "reason": "sample or options changed; letter outlines corrected in serial-right; added lines serial-left “HJ”, slogan “Beautiful British Columbia”; dropped lines serial-left “EJ”; typeface text changed"
+    },
+    {
+      "id": "farm-tractor-1948/default",
+      "reason": "letter outlines corrected in province"
+    },
+    {
+      "id": "farm-tractor-1955/default",
+      "reason": "province, year moved from bc-legend-1955 to bc-class-1955"
+    },
+    {
+      "id": "farm-tractor-1968/default",
+      "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+    },
+    {
+      "id": "farm-tractor-1974/default",
+      "reason": "century, province-left, province-right, top-legend moved from bc-legend-1973 to bc-class-1964; year moved from bc-legend-1973 to bc-class-1964-year; letter outlines corrected in serial (source or fit only)"
+    },
+    {
+      "id": "farm-tractor-1976/default",
+      "reason": "base-year moved from bc-legend-1973 to bc-class-1964-year; letter outlines corrected in province, top-legend; added lines serial “F 54·964”; dropped lines serial “F54·964”"
+    },
+    {
+      "id": "farm-tractor-1979/default",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "farm-tractor-1979/bc-acme-1979",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "farm-tractor-1979/bc-hisigns-1982",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "farm-tractor-flag/default",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "farm-tractor-flag/bc-astro-3",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "farm-tractor-flag/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "farm-tractor-flag/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "farm-tractor-flag-dual/default",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "farm-truck-1961/default",
+      "reason": "province, year moved from bc-legend-1955 to bc-class-1955"
+    },
+    {
+      "id": "farm-truck-1974/default",
+      "reason": "century, province-left, province-right, top-legend moved from bc-legend-1973 to bc-class-1964; year moved from bc-legend-1973 to bc-class-1964-year; letter outlines corrected in serial (source or fit only)"
+    },
+    {
+      "id": "farm-truck-1976/default",
+      "reason": "base-year moved from bc-legend-1973 to bc-class-1964-year; letter outlines corrected in province, top-legend; added lines serial “A 09·647”; dropped lines serial “A09·647”"
+    },
+    {
+      "id": "farm-truck-1979/default",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "farm-truck-1979/bc-acme-1979",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "farm-truck-1979/bc-hisigns-1982",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "farm-truck-flag/default",
+      "reason": "sample or options changed; serial-left, serial-right moved from bc-astro-3 to bc-astro-4; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "farm-truck-flag/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "farm-truck-flag/bc-astro-3",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "farm-truck-flag/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "farm-truck-flag-dual/default",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "farm-truck-2025/default",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "trailer-1949/default",
+      "reason": "serial moved from bc-early-1940 to bc-oakalla-1955; bc-0, bc-1, year moved from bc-legend-1940 to bc-class-1955; class-legend moved from bc-legend-1940 to municipal-stamp-box"
+    },
+    {
+      "id": "trailer-comm-1972/default",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+    },
+    {
+      "id": "trailer-comm-1973/default",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; added lines serial “686 577”; dropped lines serial “686577”"
+    },
+    {
+      "id": "trailer-comm-1976/default",
+      "reason": "province, top-legend moved from bc-legend-1973 to bc-class-1964; base-year moved from bc-legend-1973 to bc-class-1964-year; letter outlines corrected in serial"
+    },
+    {
+      "id": "trailer-comm-1979/default",
+      "reason": "province-left, province-right moved from bc-legend-acme to bc-class-1979; top-legend moved from bc-legend-acme to municipal-stamp-wide; letter outlines corrected in serial"
+    },
+    {
+      "id": "trailer-comm-1979/bc-acme-1979",
+      "reason": "province-left, province-right moved from bc-legend-acme to bc-class-1979; top-legend moved from bc-legend-acme to municipal-stamp-wide; letter outlines corrected in serial"
+    },
+    {
+      "id": "trailer-comm-1979/bc-hisigns-1982",
+      "reason": "province-left, province-right moved from bc-legend-acme to bc-class-1979; top-legend moved from bc-legend-acme to municipal-stamp-wide; letter outlines corrected in serial"
+    },
+    {
+      "id": "trailer-comm-flag/default",
+      "reason": "sample or options changed; serial-left, serial-right moved from bc-astro-3 to bc-astro-4; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "trailer-comm-flag/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "trailer-comm-flag/bc-astro-3",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "trailer-comm-flag/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "trailer-comm-flag-dual/default",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "trailer-utility-1955/default",
+      "reason": "class-legend, trailer, year-decade, year-unit moved from bc-legend-1955 to bc-class-1955"
+    },
+    {
+      "id": "trailer-utility-flag/default",
+      "reason": "sample or options changed; serial-left, serial-right moved from bc-astro-3 to bc-astro-4; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "trailer-utility-flag/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "trailer-utility-flag/bc-astro-3",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "trailer-utility-flag/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "trailer-utility-2016/default",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-legend “TRAILER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "trailer-floater-1974/default",
+      "reason": "base-year, bc-0, bc-1, class-legend, floater moved from bc-legend-1973 to bc-class-1964; added lines serial “51 643”; dropped lines serial “51643”"
+    },
+    {
+      "id": "trailer-floater-1979/default",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "trailer-floater-1979/bc-acme-1979",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "trailer-floater-1979/bc-hisigns-1982",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "trailer-floater-1983/default",
+      "reason": "base-year moved from bc-legend-hisigns to bc-class-1964-year; province-left, province-right, top-legend moved from bc-legend-hisigns to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "trailer-floater-flag/default",
+      "reason": "sample or options changed; serial-left, serial-right moved from bc-astro-3 to bc-astro-4; added lines class-word “TRAILER FLOATER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "trailer-floater-flag/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “TRAILER FLOATER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "trailer-floater-flag/bc-astro-3",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “TRAILER FLOATER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "trailer-floater-flag/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “TRAILER FLOATER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "motorcycle-1974/default",
+      "reason": "bc, class-legend, year moved from bc-legend-1973 to bc-class-1964; letter outlines corrected in serial"
+    },
+    {
+      "id": "motorcycle-1974-prototype/default",
+      "reason": "bc, class-legend, year moved from bc-legend-1973 to bc-class-1964; letter outlines corrected in serial (source or fit only)"
+    },
+    {
+      "id": "motorcycle-1979/default",
+      "reason": "bc moved from bc-legend-1973 to bc-class-1979; class-legend moved from bc-legend-1973 to bc-motorcycle-1974-legend; letter outlines corrected in serial"
+    },
+    {
+      "id": "motorcycle-1979/bc-acme-1979",
+      "reason": "bc moved from bc-legend-1973 to bc-class-1979; class-legend moved from bc-legend-1973 to bc-motorcycle-1974-legend; letter outlines corrected in serial"
+    },
+    {
+      "id": "motorcycle-1979/bc-hisigns-1982",
+      "reason": "bc moved from bc-legend-1973 to bc-class-1979; class-legend moved from bc-legend-1973 to bc-motorcycle-1974-legend; letter outlines corrected in serial"
+    },
+    {
+      "id": "motorcycle-flag/default",
+      "reason": "sample or options changed; serial-left, serial-right moved from bc-astro-3 to bc-astro-4; added lines class-legend-left “M.C.”, slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "motorcycle-flag/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-legend-left “M.C.”, slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "motorcycle-flag/bc-astro-3",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-legend-left “M.C.”, slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "motorcycle-flag/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-legend-left “M.C.”, slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "motorcycle-2011/default",
+      "reason": "letter outlines corrected in serial; added lines class-legend-left “M.C.”, slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "motorcycle-dealer-1968/default",
+      "reason": "bc-0, bc-1, class-legend, year moved from bc-legend-1955 to bc-class-1955"
+    },
+    {
+      "id": "motorcycle-dealer-1973/default",
+      "reason": "bc-year, class-legend moved from bc-legend-1964 to bc-class-1964; added lines serial “D 237”; dropped lines serial “D237”"
+    },
+    {
+      "id": "motorcycle-dealer-1976/default",
+      "reason": "bc, class-legend, year moved from bc-legend-1973 to bc-class-1964; letter outlines corrected in serial"
+    },
+    {
+      "id": "motorcycle-dealer-1979/default",
+      "reason": "bc moved from bc-legend-acme to bc-class-1979; added lines class-legend “M.C./TRLR.”, serial “D4-049”; dropped lines class-legend-left “M.C.”, class-legend-right “TRLR.”, serial “D4·049”; typeface text changed"
+    },
+    {
+      "id": "motorcycle-dealer-1979/bc-acme-1979",
+      "reason": "bc moved from bc-legend-acme to bc-class-1979; added lines class-legend “M.C./TRLR.”, serial “D4-049”; dropped lines class-legend-left “M.C.”, class-legend-right “TRLR.”, serial “D4·049”; typeface text changed"
+    },
+    {
+      "id": "motorcycle-dealer-1979/bc-hisigns-1982",
+      "reason": "bc moved from bc-legend-acme to bc-class-1979; added lines class-legend “M.C./TRLR.”, serial “D4-049”; dropped lines class-legend-left “M.C.”, class-legend-right “TRLR.”, serial “D4·049”; typeface text changed"
+    },
+    {
+      "id": "motorcycle-dealer-flag/default",
+      "reason": "sample or options changed; serial-left, serial-right moved from bc-astro-3 to bc-astro-4; added lines class-legend-left “MC”, class-legend-right “TRLR”, slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "motorcycle-dealer-flag/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-legend-left “MC”, class-legend-right “TRLR”, slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "motorcycle-dealer-flag/bc-astro-3",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-legend-left “MC”, class-legend-right “TRLR”, slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "motorcycle-dealer-flag/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-legend-left “MC”, class-legend-right “TRLR”, slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "trade-dealer-1913/default",
+      "reason": "letter outlines corrected in serial"
+    },
+    {
+      "id": "trade-dealer-1950/default",
+      "reason": "letter outlines corrected in province; added lines year-decade “5”, year-unit “0”; dropped lines year-0 “5”, year-1 “0”"
+    },
+    {
+      "id": "trade-dealer-1968/default",
+      "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+    },
+    {
+      "id": "trade-dealer-1968/bc-oakalla-1970",
+      "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+    },
+    {
+      "id": "trade-dealer-1968/bc-oakalla-1955",
+      "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year"
+    },
+    {
+      "id": "trade-dealer-1968/bc-oakalla-1973",
+      "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+    },
+    {
+      "id": "trade-dealer-1976/default",
+      "reason": "century, top-legend moved from bc-legend-1973 to bc-class-1964; year moved from bc-legend-1973 to bc-class-1964-year; letter outlines corrected in province, serial"
+    },
+    {
+      "id": "trade-dealer-1976/bc-oakalla-1973",
+      "reason": "century, top-legend moved from bc-legend-1973 to bc-class-1964; year moved from bc-legend-1973 to bc-class-1964-year; letter outlines corrected in province, serial"
+    },
+    {
+      "id": "trade-dealer-1976/bc-acme-1978",
+      "reason": "century, top-legend moved from bc-legend-1973 to bc-class-1964; year moved from bc-legend-1973 to bc-class-1964-year; letter outlines corrected in province, serial"
+    },
+    {
+      "id": "trade-dealer-1979/default",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "trade-dealer-1979/bc-acme-1979",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "trade-dealer-1979/bc-hisigns-1982",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "trade-dealer-flag/default",
+      "reason": "sample or options changed; serial-left, serial-right moved from bc-astro-3 to bc-astro-4; added lines class-word “DEMONSTRATION”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "trade-dealer-flag/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “DEMONSTRATION”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "trade-dealer-flag/bc-astro-3",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “DEMONSTRATION”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "trade-dealer-flag/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “DEMONSTRATION”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "trade-dealer-mc-1976/default",
+      "reason": "year moved from bc-legend-1973 to bc-class-1964; added lines bc “B.C.”, class-legend “MOTORCYCLE”; dropped lines class-word “MOTORCYCLE”, province “B.C.”"
+    },
+    {
+      "id": "trade-dealer-mc-1979/default",
+      "reason": "added lines bc “B.C.”, class-legend “M.C./TRLR.”, serial “D1-827”; dropped lines class-left “M.C.”, class-right “TRLR.”, province “B.C.”, serial “D1·827”; typeface text changed"
+    },
+    {
+      "id": "trade-dealer-mc-1979/bc-acme-1979",
+      "reason": "added lines bc “B.C.”, class-legend “M.C./TRLR.”, serial “D1-827”; dropped lines class-left “M.C.”, class-right “TRLR.”, province “B.C.”, serial “D1·827”; typeface text changed"
+    },
+    {
+      "id": "trade-dealer-mc-1979/bc-hisigns-1982",
+      "reason": "added lines bc “B.C.”, class-legend “M.C./TRLR.”, serial “D1-827”; dropped lines class-left “M.C.”, class-right “TRLR.”, province “B.C.”, serial “D1·827”; typeface text changed"
+    },
+    {
+      "id": "trade-dealer-mc-flag/default",
+      "reason": "sample or options changed; serial-left, serial-right moved from bc-astro-3 to bc-astro-4; added lines class-legend-left “MC”, class-legend-right “TRLR”, slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "trade-dealer-mc-flag/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-legend-left “MC”, class-legend-right “TRLR”, slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "trade-dealer-mc-flag/bc-astro-3",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-legend-left “MC”, class-legend-right “TRLR”, slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "trade-dealer-mc-flag/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-legend-left “MC”, class-legend-right “TRLR”, slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "trade-manufacturer-1968/default",
+      "reason": "class-word moved from bc-legend-1964 to bc-class-1955; bc-0, bc-1 moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year"
+    },
+    {
+      "id": "trade-manufacturer-1968/bc-oakalla-1970",
+      "reason": "class-word moved from bc-legend-1964 to bc-class-1955; bc-0, bc-1 moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year"
+    },
+    {
+      "id": "trade-manufacturer-1968/bc-oakalla-1955",
+      "reason": "class-word moved from bc-legend-1964 to bc-class-1955; bc-0, bc-1 moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year"
+    },
+    {
+      "id": "trade-manufacturer-1968/bc-oakalla-1973",
+      "reason": "class-word moved from bc-legend-1964 to bc-class-1955; bc-0, bc-1 moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year"
+    },
+    {
+      "id": "trade-manufacturer-1979/default",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "trade-manufacturer-1979/bc-acme-1979",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "trade-manufacturer-1979/bc-hisigns-1982",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "trade-manufacturer-flag/default",
+      "reason": "sample or options changed; serial-left, serial-right moved from bc-astro-3 to bc-astro-4; added lines class-word “MANUFACTURER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "trade-manufacturer-flag/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “MANUFACTURER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "trade-manufacturer-flag/bc-astro-3",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “MANUFACTURER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "trade-manufacturer-flag/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “MANUFACTURER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "trade-repairer-1974/default",
+      "reason": "century, top-legend moved from bc-legend-1973 to bc-class-1964; year moved from bc-legend-1973 to bc-class-1964-year; letter outlines corrected in serial; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
+    },
+    {
+      "id": "trade-repairer-1974/bc-oakalla-1973",
+      "reason": "century, top-legend moved from bc-legend-1973 to bc-class-1964; year moved from bc-legend-1973 to bc-class-1964-year; letter outlines corrected in serial; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
+    },
+    {
+      "id": "trade-repairer-1974/bc-acme-1978",
+      "reason": "century, top-legend moved from bc-legend-1973 to bc-class-1964; year moved from bc-legend-1973 to bc-class-1964-year; letter outlines corrected in serial; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
+    },
+    {
+      "id": "trade-repairer-1979/default",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "trade-repairer-1979/bc-acme-1979",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "trade-repairer-1979/bc-hisigns-1982",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "trade-repairer-flag/default",
+      "reason": "sample or options changed; serial-left, serial-right moved from bc-astro-3 to bc-astro-4; added lines class-word “REPAIRMAN”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "trade-repairer-flag/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “REPAIRMAN”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "trade-repairer-flag/bc-astro-3",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “REPAIRMAN”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "trade-repairer-flag/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “REPAIRMAN”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "trade-repairer-flag-1995/default",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “REPAIRER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "trade-repairer-flag-1995/bc-astro-3",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “REPAIRER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "trade-repairer-flag-1995/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “REPAIRER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "trade-repairer-flag-1995/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “REPAIRER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "trade-transporter-1964/default",
+      "reason": "bc-0, bc-1, class-word moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+    },
+    {
+      "id": "trade-transporter-1964/bc-oakalla-1970",
+      "reason": "bc-0, bc-1, class-word moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+    },
+    {
+      "id": "trade-transporter-1964/bc-oakalla-1955",
+      "reason": "bc-0, bc-1, class-word moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year"
+    },
+    {
+      "id": "trade-transporter-1964/bc-oakalla-1973",
+      "reason": "bc-0, bc-1, class-word moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year"
+    },
+    {
+      "id": "trade-transporter-1979/default",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "trade-transporter-1979/bc-acme-1979",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "trade-transporter-1979/bc-hisigns-1982",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "trade-transporter-flag/default",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “TRANSPORTER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "trade-transporter-flag/bc-astro-3",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “TRANSPORTER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "trade-transporter-flag/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “TRANSPORTER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "trade-transporter-flag/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “TRANSPORTER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "industrial-logging-pf-1938/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "industrial-logging-1963/default",
+      "reason": "province moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial; added lines expiry “31-8-65”, expiry-word “EXP.”; dropped lines top-legend “EXP. 31-8-65”"
+    },
+    {
+      "id": "industrial-logging-flag/default",
+      "reason": "sample or options changed; serial-left, serial-right moved from bc-astro-3 to bc-astro-4; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "industrial-logging-flag/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "industrial-logging-flag/bc-astro-3",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "industrial-logging-flag/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "industrial-restricted/default",
+      "reason": "sample or options changed; serial moved from bc-astro-3 to bc-astro-4; added lines class-word “RESTRICTED”; typeface text changed"
+    },
+    {
+      "id": "industrial-restricted/bc-waldale",
+      "reason": "letter outlines corrected in serial; added lines class-word “RESTRICTED”; typeface text changed"
+    },
+    {
+      "id": "industrial-off-road/default",
+      "reason": "letter outlines corrected in serial"
+    },
+    {
+      "id": "industrial-sa-1973/default",
+      "reason": "century, province-left, province-right, top-legend moved from bc-legend-1973 to bc-class-1964; year moved from bc-legend-1973 to bc-class-1964-year; letter outlines corrected in serial"
+    },
+    {
+      "id": "industrial-sa-1976/default",
+      "reason": "century, top-legend moved from bc-legend-1973 to bc-class-1964; year moved from bc-legend-1973 to bc-class-1964-year; letter outlines corrected in province"
+    },
+    {
+      "id": "industrial-sa-1979/default",
+      "reason": "province-left, province-right moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "industrial-sa-1979/bc-acme-1979",
+      "reason": "province-left, province-right moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "industrial-sa-1979/bc-hisigns-1982",
+      "reason": "province-left, province-right moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "industrial-sa-flag/default",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "industrial-sa-flag/bc-astro-3",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "industrial-sa-flag/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "industrial-sa-flag/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "carrier-pwd-1928/default",
+      "reason": "pwd, year moved from bc-legend-1924 to bc-class-1955; permit, special moved from bc-legend-1924 to municipal-stamp-condensed; letter outlines corrected in serial; added lines province-left “BRITISH”, province-right “COLUMBIA”; dropped lines province “BRITISH COLUMBIA”"
+    },
+    {
+      "id": "carrier-pc-1934/default",
+      "reason": "letter outlines corrected in class, serial; added lines licence “P.C.LICENCE”, province “B.C.”, year “1934”; dropped lines licence “P.C. LICENCE”, province-year “B.C. ‒ 1934”"
+    },
+    {
+      "id": "carrier-cl-1936/default",
+      "reason": "letter outlines corrected in legend; added lines serial-number “10784”, serial-prefix “F”; dropped lines serial-left “F”, serial-right “10784”"
+    },
+    {
+      "id": "carrier-cl-1946/default",
+      "reason": "letter outlines corrected in legend; added lines serial-number “83255”, serial-prefix “G”; dropped lines serial-left “G”, serial-right “83255”"
+    },
+    {
+      "id": "carrier-cl-1951/default",
+      "reason": "legend moved from bc-legend-1955 to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "carrier-cl-1951/bc-oakalla-1955",
+      "reason": "legend moved from bc-legend-1955 to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "carrier-cl-1951/bc-early-1940",
+      "reason": "legend moved from bc-legend-1955 to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "carrier-mc-1975/default",
+      "reason": "province moved from bc-legend-1973 to bc-class-1964; letter outlines corrected in serial; added lines class-carrier “CARRIER”, class-motor “MOTOR”, year “1977”; dropped lines class “MOTOR CARRIER 1977”"
+    },
+    {
+      "id": "carrier-mc-1982/default",
+      "reason": "class, province, year moved from bc-legend-hisigns to bc-class-1955; letter outlines corrected in serial"
+    },
+    {
+      "id": "carrier-mc-1982/bc-hisigns-1982",
+      "reason": "class, province, year moved from bc-legend-hisigns to bc-class-1955; letter outlines corrected in serial"
+    },
+    {
+      "id": "carrier-mc-1982/bc-acme-1979",
+      "reason": "class, province, year moved from bc-legend-hisigns to bc-class-1955; letter outlines corrected in serial"
+    },
+    {
+      "id": "carrier-mc-1985/default",
+      "reason": "sample or options changed; serial-left, serial-right moved from bc-astro-3 to bc-astro-4; added lines class “MOTOR CARRIER”, province “British Columbia”; dropped lines year “85”; typeface text changed"
+    },
+    {
+      "id": "carrier-mc-1985/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class “MOTOR CARRIER”, province “British Columbia”; dropped lines year “85”; typeface text changed"
+    },
+    {
+      "id": "carrier-mc-1985/bc-astro-3",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class “MOTOR CARRIER”, province “British Columbia”; dropped lines year “85”; typeface text changed"
+    },
+    {
+      "id": "carrier-mc-1985/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class “MOTOR CARRIER”, province “British Columbia”; dropped lines year “85”; typeface text changed"
+    },
+    {
+      "id": "carrier-mc-1988/default",
+      "reason": "sample or options changed; serial-left, serial-right moved from bc-astro-3 to bc-astro-4; added lines class-0 “MOTOR CARRIER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "carrier-mc-1988/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-0 “MOTOR CARRIER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "carrier-mc-1988/bc-astro-3",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-0 “MOTOR CARRIER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "carrier-mc-1988/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-0 “MOTOR CARRIER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "carrier-mc-1995/default",
+      "reason": "sample or options changed; serial-left, serial-right moved from bc-astro-3 to bc-astro-4; added lines class-0 “MOTOR CARRIER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "carrier-mc-1995/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-0 “MOTOR CARRIER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "carrier-mc-1995/bc-astro-3",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-0 “MOTOR CARRIER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "carrier-mc-1995/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-0 “MOTOR CARRIER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "carrier-mc-taxi/default",
+      "reason": "sample or options changed; serial moved from bc-astro-3 to bc-astro-4; added lines class-0 “MOTOR CARRIER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "carrier-mc-taxi/bc-astro-4",
+      "reason": "letter outlines corrected in serial; added lines class-0 “MOTOR CARRIER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "carrier-mc-taxi/bc-astro-3",
+      "reason": "letter outlines corrected in serial; added lines class-0 “MOTOR CARRIER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "carrier-mc-taxi/bc-waldale",
+      "reason": "letter outlines corrected in serial; added lines class-0 “MOTOR CARRIER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "carrier-passenger-2005/default",
+      "reason": "sample or options changed; serial moved from bc-waldale to bc-astro-4"
+    },
+    {
+      "id": "carrier-passenger-2010/default",
+      "reason": "sample or options changed; serial-left, serial-right moved from bc-waldale to bc-astro-4"
+    },
+    {
+      "id": "carrier-fuel-1961/default",
+      "reason": "class, expiry moved from bc-legend-1955 to bc-class-1964"
+    },
+    {
+      "id": "carrier-fuel-1969/default",
+      "reason": "expiry, province moved from bc-legend-1964 to bc-class-1964; added lines serial “MF 8-193”; dropped lines serial “MF8-193”"
+    },
+    {
+      "id": "carrier-prorate-1962/default",
+      "reason": "province, year moved from bc-legend-1955 to bc-class-1955"
+    },
+    {
+      "id": "carrier-prorate-1964/default",
+      "reason": "province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year"
+    },
+    {
+      "id": "carrier-prorate-1972/default",
+      "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+    },
+    {
+      "id": "carrier-prorate-1972/bc-oakalla-1970",
+      "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+    },
+    {
+      "id": "carrier-prorate-1972/bc-oakalla-1955",
+      "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+    },
+    {
+      "id": "carrier-prorate-1972/bc-oakalla-1973",
+      "reason": "century, province-left, province-right, top-legend moved from bc-legend-1964 to bc-class-1964; year moved from bc-legend-1964 to bc-class-1964-year; letter outlines corrected in serial"
+    },
+    {
+      "id": "carrier-prorate-1979/default",
+      "reason": "sample or options changed; century, province, year moved from bc-legend-acme to bc-class-1979; top-legend moved from bc-legend-acme to municipal-stamp-wide; added lines serial “P14·585”; dropped lines serial “P18·262”"
+    },
+    {
+      "id": "carrier-prorate-1979/bc-acme-1979",
+      "reason": "sample or options changed; century, province, year moved from bc-legend-acme to bc-class-1979; top-legend moved from bc-legend-acme to municipal-stamp-wide; added lines serial “P14·585”; dropped lines serial “P18·262”"
+    },
+    {
+      "id": "carrier-prorate-1981/default",
+      "reason": "top-legend moved from bc-legend-acme to bc-class-1964; province-left, province-right moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "carrier-prorate-1981/bc-acme-1979",
+      "reason": "top-legend moved from bc-legend-acme to bc-class-1964; province-left, province-right moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "carrier-prorate-1981/bc-hisigns-1982",
+      "reason": "top-legend moved from bc-legend-acme to bc-class-1964; province-left, province-right moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "carrier-prorate-flag-1985/default",
+      "reason": "sample or options changed; serial-left, serial-right moved from bc-astro-3 to bc-astro-4; added lines slogan “Beautiful British Columbia”; dropped lines year “85”; typeface text changed"
+    },
+    {
+      "id": "carrier-prorate-flag-1985/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; dropped lines year “85”; typeface text changed"
+    },
+    {
+      "id": "carrier-prorate-flag-1985/bc-astro-3",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; dropped lines year “85”; typeface text changed"
+    },
+    {
+      "id": "carrier-prorate-flag-1985/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; dropped lines year “85”; typeface text changed"
+    },
+    {
+      "id": "carrier-prorate-flag-1989/default",
+      "reason": "sample or options changed; serial-left, serial-right moved from bc-astro-3 to bc-astro-4; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "carrier-prorate-flag-1989/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "carrier-prorate-flag-1989/bc-astro-3",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "carrier-prorate-flag-1989/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "carrier-prorate-apportioned/default",
+      "reason": "sample or options changed; serial-left, serial-right moved from bc-astro-3 to bc-astro-4; added lines class-word “APPORTIONED”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "carrier-prorate-apportioned/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “APPORTIONED”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "carrier-prorate-apportioned/bc-astro-3",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “APPORTIONED”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "carrier-prorate-apportioned/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “APPORTIONED”, province-left “British”, province-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "carrier-reciprocity-1963/default",
+      "reason": "class, province moved from bc-legend-1955 to bc-class-1955"
+    },
+    {
+      "id": "carrier-reciprocity-1973/default",
+      "reason": "class, province moved from bc-legend-1973 to bc-class-1955; year moved from bc-legend-1973 to bc-class-1964-year"
+    },
+    {
+      "id": "carrier-reciprocity-1980/default",
+      "reason": "class, month, province, year moved from bc-legend-acme to bc-class-1979; letter outlines corrected in serial"
+    },
+    {
+      "id": "carrier-temporary-x/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "parks-kermode/default",
+      "reason": "letter outlines corrected in serial; typeface text changed"
+    },
+    {
+      "id": "parks-purcell/default",
+      "reason": "letter outlines corrected in serial; typeface text changed"
+    },
+    {
+      "id": "parks-porteau/default",
+      "reason": "letter outlines corrected in serial; typeface text changed"
+    },
+    {
+      "id": "parks-prototype/default",
+      "reason": "letter outlines corrected in serial; typeface text changed"
+    },
+    {
+      "id": "olympic-passenger/default",
+      "reason": "letter outlines corrected in serial-left, serial-right; typeface text changed"
+    },
+    {
+      "id": "olympic-truck/default",
+      "reason": "letter outlines corrected in serial-left, serial-right; typeface text changed"
+    },
+    {
+      "id": "olympic-farm/default",
+      "reason": "letter outlines corrected in serial-left, serial-right; typeface text changed"
+    },
+    {
+      "id": "olympic-trailer/default",
+      "reason": "letter outlines corrected in serial-left, serial-right; typeface text changed"
+    },
+    {
+      "id": "olympic-motorcycle/default",
+      "reason": "letter outlines corrected in serial-left, serial-right; typeface text changed"
+    },
+    {
+      "id": "olympic-utility/default",
+      "reason": "letter outlines corrected in serial-left, serial-right; typeface text changed"
+    },
+    {
+      "id": "veteran-passenger/default",
+      "reason": "letter outlines corrected in serial; added lines legend-left “British”, legend-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "veteran-passenger-dual/default",
+      "reason": "letter outlines corrected in serial; added lines legend-left “British”, legend-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "veteran-truck/default",
+      "reason": "letter outlines corrected in serial; added lines legend-left “British”, legend-right “Columbia”; typeface text changed"
+    },
+    {
+      "id": "veteran-motorcycle/default",
+      "reason": "letter outlines corrected in serial; added lines legend-1 “British”, legend-2 “Columbia”; typeface text changed"
+    },
+    {
+      "id": "memorial-passenger/default",
+      "reason": "letter outlines corrected in serial; typeface text changed"
+    },
+    {
+      "id": "memorial-truck/default",
+      "reason": "letter outlines corrected in serial; typeface text changed"
+    },
+    {
+      "id": "memorial-keepsake/default",
+      "reason": "letter outlines corrected in serial; typeface text changed"
+    },
+    {
+      "id": "collector-passenger/default",
+      "reason": "letter outlines corrected in serial-left, serial-right"
+    },
+    {
+      "id": "collector-passenger/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right"
+    },
+    {
+      "id": "collector-passenger/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right"
+    },
+    {
+      "id": "collector-passenger-dual/default",
+      "reason": "letter outlines corrected in serial-left, serial-right"
+    },
+    {
+      "id": "collector-multi/default",
+      "reason": "letter outlines corrected in serial-left, serial-right"
+    },
+    {
+      "id": "collector-multi/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right"
+    },
+    {
+      "id": "collector-multi/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right"
+    },
+    {
+      "id": "collector-motorcycle/default",
+      "reason": "letter outlines corrected in serial-left, serial-right"
+    },
+    {
+      "id": "collector-motorcycle/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right"
+    },
+    {
+      "id": "collector-motorcycle/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right"
+    },
+    {
+      "id": "collector-motorcycle-multi/default",
+      "reason": "letter outlines corrected in serial-left, serial-right"
+    },
+    {
+      "id": "collector-motorcycle-multi/bc-astro-4",
+      "reason": "letter outlines corrected in serial-left, serial-right"
+    },
+    {
+      "id": "collector-motorcycle-multi/bc-waldale",
+      "reason": "letter outlines corrected in serial-left, serial-right"
+    },
+    {
+      "id": "antique-1966/default",
+      "reason": "letter outlines corrected in legend-top; added lines legend-bottom “BRITISH”, legend-bottom-right “COLUMBIA”; dropped lines legend-bottom “BRITISH COLUMBIA”"
+    },
+    {
+      "id": "antique-1975/default",
+      "reason": "letter outlines corrected in legend-top, serial (source or fit only); added lines legend-bottom “BRITISH”, legend-bottom-right “COLUMBIA”; dropped lines legend-bottom “BRITISH COLUMBIA”"
+    },
+    {
+      "id": "antique-1975-open-hubs/default",
+      "reason": "serial moved from bc-oakalla-1973 to bc-vintage-oval; letter outlines corrected in legend-bottom, legend-top"
+    },
+    {
+      "id": "antique-prototype-91/default",
+      "reason": "added lines serial “11”; typeface text changed"
+    },
+    {
+      "id": "antique-motorcycle/default",
+      "reason": "sample or options changed; legend-bottom, legend-top moved from bc-legend-1964 to bc-legend-1973; added lines serial-class “BC”, serial-gap “ ”, serial-number “5”; dropped lines serial “BC 5”"
+    },
+    {
+      "id": "antique-motorcycle/bc-waldale",
+      "reason": "legend-bottom, legend-top moved from bc-legend-1964 to bc-legend-1973; letter outlines corrected in serial"
+    },
+    {
+      "id": "personalized-1979/default",
+      "reason": "serial moved from bc-acme-1979 to bc-personalized-acme; dropped lines legend-top “BEAUTIFUL”"
+    },
+    {
+      "id": "personalized-astro/default",
+      "reason": "serial moved from bc-astro-4 to bc-astro-3; dropped lines legend-top “BEAUTIFUL”"
+    },
+    {
+      "id": "personalized-reversed/default",
+      "reason": "serial moved from bc-astro-4 to bc-astro-3; dropped lines legend-top “BEAUTIFUL”"
+    },
+    {
+      "id": "personalized-waldale/default",
+      "reason": "letter outlines corrected in serial; dropped lines legend-top “BEAUTIFUL”"
+    },
+    {
+      "id": "personalized-sample/default",
+      "reason": "serial moved from bc-astro-4 to bc-astro-3; dropped lines legend-top “BEAUTIFUL”"
+    },
+    {
+      "id": "personalized-motorcycle/default",
+      "reason": "letter outlines corrected in serial; dropped lines legend-top “BEAUTIFUL”"
+    },
+    {
+      "id": "personalized-motorcycle/bc-waldale",
+      "reason": "letter outlines corrected in serial; dropped lines legend-top “BEAUTIFUL”"
+    },
+    {
+      "id": "personalized-motorcycle-prototype/default",
+      "reason": "serial moved from bc-astro-4 to bc-astro-3; dropped lines legend-top “BEAUTIFUL”"
+    },
+    {
+      "id": "consular-1967/default",
+      "reason": "legend-consul moved from bc-oakalla-1955 to bc-consul-prefix; letter outlines corrected in legend-top, year-left, year-right; added lines legend-bottom “BRITISH”, legend-bottom-right “COLUMBIA”; dropped lines legend-bottom “BRITISH COLUMBIA”"
+    },
+    {
+      "id": "consular-1973/default",
+      "reason": "legend-consul moved from bc-oakalla-1973 to bc-consul-prefix; letter outlines corrected in legend-bottom, legend-top"
+    },
+    {
+      "id": "consular-1979/default",
+      "reason": "letter outlines corrected in legend-left, legend-right, legend-top, serial"
+    },
+    {
+      "id": "consular-flag/default",
+      "reason": "sample or options changed; serial moved from bc-astro-4 to bc-astro-3; added lines legend-consul “CONSUL”, slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "consular-flag/bc-astro-4",
+      "reason": "letter outlines corrected in serial; added lines legend-consul “CONSUL”, slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "consular-flag/bc-waldale",
+      "reason": "letter outlines corrected in serial; added lines legend-consul “CONSUL”, slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "consular-red/default",
+      "reason": "letter outlines corrected in serial-left, serial-right; typeface text changed"
+    },
+    {
+      "id": "ham-radio-1963/default",
+      "reason": "letter outlines corrected in province, serial, year"
+    },
+    {
+      "id": "ham-radio-1964/default",
+      "reason": "letter outlines corrected in province, serial, slogan, year"
+    },
+    {
+      "id": "ham-radio-1965/default",
+      "reason": "letter outlines corrected in province-left, province-right, serial, slogan, year"
+    },
+    {
+      "id": "ham-radio-1968/default",
+      "reason": "letter outlines corrected in century, province-left, province-right, serial, slogan, year"
+    },
+    {
+      "id": "ham-radio-1969/default",
+      "reason": "letter outlines corrected in century, province-left, province-right, serial, slogan, year"
+    },
+    {
+      "id": "ham-radio-1970/default",
+      "reason": "letter outlines corrected in province-left, province-right, serial, slogan"
+    },
+    {
+      "id": "ham-radio-1973/default",
+      "reason": "letter outlines corrected in province, serial, slogan"
+    },
+    {
+      "id": "ham-radio-1979/default",
+      "reason": "letter outlines corrected in province-left, province-right, slogan"
+    },
+    {
+      "id": "ham-radio-1979/bc-acme-1979",
+      "reason": "letter outlines corrected in province-left, province-right, slogan"
+    },
+    {
+      "id": "ham-radio-1979/bc-hisigns-1982",
+      "reason": "letter outlines corrected in province-left, province-right, serial, slogan"
+    },
+    {
+      "id": "ham-radio-1986-flag/default",
+      "reason": "sample or options changed; serial moved from bc-astro-4 to bc-astro-3; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "ham-radio-1986-flag/bc-astro-3",
+      "reason": "letter outlines corrected in serial; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "ham-radio-1986-flag/bc-astro-4",
+      "reason": "letter outlines corrected in serial; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "ham-radio-1986-flag/bc-astro-1",
+      "reason": "letter outlines corrected in serial; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "ham-radio-1986-flag/bc-astro-2",
+      "reason": "letter outlines corrected in serial; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "ham-radio-2002-flag/default",
+      "reason": "serial moved from bc-waldale to bc-astro-3; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "ham-radio-2014-flag/default",
+      "reason": "letter outlines corrected in serial; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "ham-radio-booster/default",
+      "reason": "serial moved from bc-legend-condensed to bc-call-sign-booster"
+    },
+    {
+      "id": "official-victoria-1913/default",
+      "reason": "lic-veh-0, lic-veh-1, lic-veh-2, lic-veh-3, lic-veh-4, lic-veh-5, victoria-0, victoria-1, victoria-2, victoria-3, victoria-4, victoria-5, victoria-6, victoria-7 moved from bc-legend-condensed to municipal-stamp-box-heavy; serial moved from bc-porcelain-1913 to bc-porcelain-victoria-1913"
+    },
+    {
+      "id": "official-foreign-1924/default",
+      "reason": "letter outlines corrected in province, serial, year"
+    },
+    {
+      "id": "official-doctor-1930/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "official-doctor-1931/default",
+      "reason": "sample or options changed; year moved from bc-straight-1928 to bc-date-1931; serial moved from bc-straight-1928 to bc-tacey-1924; letter outlines corrected in province"
+    },
+    {
+      "id": "official-doctor-1931/bc-tacey-1924",
+      "reason": "year moved from bc-straight-1928 to bc-date-1931; letter outlines corrected in province, serial"
+    },
+    {
+      "id": "official-doctor-1931/bc-straight-1928",
+      "reason": "year moved from bc-straight-1928 to bc-date-1931; letter outlines corrected in province, serial"
+    },
+    {
+      "id": "official-doctor-1936/default",
+      "reason": "letter outlines corrected in province, year-units"
+    },
+    {
+      "id": "official-doctor-pn-1938/default",
+      "reason": "letter outlines corrected in province"
+    },
+    {
+      "id": "official-doctor-pn-1940/default",
+      "reason": "letter outlines corrected in province, serial (source or fit only)"
+    },
+    {
+      "id": "official-pw-1938/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "official-pw-1940/default",
+      "reason": "letter outlines corrected in province, serial (source or fit only)"
+    },
+    {
+      "id": "official-government-1948/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "official-defence-1941/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "official-defence-motorcycle/default",
+      "reason": "letter outlines corrected in serial"
+    },
+    {
+      "id": "official-defence-1949/default",
+      "reason": "letter outlines corrected in province"
+    },
+    {
+      "id": "official-defence-1952/default",
+      "reason": "letter outlines corrected in province, serial (source or fit only), year (source or fit only)"
+    },
+    {
+      "id": "official-defence-1955/default",
+      "reason": "letter outlines corrected in province, year"
+    },
+    {
+      "id": "official-defence-1964/default",
+      "reason": "letter outlines corrected in province, slogan, year"
+    },
+    {
+      "id": "official-defence-1965/default",
+      "reason": "letter outlines corrected in province-left, province-right, serial, slogan, year"
+    },
+    {
+      "id": "official-defence-1968/default",
+      "reason": "letter outlines corrected in century, province-left, province-right, serial, slogan, year"
+    },
+    {
+      "id": "official-defence-canada/default",
+      "reason": "country moved from bc-legend-1964 to bc-corrected-federal-country; letter outlines corrected in serial"
+    },
+    {
+      "id": "official-defence-esquimalt/default",
+      "reason": "letter outlines corrected in base, dnd"
+    },
+    {
+      "id": "official-defence-comox/default",
+      "reason": "sample or options changed; letter outlines corrected in base, serial, service; added lines year-left-0 “1”, year-left-1 “9”, year-left-2 “5”, year-left-3 “6”, year-right-0 “1”, year-right-1 “9”, year-right-2 “5”, year-right-3 “6”"
+    },
+    {
+      "id": "official-parks-1927/default",
+      "reason": "letter outlines corrected in province, serial, year"
+    },
+    {
+      "id": "official-parks-1927/bc-straight-1928",
+      "reason": "letter outlines corrected in province, serial, year"
+    },
+    {
+      "id": "official-parks-1927/bc-tacey-1924",
+      "reason": "letter outlines corrected in province, serial, year"
+    },
+    {
+      "id": "official-parks-1930/default",
+      "reason": "letter outlines corrected in province, serial"
+    },
+    {
+      "id": "official-parks-1936/default",
+      "reason": "letter outlines corrected in province, year-units; added lines serial “CF·543”; dropped lines serial “CF-543”"
+    },
+    {
+      "id": "events-royal-1994/default",
+      "reason": "serial moved from bc-astro-4 to bc-astro-3"
+    },
+    {
+      "id": "events-royal-1994-prototype/default",
+      "reason": "letter outlines corrected in serial"
+    },
+    {
+      "id": "events-apec-1997-military/default",
+      "reason": "letter outlines corrected in serial (source or fit only)"
+    },
+    {
+      "id": "events-apec-1997-military-maple-leaves/default",
+      "reason": "letter outlines corrected in serial (source or fit only)"
+    },
+    {
+      "id": "events-expo86-presentation/default",
+      "reason": "serial-left, serial-right moved from bc-astro-4 to bc-astro-3; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "events-expo86-booster/default",
+      "reason": "typeface text changed"
+    },
+    {
+      "id": "events-expo86-booster-aamva/default",
+      "reason": "typeface text changed"
+    },
+    {
+      "id": "events-expo86-prototype/default",
+      "reason": "serial moved from bc-astro-4 to bc-astro-3; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "events-expo86-souvenir/default",
+      "reason": "letter outlines corrected in city, province"
+    },
+    {
+      "id": "events-expo86-stencil/default",
+      "reason": "letter outlines corrected in serial"
+    },
+    {
+      "id": "events-expo86-concours/default",
+      "reason": "expo, expo-year, serial moved from bc-astro-4 to bc-astro-3; typeface text changed"
+    },
+    {
+      "id": "events-expo86-nwt/default",
+      "reason": "added lines serial-expo “EXPO”, serial-gap “ ”, serial-year-6 “6”, serial-year-8 “8”; dropped lines serial “EXPO 86”"
+    },
+    {
+      "id": "municipal-prov-1963/default",
+      "reason": "serial moved from bc-oakalla-1955 to municipal-stamp-exempt; added lines legend-0 “B.C.-”, legend-1 “63”, legend-2 “MUNICIPAL”; dropped lines legend-0 “B.C.-63”, legend-1 “MUNICIPAL”"
+    },
+    {
+      "id": "municipal-prov-1979/default",
+      "reason": "serial moved from bc-acme-1979 to municipal-stamp-exempt; legend-0, legend-2 moved from bc-legend-1955 to municipal-stamp-medium; legend-1 moved from bc-legend-1955 to municipal-stamp-serial-bold"
+    },
+    {
+      "id": "municipal-prov-1983/default",
+      "reason": "legend-1 moved from bc-legend-1955 to municipal-stamp-condensed-bold; legend-0 moved from bc-legend-1955 to municipal-stamp-medium; letter outlines corrected in serial"
+    },
+    {
+      "id": "municipal-exempt-1963/default",
+      "reason": "legend-0, legend-1 moved from bc-legend-1955 to municipal-stamp-medium; serial moved from bc-oakalla-1955 to municipal-stamp-exempt; added lines stack-2-0 “6”, stack-2-1 “3”; dropped lines stack-0-0 “6”, stack-0-1 “3”"
+    },
+    {
+      "id": "municipal-exempt-1964/default",
+      "reason": "legend-0, legend-1 moved from bc-legend-1955 to municipal-stamp-medium; serial moved from bc-oakalla-1955 to municipal-stamp-exempt; added lines stack-2-0 “6”, stack-2-1 “4”; dropped lines stack-0-0 “6”, stack-0-1 “4”"
+    },
+    {
+      "id": "municipal-exempt-1965/default",
+      "reason": "legend-0, legend-1 moved from bc-legend-1955 to municipal-stamp-medium; serial moved from bc-oakalla-1955 to municipal-stamp-exempt; added lines stack-2-0 “6”, stack-2-1 “5”; dropped lines stack-0-0 “6”, stack-0-1 “5”"
+    },
+    {
+      "id": "municipal-exempt-1966/default",
+      "reason": "legend-0, legend-1 moved from bc-legend-1955 to municipal-stamp-medium; serial moved from bc-oakalla-1955 to municipal-stamp-exempt; added lines stack-2-0 “6”, stack-2-1 “6”; dropped lines stack-0-0 “6”, stack-0-1 “6”"
+    },
+    {
+      "id": "municipal-exempt-1967/default",
+      "reason": "legend-0, legend-1 moved from bc-legend-1955 to municipal-stamp-medium; serial moved from bc-oakalla-1955 to municipal-stamp-exempt; added lines stack-2-0 “6”, stack-2-1 “7”; dropped lines stack-0-0 “6”, stack-0-1 “7”"
+    },
+    {
+      "id": "municipal-exempt-1968/default",
+      "reason": "legend-0, legend-1 moved from bc-legend-1955 to municipal-stamp-medium; serial moved from bc-oakalla-1955 to municipal-stamp-exempt; added lines stack-2-0 “6”, stack-2-1 “8”; dropped lines stack-0-0 “6”, stack-0-1 “8”"
+    },
+    {
+      "id": "municipal-exempt-1969/default",
+      "reason": "legend-0, legend-1 moved from bc-legend-1955 to municipal-stamp-medium; serial moved from bc-oakalla-1955 to municipal-stamp-exempt; added lines stack-2-0 “6”, stack-2-1 “9”; dropped lines stack-0-0 “6”, stack-0-1 “9”"
+    },
+    {
+      "id": "municipal-exempt-1970/default",
+      "reason": "legend-0, legend-1 moved from bc-legend-1955 to municipal-stamp-medium; serial moved from bc-oakalla-1955 to municipal-stamp-exempt; added lines stack-2-0 “7”, stack-2-1 “0”; dropped lines stack-0-0 “7”, stack-0-1 “0”"
+    },
+    {
+      "id": "municipal-exempt-1971/default",
+      "reason": "legend-0, legend-1 moved from bc-legend-1955 to municipal-stamp-medium; serial moved from bc-oakalla-1955 to municipal-stamp-exempt; added lines stack-2-0 “7”, stack-2-1 “1”; dropped lines stack-0-0 “7”, stack-0-1 “1”"
+    },
+    {
+      "id": "municipal-exempt-1972/default",
+      "reason": "legend-0, legend-1 moved from bc-legend-1955 to municipal-stamp-medium; serial moved from bc-oakalla-1955 to municipal-stamp-exempt; added lines stack-2-0 “7”, stack-2-1 “2”; dropped lines stack-0-0 “7”, stack-0-1 “2”"
+    },
+    {
+      "id": "municipal-exempt-1973/default",
+      "reason": "legend-0, legend-1 moved from bc-legend-1955 to municipal-stamp-medium; serial moved from bc-oakalla-1955 to municipal-stamp-exempt; added lines stack-2-0 “7”, stack-2-1 “3”; dropped lines stack-0-0 “7”, stack-0-1 “3”"
+    },
+    {
+      "id": "municipal-exempt-1974/default",
+      "reason": "legend-0, legend-1, legend-3 moved from bc-legend-1955 to municipal-stamp-medium; legend-2 moved from bc-legend-1955 to municipal-stamp-serial-bold; serial moved from bc-oakalla-1955 to municipal-stamp-exempt"
+    },
+    {
+      "id": "municipal-city-agassiz/default",
+      "reason": "legend-2 moved from municipal-legend to municipal-stamp-condensed; legend-1 moved from municipal-legend to municipal-stamp-date-narrow; legend-0 moved from municipal-legend to municipal-stamp-narrow; serial moved from municipal-serial to municipal-stamp-serial-open"
+    },
+    {
+      "id": "municipal-city-alberni/default",
+      "reason": "legend-0 moved from municipal-legend to municipal-stamp-date-wide; legend-1 moved from municipal-legend to municipal-stamp-wide; serial moved from municipal-serial to municipal-stamp-serial"
+    },
+    {
+      "id": "municipal-city-burnaby/default",
+      "reason": "legend-1 moved from municipal-legend to municipal-stamp-arched; legend-0 moved from municipal-legend to municipal-stamp-serial-bold; serial moved from municipal-serial to municipal-stamp-clarendon"
+    },
+    {
+      "id": "municipal-city-chilliwack/default",
+      "reason": "serial moved from bc-early-1940 to municipal-stamp-fat-oval; legend-0, legend-1, legend-3 moved from municipal-legend to municipal-stamp-box; legend-2, legend-4 moved from municipal-legend to municipal-stamp-date-box; added lines stack-5-0 “H”, stack-5-1 “A”, stack-5-2 “L”, stack-5-3 “F”; dropped lines stack-0-0 “H”, stack-0-1 “A”, stack-0-2 “L”, stack-0-3 “F”"
+    },
+    {
+      "id": "municipal-city-coquitlam/default",
+      "reason": "legend-1 moved from municipal-legend to municipal-stamp-condensed; legend-0 moved from municipal-legend to municipal-stamp-date-wide; serial moved from municipal-serial to municipal-stamp-serial; added lines legend-2 “1”, legend-3 “ST”, legend-4 “HALF”; dropped lines legend-2 “1ST”, legend-3 “HALF”"
+    },
+    {
+      "id": "municipal-city-delta/default",
+      "reason": "legend-0 moved from municipal-legend to municipal-stamp-date-wide; legend-1 moved from municipal-legend to municipal-stamp-wide; serial moved from municipal-serial to municipal-stamp-serial; added lines legend-2 “2ND. HALF”; dropped lines legend-2 “2ND.HALF”"
+    },
+    {
+      "id": "municipal-city-langley/default",
+      "reason": "serial moved from bc-early-1940 to municipal-stamp-block; legend-4 moved from bc-legend-1940 to municipal-stamp-box; legend-0, legend-1 moved from bc-legend-1940 to municipal-stamp-box-wide; legend-2, legend-3 moved from bc-legend-1940 to municipal-stamp-date-box"
+    },
+    {
+      "id": "municipal-city-maple-ridge/default",
+      "reason": "legend-2, legend-3 moved from municipal-legend to municipal-stamp-condensed; legend-0, legend-1 moved from municipal-legend to municipal-stamp-medium; serial moved from municipal-serial to municipal-stamp-serial; added lines legend-4 “1ST. HALF”; dropped lines legend-4 “1ST.HALF”"
+    },
+    {
+      "id": "municipal-city-matsqui/default",
+      "reason": "legend-1 moved from municipal-legend to municipal-stamp-arched; legend-0 moved from municipal-legend to municipal-stamp-date-wide; serial moved from municipal-serial to municipal-stamp-serial; added lines legend-2 “1ST. HALF”; dropped lines legend-2 “1ST.HALF”"
+    },
+    {
+      "id": "municipal-city-mission/default",
+      "reason": "legend-0 moved from municipal-legend to municipal-stamp-date-wide; legend-1 moved from municipal-legend to municipal-stamp-extended; serial moved from municipal-serial to municipal-stamp-serial; added lines legend-2 “1ST. HALF”; dropped lines legend-2 “1ST.HALF”"
+    },
+    {
+      "id": "municipal-city-nanaimo/default",
+      "reason": "legend-1 moved from bc-legend-1940 to municipal-stamp-condensed; legend-0 moved from bc-legend-1940 to municipal-stamp-nanaimo; added lines legend-2 “FEE $1.00”, legend-3 “1946”, serial “472”; dropped lines font-legend-0 “FEE $1.00”, legend-2 “1946”; typeface text changed"
+    },
+    {
+      "id": "municipal-city-new-westminster/default",
+      "reason": "serial moved from bc-early-1940 to municipal-stamp-didone; rotated-legend moved from bc-legend-1940 to municipal-stamp-condensed; added lines legend-2 “CITY OF”, legend-4 “NEW WESTMINSTER”, legend-5 “1946”, rotated-legend “1”, rotated-legend “ST.”; dropped lines legend-0 “CITY OF”, legend-1 “NEW WESTMINSTER”, legend-2 “- 1946 -”, rotated-legend “1ST”"
+    },
+    {
+      "id": "municipal-city-north-vancouver/default",
+      "reason": "serial moved from bc-early-1940 to municipal-stamp-block-slab; rotated-legend, rotated-legend moved from bc-legend-1940 to municipal-stamp-narrow; added lines legend-1 “CITY OF”, legend-3 “NORTH VANCOUVER”, legend-4 “1935”; dropped lines legend-0 “CITY OF”, legend-1 “NORTH VANCOUVER”, legend-2 “- 1935 -”"
+    },
+    {
+      "id": "municipal-city-port-alberni/default",
+      "reason": "rotated-legend moved from municipal-legend to municipal-stamp-serial; serial moved from municipal-serial to municipal-stamp-clarendon; added lines legend-1 “P”, legend-2 “T”, legend-3 “.ALBERNI”, legend-4 “VEHICLE”; dropped lines legend-0 “P”, legend-1 “T”, legend-2 “.ALBERNI”, legend-3 “VEHICLE”"
+    },
+    {
+      "id": "municipal-city-port-coquitlam/default",
+      "reason": "legend-0, legend-4 moved from municipal-legend to municipal-stamp-box; legend-1 moved from municipal-legend to municipal-stamp-condensed; legend-2, legend-3 moved from municipal-legend to municipal-stamp-date-box; serial moved from municipal-serial to municipal-stamp-block"
+    },
+    {
+      "id": "municipal-city-port-moody/default",
+      "reason": "stack-0-0, stack-0-1, stack-0-2, stack-0-3 moved from municipal-legend to municipal-stamp-serial-bold; serial moved from municipal-serial to municipal-stamp-block-flat3; added lines legend-1 “VEHICLE”, legend-2 “SECOND”, legend-3 “HALF”, legend-4 “PORT MOODY”; dropped lines legend-0 “VEHICLE”, legend-1 “SECOND”, legend-2 “HALF”, legend-3 “PORT MOODY”"
+    },
+    {
+      "id": "municipal-city-powell-river/default",
+      "reason": "rotated-legend moved from municipal-legend to municipal-stamp-serial; serial moved from municipal-serial to municipal-stamp-block; added lines legend-1 “P”, legend-2 “OWELL”, legend-3 “R”, legend-4 “IVER”, legend-5 “1”, legend-6 “ST”, legend-7 “HALF”; dropped lines legend-0 “POWELL RIVER”, legend-1 “1ST HALF”"
+    },
+    {
+      "id": "municipal-city-prince-george/default",
+      "reason": "serial moved from municipal-prince-george-digits to municipal-stamp-clarendon; rotated-legend moved from municipal-prince-george-digits to municipal-stamp-serial-bold; added lines legend-1 “PRINCE”, legend-2 “GEORGE”, legend-3 “VEHICLE”; dropped lines legend-0 “PRINCE”, legend-1 “GEORGE”, legend-2 “VEHICLE”"
+    },
+    {
+      "id": "municipal-city-prince-george-1962/default",
+      "reason": "serial moved from municipal-prince-george-digits to municipal-stamp-clarendon; legend-0 moved from municipal-prince-george-digits to municipal-stamp-date-wide; legend-1 moved from municipal-prince-george-tall to municipal-stamp-condensed; legend-2 moved from municipal-prince-george-tall to municipal-stamp-medium"
+    },
+    {
+      "id": "municipal-city-richmond/default",
+      "reason": "legend-0 moved from municipal-legend to municipal-stamp-date-wide; legend-1 moved from municipal-legend to municipal-stamp-medium; serial moved from municipal-serial to municipal-stamp-serial; added lines legend-2 “2ND. HALF”; dropped lines legend-2 “2ND.HALF”"
+    },
+    {
+      "id": "municipal-city-saanich/default",
+      "reason": "stack-0-0, stack-0-1, stack-0-2, stack-0-3 moved from municipal-legend to municipal-stamp-serial-bold; serial moved from municipal-serial to municipal-stamp-block-flat3; added lines legend-1 “VEHICLE”, legend-2 “1ST”, legend-3 “HALF”, legend-4 “SAANICH”; dropped lines legend-0 “VEHICLE”, legend-1 “1ST”, legend-2 “HALF”, legend-3 “SAANICH”"
+    },
+    {
+      "id": "municipal-city-sumas/default",
+      "reason": "legend-1 moved from municipal-legend to municipal-stamp-arched; legend-0 moved from municipal-legend to municipal-stamp-date-wide; serial moved from municipal-serial to municipal-stamp-serial; added lines legend-2 “1ST. HALF”; dropped lines legend-2 “1ST.HALF”"
+    },
+    {
+      "id": "municipal-city-surrey/default",
+      "reason": "serial moved from bc-early-1940 to municipal-stamp-block; legend-4 moved from bc-legend-1940 to municipal-stamp-box; legend-0 moved from bc-legend-1940 to municipal-stamp-box-heavy; legend-1 moved from bc-legend-1940 to municipal-stamp-box-wide; legend-2, legend-3 moved from bc-legend-1940 to municipal-stamp-date-box"
+    },
+    {
+      "id": "municipal-city-trail/default",
+      "reason": "stack-0-0, stack-0-1, stack-0-2, stack-0-3 moved from municipal-legend to municipal-stamp-serial-bold; serial moved from municipal-serial to municipal-stamp-block; added lines legend-1 “EXPRESS & DRAY”, legend-2 “LICENSE”, legend-3 “TRAIL-B.C.”; dropped lines legend-0 “LICENSE”, legend-1 “TRAIL-B.C.”; typeface text changed"
+    },
+    {
+      "id": "municipal-city-victoria/default",
+      "reason": "serial moved from municipal-serial to municipal-stamp-block-slab; added lines legend-0 “VICTORIA.B.C.”, legend-1 “A”, legend-2 “66208”, stack-3-0 “1”, stack-3-1 “9”, stack-3-2 “5”, stack-3-3 “8”; dropped lines legend-0 “A”, legend-1 “66208”, stack-0-0 “1”, stack-0-1 “9”, stack-0-2 “5”, stack-0-3 “8”; typeface text changed"
+    },
+    {
+      "id": "municipal-city-west-vancouver/default",
+      "reason": "stack-0-0, stack-0-1, stack-0-2, stack-0-3 moved from municipal-legend to municipal-stamp-serial-bold; serial moved from municipal-serial to municipal-stamp-block-slab; added lines legend-1 “VEHICLE”, legend-2 “1ST”, legend-3 “HALF”, legend-4 “WEST VANCOUVER”; dropped lines legend-0 “VEHICLE”, legend-1 “1ST”, legend-2 “HALF”, legend-3 “WEST VANCOUVER”"
+    },
+    {
+      "id": "municipal-victoria-1913/default",
+      "reason": "serial moved from bc-porcelain-1914 to bc-porcelain-victoria-1913; stack-0-0, stack-0-1, stack-0-2, stack-2-0 moved from municipal-legend to municipal-stamp-box-heavy; added lines legend-1 “.”, legend-3 “.”, stack-2-1 “E”, stack-2-2 “H”, stack-4-0 “V”, stack-4-1 “I”, stack-4-2 “C”, stack-4-3 “T”, stack-4-4 “O”, stack-4-5 “R”, stack-4-6 “I”, stack-4-7 “A”; dropped lines stack-0-3 “.”, stack-1-0 “V”, stack-1-1 “E”, stack-1-2 “H”, stack-1-3 “.”, stack-2-1 “I”, stack-2-2 “C”, stack-2-3 “T”, stack-2-4 “O”, stack-2-5 “R”, stack-2-6 “I”, stack-2-7 “A”"
+    },
+    {
+      "id": "municipal-tahsis-1966/default",
+      "reason": "legend-0 moved from municipal-legend to municipal-stamp-arched-wide; legend-1, legend-2 moved from municipal-legend to municipal-stamp-condensed; legend-3 moved from municipal-legend to municipal-stamp-extended; serial moved from municipal-serial to municipal-stamp-serial-bold"
+    },
+    {
+      "id": "municipal-vancouver-disc-1919/default",
+      "reason": "legend-0 moved from bc-legend-1940 to municipal-stamp-condensed-bold; arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, legend-1 moved from bc-legend-1940 to municipal-stamp-narrow; added lines arc-glyph “1”, arc-glyph “9”, serial “3318”; dropped lines legend-2 “1919”; typeface text changed"
+    },
+    {
+      "id": "municipal-vancouver-disc-1931/default",
+      "reason": "serial moved from bc-early-1940 to municipal-stamp-box-heavy; legend-1 moved from bc-legend-1940 to municipal-stamp-block; arc-glyph, arc-glyph, arc-glyph, legend-0 moved from bc-legend-1940 to municipal-stamp-condensed-bold; arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph moved from bc-legend-1940 to municipal-stamp-wide-heavy"
+    },
+    {
+      "id": "municipal-vancouver-vehicle-1950/default",
+      "reason": "legend-0 moved from municipal-legend to municipal-stamp-box; serial moved from municipal-serial to municipal-stamp-block-slab; added lines legend-2 “VANCOUVER”, stack-1-0 “1”, stack-1-1 “9”, stack-1-2 “5”, stack-1-3 “0”; dropped lines legend-1 “VANCOUVER”, rotated-legend “1950”"
+    },
+    {
+      "id": "municipal-vancouver-vehicle-1962/default",
+      "reason": "stack-0-0, stack-0-1, stack-0-2, stack-0-3 moved from municipal-legend to municipal-stamp-serial-bold; serial moved from municipal-serial to municipal-stamp-block-flat3; added lines legend-1 “VEHICLE”, legend-2 “VANCOUVER”; dropped lines legend-0 “VEHICLE”, legend-1 “VANCOUVER”"
+    },
+    {
+      "id": "municipal-vancouver-conveyance-1947/default",
+      "reason": "stack-0-0, stack-0-1, stack-0-2, stack-0-3 moved from municipal-legend to municipal-stamp-serial-bold; serial moved from municipal-serial to municipal-stamp-serial; added lines legend-1 “CONVEYANCE LICENSE”, legend-2 “VANCOUVER”; dropped lines legend-0 “CONVEYANCE LICENSE”, legend-1 “VANCOUVER”"
+    },
+    {
+      "id": "municipal-vancouver-conveyance-1958/default",
+      "reason": "stack-0-0, stack-0-1, stack-0-2, stack-0-3 moved from municipal-legend to municipal-stamp-serial-bold; serial moved from municipal-serial to municipal-stamp-block-flat3; added lines legend-1 “CONVEYANCE”, legend-2 “VANCOUVER”; dropped lines legend-0 “CONVEYANCE”, legend-1 “VANCOUVER”"
+    },
+    {
+      "id": "municipal-vancouver-express-dray-1912/default",
+      "reason": "serial moved from bc-early-1940 to municipal-stamp-didone; rotated-legend moved from bc-legend-1940 to municipal-stamp-didone; rotated-legend moved from bc-legend-1940 to municipal-stamp-medium; added lines legend-1 “E”, legend-2 “XPRESS”, legend-3 “&”, legend-4 “D”, legend-5 “RAY”, legend-7 “VANCOUVER.B.C.”; dropped lines legend-0 “VANCOUVER.B.C.”; typeface text changed"
+    },
+    {
+      "id": "municipal-vancouver-express-dray-1934/default",
+      "reason": "serial moved from bc-early-1940 to municipal-stamp-block; stack-0-0, stack-0-1, stack-0-2, stack-0-3 moved from bc-legend-1940 to municipal-stamp-serial-bold; added lines legend-1 “EXPRESS & DRAY”, legend-2 “LICENSE”, legend-3 “VANCOUVER”; dropped lines legend-0 “LICENSE”, legend-1 “VANCOUVER”; typeface text changed"
+    },
+    {
+      "id": "municipal-vancouver-auto-taxi-1923/default",
+      "reason": "arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph moved from bc-legend-1940 to municipal-stamp-condensed; stack-1-0, stack-1-1, stack-1-2, stack-1-3 moved from bc-legend-1940 to municipal-stamp-date-bold; arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, legend-0 moved from bc-legend-1940 to municipal-stamp-narrow; added lines serial “578”, stack-2-0 “1”, stack-2-1 “9”, stack-2-2 “2”, stack-2-3 “3”; dropped lines stack-0-0 “1”, stack-0-1 “9”, stack-0-2 “2”, stack-0-3 “3”; typeface text changed"
+    },
+    {
+      "id": "municipal-vancouver-taxi-1956/default",
+      "reason": "stack-0-0, stack-0-1, stack-0-2, stack-0-3 moved from municipal-legend to municipal-stamp-serial-bold; serial moved from municipal-serial to municipal-stamp-block; added lines legend-1 “TAXI CAB”, legend-2 “VANCOUVER-B.C.”, stack-3-0 “1”, stack-3-1 “9”, stack-3-2 “5”, stack-3-3 “6”; dropped lines legend-0 “TAXI CAB”, legend-1 “VANCOUVER-B.C.”, stack-1-0 “1”, stack-1-1 “9”, stack-1-2 “5”, stack-1-3 “6”"
+    },
+    {
+      "id": "municipal-vancouver-taxi-1996/default",
+      "reason": "letter outlines corrected in serial"
+    },
+    {
+      "id": "municipal-vancouver-taxi-1997/default",
+      "reason": "letter outlines corrected in serial"
+    },
+    {
+      "id": "municipal-vancouver-for-hire-1949/default",
+      "reason": "legend-0 moved from municipal-legend to municipal-stamp-medium; legend-1 moved from municipal-legend to municipal-stamp-wide; serial moved from municipal-serial to municipal-stamp-block; added lines stack-2-0 “1”, stack-2-1 “9”, stack-2-2 “4”, stack-2-3 “9”; dropped lines stack-0-0 “1”, stack-0-1 “9”, stack-0-2 “4”, stack-0-3 “9”"
+    },
+    {
+      "id": "municipal-vancouver-for-hire-1970/default",
+      "reason": "stack-0-0, stack-0-1, stack-0-2, stack-0-3 moved from municipal-legend to municipal-stamp-serial-bold; serial moved from municipal-serial to municipal-stamp-block; added lines legend-1 “VEHICLE FOR HIRE”, legend-2 “VANCOUVER”; dropped lines legend-0 “VEHICLE FOR HIRE”, legend-1 “VANCOUVER”"
+    },
+    {
+      "id": "municipal-vancouver-for-hire-1995/default",
+      "reason": "letter outlines corrected in city-decal-category, serial"
+    },
+    {
+      "id": "municipal-vancouver-commercial-1972/default",
+      "reason": "stack-0-0, stack-0-1, stack-0-2, stack-0-3 moved from municipal-legend to municipal-stamp-serial-bold; serial moved from municipal-serial to municipal-stamp-block; added lines legend-1 “COMMERCIAL PERMIT”, legend-2 “VANCOUVER”; dropped lines legend-0 “COMMERCIAL PERMIT”, legend-1 “VANCOUVER”"
+    },
+    {
+      "id": "municipal-vancouver-commercial-1982/default",
+      "reason": "stack-0-0, stack-0-1, stack-0-2, stack-0-3 moved from municipal-legend to municipal-stamp-serial-bold; serial moved from municipal-serial to municipal-stamp-block-slab; added lines legend-1 “COMMERCIAL PERMIT”, legend-2 “VANCOUVER”; dropped lines legend-0 “COMMERCIAL PERMIT”, legend-1 “VANCOUVER”"
+    },
+    {
+      "id": "municipal-vancouver-commercial-1993/default",
+      "reason": "stack-0-0, stack-0-1, stack-0-2, stack-0-3 moved from municipal-legend to municipal-stamp-print-gothic; serial moved from municipal-serial to municipal-vancouver-embossed; added lines legend-1 “COMMERCIAL PERMIT”, legend-2 “VANCOUVER, B.C.”; dropped lines legend-0 “COMMERCIAL PERMIT”; typeface text changed"
+    },
+    {
+      "id": "municipal-vancouver-commercial-1994/default",
+      "reason": "stack-0-0, stack-0-1, stack-0-2, stack-0-3 moved from municipal-legend to municipal-stamp-print-gothic; serial moved from municipal-serial to municipal-vancouver-embossed; added lines legend-1 “COMMERCIAL PERMIT”, legend-2 “VANCOUVER, B.C.”; dropped lines legend-0 “COMMERCIAL PERMIT”; typeface text changed"
+    },
+    {
+      "id": "municipal-vancouver-commercial-2004/default",
+      "reason": "decal-year moved from municipal-legend to municipal-stamp-condensed-bold; added lines legend-0 “COMMERCIAL PERMIT”, legend-1 “VANCOUVER”, legend-2 “B.C.”, serial “9412”; typeface text changed"
+    },
+    {
+      "id": "municipal-vancouver-junk-1965/default",
+      "reason": "stack-0-0, stack-0-1, stack-0-2, stack-0-3 moved from municipal-legend to municipal-stamp-serial-bold; serial moved from municipal-serial to municipal-stamp-block; added lines legend-1 “JUNK PEDDLER”, legend-2 “VANCOUVER”; dropped lines legend-0 “JUNK PEDDLER”, legend-1 “VANCOUVER”"
+    },
+    {
+      "id": "municipal-vancouver-junk-1989/default",
+      "reason": "stack-0-0, stack-0-1, stack-0-2, stack-0-3 moved from municipal-legend to municipal-stamp-print-gothic; serial moved from municipal-serial to municipal-vancouver-embossed; added lines legend-1 “JUNK PEDDLER”, legend-2 “VANCOUVER, B.C.”; dropped lines legend-0 “JUNK PEDDLER”; typeface text changed"
+    },
+    {
+      "id": "municipal-vancouver-funeral-cab-1983/default",
+      "reason": "stack-0-0, stack-0-1, stack-0-2, stack-0-3 moved from municipal-legend to municipal-stamp-serial-bold; serial moved from municipal-serial to municipal-stamp-block-slab; added lines legend-1 “FUNERAL CAB”, legend-2 “VANCOUVER”; dropped lines legend-0 “FUNERAL CAB”, legend-1 “VANCOUVER”"
+    },
+    {
+      "id": "bicycle-cranbrook/default",
+      "reason": "legend-2 moved from municipal-legend to municipal-stamp-condensed; legend-1 moved from municipal-legend to municipal-stamp-date-narrow; legend-0 moved from municipal-legend to municipal-stamp-medium; serial moved from municipal-serial to municipal-stamp-serial-open"
+    },
+    {
+      "id": "bicycle-esquimalt/default",
+      "reason": "added lines legend-0 “ESQUIMALT,B.C.”, legend-1 “BICYCLE”, legend-2 “LICENSE”, serial “2579”; dropped lines font-legend-0 “ESQUIMALT, B.C.”, font-legend-1 “BICYCLE”, font-legend-2 “LICENSE”; typeface text changed"
+    },
+    {
+      "id": "bicycle-fernie-1949/default",
+      "reason": "legend-1 moved from municipal-legend to municipal-stamp-date-narrow; legend-0 moved from municipal-legend to municipal-stamp-medium; serial moved from municipal-serial to municipal-stamp-serial-open; added lines legend-2 “FERNIE”, legend-3 “B.C.”; dropped lines legend-2 “FERNIE  B.C.”"
+    },
+    {
+      "id": "bicycle-fernie/default",
+      "reason": "legend-2 moved from municipal-legend to municipal-stamp-condensed; legend-1 moved from municipal-legend to municipal-stamp-date-narrow; legend-0 moved from municipal-legend to municipal-stamp-medium; serial moved from municipal-serial to municipal-stamp-block-slab"
+    },
+    {
+      "id": "bicycle-kelowna-1964/default",
+      "reason": "rotated-legend moved from municipal-legend to municipal-stamp-date-box-plain; serial moved from municipal-serial to municipal-stamp-block; added lines legend-1 “BICYCLE”, legend-2 “KELOWNA”; dropped lines legend-0 “BICYCLE”, legend-1 “KELOWNA”"
+    },
+    {
+      "id": "bicycle-kelowna-1970/default",
+      "reason": "rotated-legend moved from municipal-legend to municipal-stamp-date-box-plain; serial moved from municipal-serial to municipal-stamp-block; added lines legend-1 “BICYCLE”, legend-2 “KELOWNA”; dropped lines legend-0 “BICYCLE”, legend-1 “KELOWNA”"
+    },
+    {
+      "id": "bicycle-nelson-1942/default",
+      "reason": "legend-0, legend-2 moved from municipal-legend to municipal-stamp-condensed; legend-1 moved from municipal-legend to municipal-stamp-date-box; legend-3 moved from municipal-legend to municipal-stamp-wide; serial moved from municipal-serial to municipal-stamp-clarendon"
+    },
+    {
+      "id": "bicycle-nelson-1943/default",
+      "reason": "added lines legend-0 “BICYCLE LICENSE”, legend-1 “NELSON”, legend-2 “1943”, serial “337”; dropped lines font-legend-0 “BICYCLE LICENSE”, font-legend-1 “NELSON”; typeface text changed"
+    },
+    {
+      "id": "bicycle-nelson-1944/default",
+      "reason": "added lines legend-0 “BICYCLE”, legend-1 “LICENSE”, legend-2 “NELSON”, legend-3 “1944”, serial “367”; dropped lines font-legend-1 “NELSON”; typeface text changed"
+    },
+    {
+      "id": "bicycle-nelson-1945/default",
+      "reason": "legend-3 moved from bc-legend-1940 to municipal-stamp-date-bold; legend-1 moved from bc-legend-1940 to municipal-stamp-roman; legend-0, legend-2 moved from bc-legend-1940 to municipal-stamp-spurred; added lines serial “120”; typeface text changed"
+    },
+    {
+      "id": "bicycle-nelson-1946/default",
+      "reason": "added lines legend-0 “NELSON,B.C.”, legend-1 “BICYCLE”, legend-2 “LICENSE”, legend-3 “1946”, serial “767”; dropped lines font-legend-0 “NELSON,B.C.”, font-legend-1 “BICYCLE”, font-legend-2 “LICENSE”; typeface text changed"
+    },
+    {
+      "id": "bicycle-nelson-1947/default",
+      "reason": "legend-0 moved from bc-legend-1940 to municipal-stamp-spurred; added lines legend-3 “BICYCLE LICENSE”, serial “67”, stack-1-0 “1”, stack-1-1 “9”, stack-2-0 “4”, stack-2-1 “7”; dropped lines legend-1 “BICYCLE LICENSE”, stack-0-0 “1”, stack-0-1 “9”, stack-1-0 “4”, stack-1-1 “7”; typeface text changed"
+    },
+    {
+      "id": "bicycle-nelson-1951/default",
+      "reason": "rotated-legend moved from municipal-legend to municipal-stamp-serial; serial moved from municipal-serial to municipal-stamp-block-flat3; added lines legend-1 “BICYCLE”, legend-2 “NELSON”; dropped lines legend-0 “BICYCLE”, legend-1 “NELSON”"
+    },
+    {
+      "id": "bicycle-nelson-1952/default",
+      "reason": "rotated-legend moved from municipal-legend to municipal-stamp-serial; serial moved from municipal-serial to municipal-stamp-block; added lines legend-1 “BICYCLE”, legend-2 “NELSON”; dropped lines legend-0 “BICYCLE”, legend-1 “NELSON”"
+    },
+    {
+      "id": "bicycle-nelson-hex-1956/default",
+      "reason": "sample or options changed; legend-0, legend-1, legend-2 moved from municipal-legend to municipal-stamp-wide; serial moved from municipal-serial to municipal-stamp-clarendon"
+    },
+    {
+      "id": "bicycle-nelson-hex-1974/default",
+      "reason": "sample or options changed; legend-1, legend-2 moved from municipal-legend to municipal-stamp-serial-bold; legend-0 moved from municipal-legend to municipal-stamp-wide; serial moved from municipal-serial to municipal-stamp-serial-bold"
+    },
+    {
+      "id": "bicycle-oak-bay-1948/default",
+      "reason": "legend-0 moved from municipal-legend to municipal-stamp-condensed; legend-1 moved from municipal-legend to municipal-stamp-date-box; legend-2 moved from municipal-legend to municipal-stamp-date-narrow; legend-3 moved from municipal-legend to municipal-stamp-wide-heavy; serial moved from municipal-serial to municipal-stamp-serial-bold"
+    },
+    {
+      "id": "bicycle-oak-bay-hex/default",
+      "reason": "sample or options changed; legend-0 moved from municipal-legend to municipal-stamp-medium; legend-1, legend-2 moved from municipal-legend to municipal-stamp-wide; added lines serial “1421”; dropped lines serial “1691”"
+    },
+    {
+      "id": "bicycle-oak-bay-shield/default",
+      "reason": "added lines legend-0 “OAK”, legend-1 “BAY, B.C.”, legend-2 “BICYCLE”, legend-3 “LICENSE”, serial “6619”; dropped lines font-legend-0 “OAK BAY, B.C”, font-legend-1 “BICYCLE”, font-legend-2 “LICENSE”; typeface text changed"
+    },
+    {
+      "id": "bicycle-penticton-1947/default",
+      "reason": "legend-0 moved from municipal-legend to municipal-stamp-medium; legend-1 moved from municipal-legend to municipal-stamp-serial-open; serial moved from municipal-serial to municipal-stamp-serial-open; added lines legend-2 “PENTICTON”, legend-3 “B.C.”; dropped lines legend-2 “PENTICTON B.C.”"
+    },
+    {
+      "id": "bicycle-penticton-1955/default",
+      "reason": "rotated-legend moved from municipal-legend to municipal-stamp-serial; serial moved from municipal-serial to municipal-stamp-block; added lines legend-1 “BICYCLE”, legend-2 “PENTICTON”; dropped lines legend-0 “BICYCLE”, legend-1 “PENTICTON”"
+    },
+    {
+      "id": "bicycle-penticton-1958/default",
+      "reason": "rotated-legend moved from municipal-legend to municipal-stamp-serial; serial moved from municipal-serial to municipal-stamp-block; added lines legend-1 “BICYCLE”, legend-2 “PENTICTON”; dropped lines legend-0 “BICYCLE”, legend-1 “PENTICTON”"
+    },
+    {
+      "id": "bicycle-port-coquitlam/default",
+      "reason": "legend-0, legend-1, legend-2, legend-3 moved from municipal-legend to municipal-stamp-light; serial moved from municipal-serial to municipal-stamp-light-wide"
+    },
+    {
+      "id": "bicycle-prince-george-1953/default",
+      "reason": "serial moved from bc-pg-bicycle-centre to municipal-stamp-clarendon; legend-0 moved from bc-pg-bicycle-centre to municipal-stamp-condensed; legend-1 moved from bc-pg-bicycle-centre to municipal-stamp-date-box; arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph moved from bc-pg-bicycle-legend to municipal-stamp-medium"
+    },
+    {
+      "id": "bicycle-prince-george-1958/default",
+      "reason": "serial moved from bc-pg-bicycle-centre to municipal-stamp-clarendon; legend-0, legend-1 moved from bc-pg-bicycle-centre to municipal-stamp-condensed; arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph moved from bc-pg-bicycle-legend to municipal-stamp-medium"
+    },
+    {
+      "id": "bicycle-prince-george-1959/default",
+      "reason": "legend-0 moved from bc-pg-bicycle-centre to municipal-stamp-condensed; legend-1 moved from bc-pg-bicycle-centre to municipal-stamp-date-box; serial moved from bc-pg-bicycle-centre to municipal-stamp-serial-bold; arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph moved from bc-pg-bicycle-legend to municipal-stamp-medium"
+    },
+    {
+      "id": "bicycle-trail-1935/default",
+      "reason": "legend-0, legend-2 moved from municipal-legend to municipal-stamp-condensed; legend-1 moved from municipal-legend to municipal-stamp-date-box; legend-3 moved from municipal-legend to municipal-stamp-wide; serial moved from municipal-serial to municipal-stamp-clarendon"
+    },
+    {
+      "id": "bicycle-trail-oval/default",
+      "reason": "legend-0 moved from municipal-legend to municipal-stamp-condensed; legend-1 moved from municipal-legend to municipal-stamp-date-box; arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph, arc-glyph moved from municipal-legend to municipal-stamp-wide; serial moved from municipal-serial to municipal-stamp-clarendon"
+    },
+    {
+      "id": "bicycle-trail-1955/default",
+      "reason": "legend-2 moved from municipal-legend to municipal-stamp-date-wide; legend-1 moved from municipal-legend to municipal-stamp-extended; legend-0 moved from municipal-legend to municipal-stamp-medium; serial moved from municipal-serial to municipal-stamp-serial"
+    },
+    {
+      "id": "bicycle-trail-1962/default",
+      "reason": "legend-0 moved from municipal-legend to municipal-stamp-date-wide; legend-1 moved from municipal-legend to municipal-stamp-extended; legend-2 moved from municipal-legend to municipal-stamp-wide; serial moved from municipal-serial to municipal-stamp-serial"
+    },
+    {
+      "id": "bicycle-trail-1967/default",
+      "reason": "serial moved from municipal-serial to municipal-stamp-block; added lines legend-1 “BICYCLE”, legend-2 “LICENSE”, legend-3 “TRAIL”, rotated-legend “1964”; dropped lines legend-0 “BICYCLE LICENSE”, legend-1 “TRAIL”, rotated-legend “1967”"
+    },
+    {
+      "id": "bicycle-valemount/default",
+      "reason": "legend-0, legend-1 moved from municipal-legend to municipal-stamp-condensed; legend-2 moved from municipal-legend to municipal-stamp-date-bold; serial moved from municipal-serial to municipal-stamp-date-bold"
+    },
+    {
+      "id": "bicycle-vancouver-1904/default",
+      "reason": "serial moved from bc-early-1940 to municipal-stamp-didone; legend-1 moved from bc-legend-1940 to municipal-stamp-light; added lines legend-0 “C.B.T.P.O”, legend-2 “B.C.”, legend-3 “1904”; dropped lines legend-0 “C.B.T.P.O.”, legend-2 “1904”"
+    },
+    {
+      "id": "bicycle-vancouver-1940s/default",
+      "reason": "legend-0 moved from municipal-legend to municipal-stamp-medium; serial moved from municipal-serial to municipal-stamp-block"
+    },
+    {
+      "id": "bicycle-vancouver-courier-1989/default",
+      "reason": "decal-year moved from municipal-legend to municipal-stamp-condensed; legend-0 moved from municipal-legend to municipal-stamp-print-grotesque; serial moved from municipal-serial to municipal-stamp-tall-light; added lines city-decal-category “VEHICLE FOR HIRE”, city-decal-title “CITY OF VANCOUVER”, stack-1-0 “C”, stack-1-1 “O”, stack-1-2 “U”, stack-1-3 “R”, stack-1-4 “I”, stack-1-5 “E”, stack-1-6 “R”, stack-2-0 “B”, stack-2-1 “I”, stack-2-2 “C”, stack-2-3 “Y”, stack-2-4 “C”, stack-2-5 “L”, stack-2-6 “E”; dropped lines stack-0-0 “C”, stack-0-1 “O”, stack-0-2 “U”, stack-0-3 “R”, stack-0-4 “I”, stack-0-5 “E”, stack-0-6 “R”, stack-1-0 “B”, stack-1-1 “I”, stack-1-2 “C”, stack-1-3 “Y”, stack-1-4 “C”, stack-1-5 “L”, stack-1-6 “E”"
+    },
+    {
+      "id": "bicycle-victoria-1946/default",
+      "reason": "sample or options changed; legend-0 moved from municipal-legend to municipal-stamp-condensed; legend-1, legend-2 moved from municipal-legend to municipal-stamp-wide; serial moved from municipal-serial to municipal-stamp-serial-bold"
+    },
+    {
+      "id": "bicycle-victoria-1952/default",
+      "reason": "sample or options changed; legend-0, legend-1, legend-2 moved from municipal-legend to municipal-stamp-wide; serial moved from municipal-serial to municipal-stamp-clarendon"
+    },
+    {
+      "id": "bicycle-west-vancouver-licence/default",
+      "reason": "sample or options changed; added lines legend-0 “BICYCLE”, legend-1 “LICENCE”, legend-2 “WEST VANCOUVER”, legend-3 “B.C.”, serial “2506”; dropped lines font-legend-0 “BICYCLE”, font-legend-1 “LICENCE”, font-legend-2 “WEST VANCOUVER”, font-legend-3 “B. C.”; typeface text changed"
+    },
+    {
+      "id": "bicycle-west-vancouver-license/default",
+      "reason": "added lines legend-0 “BICYCLE”, legend-1 “LICENSE”, legend-2 “WEST”, legend-3 “VANCOUVER”, legend-4 “B.C.”, serial “749”; dropped lines font-legend-0 “BICYCLE LICENSE”, font-legend-1 “WEST”, font-legend-2 “VANCOUVER”, font-legend-3 “B.C.”; typeface text changed"
+    },
+    {
+      "id": "bicycle-williams-lake/default",
+      "reason": "legend-0, legend-3 moved from municipal-legend to municipal-stamp-medium; legend-1, legend-2 moved from municipal-legend to municipal-stamp-serial-bold; serial moved from municipal-serial to municipal-stamp-geometric"
+    },
+    {
+      "id": "focus/3/1985-flag",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "focus/5/2001-flag",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "focus/6/2001-flag",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "focus/7/2001-flag",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "focus/8/2014-flag",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "focus/9/2025-flag",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "focus/10/2025-flag",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "focus/11/motorcycle-2011",
+      "reason": "letter outlines corrected in serial; added lines class-legend-left “M.C.”, slogan “Beautiful British Columbia”; typeface text changed"
+    },
+    {
+      "id": "focus/12/trailer-utility-2016",
+      "reason": "letter outlines corrected in serial-left, serial-right; added lines class-legend “TRAILER”, province-left “British”, province-right “Columbia”; typeface text changed"
+    }
+  ],
+  "added": [
+    {
+      "id": "prototype-sam-dogwood/default",
+      "reason": "New default sample on “SAM 000 dogwood proposal”, lettered with bc-sam-dogwood."
+    },
+    {
+      "id": "commercial-1960-cf/default",
+      "reason": "New default sample on “Commercial 1960 · stacked CF”, lettered with bc-oakalla-1955."
+    },
+    {
+      "id": "industrial-restricted/bc-astro-4",
+      "reason": "New listed die choice on “Restricted (ATV)”, lettered with bc-astro-4."
+    },
+    {
+      "id": "carrier-passenger-2005/bc-astro-4",
+      "reason": "New listed die choice on “Passenger Carrier”, lettered with bc-astro-4."
+    },
+    {
+      "id": "carrier-passenger-2005/bc-waldale",
+      "reason": "New listed die choice on “Passenger Carrier”, lettered with bc-waldale."
+    },
+    {
+      "id": "carrier-passenger-2010/bc-astro-4",
+      "reason": "New listed die choice on “2010 Games Passenger Transportation”, lettered with bc-astro-4."
+    },
+    {
+      "id": "carrier-passenger-2010/bc-waldale",
+      "reason": "New listed die choice on “2010 Games Passenger Transportation”, lettered with bc-waldale."
+    },
+    {
+      "id": "carrier-prorate-1980/default",
+      "reason": "New default sample on “1980–82 Prorate · DEC PRORATE yy”, lettered with bc-acme-1979."
+    },
+    {
+      "id": "carrier-prorate-1980/bc-acme-1979",
+      "reason": "New listed die choice on “1980–82 Prorate · DEC PRORATE yy”, lettered with bc-acme-1979."
+    },
+    {
+      "id": "carrier-prorate-1980/bc-hisigns-1982",
+      "reason": "New listed die choice on “1980–82 Prorate · DEC PRORATE yy”, lettered with bc-hisigns-1982."
+    },
+    {
+      "id": "carrier-prorate-dash-1985/default",
+      "reason": "New default sample on “1985 Prorate · slogan and dash”, lettered with bc-astro-3."
+    },
+    {
+      "id": "carrier-prorate-dash-1985/bc-astro-3",
+      "reason": "New listed die choice on “1985 Prorate · slogan and dash”, lettered with bc-astro-3."
+    },
+    {
+      "id": "carrier-prorate-dash-1985/bc-astro-4",
+      "reason": "New listed die choice on “1985 Prorate · slogan and dash”, lettered with bc-astro-4."
+    },
+    {
+      "id": "carrier-prorate-dash-1985/bc-waldale",
+      "reason": "New listed die choice on “1985 Prorate · slogan and dash”, lettered with bc-waldale."
+    },
+    {
+      "id": "carrier-reciprocity-1962/default",
+      "reason": "New default sample on “1962 Reciprocity · year at right”, lettered with bc-oakalla-1955."
+    },
+    {
+      "id": "collector-passenger/bc-astro-3",
+      "reason": "New listed die choice on “Collector · passenger (single well)”, lettered with bc-astro-3."
+    },
+    {
+      "id": "collector-motorcycle-multi/bc-astro-3",
+      "reason": "New listed die choice on “Collector · motorcycle multi-vehicle”, lettered with bc-astro-3."
+    },
+    {
+      "id": "antique-motorcycle/bc-vintage-motorcycle",
+      "reason": "New listed die choice on “Antique · VINTAGE MOTORCYCLE”, lettered with bc-vintage-motorcycle."
+    },
+    {
+      "id": "antique-motorcycle-later/default",
+      "reason": "New default sample on “Antique · VINTAGE MOTORCYCLE (later design)”, lettered with bc-antique-thin."
+    },
+    {
+      "id": "antique-motorcycle-later/bc-antique-thin",
+      "reason": "New listed die choice on “Antique · VINTAGE MOTORCYCLE (later design)”, lettered with bc-antique-thin."
+    },
+    {
+      "id": "antique-motorcycle-later/bc-waldale",
+      "reason": "New listed die choice on “Antique · VINTAGE MOTORCYCLE (later design)”, lettered with bc-waldale."
+    },
+    {
+      "id": "personalized-motorcycle/bc-astro-3",
+      "reason": "New listed die choice on “Personalized · motorcycle”, lettered with bc-astro-3."
+    },
+    {
+      "id": "consular-flag/bc-astro-3",
+      "reason": "New listed die choice on “CONSUL · flag graphic base”, lettered with bc-astro-3."
+    },
+    {
+      "id": "official-defence-comox-undated/default",
+      "reason": "New default sample on “RCAF Comox base plate · no year”, lettered with bc-base-comox."
+    },
+    {
+      "id": "official-defence-jericho-beach/default",
+      "reason": "New default sample on “Jericho Beach · H.Q. B.C. Area”, lettered with bc-base-plate."
+    },
+    {
+      "id": "official-defence-tofino/default",
+      "reason": "New default sample on “R.C.A.F. Tofino base plate”, lettered with bc-base-plate."
+    },
+    {
+      "id": "official-defence-sea-island-1957/default",
+      "reason": "New default sample on “1957 · R.C.A.F. Sea Island”, lettered with bc-base-plate."
+    },
+    {
+      "id": "official-defence-sea-island/default",
+      "reason": "New default sample on “R.C.A.F. Sea Island · no year”, lettered with bc-base-plate."
+    },
+    {
+      "id": "official-defence-armstrong/default",
+      "reason": "New default sample on “RCAF Armstrong base plate”, lettered with bc-base-armstrong."
+    },
+    {
+      "id": "official-defence-baldy-hughes/default",
+      "reason": "New default sample on “R.C.A.F. Stn. Baldy Hughes”, lettered with bc-base-station."
+    },
+    {
+      "id": "official-defence-kamloops/default",
+      "reason": "New default sample on “R.C.A.F. Stn. Kamloops”, lettered with bc-base-station."
+    },
+    {
+      "id": "municipal-city-alberni-1953/default",
+      "reason": "New default sample on “Alberni · 1953–56 · year up the side”, lettered with municipal-stamp-clarendon."
+    },
+    {
+      "id": "municipal-city-burnaby-1937/default",
+      "reason": "New default sample on “Burnaby · 1937–38 · vehicle licence”, lettered with municipal-stamp-clarendon."
+    },
+    {
+      "id": "municipal-city-burnaby-1940/default",
+      "reason": "New default sample on “Burnaby · 1940 · vehicle licence”, lettered with municipal-stamp-clarendon."
+    },
+    {
+      "id": "municipal-city-burnaby-vehicle-1954/default",
+      "reason": "New default sample on “Burnaby · 1954–56 · vehicle”, lettered with municipal-stamp-serial."
+    },
+    {
+      "id": "municipal-city-burnaby-vehicle-1958/default",
+      "reason": "New default sample on “Burnaby · 1958–61 · vehicle, half-yearly”, lettered with municipal-stamp-block-slab."
+    },
+    {
+      "id": "municipal-city-burnaby-gas-oil-1958/default",
+      "reason": "New default sample on “Burnaby · 1958 · gas & oil delivery”, lettered with municipal-stamp-block-slab."
+    },
+    {
+      "id": "municipal-city-burnaby-cab-1959/default",
+      "reason": "New default sample on “Burnaby · 1959–61 · cab”, lettered with municipal-stamp-block-slab."
+    },
+    {
+      "id": "municipal-city-chilliwack-1935/default",
+      "reason": "New default sample on “Chilliwhack · 1935 · motor truck licence”, lettered with municipal-stamp-block."
+    },
+    {
+      "id": "municipal-city-chilliwack-1937/default",
+      "reason": "New default sample on “Chilliwhack · 1937 · motor truck licence”, lettered with municipal-stamp-fat-oval."
+    },
+    {
+      "id": "municipal-city-coquitlam-1962/default",
+      "reason": "New default sample on “Coquitlam · 1962 · half-yearly”, lettered with municipal-stamp-serial-bold."
+    },
+    {
+      "id": "municipal-city-delta-1952/default",
+      "reason": "New default sample on “Delta · 1952 · year up the side”, lettered with municipal-stamp-clarendon."
+    },
+    {
+      "id": "municipal-city-delta-1957/default",
+      "reason": "New default sample on “Delta · 1957–58 · half-yearly”, lettered with municipal-stamp-serial."
+    },
+    {
+      "id": "municipal-city-langley-1956/default",
+      "reason": "New default sample on “Langley · 1956 · year up the side”, lettered with municipal-stamp-block."
+    },
+    {
+      "id": "municipal-city-matsqui-1935/default",
+      "reason": "New default sample on “Matsqui · 1935–51 · licence”, lettered with municipal-stamp-block."
+    },
+    {
+      "id": "municipal-city-matsqui-1961/default",
+      "reason": "New default sample on “Matsqui · 1961 · half-yearly”, lettered with municipal-stamp-serial-narrow."
+    },
+    {
+      "id": "municipal-city-mission-1937/default",
+      "reason": "New default sample on “Mission · 1937 · motor truck licence”, lettered with municipal-stamp-block."
+    },
+    {
+      "id": "municipal-city-mission-1950/default",
+      "reason": "New default sample on “Mission · 1950 · vehicle licence, blank”, lettered with artwork or no serial."
+    },
+    {
+      "id": "municipal-city-new-westminster-1955/default",
+      "reason": "New default sample on “New Westminster · 1955 · year up the side”, lettered with municipal-stamp-serial."
+    },
+    {
+      "id": "municipal-city-new-westminster-1957/default",
+      "reason": "New default sample on “New Westminster · 1957–62 · half-yearly”, lettered with municipal-stamp-serial-bold."
+    },
+    {
+      "id": "municipal-city-north-vancouver-1962/default",
+      "reason": "New default sample on “North Vancouver · 1962 · city, half-yearly”, lettered with municipal-stamp-serial-bold."
+    },
+    {
+      "id": "municipal-city-north-vancouver-district-1960/default",
+      "reason": "New default sample on “North Vancouver District · 1960–61 · half-yearly”, lettered with municipal-stamp-serial-bold."
+    },
+    {
+      "id": "municipal-city-north-vancouver-taxicab/default",
+      "reason": "New default sample on “North Vancouver · undated · taxicab”, lettered with municipal-stamp-block-slab."
+    },
+    {
+      "id": "municipal-city-port-coquitlam-1960/default",
+      "reason": "New default sample on “Port Coquitlam · 1960–62 · half-yearly”, lettered with municipal-stamp-block-flat3."
+    },
+    {
+      "id": "municipal-city-powell-river-1958/default",
+      "reason": "New default sample on “Powell River · 1958–60 · expiry date”, lettered with municipal-stamp-block-slab."
+    },
+    {
+      "id": "municipal-city-richmond-peddler/default",
+      "reason": "New default sample on “Richmond · undated · peddler, blank”, lettered with artwork or no serial."
+    },
+    {
+      "id": "municipal-city-richmond-taxi-cab/default",
+      "reason": "New default sample on “Richmond · undated · taxi cab”, lettered with municipal-stamp-block-slab."
+    },
+    {
+      "id": "municipal-city-surrey-1955/default",
+      "reason": "New default sample on “Surrey · 1955–62 · half-yearly”, lettered with municipal-stamp-serial."
+    },
+    {
+      "id": "municipal-tahsis-undated/default",
+      "reason": "New default sample on “Tahsis Company · undated · large number”, lettered with municipal-stamp-block."
+    },
+    {
+      "id": "municipal-city-trail-peddler-1950/default",
+      "reason": "New default sample on “Trail · 1950–54 · peddler”, lettered with municipal-stamp-clarendon."
+    },
+    {
+      "id": "municipal-city-victoria-1971/default",
+      "reason": "New default sample on “Victoria · 1971 · cab”, lettered with municipal-stamp-block-slab."
+    },
+    {
+      "id": "municipal-city-west-vancouver-taxicab-1972/default",
+      "reason": "New default sample on “West Vancouver · 1972 · taxicab”, lettered with municipal-stamp-block-slab."
+    },
+    {
+      "id": "municipal-vancouver-disc-1924/default",
+      "reason": "New default sample on “Vancouver · Vehicle License disc · 1924”, lettered with municipal-stamp-didone."
+    },
+    {
+      "id": "municipal-vancouver-vehicle-1940/default",
+      "reason": "New default sample on “Vancouver · Vehicle License · 1940”, lettered with municipal-stamp-didone."
+    },
+    {
+      "id": "municipal-vancouver-vehicle-1944/default",
+      "reason": "New default sample on “Vancouver · Vehicle License · 1944–45”, lettered with municipal-stamp-block-slab."
+    },
+    {
+      "id": "municipal-vancouver-motor-cycle-1951/default",
+      "reason": "New default sample on “Vancouver · Motor Cycle · 1951”, lettered with municipal-stamp-block."
+    },
+    {
+      "id": "municipal-vancouver-trailer-1953/default",
+      "reason": "New default sample on “Vancouver · Trailer · 1953”, lettered with municipal-stamp-block."
+    },
+    {
+      "id": "municipal-vancouver-u-drive-truck-1960/default",
+      "reason": "New default sample on “Vancouver · U-Drive Truck · 1960”, lettered with municipal-stamp-block-slab."
+    },
+    {
+      "id": "bicycle-west-vancouver-license-two-hole/default",
+      "reason": "New default sample on “West Vancouver · shield · LICENSE, two holes”, lettered with municipal-stamp-light-wide."
+    },
+    {
+      "id": "bicycle-cranbrook-1953/default",
+      "reason": "New default sample on “Cranbrook · 1953–55 · year at the side”, lettered with municipal-stamp-medium."
+    },
+    {
+      "id": "bicycle-oak-bay-hex-1949/default",
+      "reason": "New default sample on “Oak Bay · 1949–51 hexagon”, lettered with municipal-stamp-clarendon."
+    },
+    {
+      "id": "trade-dealer-1914/default",
+      "reason": "New default sample on “1914 Dealer · porcelain”, lettered with bc-porcelain-1914-tall."
+    },
+    {
+      "id": "trade-dealer-1915/default",
+      "reason": "New default sample on “1915 Dealer · tin”, lettered with bc-tin-macdonald."
+    },
+    {
+      "id": "trade-dealer-1918/default",
+      "reason": "New default sample on “1918 Dealer”, lettered with bc-dealer-1918-narrow."
+    },
+    {
+      "id": "trade-dealer-1918/by-serial-block",
+      "reason": "New listed die choice on “1918 Dealer”, lettered with bc-dealer-1918-narrow."
+    },
+    {
+      "id": "trade-dealer-1918/bc-dealer-1918-wide",
+      "reason": "New listed die choice on “1918 Dealer”, lettered with bc-dealer-1918-wide."
+    },
+    {
+      "id": "trade-dealer-1918/bc-dealer-1918-narrow",
+      "reason": "New listed die choice on “1918 Dealer”, lettered with bc-dealer-1918-narrow."
+    },
+    {
+      "id": "trade-dealer-1919-tab/default",
+      "reason": "New default sample on “1919 Dealer · green tab”, lettered with bc-dealer-1918-narrow."
+    },
+    {
+      "id": "trade-dealer-1919-tab/by-serial-block",
+      "reason": "New listed die choice on “1919 Dealer · green tab”, lettered with bc-dealer-1918-narrow."
+    },
+    {
+      "id": "trade-dealer-1919-tab/bc-dealer-1918-wide",
+      "reason": "New listed die choice on “1919 Dealer · green tab”, lettered with bc-dealer-1918-wide."
+    },
+    {
+      "id": "trade-dealer-1919-tab/bc-dealer-1918-narrow",
+      "reason": "New listed die choice on “1919 Dealer · green tab”, lettered with bc-dealer-1918-narrow."
+    },
+    {
+      "id": "trade-dealer-1920/default",
+      "reason": "New default sample on “1920 Dealer”, lettered with bc-dealer-1918-wide."
+    },
+    {
+      "id": "trade-dealer-1920/by-serial-block",
+      "reason": "New listed die choice on “1920 Dealer”, lettered with bc-dealer-1918-wide."
+    },
+    {
+      "id": "trade-dealer-1920/bc-dealer-1918-wide",
+      "reason": "New listed die choice on “1920 Dealer”, lettered with bc-dealer-1918-wide."
+    },
+    {
+      "id": "trade-dealer-1920/bc-dealer-1918-narrow",
+      "reason": "New listed die choice on “1920 Dealer”, lettered with bc-dealer-1918-narrow."
+    },
+    {
+      "id": "trade-dealer-1922-tab/default",
+      "reason": "New default sample on “1922 Dealer · green tab”, lettered with bc-dealer-1918-wide."
+    },
+    {
+      "id": "trade-dealer-1922-tab/by-serial-block",
+      "reason": "New listed die choice on “1922 Dealer · green tab”, lettered with bc-dealer-1918-wide."
+    },
+    {
+      "id": "trade-dealer-1922-tab/bc-dealer-1918-wide",
+      "reason": "New listed die choice on “1922 Dealer · green tab”, lettered with bc-dealer-1918-wide."
+    },
+    {
+      "id": "trade-dealer-1922-tab/bc-dealer-1918-narrow",
+      "reason": "New listed die choice on “1922 Dealer · green tab”, lettered with bc-dealer-1918-narrow."
+    },
+    {
+      "id": "trade-dealer-1923/default",
+      "reason": "New default sample on “1923 Dealer”, lettered with bc-dealer-1918-narrow."
+    },
+    {
+      "id": "trade-dealer-1923/by-serial-block",
+      "reason": "New listed die choice on “1923 Dealer”, lettered with bc-dealer-1918-narrow."
+    },
+    {
+      "id": "trade-dealer-1923/bc-dealer-1918-wide",
+      "reason": "New listed die choice on “1923 Dealer”, lettered with bc-dealer-1918-wide."
+    },
+    {
+      "id": "trade-dealer-1923/bc-dealer-1918-narrow",
+      "reason": "New listed die choice on “1923 Dealer”, lettered with bc-dealer-1918-narrow."
+    },
+    {
+      "id": "trade-dealer-1924/default",
+      "reason": "New default sample on “1924–33 Dealer”, lettered with bc-tacey-1924."
+    },
+    {
+      "id": "trade-dealer-1933-dx/default",
+      "reason": "New default sample on “1933 Dealer · DX special issue”, lettered with bc-tacey-1924."
+    },
+    {
+      "id": "trade-dealer-1936/default",
+      "reason": "New default sample on “1936–39 Dealer”, lettered with bc-tacey-1936."
+    },
+    {
+      "id": "trade-dealer-1940/default",
+      "reason": "New default sample on “1940–54 Dealer”, lettered with bc-early-1940."
+    },
+    {
+      "id": "trade-dealer-1952/default",
+      "reason": "New default sample on “1952 Dealer · totem”, lettered with bc-early-1940."
+    },
+    {
+      "id": "trade-dealer-1955/default",
+      "reason": "New default sample on “1955–63 Dealer”, lettered with bc-oakalla-1955."
+    },
+    {
+      "id": "trade-dealer-1955/bc-oakalla-1955",
+      "reason": "New listed die choice on “1955–63 Dealer”, lettered with bc-oakalla-1955."
+    },
+    {
+      "id": "trade-dealer-1955/bc-dealer-1955-little",
+      "reason": "New listed die choice on “1955–63 Dealer”, lettered with bc-dealer-1955-little."
+    },
+    {
+      "id": "trade-dealer-1958/default",
+      "reason": "New default sample on “1958 Dealer · centenary”, lettered with bc-oakalla-1955."
+    },
+    {
+      "id": "trade-dealer-1964/default",
+      "reason": "New default sample on “1964 Dealer · BEAUTIFUL”, lettered with bc-oakalla-1955."
+    },
+    {
+      "id": "trade-dealer-1965/default",
+      "reason": "New default sample on “1965–67 Dealer · BEAUTIFUL yy”, lettered with bc-oakalla-1955."
+    },
+    {
+      "id": "trade-dealer-1965/bc-oakalla-1955",
+      "reason": "New listed die choice on “1965–67 Dealer · BEAUTIFUL yy”, lettered with bc-oakalla-1955."
+    },
+    {
+      "id": "trade-dealer-1965/bc-dealer-1955-little",
+      "reason": "New listed die choice on “1965–67 Dealer · BEAUTIFUL yy”, lettered with bc-dealer-1955-little."
+    },
+    {
+      "id": "trade-dealer-flag-slogan/default",
+      "reason": "New default sample on “2025 Dealer · passenger slogan”, lettered with bc-waldale."
+    },
+    {
+      "id": "motorcycle-1913/default",
+      "reason": "New default sample on “Motorcycle 1913 · porcelain”, lettered with bc-motorcycle-1913."
+    },
+    {
+      "id": "motorcycle-1914/default",
+      "reason": "New default sample on “Motorcycle 1914 · porcelain”, lettered with bc-porcelain-1914-tall."
+    },
+    {
+      "id": "motorcycle-1915/default",
+      "reason": "New default sample on “Motorcycle 1915 · tin”, lettered with bc-tin-macdonald."
+    },
+    {
+      "id": "motorcycle-1916/default",
+      "reason": "New default sample on “Motorcycle 1916 · tin”, lettered with bc-tin-macdonald."
+    },
+    {
+      "id": "motorcycle-1918/default",
+      "reason": "New default sample on “Motorcycle 1918–21 · monogram”, lettered with bc-motorcycle-1918."
+    },
+    {
+      "id": "motorcycle-1923/default",
+      "reason": "New default sample on “Motorcycle 1923–48 · BC”, lettered with bc-motorcycle-1918."
+    },
+    {
+      "id": "motorcycle-1974-overrun/default",
+      "reason": "New default sample on “Motorcycle 1974 series · 1979 base”, lettered with bc-motorcycle-1974-overrun."
+    }
+  ],
+  "removed": [
+    "antique-motorcycle/bc-oakalla-1973",
+    "industrial-restricted/bc-astro-3",
+    "personalized-motorcycle/bc-astro-4"
+  ]
+}

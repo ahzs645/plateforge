@@ -166,7 +166,7 @@ export function kitFormat(spec: KitFormatSpec): PlateFormat {
     ...(spec.recipe.renewalPanel ? [{key: 'renewal', label: 'Renewal tab', preserveOnGenerate: true, options: [
       {value: 'on-plate', label: 'Mounted over the 1952 base'}, {value: 'base-only', label: 'Show 1952 base only'}, {value: 'loose', label: 'Tab on its own'},
     ]}] : []),
-    ...(spec.recipe.embossed ? [{ key: 'finish', label: 'Rendering', preserveOnGenerate: true, options: [{ value: 'flat', label: 'Flat / editable SVG' }, { value: 'embossed', label: 'Subtle embossed preview' }] }] : []),
+    ...(spec.recipe.embossed ? [{ key: 'finish', label: 'Rendering', preserveOnGenerate: true, options: [{ value: 'flat', label: 'Flat / editable SVG' }, { value: 'embossed', label: 'Embossed, lit from its 3D shape' }] }] : []),
   ];
   const generateSerial = (rng: Rng): string => {
     const one = () => spec.grammar.custom && (!blocks.length || rng.chance(0.5)) ? spec.grammar.custom.generate(rng) : rng.pick(blocks).generate(rng);

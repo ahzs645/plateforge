@@ -1,43 +1,16 @@
 /**
- * The supplied 1972 Motor Carrier 2-816 has its own small-plate lettering.
- * Roles stay independent; this is not an attribution to a named manufacturer.
- * Legend outlines are regularized face-paint reconstructions. The large serial
- * uses clean geometric masters, avoiding reflected highlights in the photo.
+ * The large serials of the 1972 Motor Carrier 2-816 and of the 1974 overrun.
+ * This is not an attribution to a named manufacturer. The serial uses clean
+ * geometric masters, avoiding reflected highlights in the photo. The words use
+ * the even class alphabets of bc-class-legends.ts.
  * Unobserved characters use visibly disclosed constructed skeleton fallbacks.
  */
 import type {DieProfile} from './engine';
 import type {SkeletonGlyph} from './skeleton';
-import outlines from './bc-carrier-1972-outlines.json';
 
 const source = {title:'User-supplied 1972 B.C. Motor Carrier 2-816 · source and occurrence ledger',
   url:'https://github.com/ahzs645/plateforge/blob/main/docs/research/bc-trailer-carrier-2026-11-28/carrier-source-ledger.json'};
 const related = {title:'BCpl8s · Motor Carrier photograph gallery',url:'https://www.bcpl8s.ca/MotorCarrier.htm'};
-const legendNotes = 'Role-specific pale face-paint outlines from the supplied 1972 2-816 photograph, with small chips removed, contour simplification and mild corner rounding. Each repeated occurrence remains in the comparison ledger. These approximate the photographed lettering, not recovered die punches. Provisional perspective normalization is not dimensional measurement. Adjacent-year reuse is visually supported at layout level only; no maker is assigned. Unobserved glyphs remain constructed. See docs/research/bc-trailer-carrier-2026-11-28/carrier-README.md.';
-
-const province: DieProfile = {
-  id:'bc-carrier-province-1972',label:'Motor Carrier · wide province letters (1972 specimen)',
-  params:{width:73,stroke:14,curve:'box',boxRadius:12,tracking:20,narrow:.23,wide:1.34,a:'pointed'},
-  overrides:outlines.province,allowResearchReplacement:false,
-  evidence:{status:'legend-approximation',specimens:[source,related],notes:legendNotes},
-};
-const classLetters: DieProfile = {
-  id:'bc-carrier-class-1972',label:'Motor Carrier · narrow CARRIER / year letters (1972 specimen)',
-  params:{width:46,stroke:10,curve:'oval',tracking:10,narrow:.4,wide:1.4,one:'flag',three:'round',four:'closed',seven:'curved',nine:'curved'},
-  overrides:{...outlines.motor,...outlines.class},allowResearchReplacement:false,
-  evidence:{status:'legend-approximation',specimens:[source,related],notes:legendNotes+' The CARRIER R has a narrower advance than the MOTOR R; its own photographed form is retained.'},
-};
-const motor: DieProfile = {
-  ...classLetters,id:'bc-carrier-motor-1972',label:'Motor Carrier · MOTOR word letters (1972 specimen)',
-  params:{...classLetters.params,tracking:7},overrides:{...outlines.class,...outlines.motor},
-  evidence:{status:'legend-approximation',specimens:[source,related],notes:legendNotes+' MOTOR is positioned separately so its wider R is not forced onto the three narrower CARRIER R occurrences.'},
-};
-const commission: DieProfile = {
-  id:'bc-carrier-commission-1972',label:'Motor Carrier · Public Utilities Commission letters (1972 specimen)',
-  params:{width:52,stroke:18,curve:'stadium',tracking:11.2,narrow:.4,wide:1.34},
-  overrides:outlines.commission,allowResearchReplacement:false,
-  evidence:{status:'legend-approximation',specimens:[source,related],notes:legendNotes+' The LI and CO paint bridges are explicitly separated at visible inter-letter valleys in the analysis script.'},
-};
-
 /** Clean reconstruction of only the four observed large digits and dash. */
 const serialGlyphs: Readonly<Record<string,SkeletonGlyph>> = {
   '1':{advance:60,fill:true,paths:[
@@ -65,11 +38,11 @@ const serial: DieProfile = {
 
 const overrun: DieProfile = {
   id:'bc-carrier-overrun-1974',label:'Motor Carrier · 1974 overrun large serial (approximation)',
-  params:{width:58,stroke:9,curve:'box',boxRadius:12,tracking:16,narrow:.8,wide:1,
-    one:'flag-base',two:'curved',three:'round',four:'open',six:'curved',seven:'straight',nine:'straight',dash:{width:27,y:50,weight:10}},
+  params:{width:53,stroke:14,curve:'box',boxRadius:20,tracking:10,narrow:.8,wide:1,
+    one:'flag-base',two:'curved',three:'round',four:'closed',six:'curved',seven:'straight',nine:'straight',dash:{width:20,y:52,weight:14}},
   allowResearchReplacement:false,
   evidence:{status:'legend-approximation',specimens:[{title:'BCpl8s · 1974 overrun 19-435 (Dave Hollins Collection)',url:'https://www.bcpl8s.ca/images/MotorCarrier/1974-19435(mid).jpg'}],
-    notes:'Geometric approximation of the large, lighter serial on the full-size 1974 overrun layout. The photographed 19-435 establishes arrangement and relative scale; all glyphs remain constructed, without a recovered alphabet, exact contour, measured physical size or manufacturer attribution. This does not reuse the small heavy 1972 serial as if it were the same tooling.'},
+    notes:'Geometric approximation of the large serial on the full-size 1974 overrun layout. The photographed 19-435 establishes arrangement and relative scale; all glyphs remain constructed, without a recovered alphabet, exact contour, measured physical size or manufacturer attribution. This does not reuse the small heavy 1972 serial as if it were the same tooling.'},
 };
 
-export const BC_CARRIER_1970S_PROFILES: readonly DieProfile[] = [province,motor,classLetters,commission,serial,overrun];
+export const BC_CARRIER_1970S_PROFILES: readonly DieProfile[] = [serial,overrun];

@@ -137,8 +137,10 @@ describe('British Columbia passenger system', () => {
   });
   it('uses the independent centenary inscriptions and plate date', () => {
     const scene = buildBcScene({ year: 1958 }, { serial: '126175' });
-    equal(nodes(scene, 'centenary')[0].children[0], '1858   CENTENARY   1958');
-    equal(nodes(scene, 'province')[0].attrs.y, 28);
+    // Three separate stamps along the foot, the dates standing a little higher than the word (1958 66·208).
+    equal(['centenary-from', 'centenary', 'centenary-to'].map((role) => nodes(scene, role)[0].children[0]).join(' '), '1858 CENTENARY 1958');
+    ok(Number(nodes(scene, 'centenary-from')[0].attrs.y) < Number(nodes(scene, 'centenary')[0].attrs.y));
+    equal(nodes(scene, 'province')[0].attrs.y, 35);
     equal(metadata(1958, '126175').baseYear, 1958);
   });
   it('restricts the explicit no-dash variant without claiming every 1962 plate was dashless', () => {

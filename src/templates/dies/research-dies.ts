@@ -11,6 +11,7 @@
  */
 import type { DieProfile } from './engine';
 import type { SkeletonGlyph } from './skeleton';
+import WEIGHTS from './research-weights.json';
 import { BC_PASSENGER_RESEARCH_BINDINGS } from './research-policy';
 
 export interface ResearchRegistry {
@@ -43,7 +44,7 @@ function readEnabled(): boolean {
   try { return storage()?.getItem(STORAGE_KEY) !== 'off'; } catch { return true; }
 }
 function changed(): void {
-  merged.clear();
+  merged.clear(); unitWeights.clear();
   version++;
   for (const l of listeners) l();
 }
@@ -112,11 +113,16 @@ export function subscribeResearchDies(listener: () => void): () => void {
 /** Changes whenever the registry loads or the toggle flips. */
 export const researchDiesVersion = (): number => version;
 
+let rendering: string | null = null;
+/** The format a scene is being built for, if any, whichever format's lettering it borrows on the way. */
+export const renderingFormat = (): string | null => rendering;
+
 /** Renders `build` with research glyphs for `formatId` (synchronous scene builders only). */
 export function withResearchContext<T>(formatId: unknown, build: () => T): T {
-  const previous = context;
+  const previous = context, outer = rendering;
   context = typeof formatId === 'string' ? formatId : null;
-  try { return build(); } finally { context = previous; }
+  rendering ??= context;
+  try { return build(); } finally { context = previous; rendering = outer; }
 }
 
 /**
@@ -154,23 +160,72 @@ function unitsFor(units: readonly string[], role?: string): readonly string[] {
   return same.length ? same : units;
 }
 
+/**
+ * One word has one stroke weight. Outlines are weighed ahead of time
+ * (scripts/plate-review/weigh-research.mjs → research-weights.json), and two rules follow.
+ *
+ * A letter far heavier or lighter than the rest of its own unit is a trace of a blurred or filled-in
+ * photograph (an M or W whose counters closed up), so it is not used. And a second unit only lends
+ * letters to a run when its weight is close to the first's: otherwise the missing letter is drawn by
+ * the production die at the run's weight, rather than borrowed from a bolder or thinner plate.
+ */
+const FLAWED = { heavy: 1.38, light: 0.7 }, KIN = 1.22;
+const weighed = (char: string, index: number): number => (/[A-Z0-9]/i.test(char) ? (WEIGHTS as number[])[index] ?? 0 : 0);
+interface UnitWeight { median: number; flawed: ReadonlySet<string> }
+const unitWeights = new Map<string, UnitWeight>();
+function unitWeight(id: string): UnitWeight {
+  let found = unitWeights.get(id);
+  if (!found) {
+    const entries = Object.entries(registry!.units[id].glyphs).map(([char, index]) => [char, weighed(char, index)] as const).filter(([, w]) => w > 0);
+    const sorted = entries.map(([, w]) => w).sort((a, b) => a - b);
+    const median = sorted[Math.floor((sorted.length - 1) / 2)] ?? 0;
+    // With one or two letters there is nothing to judge them against.
+    const flawed = new Set(sorted.length < 3 ? [] : entries.filter(([, w]) => w > median * FLAWED.heavy || w < median * FLAWED.light).map(([char]) => char));
+    unitWeights.set(id, found = { median, flawed });
+  }
+  return found;
+}
+const observes = (id: string, char: string): boolean => Object.hasOwn(registry!.units[id].glyphs, char) && !unitWeight(id).flawed.has(char);
+
+/** The units a run may draw on, the leading one first, and the weight they share. */
+function harmonious(ranked: readonly string[], chars: readonly string[], fixed: boolean): { units: string[]; weight: number } {
+  const letters = chars.filter((c) => /[A-Z0-9]/i.test(c));
+  let lead = ranked[0];
+  // The unit that saw most of the run leads it; ties keep the registry's ranking.
+  if (!fixed && letters.length) {
+    let best = -1;
+    for (const id of ranked) {
+      const seen = letters.filter((c) => observes(id, c)).length;
+      if (seen > best) { best = seen; lead = id; }
+    }
+  }
+  const { median } = unitWeight(lead);
+  const kin = ranked.filter((id) => {
+    const other = unitWeight(id).median;
+    return id !== lead && (!median || !other || Math.max(other / median, median / other) <= KIN);
+  });
+  return { units: [lead, ...kin], weight: median };
+}
+
 function researchSources(units: readonly string[]): Readonly<Record<string, string>> {
   const sources: Record<string, string> = Object.create(null);
-  for (const id of units) for (const char of Object.keys(registry!.units[id].glyphs)) if (!Object.hasOwn(sources, char)) sources[char] = id;
+  for (const id of units) for (const char of Object.keys(registry!.units[id].glyphs)) if (!Object.hasOwn(sources, char) && observes(id, char)) sources[char] = id;
   return sources;
 }
 
-function researchGlyphs(units: readonly string[]): Record<string, SkeletonGlyph> {
+function researchGlyphs(sources: Readonly<Record<string, string>>): Record<string, SkeletonGlyph> {
   const reg = registry!;
-  const glyphs: Record<string, SkeletonGlyph> = {};
-  for (const id of units) {
-    for (const [char, index] of Object.entries(reg.units[id].glyphs)) {
-      if (glyphs[char]) continue;
-      const [advance, ...paths] = reg.glyphs[index];
-      glyphs[char] = { advance: advance as number, paths: paths as string[], fill: true };
-    }
-  }
-  return glyphs;
+  return Object.fromEntries(Object.entries(sources).map(([char, id]) => {
+    const [advance, ...paths] = reg.glyphs[reg.units[id].glyphs[char]];
+    return [char, { advance: advance as number, paths: paths as string[], fill: true }];
+  }));
+}
+
+const ownUses = new WeakMap<DieProfile, number>();
+let ownCount = 0;
+function use(base: DieProfile): string {
+  if (base.ownChars && !ownUses.has(base)) ownUses.set(base, ++ownCount);
+  return `${ownUses.get(base) ?? ''}/${base.cell ?? ''}/${base.separatorCell ?? ''}`;
 }
 
 /**
@@ -193,17 +248,19 @@ export function researchVariant(profile: DieProfile, role?: string, text?: strin
   // A named passenger serial alphabet is stable when text is edited or split
   // around the flag. Selecting a different whole-run unit can otherwise change
   // the same digit's contour/advance between measurement and the visible run.
-  const whole = chars.length && !fixedAlphabet ? ranked.find((u) => chars.every((c) => c in registry!.units[u].glyphs)) : undefined;
-  const chosen = whole ? [whole] : ranked;
-  const key = `${context}|${base.id}|${whole ?? (role ? roleClass(role) : '')}`;
+  const whole = chars.length && !fixedAlphabet ? ranked.find((u) => chars.every((c) => observes(u, c) || (!/[A-Z0-9]/i.test(c) && c in registry!.units[u].glyphs))) : undefined;
+  const { units: chosen, weight } = whole ? { units: [whole], weight: unitWeight(whole).median } : harmonious(ranked, chars, !!fixedAlphabet);
+  // A recipe may use a shared die with its own letters or closer blocks: that use needs its own merge.
+  const key = `${context}|${base.id}|${use(base)}|${role ? roleClass(role) : ''}|${chosen[0]}|${whole ? 'whole' : 'pool'}`;
   let p = merged.get(key);
   if (!p) {
-    const glyphs = researchGlyphs(chosen);
+    const sources = Object.fromEntries(Object.entries(researchSources(chosen)).filter(([char]) => !base.ownChars?.includes(char) && !base.researchExcept?.includes(char))), glyphs = researchGlyphs(sources);
     const titles = [...new Set(chosen.map((id) => registry!.units[id].title))];
     p = {
       ...base,
       overrides: { ...base.overrides, ...glyphs },
-      researchChars: new Set(Object.keys(glyphs)), researchSourceUnits: researchSources(chosen),
+      ...(weight ? { constructedStroke: weight + (base.filledStroke ?? 0) } : {}),
+      researchChars: new Set(Object.keys(glyphs)), researchSourceUnits: sources,
       // Filled photo outlines already carry their source slant; only production fallbacks are skewed.
       slant: undefined, fallbackSlant: base.slant,
       evidence: { ...base.evidence, status: 'research-candidate',
@@ -231,11 +288,12 @@ export function researchTypeface(fontFamily: string, text: string, role: string)
   const key = `${context}|${id}|${unit}`;
   let p = merged.get(key);
   if (!p) {
-    const glyphs = researchGlyphs([unit]);
+    // A typeface has thick and thin strokes of its own, so its letters are not judged by weight.
+    const sources = Object.fromEntries(Object.keys(registry!.units[unit].glyphs).map((char) => [char, unit])), glyphs = researchGlyphs(sources);
     p = {
       id, label: `Research lettering for ${fontFamily}`,
       params: { width: 60, stroke: 12, curve: 'stadium', tracking: 6, one: 'plain', three: 'round', four: 'closed', seven: 'straight', narrow: 0.5, wide: 1.2 },
-      overrides: { ' ': SPACE, ...glyphs }, allowConstructedFallback: false, researchChars: new Set(Object.keys(glyphs)), researchSourceUnits: researchSources([unit]),
+      overrides: { ' ': SPACE, ...glyphs }, allowConstructedFallback: false, researchChars: new Set(Object.keys(glyphs)), researchSourceUnits: sources,
       evidence: { status: 'research-candidate', specimens: [], notes: `Observed outlines from ${registry!.units[unit].title} replacing a proxy typeface; unvalidated.` },
     };
     merged.set(key, p);

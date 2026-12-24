@@ -14,6 +14,7 @@ scripts/trace-bc-dies/out/
 scripts/__pycache__/
 scripts/trace-bc-dies/**/__pycache__/
 scripts/trace-bc-dies/__pycache__/
+scripts/plate-review/__pycache__/
 docs/research/**/__pycache__/
 
 # Lettering research history and review interface: archived outside the repo (see docs/bc-research-dies.md)

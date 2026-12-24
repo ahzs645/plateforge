@@ -19,7 +19,7 @@ cache = Path(sys.argv[1])
 rows = json.loads(review.INVENTORY.read_text())
 ledger = json.loads((review.ROOT/'docs/research/bc-industrial/glyph-sources.json').read_text())
 # Independent measured advances, in cap-height units. Numeral 1 retains its slot.
-advances = {'early':49, 'annual':48, 'acme':43, 'highSigns':50, 'flagEarly':47, 'flagMiddle':47, 'flagLate':52}
+advances = {'early':49, 'annual':48, 'acme':43, 'highSigns':50}
 registered = {}
 # These crops describe the historical 1200 x 600 tracing workspace. Keep that
 # mapping with its master boxes when the display photograph is re-registered.
@@ -80,11 +80,3 @@ for master, letters in ledger.items():
     masters[master] = glyphs
 destination = review.ROOT/'src/templates/dies/bc-industrial-outlines.json'
 destination.write_text(json.dumps(masters, indent=1)+'\n')
-
-# The screened flag-base slogan is a fixed inscription, preserving its native
-# letter spacing, including the lowercase dots. Do not respace it as a new font.
-row = next(row for row in rows if row['parts']['serial'] == 'X1-0265')
-signal = review.serial_signal(photo(row), row)[0]
-mask = ink_mask(signal[19*4:40*4, 29*4:276*4])
-destination = review.ROOT/'src/templates/bc/industrial-flag-slogan.json'
-destination.write_text(json.dumps({'width':247, 'height':21, 'path':outlines(mask, .25)}, indent=2)+'\n')

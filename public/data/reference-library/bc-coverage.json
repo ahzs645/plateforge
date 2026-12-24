@@ -20,7 +20,7 @@
   "earlyPresets": 25,
   "laterPresets": 17,
   "countsUnit": "Inventory topics and presets, NOT distinct historical plate designs",
-  "registeredPresets": 455
+  "registeredPresets": 533
  },
  "registeredPresets": {
   "passenger": [
@@ -130,7 +130,8 @@
    "reproduction-1920",
    "prototype-super-natural",
    "prototype-dogwood",
-   "prototype-a-new-bc"
+   "prototype-a-new-bc",
+   "prototype-sam-dogwood"
   ],
   "commercial": [
    "commercial-1924",
@@ -152,7 +153,8 @@
    "commercial-1979",
    "commercial-flag",
    "commercial-flag-2008",
-   "commercial-flag-2008-dual"
+   "commercial-flag-2008-dual",
+   "commercial-1960-cf"
   ],
   "farm": [
    "farm-tractor-1948",
@@ -212,7 +214,14 @@
    "motorcycle-dealer-1973",
    "motorcycle-dealer-1976",
    "motorcycle-dealer-1979",
-   "motorcycle-dealer-flag"
+   "motorcycle-dealer-flag",
+   "motorcycle-1913",
+   "motorcycle-1914",
+   "motorcycle-1915",
+   "motorcycle-1916",
+   "motorcycle-1918",
+   "motorcycle-1923",
+   "motorcycle-1974-overrun"
   ],
   "trade": [
    "trade-dealer-1913",
@@ -233,7 +242,24 @@
    "trade-repairer-flag-1995",
    "trade-transporter-1964",
    "trade-transporter-1979",
-   "trade-transporter-flag"
+   "trade-transporter-flag",
+   "trade-dealer-1914",
+   "trade-dealer-1915",
+   "trade-dealer-1918",
+   "trade-dealer-1919-tab",
+   "trade-dealer-1920",
+   "trade-dealer-1922-tab",
+   "trade-dealer-1923",
+   "trade-dealer-1924",
+   "trade-dealer-1933-dx",
+   "trade-dealer-1936",
+   "trade-dealer-1940",
+   "trade-dealer-1952",
+   "trade-dealer-1955",
+   "trade-dealer-1958",
+   "trade-dealer-1964",
+   "trade-dealer-1965",
+   "trade-dealer-flag-slogan"
   ],
   "industrial": [
    "industrial-x-1957",
@@ -291,7 +317,10 @@
    "carrier-reciprocity-1963",
    "carrier-reciprocity-1973",
    "carrier-reciprocity-1980",
-   "carrier-temporary-x"
+   "carrier-temporary-x",
+   "carrier-prorate-1980",
+   "carrier-prorate-dash-1985",
+   "carrier-reciprocity-1962"
   ],
   "specialty": [
    "parks-kermode",
@@ -327,7 +356,8 @@
    "personalized-waldale",
    "personalized-sample",
    "personalized-motorcycle",
-   "personalized-motorcycle-prototype"
+   "personalized-motorcycle-prototype",
+   "antique-motorcycle-later"
   ],
   "consular": [
    "consular-1967",
@@ -378,7 +408,15 @@
    "official-parks-1930",
    "official-parks-1936",
    "official-lt-governor-arms",
-   "official-lt-governor-crest"
+   "official-lt-governor-crest",
+   "official-defence-comox-undated",
+   "official-defence-jericho-beach",
+   "official-defence-tofino",
+   "official-defence-sea-island-1957",
+   "official-defence-sea-island",
+   "official-defence-armstrong",
+   "official-defence-baldy-hughes",
+   "official-defence-kamloops"
   ],
   "events": [
    "events-royal-1951",
@@ -466,7 +504,44 @@
    "municipal-vancouver-commercial-2004",
    "municipal-vancouver-junk-1965",
    "municipal-vancouver-junk-1989",
-   "municipal-vancouver-funeral-cab-1983"
+   "municipal-vancouver-funeral-cab-1983",
+   "municipal-city-alberni-1953",
+   "municipal-city-burnaby-1937",
+   "municipal-city-burnaby-1940",
+   "municipal-city-burnaby-vehicle-1954",
+   "municipal-city-burnaby-vehicle-1958",
+   "municipal-city-burnaby-gas-oil-1958",
+   "municipal-city-burnaby-cab-1959",
+   "municipal-city-chilliwack-1935",
+   "municipal-city-chilliwack-1937",
+   "municipal-city-coquitlam-1962",
+   "municipal-city-delta-1952",
+   "municipal-city-delta-1957",
+   "municipal-city-langley-1956",
+   "municipal-city-matsqui-1935",
+   "municipal-city-matsqui-1961",
+   "municipal-city-mission-1937",
+   "municipal-city-mission-1950",
+   "municipal-city-new-westminster-1955",
+   "municipal-city-new-westminster-1957",
+   "municipal-city-north-vancouver-1962",
+   "municipal-city-north-vancouver-district-1960",
+   "municipal-city-north-vancouver-taxicab",
+   "municipal-city-port-coquitlam-1960",
+   "municipal-city-powell-river-1958",
+   "municipal-city-richmond-peddler",
+   "municipal-city-richmond-taxi-cab",
+   "municipal-city-surrey-1955",
+   "municipal-tahsis-undated",
+   "municipal-city-trail-peddler-1950",
+   "municipal-city-victoria-1971",
+   "municipal-city-west-vancouver-taxicab-1972",
+   "municipal-vancouver-disc-1924",
+   "municipal-vancouver-vehicle-1940",
+   "municipal-vancouver-vehicle-1944",
+   "municipal-vancouver-motor-cycle-1951",
+   "municipal-vancouver-trailer-1953",
+   "municipal-vancouver-u-drive-truck-1960"
   ],
   "bicycle": [
    "bicycle-cranbrook",
@@ -508,7 +583,10 @@
    "bicycle-victoria-1952",
    "bicycle-west-vancouver-licence",
    "bicycle-west-vancouver-license",
-   "bicycle-williams-lake"
+   "bicycle-williams-lake",
+   "bicycle-west-vancouver-license-two-hole",
+   "bicycle-cranbrook-1953",
+   "bicycle-oak-bay-hex-1949"
   ]
  },
  "repositoryEvidence": [

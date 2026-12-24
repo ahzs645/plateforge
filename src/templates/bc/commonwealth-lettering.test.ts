@@ -17,7 +17,8 @@ describe('supplied Commonwealth Games lettering', () => {
     expect(dieSupports(profile, heading.text)).toBe(true);
     expect(dieSupports(profile, '123')).toBe(false);
     expect(recipe.fontLegends).toEqual([]);
-    expect(recipe.serial.die).toBe('bc-astro-4');
+    // R1 is struck with the heavier non-passenger letters, the prototype's 94 with the Classic ones.
+    expect(recipe.serial.die).toBe(id.endsWith('prototype') ? 'bc-astro-4' : 'bc-astro-3');
     const city = recipe.panels!.find(p => p.role === 'games-city-decal')!.texts!.find(t => t.role === 'city')!;
     expect(city.die).toBe('bc-commonwealth-helvetica-compressed');
     expect(city.screened).toBe(true);

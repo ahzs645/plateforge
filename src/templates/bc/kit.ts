@@ -8,9 +8,9 @@ import type { Parts } from '../../core/types';
 import { node as n, type SvgNode } from '../svg-scene';
 import { buildLeatherScene } from './leather-scene';
 import { leatherGeometry } from './leather-specimens';
-import { buildDieText, dieRunWidth, dieSupports, type DieProfile, type DieRun } from '../dies/engine';
+import { buildDieText, closeBlocks, dieRunWidth, dieSupports, type DieBlocks, type DieProfile, type DieRun } from '../dies/engine';
 import { dieProfile } from '../dies/profiles';
-import { serialResearchContext, withResearchContext } from '../dies/research-dies';
+import { researchVariant, serialResearchContext, withResearchContext } from '../dies/research-dies';
 import { artwork } from './art';
 import { buildDaySticker, buildDecal, decalBox, type Box, type DecalArt } from './decal';
 
@@ -51,6 +51,8 @@ export interface KitText {
   kerning?: Readonly<Record<string, number>>;
   /** Space the letters out to fill `maxWidth` (legends stamped across the plate); glyphs keep their shape. */
   spread?: boolean;
+  /** On a spread line, full stops stay close to the letter before them (B.C., M.C./TRLR.). */
+  closeStops?: boolean;
 }
 export interface KitArt { art: string; x: number; y: number; width: number; height: number; role?: string; /** For currentColor line art. */ color?: string }
 export interface KitSerial {
@@ -70,6 +72,12 @@ export interface KitSerial {
   color?: string;
   /** Extra spacing between serial characters, relative to a 100-unit cap height. */
   spacing?: number;
+  /** Centre-to-centre room per character, cap-height units, where one plate set the shared die wider or closer. */
+  cell?: number;
+  /** Die blocks, mm at the full `cap`: characters are centred on blocks of one width, replacing tracking. */
+  blocks?: DieBlocks;
+  /** Room for a mark or an empty place, in the same units. */
+  separatorCell?: number;
   /** Pair spacing for a documented fixed serial wordmark. */
   kerning?: Readonly<Record<string, number>>;
   /** Individually positioned die runs for an exact photographed mixed-die serial.
@@ -103,7 +111,7 @@ export interface KitPanel {
   holes?: readonly {cx: number; cy: number; r: number}[];
   texts?: readonly KitText[]; art?: readonly KitArt[]; shapes?: readonly KitShape[];
   /** Serial repeated in miniature on the tab. */
-  serial?: { x: number; baseline: number; cap: number; maxWidth: number; die: string };
+  serial?: { x: number; baseline: number; cap: number; maxWidth: number; die: string; displayText?: (serial: string) => string };
   rivets?: readonly (readonly [number, number])[];
   role: string;
 }
@@ -122,7 +130,7 @@ export interface KitRecipe {
   background: string;
   /** Default ink for the serial, legends and rim. */
   ink: string;
-  rim?: { inset: number; width: number; color?: string } | null;
+  rim?: { inset: number; width: number; color?: string; /** Corner radius, where it is rounder than the plate's own corner less the inset. */ radius?: number } | null;
   holes?: 'slots' | 'round' | 'none';
   /** Hole centres as fractions of width/height (default x 0.2/0.8, 9 mm from top and bottom). */
   holeAt?: { x: readonly number[]; y: readonly number[] };
@@ -137,11 +145,18 @@ export interface KitRecipe {
   /** Text derived from the selected issue year and registration number. */
   legendTokens?: (parts: Parts, year?: string) => Record<string, string>;
   serial: KitSerial;
+  /** The lettering is struck into the sheet, not raised: its relief is marked as a groove. Frames stay raised. */
+  incised?: boolean;
+  /** A plate struck with the dies of another format, e.g. the year's passenger plate: its reviewed lettering is used throughout. */
+  researchFormat?: string;
   /** Annuals sharing a format may move the date or change the stamping layout. */
-  layoutsByYear?: Readonly<Record<string, Pick<KitRecipe, 'legends' | 'serial'>>>;
+  layoutsByYear?: Readonly<Record<string, Pick<KitRecipe, 'legends' | 'serial'> & Partial<Pick<KitRecipe, 'art' | 'holeGeometry' | 'researchFormat'>>>>;
   /** Renewal wells; several for bases with a separate day sticker. */
   decal?: KitDecal | null;
   extraWells?: readonly KitDecal[];
+  /** The field inside the border is pressed up as one panel, `inset` from the plate's left, top, right and bottom, and
+   * its wells are notches in the panel's lower edge. Takes the place of the rim and the wells' frames. */
+  panel?: { inset: readonly [number, number, number, number]; radius: number };
   /** Applied stickers may sit away from a well or overlap the plate's stamped lettering.
    * Boxes bound the sticker artwork, which keeps its catalogue aspect ratio. */
   placeRenewal?: (parts: Parts, art: DecalArt, separatorCenterX?: number) => { sticker: Box; day?: Box };
@@ -151,6 +166,8 @@ export interface KitRecipe {
   renewalPanel?: KitPanel;
   /** Stamped relief vs. flat screened/printed characters. */
   embossed: boolean;
+  /** Recorded sheet metal, for the 3D model; left out when the record does not say. */
+  material?: 'steel' | 'aluminum';
   status?: string;
   artworkAccuracy?: string;
   source: { title: string; url: string };
@@ -174,14 +191,19 @@ export function kitGeometry(recipe: KitRecipe, parts: Parts = {}) {
 }
 
 function textRun(t: KitText, ink: string): DieRun {
-  const profile = dieProfile(t.die);
-  let spacing = t.spacing;
+  // A spread line has its own even gaps, not the serial blocks of a die it borrows.
+  const profile = t.spread ? { ...dieProfile(t.die), cell: undefined } : dieProfile(t.die);
+  let { spacing, kerning } = t;
   if (t.spread && t.maxWidth) {
-    const natural = (dieRunWidth(profile, t.text) * t.cap) / 100, gaps = [...t.text].length - 1;
-    if (gaps > 0 && natural < t.maxWidth) spacing = ((t.maxWidth - natural) / gaps) * (100 / t.cap);
+    // Measured with the lettering the run will be drawn in, so the spread line really fills its width.
+    const natural = (dieRunWidth(researchVariant(profile, t.role, t.text), t.text) * t.cap) / 100, stops = t.closeStops ? [...t.text.matchAll(/.(?=\.)/g)].map(([letter]) => `${letter}.`) : [], gaps = [...t.text].length - 1 - stops.length;
+    if (gaps > 0 && natural < t.maxWidth) {
+      spacing = ((t.maxWidth - natural) / gaps) * (100 / t.cap);
+      if (stops.length) kerning = { ...kerning, ...Object.fromEntries(stops.map((pair) => [pair, -spacing!])) };
+    }
   }
   return buildDieText({ text: t.text, profile, x: t.x, baseline: t.baseline, capHeight: t.cap, maxWidth: t.maxWidth,
-    anchor: t.anchor ?? 'middle', ink: t.color ?? ink, role: t.role, letterSpacing: spacing, kerning: t.kerning });
+    anchor: t.anchor ?? 'middle', ink: t.color ?? ink, role: t.role, letterSpacing: spacing, kerning });
 }
 
 const text = (t: KitText, ink: string): SvgNode => textRun(t, ink).node;
@@ -203,6 +225,9 @@ function withSerialContext<T>(recipe: KitRecipe, build: () => T): T {
 function serialNodesInContext(recipe: KitRecipe, serial: string, ink: string): SerialLayout {
   const s = recipe.serial, profile = serialProfile(recipe), color = s.color ?? ink;
   const specimen = s.specimenRuns?.[serial];
+  const perCap = 100 / s.cap;
+  const blocks: DieBlocks | undefined = s.blocks && { width: s.blocks.width * perCap,
+    separators: Object.fromEntries(Object.entries(s.blocks.separators ?? {}).map(([mark, width]) => [mark, width * perCap])) };
   if (specimen) {
     if (specimen.map(run => run.text).join('') !== serial) throw new RangeError('Specimen lettering must preserve the complete photographed serial.');
     const runs = specimen.map(run => textRun(run, color));
@@ -215,13 +240,13 @@ function serialNodesInContext(recipe: KitRecipe, serial: string, ink: string): S
       textAnchor: 'middle', 'data-role': 'serial', 'data-lettering': 'typeface-proxy' }, serial.replace('-', ''))], fit: 'natural' };
   }
   if (s.prefix) {
-    const match = /^([A-Z]+)(\d+)$/.exec(serial);
+    const match = /^([A-Z]+)-?(\d+)$/.exec(serial);
     if (match) {
       const prefix = buildDieText({text: match[1], profile: dieProfile(s.prefix.die),
         x: s.prefix.x, baseline: s.prefix.baseline, capHeight: s.prefix.cap,
         maxWidth: s.prefix.maxWidth, ink: color, role: 'serial-prefix'});
       const digits = buildDieText({text: match[2], profile, x: s.x, baseline: s.baseline,
-        capHeight: s.cap, maxWidth: s.maxWidth, ink: color, role: 'serial-number', letterSpacing: s.spacing, kerning: s.kerning});
+        capHeight: s.cap, maxWidth: s.maxWidth, ink: color, role: 'serial-number', letterSpacing: s.spacing, kerning: s.kerning, blocks});
       return {nodes: [n('g', {'data-role': 'serial', 'aria-label': serial}, prefix.node, digits.node)],
         fit: prefix.fit === 'reduced' || digits.fit === 'reduced' ? 'reduced' : 'natural'};
     }
@@ -230,21 +255,23 @@ function serialNodesInContext(recipe: KitRecipe, serial: string, ink: string): S
   const sep = s.separator ?? { kind: 'dash' };
   if (sep.kind === 'art' && serial.includes('-')) {
     const [left, right] = serial.split('-', 2);
-    const measure = (value: string) => buildDieText({ text: value, profile, x: 0, baseline: s.baseline, capHeight: s.cap, ink: color, role: 'x', letterSpacing: s.spacing, kerning: s.kerning }).width;
+    const run = { profile, baseline: s.baseline, ink: color, letterSpacing: s.spacing, kerning: s.kerning, blocks, anchor: 'start' as const,
+      close: closeBlocks(researchVariant(profile, 'serial-left'), [left, right], ((s.maxWidth - sep.art.width - 2 * sep.gap) * 100) / s.cap, s.spacing, s.kerning) };
+    const measure = (value: string) => buildDieText({ ...run, text: value, x: 0, capHeight: s.cap, role: 'x' }).width;
     const natural = measure(left) + measure(right) + sep.art.width + 2 * sep.gap;
     const k = Math.min(1, s.maxWidth / natural);
     const cap = s.cap * k, total = natural * k;
     let x = s.x - total / 2;
-    const l = buildDieText({ text: left, profile, x, baseline: s.baseline, capHeight: cap, anchor: 'start', ink: color, role: 'serial-left', letterSpacing: s.spacing, kerning: s.kerning });
+    const l = buildDieText({ ...run, text: left, x, capHeight: cap, role: 'serial-left' });
     x += l.width + sep.gap * k;
     const separatorCenterX = x + sep.art.width * k / 2;
     const artNode = artwork(sep.art.art, { x, y: sep.art.y + (sep.art.height * (1 - k)) / 2, width: sep.art.width * k, height: sep.art.height * k, color: sep.art.color ?? color }, 'serial-separator');
     x += sep.art.width * k + sep.gap * k;
-    const r = buildDieText({ text: right, profile, x, baseline: s.baseline, capHeight: cap, anchor: 'start', ink: color, role: 'serial-right', letterSpacing: s.spacing, kerning: s.kerning });
+    const r = buildDieText({ ...run, text: right, x, capHeight: cap, role: 'serial-right' });
     return { nodes: [n('g', { 'data-role': 'serial', 'aria-label': serial }, l.node, artNode, r.node)], fit: k < 1 ? 'reduced' : 'natural', separatorCenterX };
   }
   const shown = s.displayText ? s.displayText(serial) : sep.kind === 'dot' ? serial.replace('-', '·') : sep.kind === 'gap' ? serial.replace('-', ' ') : sep.kind === 'none' || sep.kind === 'art' ? serial.replace('-', '') : serial;
-  const run = buildDieText({ text: shown, profile, x: s.x, baseline: s.baseline, capHeight: s.cap, maxWidth: s.maxWidth, ink: color, role: 'serial', letterSpacing: s.spacing, kerning: s.kerning });
+  const run = buildDieText({ text: shown, profile, x: s.x, baseline: s.baseline, capHeight: s.cap, maxWidth: s.maxWidth, ink: color, role: 'serial', letterSpacing: s.spacing, kerning: s.kerning, blocks });
   return { nodes: [run.node], fit: run.fit };
 }
 
@@ -252,7 +279,8 @@ function serialNodesInContext(recipe: KitRecipe, serial: string, ink: string): S
 function serialProfile(recipe: KitRecipe) {
   const local = recipe.serial.profiles?.[recipe.serial.die];
   if (local) return local;
-  const profile = dieProfile(recipe.serial.die);
+  const { cell, separatorCell } = recipe.serial, base = dieProfile(recipe.serial.die);
+  const profile = cell || separatorCell ? { ...base, ...(cell ? { cell } : {}), ...(separatorCell ? { separatorCell } : {}) } : base;
   return serialResearchContext(recipe.serial.die, recipe.serial.researchFormats?.[recipe.serial.die])
     ? {...profile, allowResearchReplacement: false} : profile;
 }
@@ -268,16 +296,16 @@ function panel(p: KitPanel, serial: string, id: string, lift?: string): SvgNode 
   const mask = `${id}-${p.role}-body`;
   const body = (fill: string) => p.bodyPath ? n('path', {d: p.bodyPath, fill})
     : n('rect', {width: p.width, height: p.height, rx: p.radius ?? 3, fill});
-  return n('g', { 'data-role': p.role, transform: `translate(${p.x} ${p.y})`, ...(lift ? {filter: `url(#${lift})`} : {}) },
+  return n('g', { 'data-role': p.role, 'data-piece': !p.role.endsWith('tab') && (p.rim === false || p.role.endsWith('decal')) ? 'sticker' : 'tab', transform: `translate(${p.x} ${p.y})`, ...(lift ? {filter: `url(#${lift})`} : {}) },
     n('defs', {}, n('mask', {id: mask, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: p.width, height: p.height},
       body('white'), ...(p.holes ?? []).map(({cx, cy, r}) => n('circle', {cx, cy, r, fill: 'black', 'data-role': 'tab-hole'})))),
     n('g', {mask: `url(#${mask})`, color: p.ink}, body(p.background),
-      ...(p.rim === false ? [] : [p.rimPath ? n('path', {d: p.rimPath, fill: 'none', stroke: p.ink, strokeWidth: 1.5, 'data-role': 'tab-rim'})
-        : n('rect', {x: 2, y: 2, width: p.width - 4, height: p.height - 4, rx: Math.max(1, (p.radius ?? 3) - 1), fill: 'none', stroke: p.ink, strokeWidth: 1})]),
+      ...(p.rim === false ? [] : [p.rimPath ? n('path', {d: p.rimPath, fill: 'none', stroke: p.ink, strokeWidth: 1.5, 'data-role': 'tab-rim', 'data-relief': 'rim'})
+        : n('rect', {x: 2, y: 2, width: p.width - 4, height: p.height - 4, rx: Math.max(1, (p.radius ?? 3) - 1), fill: 'none', stroke: p.ink, strokeWidth: 1, 'data-relief': 'rim'})]),
       ...(p.art ?? []).map((a) => artwork(a.art, {...a, color: a.color ?? p.ink}, a.role ?? 'tab-art')),
       ...(p.shapes ?? []).map((sh) => shape(sh, p.ink)),
-      ...(p.texts ?? []).map((t) => text(t, p.ink)),
-      ...(p.serial && serial ? [text({text: serial.replace('-', ''), ...p.serial, role: 'tab-serial'}, p.ink)] : []),
+      n('g', {'data-relief': 'raised'}, ...(p.texts ?? []).map((t) => text(t, p.ink)),
+        ...(p.serial && serial ? [text({...p.serial, text: p.serial.displayText?.(serial) ?? serial.replace('-', ''), role: 'tab-serial'}, p.ink)] : [])),
       ...(p.rivets ?? []).map(([cx, cy]) => n('circle', {cx, cy, r: 2.2, fill: '#8a8a80', stroke: '#3a3a36', strokeWidth: 0.6, 'data-role': 'rivet'}))));
 }
 
@@ -293,14 +321,33 @@ export interface KitSceneOptions {
   title?: string;
 }
 
+/** The pressed panel's outline: a rounded rectangle whose lower edge steps up around each well. */
+export function panelPath({ inset: [left, top, right, bottom], radius: r }: NonNullable<KitRecipe['panel']>, w: number, h: number, wells: readonly Box[]): string {
+  const x1 = w - right, y1 = h - bottom, k = Math.min(4, r);
+  const order = [...wells].sort((a, b) => a.x - b.x);
+  // Beside each other, wells leave a narrow rib of panel between them.
+  const flare = (gap: number | undefined) => gap === undefined ? r : Math.max(0.5, Math.min(r, gap / 2 - 0.5));
+  const steps = order.map(({ x, y, width }, i) => {
+    const to = x + width, a = flare(i ? x - order[i - 1].x - order[i - 1].width : undefined), b = flare(i < order.length - 1 ? order[i + 1].x - to : undefined);
+    return `H${to + b}Q${to} ${y1} ${to} ${y1 - b}V${y + k}Q${to} ${y} ${to - k} ${y}H${x + k}Q${x} ${y} ${x} ${y + k}V${y1 - a}Q${x} ${y1} ${x - a} ${y1}`;
+  }).reverse();
+  return `M${left + r} ${top}H${x1 - r}Q${x1} ${top} ${x1} ${top + r}V${y1 - r}Q${x1} ${y1} ${x1 - r} ${y1}${steps.join('')}H${left + r}Q${left} ${y1} ${left} ${y1 - r}V${top + r}Q${left} ${top} ${left + r} ${top}Z`;
+}
+
 export function buildKitScene(recipe: KitRecipe, parts: Parts, options: KitSceneOptions = {}): SvgNode {
   if (recipe.leatherSpecimen || recipe.id === 'early-1904') return buildLeatherScene(parts, {
     ...options, specimen: recipe.leatherSpecimen ?? '1143',
   });
   const annual = recipe.layoutsByYear?.[parts.palette ?? ''];
   if (annual) recipe = {...recipe, ...annual};
+  const drawn = recipe;
+  return drawn.researchFormat ? withResearchContext(drawn.researchFormat, () => drawKitScene(drawn, parts, options)) : drawKitScene(drawn, parts, options);
+}
+
+function drawKitScene(recipe: KitRecipe, parts: Parts, options: KitSceneOptions): SvgNode {
   const die = parts.die || recipe.serial.dieForSerial?.(parts.serial ?? '') || recipe.serial.die;
-  if (die !== recipe.serial.die) recipe = {...recipe, serial: {...recipe.serial, die}};
+  // Specimen lettering belongs to the plate's own die, so another choice must not be hidden behind it.
+  if (die !== recipe.serial.die) recipe = {...recipe, serial: {...recipe.serial, die, specimenRuns: undefined}};
   const w = recipe.width, h = recipe.height;
   const id = (options.scope ?? `kit-${recipe.id}`).replace(/[^a-zA-Z0-9_-]/g, '') || 'kit';
   const canvas = kitCanvas(recipe, parts);
@@ -335,9 +382,10 @@ export function buildKitScene(recipe: KitRecipe, parts: Parts, options: KitScene
   const appliedDecal = options.decal;
   const placement = appliedDecal && (appliedDecal.placement ?? recipe.placeRenewal?.(parts, appliedDecal, separatorCenterX));
   const decalNodes: SvgNode[] = [];
-  if (decal && decal.frame !== false && (!appliedDecal || placement)) {
+  if (decal && decal.frame !== false && !recipe.panel) {
+    if (decal.background) decalNodes.push(n('rect', { x: decal.x, y: decal.y, width: decal.width, height: decal.height, rx: decal.rx ?? 2, fill: decal.background }));
     decalNodes.push(n('rect', { x: decal.x, y: decal.y, width: decal.width, height: decal.height,
-      rx: decal.rx ?? 2, fill: decal.background ?? 'none', stroke: recipe.rim?.color ?? ink, strokeWidth: decal.strokeWidth ?? 0.8,
+      rx: decal.rx ?? 2, fill: 'none', 'data-relief': 'rim', stroke: recipe.rim?.color ?? ink, strokeWidth: decal.strokeWidth ?? 0.8,
       'data-role': appliedDecal ? 'renewal-well' : 'blank-renewal-box' }));
   }
   const appliedNodes: SvgNode[] = [];
@@ -352,8 +400,8 @@ export function buildKitScene(recipe: KitRecipe, parts: Parts, options: KitScene
         width: dayWell.width - 6, height: dayWell.height - 5 }));
     }
   }
-  const wells = (recipe.extraWells ?? []).filter(well => well.frame !== false).map((well) => n('rect', { x: well.x, y: well.y, width: well.width, height: well.height, rx: well.rx ?? 2, fill: 'none', stroke: recipe.rim?.color ?? ink, strokeWidth: 0.8, 'data-role': 'renewal-well' }));
-  const rim = recipe.rim === undefined ? { inset: 4, width: 1.5 } : recipe.rim;
+  const wells = (recipe.extraWells ?? []).filter(well => well.frame !== false && !recipe.panel).map((well) => n('rect', { x: well.x, y: well.y, width: well.width, height: well.height, rx: well.rx ?? 2, fill: 'none', stroke: recipe.rim?.color ?? ink, strokeWidth: 0.8, 'data-role': 'renewal-well', 'data-relief': 'rim' }));
+  const rim = recipe.panel ? null : recipe.rim === undefined ? { inset: 4, width: 1.5 } : recipe.rim;
   const fonts = FONTS;
   const tokens = {...options.tokens, ...recipe.legendTokens?.(parts, options.tokens?.yyyy)};
   const fill = (value: string) => value.replace(/\{(\w+)\}/g, (m, k: string) => tokens[k] ?? m);
@@ -364,7 +412,8 @@ export function buildKitScene(recipe: KitRecipe, parts: Parts, options: KitScene
     ...(t.shadow ? [fontLegend(t, t.x + t.shadow.dx, t.baseline + t.shadow.dy, t.shadow.color, `${t.role}-shadow`)] : []),
     fontLegend(t, t.x, t.baseline, t.color ?? ink, t.role)]);
   const screenedLegends = recipe.legends.filter(t => t.screened).map(t => text({...t, text: fill(t.text)}, ink));
-  const inscriptions = [...(recipe.shapes ?? []).map((sh) => shape(sh, ink)), ...recipe.legends.filter(t => !t.screened).map((t) => text({ ...t, text: fill(t.text) }, ink)), ...serialNode];
+  const frames = recipe.incised ? (recipe.shapes ?? []).filter((sh) => sh.kind !== 'line') : [];
+  const inscriptions = [...(recipe.shapes ?? []).filter((sh) => !recipe.incised || sh.kind === 'line').map((sh) => shape(sh, ink)), ...recipe.legends.filter(t => !t.screened).map((t) => text({ ...t, text: fill(t.text) }, ink)), ...serialNode];
   const panels = [...(recipe.panels ?? []), ...(recipe.renewalPanel && parts.renewal !== 'base-only' ? [recipe.renewalPanel] : [])]
     .map((p, i) => panel(p, serial, `${id}-panel${i}`, `${id}-lift`));
   const specimenRuns = recipe.serial.specimenRuns?.[serial]?.map(run => ({
@@ -376,8 +425,8 @@ export function buildKitScene(recipe: KitRecipe, parts: Parts, options: KitScene
     ...(recipe.dimensionEvidence === 'provisional'
       ? {drawingUnits: {width: w, height: h}, dimensionEvidence: 'provisional; physical dimensions not measured'}
       : {physicalMm: {width: w, height: h}}),
-    serial, parts, source: recipe.source, construction: recipe.embossed ? 'embossed' : 'flat',
-    dies: { serial: profile.id, evidence: serialEvidence, fit,
+    serial, parts, source: recipe.source, construction: recipe.embossed ? 'embossed' : 'flat', ...(recipe.material ? {material: recipe.material} : {}),
+    dies: { serial: profile.choice ?? profile.id, evidence: serialEvidence, fit,
       ...(specimenRuns ? {rendering: 'documented-specimen-runs', specimenRuns} : {}),
       ...(prefixed ? {prefix: {die: recipe.serial.prefix!.die, capMm: recipe.serial.prefix!.cap, numericCapMm: recipe.serial.cap}} : {}),
       ...(serialResearchContext(recipe.serial.die, recipe.serial.researchFormats?.[recipe.serial.die])
@@ -398,10 +447,13 @@ export function buildKitScene(recipe: KitRecipe, parts: Parts, options: KitScene
       n('filter', { id: `${id}-relief`, x: '-5%', y: '-10%', width: '110%', height: '125%' }, n('feDropShadow', { dx: 0.6, dy: 0.7, stdDeviation: 0.25, floodColor: '#000', floodOpacity: 0.3 }))),
     n('g', { mask: `url(#${id}-holes)` },
       n('rect', { width: w, height: h, rx: recipe.radius, fill: bg, 'data-role': 'base' }),
+      // Its line stands in for the step on a flat drawing; the light replaces it.
+      ...(recipe.panel ? [n('path', { d: panelPath(recipe.panel, w, h, [...(recipe.decal && recipe.decal.frame !== false ? [recipe.decal] : []), ...(recipe.extraWells ?? []).filter((well) => well.frame !== false)]), fill: bg, stroke: recipe.rim?.color ?? ink, strokeWidth: 0.8, 'data-relief': 'panel' })] : []),
       n('g', { clipPath: `url(#${id}-shell)`, color: ink, 'data-role': 'artwork' }, ...(recipe.art ?? []).map((a) => artwork(a.art, a, a.role ?? 'artwork'))),
-      ...(rim ? [n('rect', { x: rim.inset, y: rim.inset, width: w - 2 * rim.inset, height: h - 2 * rim.inset, rx: Math.max(1, recipe.radius - rim.inset), fill: 'none', stroke: rim.color ?? ink, strokeWidth: rim.width })] : []),
+      ...(rim ? [n('rect', { x: rim.inset, y: rim.inset, width: w - 2 * rim.inset, height: h - 2 * rim.inset, rx: rim.radius ?? Math.max(1, recipe.radius - rim.inset), fill: 'none', stroke: rim.color ?? ink, strokeWidth: rim.width, 'data-relief': 'rim' })] : []),
       ...wells, ...decalNodes, ...(placement ? [] : appliedNodes), ...fontLegends, ...screenedLegends,
-      n('g', recipe.embossed && parts.finish === 'embossed' ? { filter: `url(#${id}-relief)` } : {}, ...inscriptions),
+      ...(frames.length ? [n('g', { 'data-relief': 'raised' }, ...frames.map((sh) => shape(sh, ink)))] : []),
+      n('g', { 'data-relief': recipe.incised ? 'groove' : 'raised', ...(recipe.embossed && parts.finish === 'embossed' ? { filter: `url(#${id}-relief)` } : {}) }, ...inscriptions),
       ...(placement ? appliedNodes : [])),
     ...panels);
 }

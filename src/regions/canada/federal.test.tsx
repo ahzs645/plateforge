@@ -29,7 +29,7 @@ describe('Canadian federal plates', () => {
       expect([variant.width,variant.height,variant.radius]).toEqual([base.width,base.height,base.radius]);
       expect(variant.legends[0]).toMatchObject({text:'CANADA',die:'bc-corrected-federal-country'});
       expect(variant.serial.die).toBe('ca-apec-military-serial');
-      expect(variant.serial).toMatchObject({x:205,baseline:118,cap:71,maxWidth:158});
+      expect(variant.serial).toMatchObject({x:209,baseline:121,cap:76,maxWidth:138});
     }
     expect(plain.art!.some(art=>art.art==='official-maple-leaf')).toBe(false);
     expect(leaves.art!.filter(art=>art.art==='official-maple-leaf')).toEqual(base.art);
@@ -48,7 +48,7 @@ describe('Canadian federal plates', () => {
     expect(canada.regions).toContain(canadaFederal);expect(canada.regions).toHaveLength(14);
     expect(canadaFederal.formats).toHaveLength(36);
     expect(britishColumbia.formats.some(f=>f.id==='official-defence-1968')).toBe(true);
-    expect(britishColumbia.formats).toHaveLength(455);
+    expect(britishColumbia.formats).toHaveLength(533);
     expect(new Set(canadaFederal.formats.map(f=>f.id)).size).toBe(canadaFederal.formats.length);
   });
   it.each(canadaFederal.formats.slice(0,3))('$id shares its national recipe with the historical B.C. source route', format => {

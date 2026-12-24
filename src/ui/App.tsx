@@ -12,7 +12,7 @@ import { GalleryView } from './GalleryView';
 import { FONT_ASSETS } from '../templates/font-assets';
 import { ChevronDown, CopyIcon, DownloadIcon, Logo, MonitorIcon, MoonIcon, RefreshIcon, SunIcon } from './icons';
 import { Inspector } from './Inspector';
-import { PlateView } from './PlateView';
+import { PlateDrawing, whenLit } from './PlateDrawing';
 import { RegionPicker } from './RegionPicker';
 import { useTheme } from './useTheme';
 import { reviewPlateExport } from './export-policy';
@@ -133,6 +133,7 @@ export function App() {
       const unchanged = () => {
         if (requested !== previewRef.current?.dataset.plateKey || (region.id === 'ca-bc' && (requestedResearch !== researchDiesEnabled() || expectedResearchDigest !== researchRegistryDigest()))) throw new Error('The plate changed while preparing the export; try again');
       };
+      await whenLit(previewRef.current?.querySelector('svg') ?? svg);
       unchanged();
       const text = await serializeSvg(svg, templateFor(region, format).fonts, {
         catalogue: FONT_ASSETS,
@@ -179,7 +180,7 @@ export function App() {
               onClick={() => { if (f.id !== family) { const t = buildTimeline(region, f.id); select(region.id, (t?.order.at(-1)?.format ?? f.formats[0]).id); } }}>{f.label}<span className="chip-count">{f.formats.length}</span></button>)}</nav>}
             {timeline ? <FormatTimeline region={region} timeline={timeline} format={format} onSelect={(id) => select(region.id, id)} onOpenGallery={() => { setView('gallery'); window.scrollTo({ top: 0 }); }} />
               : familyFormats.length > 1 && <nav className="chips" aria-label="Plate format">{familyFormats.map((f) => <button key={f.id} className="chip" aria-pressed={f.id === format.id} onClick={() => select(region.id, f.id)}>{f.label}</button>)}</nav>}
-            <div className="stage"><PlateView key={spin} ref={previewRef} plate={plate} className="plate-preview" /></div>
+            <div className="stage"><PlateDrawing key={spin} ref={previewRef} plate={plate} embossed={parts.finish !== undefined && parts.finish !== 'flat'} className="plate-preview" /></div>
             <div className="readout">
               <button className="readout-text mono" onClick={copyText} title="Copy serial"><span>{plate.text}</span><CopyIcon /></button>
               <button className="btn primary hide-mobile" onClick={regenerate}><RefreshIcon /> Generate<kbd className="kbd-inverse">Space</kbd></button>
