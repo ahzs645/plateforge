@@ -56,8 +56,8 @@ describe('research dies in the B.C. renderer', () => {
       }
     }
     // Most municipal and bicycle plates draw their own measured dies, which opt out of research lettering;
-    // so do all the serials of the flag plates and later, which are drawn from the median of their photographs.
-    expect(withResearch.size).toBeGreaterThan(200);
+    // so do the Oakalla serials of 1955–78 and all those of the flag plates and later, drawn from the median of their photographs.
+    expect(withResearch.size).toBeGreaterThan(160);
   });
 
   it('uses the best-ranked unit for the format and keeps production glyphs elsewhere', () => {

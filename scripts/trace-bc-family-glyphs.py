@@ -12,7 +12,6 @@ renders = Path(sys.argv[1])
 # A fixed stamp slot retains the narrow face of 1 without moving its neighbours.
 studies = {
     'motorcycle-1949': (68, 85, 162, [('1',105,132), ('5',145,190), ('4',192,238), ('2',240,283)]),
-    'motorcycle-1973': (66, 57, 135, [('1',22,64), ('2',66,108), ('7',109,154), ('0',156,198)]),
     'ham-radio-1977-acme': (63, 33, 113, [('V',13,61), ('E',62,106), ('7',107,149),
                                            ('A',157,205), ('P',205,244), ('F',246,291)]),
 }

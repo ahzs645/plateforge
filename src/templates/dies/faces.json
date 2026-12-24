@@ -1,9 +1,10 @@
 {
   "serial-rounded-1936": {"label": "Rounded serial, 1936–54", "traced": false, "dies": ["bc-tacey-1936", "bc-early-1940", "bc-commercial-1952-serial"], "own": {"bc-tacey-1936": "46"}},
-  "serial-oakalla": {"label": "Oakalla serial, 1955–78", "traced": false, "dies": ["bc-oakalla-1955", "bc-oakalla-1970", "bc-oakalla-1973", "municipal-stamp-exempt"], "own": {"bc-oakalla-1970": "6", "bc-oakalla-1973": "8"}},
+  "serial-oakalla": {"label": "Oakalla serial, 1955–78", "traced": "0123456789ABCEFGKLMNPRTVX", "dies": ["bc-oakalla-1955", "bc-oakalla-1970", "bc-oakalla-1973"], "own": {"bc-oakalla-1970": "6", "bc-oakalla-1973": "1"}},
+  "serial-oakalla-small": {"label": "Oakalla serial, small plates, 1963–78", "traced": "0123456789N", "dies": ["municipal-stamp-exempt"], "own": {"municipal-stamp-exempt": "1"}, "plates": ["motorcycle-1973", "motorcycle-dealer-1973", "motorcycle-1974", "motorcycle-1974-prototype", "carrier-mc-1975"]},
   "legend-early": {"label": "Small capitals, 1924–54", "traced": true, "dies": ["bc-legend-1924", "bc-legend-1928", "bc-legend-1936", "bc-legend-1940", "bc-commercial-1952-legend"]},
-  "legend-1955": {"label": "Small capitals, 1955–63", "traced": true, "dies": ["bc-legend-1955", "bc-class-1955", "bc-industrial-earlyProvince"]},
-  "legend-1964": {"label": "Small capitals, 1930 and 1964–78", "traced": true, "dies": ["bc-legend-1964", "bc-class-1964", "bc-legend-1930", "bc-industrial-annualProvince", "bc-industrial-annualSlogan", "bc-class-1964-year"]},
+  "legend-1955": {"label": "Small capitals, 1955–63", "traced": true, "dies": ["bc-legend-1955", "bc-class-1955", "bc-industrial-earlyProvince", "bc-year-1961"], "own": {"bc-year-1961": "1"}},
+  "legend-1964": {"label": "Small capitals, 1930 and 1964–78", "traced": true, "dies": ["bc-legend-1964", "bc-class-1964", "bc-legend-1930", "bc-industrial-annualProvince", "bc-industrial-annualSlogan", "bc-class-1964-year", "bc-year-1964", "bc-year-1972"], "own": {"bc-year-1964": "45679", "bc-year-1972": "1"}},
   "legend-acme": {"label": "Small capitals, 1978–85", "traced": true, "dies": ["bc-legend-acme", "bc-class-1979"]},
   "legend-1973": {"label": "Round-shouldered capitals, 1973–77", "traced": true, "dies": ["bc-legend-1973"]},
   "legend-hisigns": {"label": "Small capitals, Hi-Signs", "traced": true, "dies": ["bc-legend-hisigns"]},

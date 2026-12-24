@@ -54,7 +54,7 @@ export function dealerDie(base: string, d: DealerD, separatorCell?: number): Die
   const profile = dieProfile(base);
   const own = { D: blockD(D[d], profile.slant), ...(d === 'dx' ? { X: X_1933 } : {}), ...(d === 'steelWide' ? { '-': DASH_1918 } : {}),
     ...(d === 'rounded' ? { '·': DOT_1946 } : {}) };
-  return { ...profile, ...(separatorCell ? { separatorCell } : {}), ownChars: Object.keys(own).join(''), overrides: { ...profile.overrides, ...own } };
+  return { ...profile, ...(separatorCell ? { separatorCell } : {}), ownChars: [...new Set([...(profile.ownChars ?? ''), ...Object.keys(own)])].join(''), overrides: { ...profile.overrides, ...own } };
 }
 
 /** Alternatives to a year's usual D have their own ids, so the editor can offer both. */

@@ -90,7 +90,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
     lines: [
       ['B.C.-EXEMPT', 'medium', 'across', 22.6, 14, 79.2, 26.3],
       ['MUNICIPAL', 'medium', 'across', 23.9, 71.6, 76.1, 84.2],
-      ['63', 'serial-bold', 14, 86, 32, 92.4, 66.6],
+      ['63', 'bc-year-1964', 14, 86, 32, 92.4, 66.6],
     ],
     serial: ['13739', 'exempt', 15, 30, 82.3, 66.1],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
@@ -99,7 +99,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
     lines: [
       ['B.C.-EXEMPT', 'medium', 'across', 21.2, 12.8, 78.7, 25.4],
       ['MUNICIPAL', 'medium', 'across', 24, 72.6, 76.3, 85],
-      ['64', 'serial-bold', 15, 85.7, 31.4, 93, 67.8],
+      ['64', 'bc-year-1964', 15, 85.7, 31.4, 93, 67.8],
     ],
     serial: ['25372', 'exempt', 14.6, 31.4, 84, 67.8],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
@@ -108,7 +108,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
     lines: [
       ['B.C.-EXEMPT', 'medium', 'across', 21.4, 15, 79.6, 27.7],
       ['MUNICIPAL', 'medium', 'across', 23.2, 74.2, 76.3, 87],
-      ['65', 'serial-bold', 14.5, 85.9, 34.7, 92.6, 69.5],
+      ['65', 'bc-year-1964', 14.5, 85.9, 34.7, 92.6, 69.5],
     ],
     serial: ['28591', 'exempt', 14.3, 33.4, 81.4, 69.2],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
@@ -117,7 +117,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
     lines: [
       ['B.C.-EXEMPT', 'medium', 'across', 22.4, 12.6, 81.1, 25.9],
       ['MUNICIPAL', 'medium', 'across', 24.4, 75, 78.2, 87.6],
-      ['66', 'serial-bold', 15, 88.3, 31.9, 95.2, 69],
+      ['66', 'bc-year-1964', 15, 88.3, 31.9, 95.2, 69],
     ],
     serial: ['28569', 'exempt', 15.6, 32.5, 85.5, 68.7],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
@@ -126,7 +126,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
     lines: [
       ['B.C.-EXEMPT', 'medium', 'across', 21.4, 13.8, 79.7, 27.2],
       ['MUNICIPAL', 'medium', 'across', 23.4, 74.2, 76.9, 88.4],
-      ['67', 'serial-bold', 15, 86, 32.5, 93.2, 70.3],
+      ['67', 'bc-year-1964', 15, 86, 32.5, 93.2, 70.3],
     ],
     serial: ['29433', 'exempt', 14.2, 32.7, 83, 68.9],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
@@ -135,7 +135,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
     lines: [
       ['B.C.-EXEMPT', 'medium', 'across', 20.8, 15.1, 78.9, 28.1],
       ['MUNICIPAL', 'medium', 'across', 24.2, 73.8, 76.3, 86.4],
-      ['68', 'serial-bold', 13, 86.5, 34.2, 92.9, 68],
+      ['68', 'bc-class-1964-year', 13, 86.5, 34.2, 92.9, 68],
     ],
     serial: ['40466', 'exempt', 15.1, 33.6, 83.4, 68.8],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
@@ -144,7 +144,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
     lines: [
       ['B.C.-EXEMPT', 'medium', 'across', 21.6, 15.4, 80.8, 27.9],
       ['MUNICIPAL', 'medium', 'across', 24, 76, 76.5, 87],
-      ['69', 'serial-bold', 14, 87.6, 34.5, 94.8, 68.9],
+      ['69', 'bc-class-1964-year', 14, 87.6, 34.5, 94.8, 68.9],
     ],
     serial: ['20010', 'exempt', 8.3, 34, 77.4, 69.2],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
@@ -153,7 +153,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
     lines: [
       ['B.C.-EXEMPT', 'medium', 'across', 20.4, 13, 79.3, 25.8],
       ['MUNICIPAL', 'medium', 'across', 23.1, 73.8, 76.7, 87.2],
-      ['70', 'serial-bold', 14, 86.2, 32, 94.1, 68.5],
+      ['70', 'bc-class-1964-year', 14, 86.2, 32, 94.1, 68.5],
     ],
     serial: ['61078', 'exempt', 14.6, 32, 83.9, 67.8],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
@@ -162,7 +162,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
     lines: [
       ['B.C.-EXEMPT', 'medium', 'across', 20.1, 13.4, 80.3, 26.5],
       ['MUNICIPAL', 'medium', 'across', 23.3, 73.3, 78.3, 86.4],
-      ['71', 'serial-bold', 14, 87.4, 31.5, 94.4, 68.8],
+      ['71', 'bc-class-1964-year', 14, 87.4, 31.5, 94.4, 68.8],
     ],
     serial: ['4400', 'exempt', 18.9, 32, 75.3, 67.5],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
@@ -171,7 +171,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
     lines: [
       ['B.C.-EXEMPT', 'medium', 'across', 20.1, 14.8, 78.8, 27.2],
       ['MUNICIPAL', 'medium', 'across', 22.5, 74.1, 76.5, 86.5],
-      ['72', 'serial-bold', 13, 86.2, 32.7, 93.1, 68.9],
+      ['72', 'bc-class-1964-year', 13, 86.2, 32.7, 93.1, 68.9],
     ],
     serial: ['21570', 'exempt', 10.5, 33, 80.2, 67.8],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
@@ -180,7 +180,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
     lines: [
       ['B.C.-EXEMPT', 'medium', 'across', 19.7, 14.4, 78.6, 26.6],
       ['MUNICIPAL', 'medium', 'across', 22.6, 72.3, 76.5, 85.1],
-      ['73', 'serial-bold', 13.5, 86.2, 30.1, 93.4, 67.5],
+      ['73', 'bc-class-1964-year', 13.5, 86.2, 30.1, 93.4, 67.5],
     ],
     serial: ['14521', 'exempt', 13.1, 32, 80.6, 66.7],
     holes: [['slot', [17.5, 82.5], [11, 88], 11.5]],
@@ -189,7 +189,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
     lines: [
       ['B.C.', 'medium', 'across', 11.6, 14.5, 26.9, 27.2],
       ['MUN', 'medium', 'across', 39.2, 14.5, 60.4, 27.1],
-      ['74', 'serial-bold', 'across', 71.7, 13.2, 88.3, 26.6, '{yy}'],
+      ['74', 'bc-class-1964-year', 'across', 71.7, 13.2, 88.3, 26.6, '{yy}'],
       ['EXEMPT', 'medium', 'across', 31.9, 74.4, 68.4, 86.5],
     ],
     serial: ['5300', 'exempt', 22.3, 33.1, 78.1, 68.2],

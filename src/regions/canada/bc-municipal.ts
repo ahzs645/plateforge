@@ -73,7 +73,8 @@ const exemptYears: Array<[number, string, string, string]> = [
 const exempt: Spec[] = [
   ...exemptYears.map(([year, words, bg, ink]): Spec => ({
     id: `exempt-${year}`, label: `EXEMPT · ${year} · ${words}`, period: [year, year], era: 'municipal-provincial', source: EXEMPT, w: PW, h: PH, radius: 7, family: 'municipal', bg, ink,
-    grammar: nums(99999, 1000),
+    // Wide numbers (45446) close up before they reach the stacked year.
+    room: 0.72, grammar: nums(99999, 1000),
     description: `Issued by the province for vehicles exempt from the municipal licence (e.g. province-owned vehicles): “B.C.- EXEMPT” over the number, MUNICIPAL below and the year stacked at the right. Apart from 1963 the colours differ from the regular MUNICIPAL plate; ${year} is ${words}. Four- and five-figure numbers. ${PROV_SIZE}`,
   })),
   { id: 'exempt-1974', label: 'MUN EXEMPT · 1974–75', period: [1974, 1975], era: 'municipal-provincial', source: EXEMPT, w: PW, h: PH, radius: 7, family: 'municipal', bg: '#f0f0ee', ink: '#151515',

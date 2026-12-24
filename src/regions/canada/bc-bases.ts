@@ -98,7 +98,7 @@ export function base1958(b: Sized, more: Partial<KitSerial> = {}): Layout {
 const splitProvince = (b: Sized, boxed = false) => [across(b, 'BRITISH', boxed ? 47 : 44, boxed ? 123 : 118, 128.8, 14.6, L64, 'province-left'), across(b, 'COLUMBIA', boxed ? 184 : 156, boxed ? 286 : 260, 128.8, 14.6, L64, 'province-right')];
 const topYear = (b: Sized) => across(b, '{yy}', 256, 288, 27.5, 15.5, Y64, 'year');
 // The 1973 and later plates space the 19 out as far as the year; the repairer’s keeps the older setting.
-const topCentury = (b: Sized, late: boolean) => late ? across(b, '19', 15, 48, 24.5, 15.5, L64, 'century') : across(b, '19', 17, 40, 27.5, 15.5, L64, 'century');
+const topCentury = (b: Sized, late: boolean, older: boolean) => late ? across(b, '19', 15, 48, 24.5, 15.5, Y64, 'century') : across(b, '19', 17, 40, 27.5, 15.5, older ? L64 : Y64, 'century');
 /** Spans of the words that take the BEAUTIFUL strip’s place on this base. */
 const TOP_1964: Spans = {BEAUTIFUL: [96, 207], 'COMM-TLR-': [86, 202], REPAIRER: [99, 201], PRORATE: [92, 208]};
 
@@ -113,7 +113,7 @@ export function base1964(b: Sized, die: string, kind: Annual, top = 'BEAUTIFUL',
   return {
     legends: [across(b, top, from, to, 27.3, 15, L64, 'top-legend'),
       ...(kind === 'low-year' ? [across(b, 'BRITISH COLUMBIA', 18, 232, 130.8, 15.6, L64, 'province'), across(b, '{yy}', 255, 288, 132.5, 19, Y64, 'year')]
-        : [topYear(b), ...(kind === 'top-year' || kind === 'boxed' ? [] : [topCentury(b, die === 'bc-oakalla-1973' && kind === 'split' && top !== 'REPAIRER')]),
+        : [topYear(b), ...(kind === 'top-year' || kind === 'boxed' ? [] : [topCentury(b, die === 'bc-oakalla-1973' && kind === 'split' && top !== 'REPAIRER', top === 'REPAIRER')]),
           ...(kind === 'whole' ? [across(b, 'BRITISH COLUMBIA', 39, 261, 129.8, 14.4, L73, 'province')] : splitProvince(b, kind === 'boxed'))])],
     serial: serialOn(b, OAKALLA_1964, die, {separator: DOT, ...more}),
   };

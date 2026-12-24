@@ -29,6 +29,12 @@ registerDieProfile(
   {'/': {advance: 108, paths: ['M10 106 L98 -6']}}),
   classLegend('1964-year', '1964–78 year figures', {width: 76, stroke: 15, curve: 'stadium', tracking: 14, narrow: 0.3, wide: 1.3, one: 'plain', three: 'round', four: 'closed', seven: 'straight'},
   [chapter('Commercial Truck 1964–1971', 'CommercialTruck1964-1971.html'), chapter('Dealer', 'Dealer.htm')]),
+  // The year figures that depart from their wording's alphabet; `yearDie` says which plates carry them.
+  ...([['1961', '1961 year, 1 on a foot', '1955'], ['1964', '1964–67 square year figures', '1964'], ['1972', '1972–78 century, 1 on a foot', '1964']] as const).map(([id, label, wording]) => ({
+    ...classLegend(id, label, wording === '1955' ? {width: 62, stroke: 18, curve: 'box', boxRadius: 22, tracking: 12, narrow: 0.38, wide: 1.42} : {width: 76, stroke: 15, curve: 'stadium', tracking: 14, narrow: 0.3, wide: 1.3, one: 'plain'},
+      [chapter('Passenger 1964–1969', 'Passenger1964-1969.html'), chapter('Commercial Truck 1964–1971', 'CommercialTruck1964-1971.html')]),
+    id: `bc-year-${id}`,
+  })),
   classLegend('narrow', '1970–74 Motor Carrier shell', {width: 52, stroke: 16, curve: 'stadium', tracking: 9, narrow: 0.3, wide: 1.3,
     one: 'flag', three: 'round', four: 'closed', seven: 'straight', dash: {width: 30}},
   [chapter('Motor Carrier', 'MotorCarrier.htm')]),

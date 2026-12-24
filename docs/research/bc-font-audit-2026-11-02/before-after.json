@@ -13,8 +13,8 @@
   "current": {
     "sourceTree": {
       "algorithm": "SHA-256 of JSON [relative path, file SHA-256] pairs sorted by path traversal",
-      "files": 543,
-      "sha256": "705fedda34c9909ff7112628bb50f5b376f33338f22194ca5689fde12986dadc"
+      "files": 545,
+      "sha256": "7986f571d63095a4d3d2e56bcb792251b26fe783493234f9ba1892f98bbcc3d7"
     },
     "registrySha256": "3929f31db1a126911f58e943960c36286935b0a5442f03142b140bf531793743"
   },
@@ -43,9 +43,9 @@
     "totalCases": 773,
     "sampledGlyphOccurrences": 20288,
     "sampledNonWhitespace": 19683,
-    "research": 1589,
-    "profileOverride": 16856,
-    "constructed": 1238,
+    "research": 1020,
+    "profileOverride": 17512,
+    "constructed": 1151,
     "unlabelled": 0,
     "separateArtworkCharacters": 125,
     "structuralErrors": 0,
