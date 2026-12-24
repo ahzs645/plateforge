@@ -96,3 +96,15 @@ The first pass gave 2009 an unmodified Bebas Neue month and a heavy year. Both w
 All twelve months were then squared and compared (JAN 50214717, FEB 51201073, MAR 52264161, APR 53054167, MAY 54355589, JUN 55258745, JUL 56293749, AUG 57190513, SEP 58205314, OCT 59373776, NOV 94218609, DEC 94731418). Bebas Neue still fits most letters and the 0. J, A, G, S and 9 are drawn from the photographs: J from three, A from five, 9 from twelve, G and S from one each. K, Q, W, X and Z and the other digits are plain Bebas Neue and no 2009 decal shows them.
 
 MAR and MAY are set narrower as a whole, never letter by letter. JAN sits slightly up and to the left, and the province sits about 2% lower in most months than in JAN and MAR. The typeface name stays unconfirmed.
+
+## 2008, corrected again
+
+Eleven 2008 months are photographed (JAN 2008.jpg, FEB 41239439, MAR 42276570, APR 43250315, MAY 44062066, JUL 46360287, AUG 47144166, SEP 48291696, OCT 49466240, NOV 93285480, DEC 93742130). Each was squared on the parts every decal shares: BRITISH COLUMBIA and 08. The months share one height, but each has its own width, start and letter gap. MAR, for example, is about 8% narrower than JAN's setting and JUL about 9% wider. Each month is set as a whole; no letter is stretched alone. In the MAR photograph the M is still wider and the R narrower than ours.
+
+AUG used to have its own face, position and wording. Its photograph shows the same letters, height and wording as the others, so it now follows them. Its G has a straight stem with no notch at the foot, and is drawn that way.
+
+No JUN photograph is known. JUN keeps JAN's width and starts where the photographed months start.
+
+## 1971 and 1975, COLUMBIA at the edge
+
+Our C was cut by the left edge on both. In the 1975 photograph the word is about 4% narrower and starts inside the edge; ours now matches. In the 1971 photograph the C touches the edge and is a narrower letter than ours. The word is set about 3% narrower as a whole so the C is complete, which leaves the O about 1% of the decal's width too far right.

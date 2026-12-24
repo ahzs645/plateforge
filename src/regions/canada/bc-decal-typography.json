@@ -62,14 +62,14 @@
           "anchor": "middle"
         },
         {
-          "x": 0.2838,
+          "x": 0.291,
           "baseline": 0.3912,
           "cap": 0.1089,
           "width": 0.6269,
           "profile": "archivo-900-wdth100",
           "tracking": 13.2,
           "anchor": "middle",
-          "proportion": 1.095
+          "proportion": 1.064
         }
       ],
       "decal-year": [
@@ -287,13 +287,14 @@
           "anchor": "middle"
         },
         {
-          "x": 0.3091,
+          "x": 0.312,
           "baseline": 0.4155,
           "cap": 0.1235,
           "width": 0.6612,
           "profile": "normal",
           "tracking": 5.4,
-          "anchor": "middle"
+          "anchor": "middle",
+          "proportion": 0.955
         }
       ],
       "decal-year": [
@@ -3274,7 +3275,7 @@
   "2008": {
     "lineBreaks": "Tiny BRITISH / COLUMBIA between month/year; control underneath at right.",
     "finding": "Every line was measured again on the photograph. Changed: month (face, position); year (4% smaller, position); province (20% taller, position); control number (4% taller, position); border, panels or corners.",
-    "fontEvidence": "Native outline candidates selected after independent glyph and whole-run comparison; no independent x scaling or historical font identification. Other month names are not established by the AUG source. See docs/research/bc-late-two-digit-printing/. December 2026: the faces were chosen by laying each candidate over the photograph; the typeface names stay unconfirmed.",
+    "fontEvidence": "Native outline candidates selected after independent glyph and whole-run comparison; no independent x scaling or historical font identification. The month face was compared with photographs of eleven months. See docs/research/bc-late-two-digit-printing/. December 2026: the faces were chosen by laying each candidate over the photograph; the typeface names stay unconfirmed.",
     "runs": {
       "decal-month": [
         {
@@ -3340,59 +3341,220 @@
       100
     ],
     "reviewedOn": "2026-12-24",
+    "layout": {
+      "cornerRadius": 0.13
+    },
     "monthVariants": [
       {
-        "fromMonth": 8,
-        "throughMonth": 8,
-        "evidence": "Independent source-height comparison of the photographed 2008 month; only this observed month is calibrated. See docs/research/bc-late-two-digit-printing/.",
+        "fromMonth": 2,
+        "throughMonth": 2,
+        "evidence": "FEB is set to its own width as a whole, with its own letter gap; no letter is stretched alone. https://www.bcpl8s.ca/images/Decals/Passenger/2008-41239439.jpg",
         "runs": {
           "decal-month": [
             {
-              "x": 0.0209,
-              "baseline": 0.8401,
-              "cap": 0.6903,
-              "width": 0.5199,
-              "profile": "bebasneue-400",
-              "tracking": 0,
-              "anchor": "start"
+              "x": 0.0301,
+              "baseline": 0.8157,
+              "cap": 0.7143,
+              "width": 0.525,
+              "profile": "archivonarrow-700",
+              "tracking": -0.8,
+              "anchor": "start",
+              "proportion": 0.661
             }
-          ],
-          "decal-legend": [
+          ]
+        }
+      },
+      {
+        "fromMonth": 3,
+        "throughMonth": 3,
+        "evidence": "MAR is set to its own width as a whole, with its own letter gap; no letter is stretched alone. https://www.bcpl8s.ca/images/Decals/Passenger/2008-42276570.jpg",
+        "runs": {
+          "decal-month": [
             {
-              "x": 0.6322,
-              "baseline": 0.4722,
-              "cap": 0.0658,
-              "width": 0.1484,
-              "profile": "normal",
-              "tracking": 1.3,
-              "proportion": 0.919
-            },
-            {
-              "x": 0.6322,
-              "baseline": 0.5522,
-              "cap": 0.0638,
-              "width": 0.2016,
-              "profile": "normal",
-              "tracking": -2.8
+              "x": 0.0425,
+              "baseline": 0.8157,
+              "cap": 0.7143,
+              "width": 0.525,
+              "profile": "archivonarrow-700",
+              "tracking": 3.9,
+              "anchor": "start",
+              "proportion": 0.596
             }
-          ],
-          "decal-serial": [
+          ]
+        }
+      },
+      {
+        "fromMonth": 4,
+        "throughMonth": 4,
+        "evidence": "APR is set to its own width as a whole, with its own letter gap; no letter is stretched alone. https://www.bcpl8s.ca/images/Decals/Passenger/2008-43250315.jpg",
+        "runs": {
+          "decal-month": [
             {
-              "x": 0.7569,
-              "baseline": 0.8955,
-              "cap": 0.1774,
-              "width": 0.391,
-              "profile": "control-bold",
-              "tracking": 0.2,
-              "proportion": 0.953
+              "x": 0.0442,
+              "baseline": 0.8157,
+              "cap": 0.7143,
+              "width": 0.525,
+              "profile": "archivonarrow-700",
+              "tracking": 0.6,
+              "anchor": "start",
+              "proportion": 0.619
+            }
+          ]
+        }
+      },
+      {
+        "fromMonth": 5,
+        "throughMonth": 5,
+        "evidence": "MAY is set to its own width as a whole, with its own letter gap; no letter is stretched alone. https://www.bcpl8s.ca/images/Decals/Passenger/2008-44062066.jpg",
+        "runs": {
+          "decal-month": [
+            {
+              "x": 0.0456,
+              "baseline": 0.8157,
+              "cap": 0.7143,
+              "width": 0.525,
+              "profile": "archivonarrow-700",
+              "tracking": 5.7,
+              "anchor": "start",
+              "proportion": 0.59
+            }
+          ]
+        }
+      },
+      {
+        "fromMonth": 6,
+        "throughMonth": 6,
+        "evidence": "No JUN photograph is known. It keeps JAN's width and starts where the photographed months start.",
+        "runs": {
+          "decal-month": [
+            {
+              "x": 0.0525,
+              "baseline": 0.8157,
+              "cap": 0.7143,
+              "width": 0.525,
+              "profile": "archivonarrow-700",
+              "tracking": 0.4,
+              "anchor": "start",
+              "proportion": 0.648
+            }
+          ]
+        }
+      },
+      {
+        "fromMonth": 7,
+        "throughMonth": 7,
+        "evidence": "JUL is set to its own width as a whole, with its own letter gap; no letter is stretched alone. https://www.bcpl8s.ca/images/Decals/Passenger/2008-46360287.jpg",
+        "runs": {
+          "decal-month": [
+            {
+              "x": 0.0548,
+              "baseline": 0.8157,
+              "cap": 0.7143,
+              "width": 0.525,
+              "profile": "archivonarrow-700",
+              "tracking": -1.4,
+              "anchor": "start",
+              "proportion": 0.706
+            }
+          ]
+        }
+      },
+      {
+        "fromMonth": 8,
+        "throughMonth": 8,
+        "evidence": "AUG is set to its own width as a whole, with its own letter gap; no letter is stretched alone. https://www.bcpl8s.ca/images/Decals/Passenger/2008-47144166.jpg",
+        "runs": {
+          "decal-month": [
+            {
+              "x": 0.062,
+              "baseline": 0.8157,
+              "cap": 0.7143,
+              "width": 0.525,
+              "profile": "decal-2008-aug-reconstruction",
+              "tracking": 2.0,
+              "anchor": "start",
+              "proportion": 0.57
+            }
+          ]
+        }
+      },
+      {
+        "fromMonth": 9,
+        "throughMonth": 9,
+        "evidence": "SEP is set to its own width as a whole, with its own letter gap; no letter is stretched alone. https://www.bcpl8s.ca/images/Decals/Passenger/2008-48291696.jpg",
+        "runs": {
+          "decal-month": [
+            {
+              "x": 0.0458,
+              "baseline": 0.8157,
+              "cap": 0.7143,
+              "width": 0.525,
+              "profile": "archivonarrow-700",
+              "tracking": 1.7,
+              "anchor": "start",
+              "proportion": 0.66
+            }
+          ]
+        }
+      },
+      {
+        "fromMonth": 10,
+        "throughMonth": 10,
+        "evidence": "OCT is set to its own width as a whole, with its own letter gap; no letter is stretched alone. https://www.bcpl8s.ca/images/Decals/Passenger/2008-49466240.jpg",
+        "runs": {
+          "decal-month": [
+            {
+              "x": 0.0362,
+              "baseline": 0.8157,
+              "cap": 0.7143,
+              "width": 0.525,
+              "profile": "archivonarrow-700",
+              "tracking": 4.2,
+              "anchor": "start",
+              "proportion": 0.65
+            }
+          ]
+        }
+      },
+      {
+        "fromMonth": 11,
+        "throughMonth": 11,
+        "evidence": "NOV is set to its own width as a whole, with its own letter gap; no letter is stretched alone. https://www.bcpl8s.ca/images/Decals/Passenger/2008-93285480.jpg",
+        "runs": {
+          "decal-month": [
+            {
+              "x": 0.0218,
+              "baseline": 0.8157,
+              "cap": 0.7143,
+              "width": 0.525,
+              "profile": "archivonarrow-700",
+              "tracking": 3.5,
+              "anchor": "start",
+              "proportion": 0.619
+            }
+          ]
+        }
+      },
+      {
+        "fromMonth": 12,
+        "throughMonth": 12,
+        "evidence": "DEC is set to its own width as a whole, with its own letter gap; no letter is stretched alone. https://www.bcpl8s.ca/images/Decals/Passenger/2008-93742130.jpg",
+        "runs": {
+          "decal-month": [
+            {
+              "x": 0.0384,
+              "baseline": 0.8157,
+              "cap": 0.7143,
+              "width": 0.525,
+              "profile": "archivonarrow-700",
+              "tracking": 1.5,
+              "anchor": "start",
+              "proportion": 0.627
             }
           ]
         }
       }
-    ],
-    "layout": {
-      "cornerRadius": 0.13
-    }
+    ]
   },
   "2009": {
     "lineBreaks": "BRITISH / COLUMBIA between month and two-digit year; barcode/control footer.",

@@ -80,18 +80,47 @@ export function measureFixture() {
     const x=declared*(Math.abs(matrix.a)+Math.abs(matrix.c)),y=declared*(Math.abs(matrix.b)+Math.abs(matrix.d));
     return {geometryBox,box:[geometryBox[0]-x,geometryBox[1]-y,geometryBox[2]+x,geometryBox[3]+y],padding:{declared,x,y}};
   };
-  const runs=[...svg.querySelectorAll('[data-die]')].map(element=>{
+  const runElements=[...svg.querySelectorAll('[data-die]')],barcodeElements=[...svg.querySelectorAll('[data-role="decal-barcode"]')];
+  const runs=runElements.map(element=>{
     const role=element.getAttribute('data-role'),index=counts[role]??0;counts[role]=index+1;
     const chars=[...element.querySelectorAll('[data-character]')].map((glyph,index)=>{
       const box=glyph.getBBox();
       return {index,char:glyph.getAttribute('data-character'),hasGeometry:box.width>0&&box.height>0&&[...glyph.querySelectorAll('path')].some(path=>path.getAttribute('d')?.trim())};
     });
     return {role,index,text:element.getAttribute('aria-label'),profile:element.getAttribute('data-die'),fit:element.getAttribute('data-fit'),
-      filledStroke:Number(element.getAttribute('data-filled-stroke')??0),chars,...bounds(element)};
+      filledStroke:Number(element.getAttribute('data-filled-stroke')??0),chars,within:runElements.indexOf(element.parentElement?.closest('[data-die]')),...bounds(element)};
   });
-  const barcodes=[...svg.querySelectorAll('[data-role="decal-barcode"]')].map(element=>({role:'decal-barcode',control:element.getAttribute('data-control'),encoding:element.getAttribute('data-encoding'),
+  const barcodes=barcodeElements.map(element=>({role:'decal-barcode',control:element.getAttribute('data-control'),encoding:element.getAttribute('data-encoding'),
     ...bounds(element),rectangles:[...element.querySelectorAll('rect')].map(rect=>{const box=bounds(rect).geometryBox;return {x:box[0],y:box[1],width:box[2]-box[0],height:box[3]-box[1]};})}));
-  return {width:svg.viewBox.baseVal.width,height:svg.viewBox.baseVal.height,runs,barcodes,expoLogoCount:svg.querySelectorAll('[data-role="decal-expo-logo"]').length};
+  // Where two boxes meet, sample the drawn shapes themselves: a slanted Y may reach over a small word without touching it.
+  const STEP=.2,REACH=2,elements=[...runElements,...barcodeElements],boxes=[...runs,...barcodes],clearances=[];
+  const inked=(element,left,top,columns,rows)=>{
+    const shapes=[...element.querySelectorAll('path,rect')].map(shape=>({shape,back:inverse.multiply(transform(shape)).inverse()})),points=new Set();
+    for(let row=0;row<rows;row++)for(let column=0;column<columns;column++) {
+      const at=new DOMPoint(left+column*STEP,top+row*STEP);
+      if(shapes.some(({shape,back})=>shape.isPointInFill(at.matrixTransform(back))))points.add(row*columns+column);
+    }
+    return points;
+  };
+  for(let a=0;a<boxes.length;a++)for(let b=a+1;b<boxes.length;b++) {
+    if(boxes[a].within===b||boxes[b].within===a)continue;
+    const [p,q]=[boxes[a].box,boxes[b].box],left=Math.max(p[0],q[0]),top=Math.max(p[1],q[1]),right=Math.min(p[2],q[2]),bottom=Math.min(p[3],q[3]);
+    if(right<=left||bottom<=top)continue;
+    const columns=Math.ceil((right-left+2*REACH)/STEP)+1,rows=Math.ceil((bottom-top+2*REACH)/STEP)+1;
+    const [first,second]=[elements[a],elements[b]].map(element=>inked(element,left-REACH,top-REACH,columns,rows)),reach=Math.ceil(REACH/STEP);
+    let nearest=REACH;
+    for(const point of first) {
+      const row=Math.floor(point/columns),column=point%columns;
+      for(let dr=-reach;dr<=reach;dr++)for(let dc=-reach;dc<=reach;dc++) {
+        const distance=Math.hypot(dr,dc)*STEP;
+        if(distance<nearest&&column+dc>=0&&column+dc<columns&&second.has((row+dr)*columns+column+dc))nearest=distance;
+      }
+    }
+    // One step of doubt from sampling, and any stroke drawn round the letters, count against the gap.
+    const padding=Math.max(boxes[a].padding.x,boxes[a].padding.y)+Math.max(boxes[b].padding.x,boxes[b].padding.y);
+    clearances.push({a,b,gap:Math.max(0,nearest-STEP-padding)});
+  }
+  return {width:svg.viewBox.baseVal.width,height:svg.viewBox.baseVal.height,runs,barcodes,clearances,expoLogoCount:svg.querySelectorAll('[data-role="decal-expo-logo"]').length};
 }
 
 export function checkFixtureMetrics(fixture,metrics,specimen,patterns) {
@@ -122,9 +151,15 @@ export function checkFixtureMetrics(fixture,metrics,specimen,patterns) {
     const [left,top,right,bottom]=run.box;
     if(!run.box.every(Number.isFinite) || left< -BOUNDS_TOLERANCE || top< -BOUNDS_TOLERANCE || right>metrics.width+BOUNDS_TOLERANCE || bottom>metrics.height+BOUNDS_TOLERANCE || right<=left || bottom<=top)fail('approximate-bounds',{role:run.role,index:run.index,box:run.box});
   }
-  for(let i=0;i<geometries.length;i++)for(const b of geometries.slice(i+1)) {
-    const a=geometries[i],dx=Math.min(a.box[2],b.box[2])-Math.max(a.box[0],b.box[0]),dy=Math.min(a.box[3],b.box[3])-Math.max(a.box[1],b.box[1]);
-    if(dx>COLLISION_TOLERANCE && dy>COLLISION_TOLERANCE)fail('approximate-run-collision',{a:{role:a.role,index:a.index,text:a.text},b:{role:b.role,index:b.index,text:b.text},dx,dy});
+  for(let i=0;i<geometries.length;i++)for(let j=i+1;j<geometries.length;j++) {
+    const a=geometries[i],b=geometries[j];
+    // A word drawn as a large initial and small capitals necessarily covers its own two parts.
+    if(a.within===j||b.within===i)continue;
+    const dx=Math.min(a.box[2],b.box[2])-Math.max(a.box[0],b.box[0]),dy=Math.min(a.box[3],b.box[3])-Math.max(a.box[1],b.box[1]);
+    if(!(dx>COLLISION_TOLERANCE && dy>COLLISION_TOLERANCE))continue;
+    // Overlapping boxes are only excused when the shapes were measured and stand clear of each other.
+    const gap=metrics.clearances?.find(pair=>pair.a===i&&pair.b===j)?.gap??0;
+    if(gap<COLLISION_TOLERANCE)fail('approximate-run-collision',{a:{role:a.role,index:a.index,text:a.text},b:{role:b.role,index:b.index,text:b.text},dx,dy,gap});
   }
   if(fixture.month==='MAY' && ['1998-type-ii','1999'].includes(fixture.id) && byRole('decal-month')[0]?.fit!=='natural')fail('observed-may-must-fit-naturally',{fit:byRole('decal-month')[0]?.fit});
   const minimum=fixture.id==='2014'&&fixture.month==='NOV'?54:fixture.id==='2023'&&fixture.month==='MAR'?44:null;

@@ -110,6 +110,26 @@ test('declared-padding bounds detect clipping and run collisions',()=>{
   assert.ok(checkFixtureMetrics(annual,colliding,specimens['1977'],patterns).reasons.some(reason=>reason.code==='approximate-run-collision'));
 });
 
+test('a word may cover its own parts, but not a neighbour that covers another word',()=>{
+  const collides=metrics=>checkFixtureMetrics(annual,metrics,specimens['1977'],patterns).reasons.some(reason=>reason.code==='approximate-run-collision');
+  const nested=annualMetrics(),part={...run('decal-legend-part','X',[...nested.runs[0].box]),within:0};
+  nested.runs[0].within=-1;nested.runs.push(part);
+  assert.equal(collides(nested),false);
+  part.within=1;
+  assert.equal(collides(nested),true);
+});
+
+test('overlapping boxes pass only when the measured shapes stand clear',()=>{
+  const collides=clearances=>{
+    const metrics=annualMetrics();metrics.runs[1].box=[15,20,50,50];
+    return checkFixtureMetrics(annual,{...metrics,clearances},specimens['1977'],patterns).reasons.some(reason=>reason.code==='approximate-run-collision');
+  };
+  assert.equal(collides(undefined),true);
+  assert.equal(collides([{a:0,b:1,gap:0}]),true);
+  assert.equal(collides([{a:0,b:1,gap:.5}]),true);
+  assert.equal(collides([{a:0,b:1,gap:.8}]),false);
+});
+
 test('SVG bar decoder preserves leading zeroes and checks real encoded content',()=>{
   // Start C, 00 00 00 01, checksum 06, stop: the official illustration's input.
   assert.equal(decodeBarcodeRects(barFixture([105,0,0,0,1,6,106],1.75),patterns).control,'00000001');

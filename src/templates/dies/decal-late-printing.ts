@@ -1,5 +1,6 @@
 import type { DieProfile } from './engine';
 import nativeOutlines from './decal-late-printing.json';
+import glyphOutlines from './decal-glyph-printing.json';
 
 /** Candidates for the separately observed 2008 and late two-digit printing. */
 export const DECAL_LATE_PRINTING_PROFILES: DieProfile[] = [
@@ -63,5 +64,22 @@ export const DECAL_LATE_PRINTING_PROFILES: DieProfile[] = [
       { title: '2009 AUG passenger decal', url: 'https://www.bcpl8s.ca/images/Decals/Passenger/2009-57190513.jpg' },
     ],
       notes: 'All twelve 2009 months are photographed. Bebas Neue fits most of their letters. J (hooked), A (higher crossbar), G (foot), S and 9 differ and are drawn from the mean of every photograph that shows them. Historical font identity unconfirmed.' },
+  },
+  {
+    id: 'bc-decal-print-decal-2008-aug-reconstruction',
+    label: '2008 AUG decal · clean-footed G',
+    params: { width: 60, stroke: 0, curve: 'oval', tracking: 0 },
+    overrides: {
+      A: glyphOutlines['archivonarrow-700'].A,
+      U: glyphOutlines['archivonarrow-700'].U,
+      G: { advance: 93.003, fill: true, paths: [
+        'M43.586 101.749 Q25.219 101.749 15.088 89.213 Q4.956 76.676 4.956 50 Q4.956 23.469 16.035 10.86 Q27.114 -1.749 47.376 -1.749 Q57.434 -1.749 66.181 2.479 Q74.927 6.706 80.248 14.869 Q85.569 23.032 85.569 34.985 H66.472 Q66.472 24.781 60.714 19.534 Q54.956 14.286 46.793 14.286 Q35.131 14.286 29.665 22.814 Q24.198 31.341 24.198 46.356 V53.644 Q24.198 68.95 29.738 77.332 Q35.277 85.714 46.939 85.714 Q59 85.714 66.472 81 V61.662 H50 V45.627 H85.569 V94 Q67 101.749 43.586 101.749 Z',
+      ] },
+    },
+    allowConstructedFallback: false, allowResearchReplacement: false,
+    evidence: { status: 'legend-approximation', specimens: [
+      { title: '2008 AUG passenger decal', url: 'https://www.bcpl8s.ca/images/Decals/Passenger/2008-47144166.jpg' },
+    ],
+      notes: 'A and U are the outlines used for the other 2008 months. The photographed G has a straight stem that runs into the bowl, with no notch at the foot, so it is drawn on the same bowl. Historical font identity unconfirmed. See docs/research/decal-photo-match-2026-12.' },
   },
 ];
