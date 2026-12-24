@@ -8,7 +8,7 @@
  * those formats differ only in serial format. The plate layouts themselves are
  * shared with the other classes and live in bc-bases.ts.
  */
-import { waldaleSmall } from '../../templates/dies/bc-specialty-dies';
+import { oakallaSmall, waldaleSmall } from '../../templates/dies/bc-specialty-dies';
 import '../../templates/bc/art-vehicles';
 import type { PlateEra, PlateFamily, PlateFormat, PlateStatus } from '../../core/types';
 import {photographedFace} from '../../templates/dies/bc-family-faces';
@@ -470,7 +470,7 @@ function earlyTrailer(id: string, label: string, w: number, h: number, prefix: b
   });
 }
 const floater1983 = base1979(cStd, 'TRLR.FLOATER', { die: 'bc-hisigns-1982' }, { x: 145, gaps: { dash: 29 } });
-floater1983.legends = [across(cStd, '83', 11, 38, 25, 14.4, 'bc-class-1964-year', 'base-year'), ...floater1983.legends];
+floater1983.legends = [across(cStd, '83', 11, 38, 25, 14.4, 'bc-class-1979', 'base-year'), ...floater1983.legends];
 const trailers: Spec[] = [
   { id: 'trailer-1921', label: 'Trailer 1921–22 · monogram', family: 'trailer', era: 'trailer-early', period: [1921, 1922],
     recipe: recipe('trailer-1921', 'Trailer 1921–22', { w: 180, h: 104, bg: '#e0b52c', ink: '#3a3a20' }, SRC.trailer, {
@@ -627,15 +627,15 @@ const motorcycles: Spec[] = [
     recipe: motorcycle1949('motorcycle-1949', 'Motorcycle 1949–72', mcSmall(M1949[0]), SRC.mc, { ...smallBC(mcBase, 'MOTORCYCLE', 'bc-oakalla-1955'), layoutsByYear: { '1949': mc1949Faces } }), palettes: M1949, grammar: numericGrammar([[1, 9999]], false),
     description: 'MOTORCYCLE and the year across the top, B over C at left, and a number without prefix (1949–51: 1 to 5-000). Annual colours; palettes are the photographed years. The page gives no size (“XX mm × XX mm”): 203 mm wide at the ~1.55:1 photo aspect is assumed.' },
   { id: 'motorcycle-1973', label: 'Motorcycle 1973', family: 'motorcycle', era: 'motorcycle-annual', period: [1973, 1973],
-    recipe: motorcycle1973('motorcycle-1973', 'Motorcycle 1973', { ...SMALL, bg: '#eef1f4', ink: '#303747' }, SRC.mc, { profiles: photographedFace('bc-oakalla-1973', 'motorcycle-1973', SRC.mc) }), grammar: numericGrammar([[100001, 140000]], false),
+    recipe: motorcycle1973('motorcycle-1973', 'Motorcycle 1973', { ...SMALL, bg: '#eef1f4', ink: '#303747' }, SRC.mc, { profiles: oakallaSmall() }), grammar: numericGrammar([[100001, 140000]], false),
     description: 'B.C.-73 over a six-figure number (100-001 to 140-000, shown without a separator: 127000) and MOTORCYCLE below; black on white. Size estimated as for 1949–72.' },
   { id: 'motorcycle-1974', label: 'Motorcycle 1974 base', family: 'motorcycle', era: 'motorcycle-decal', period: [1974, 1978],
-    recipe: on('motorcycle-1974', 'Motorcycle 1974 base', { ...SMALL, ...MC_ORANGE }, SRC.mc, small1974(mcBase, 'MOTORCYCLE', '74', { x: 154 }), SMALL_1974_HOLES),
+    recipe: on('motorcycle-1974', 'Motorcycle 1974 base', { ...SMALL, ...MC_ORANGE }, SRC.mc, small1974(mcBase, 'MOTORCYCLE', '74', { x: 154 }, { profiles: oakallaSmall() }), SMALL_1974_HOLES),
     grammar: { ...numericGrammar([[100001, 147300]], false), blocks: [{ pattern: 'N[0-5]9-999' }], hint: '100001–147300 (1974), then N00-001 to N60-000 (1976–78)' },
     description: 'Orange on white: B.C. and 74 at top, MOTORCYCLE below. Six-figure numbers without separator in 1974–75, then an N prefix with a raised dot from 1976 (N28-405). Decals went top centre, with no box. Size estimated.' },
   { id: 'motorcycle-1974-prototype', label: 'Motorcycle 1974 · blue prototype', family: 'motorcycle', era: 'motorcycle-decal', period: [1976, 1976], status: 'prototype',
     recipe: on('motorcycle-1974-prototype', 'Motorcycle 1974 base, blue prototype', { ...SMALL, bg: '#e4e6ea', ink: '#1f3f8f' }, SRC.mc,
-      small1974(mcBase, 'MOTORCYCLE', '74', { x: 153, baseline: 125, cap: 66, pitch: 41.6 }, { separator: GAP }), SMALL_1974_HOLES),
+      small1974(mcBase, 'MOTORCYCLE', '74', { x: 153, baseline: 125, cap: 66, pitch: 41.6 }, { separator: GAP, profiles: oakallaSmall() }), SMALL_1974_HOLES),
     grammar: g('N30 000 (the known prototype)', ['N30-000']),
     description: 'A known prototype, N30 000 in blue on white, thought to show a possible colour combination for the 1974 base; never issued.' },
   { id: 'motorcycle-1979', label: 'Motorcycle 1979 base', family: 'motorcycle', era: 'motorcycle-decal', period: [1978, 1986],
@@ -660,7 +660,7 @@ const motorcycles: Spec[] = [
     palettes: [pal(1968, '#e8ecef', '#2a64b0', 'blue on white')], grammar: g('D1 to D999 (1964: D1–D200)', ['D[1-9]', 'D[1-9]9', 'D[1-9]99']),
     description: 'Dealer plates on the motorcycle base with a D prefix (D138, 1968). Only 1968 is photographed. Size estimated as for motorcycles.' },
   { id: 'motorcycle-dealer-1973', label: 'Motorcycle dealer 1973', family: 'motorcycle', era: 'motorcycle-annual', period: [1973, 1973],
-    recipe: motorcycle1973('motorcycle-dealer-1973', 'Motorcycle dealer 1973', { ...SMALL, bg: '#eef0f0', ink: '#202020' }, SRC.mcDealer, { displayText: serial => serial.replace('D', 'D '), researchFormats: { 'bc-oakalla-1973': 'motorcycle-1973' } },
+    recipe: motorcycle1973('motorcycle-dealer-1973', 'Motorcycle dealer 1973', { ...SMALL, bg: '#eef0f0', ink: '#202020' }, SRC.mcDealer, { profiles: oakallaSmall(), displayText: serial => serial.replace('D', 'D '), researchFormats: { 'bc-oakalla-1973': 'motorcycle-1973' } },
       { x: 149.6, cap: 65, pitch: 43.2 }),
     grammar: g('D999', ['D[1-9]', 'D[1-9]9', 'D[1-9]99']),
     description: 'The 1973 motorcycle layout with a D serial (D278). Size estimated.' },

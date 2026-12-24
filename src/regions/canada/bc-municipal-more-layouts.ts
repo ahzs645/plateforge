@@ -22,7 +22,7 @@ export const MORE_MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
     lines: [
       ['1940', 'wide', 13.2, 8.1, 15.3, 14.7, 83.2],
       ['BURNABY', 'medium', 'across', 20.6, 14.8, 79.9, 33.3],
-      ['1', 'exempt', 'across', 84.8, 15.9, 87.8, 29.3],
+      ['1', 'bc-oakalla-1955', 'across', 84.8, 15.9, 87.8, 29.3],
       ['ST', 'condensed', 'across', 88, 15.7, 93.1, 24.4],
       ['HALF', 'extended', 9.1, 85.9, 33.7, 91.5, 83.3],
       ['VEHICLE LICENSE', 'narrow', 'across', 19.2, 64.4, 81.3, 82.7],
@@ -85,7 +85,7 @@ export const MORE_MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['1955', 'serial', 'up', 8.1, 11.4, 21.5, 86.4],
       ['NEW', 'broad', 'across', 43.1, 9.1, 74.6, 16.1],
       ['WESTMINSTER', 'medium', 'across', 26.2, 20.6, 91.4, 30.7],
-      ['2', 'exempt', 'across', 29, 70.4, 34.3, 85.7],
+      ['2', 'bc-oakalla-1955', 'across', 29, 70.4, 34.3, 85.7],
       ['ND', 'condensed-bold', 'across', 36.2, 70.4, 46.1, 82.1],
       ['HALF', 'medium', 'across', 52.1, 70, 88, 85.5],
     ],
@@ -192,7 +192,7 @@ export const MORE_MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
     lines: [
       ['TOWNSHIP OF', 'medium', 'across', 8.8, 9.5, 75.7, 22],
       ['CHILLIWHACK', 'medium', 'across', 8.3, 24.9, 76, 38.6],
-      ['1937', 'exempt', 'across', 8.3, 44.3, 40.1, 69.5],
+      ['1937', 'bc-oakalla-1955', 'across', 8.3, 44.3, 40.1, 69.5],
       ['MOTOR TRUCK LICENSE', 'narrow', 'across', 6.6, 73.6, 79.9, 87.5],
       ['2', 'serial-bold', 'across', 83.1, 11.5, 90.5, 21.8],
       ['ND', 'wide', 'across', 81.7, 25.5, 92.3, 34],

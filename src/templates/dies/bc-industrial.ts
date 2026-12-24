@@ -20,7 +20,9 @@ export function industrialFace(base: DieProfile, master: keyof typeof masters | 
     '·': {advance, fill: true, paths: [`M${x-half} 47 q0 -1 1 -1 h${2*half-2} q1 0 1 1 v7 q0 1 -1 1 h-${2*half-2} q-1 0 -1 -1 Z`]},
     ' ': {advance: 3, paths: []},
   };
-  return {...base, params: {...base.params, tracking}, overrides: {...base.overrides, ...(master === 'flag' ? {} : masters[master]), ...punctuation},
+  // Each master is one industrial plate; where the die's face is drawn from many photographs, that drawing stands.
+  const own = master === 'flag' ? {} : Object.fromEntries(Object.entries(masters[master]).filter(([char]) => !base.ownChars?.includes(char)));
+  return {...base, params: {...base.params, tracking}, overrides: {...base.overrides, ...own, ...punctuation},
     allowResearchReplacement: false, evidence: master === 'flag' ? base.evidence : evidence};
 }
 

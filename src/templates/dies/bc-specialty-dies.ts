@@ -14,6 +14,8 @@ export const onPitch = (id: string, cell: number, separatorCell?: number): Recor
 /** Waldale's smaller, heavier letters, which every small plate of theirs shows (K7-4091, UES-03W, 08172X), on the pitch one plate set them at. */
 export const waldaleSmall = (cell?: number): Record<string, DieProfile> =>
   ({ 'bc-waldale': { ...struckIn(dieProfile('bc-waldale'), 'serial-waldale-small'), ...(cell === undefined ? {} : { cell }) } });
+/** Oakalla's finer figures, struck on the small municipal, motorcycle and motor-carrier plates (40466, 127000, N28-405, 6-932). */
+export const oakallaSmall = (die = 'bc-oakalla-1973'): Record<string, DieProfile> => ({ [die]: struckIn(dieProfile(die), 'serial-oakalla-small') });
 /**
  * A shared die's construction at another letter width, for plates set in a narrower or wider cut of the same die.
  */

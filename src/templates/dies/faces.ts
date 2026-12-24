@@ -42,7 +42,7 @@ export function drawnFromFace(profile: DieProfile): DieProfile {
 
 /** A die that strikes another face on some plates: Waldale stamped the small plates with a smaller, heavier set. */
 export function struckIn(profile: DieProfile, face: string): DieProfile {
-  const { stroke, glyphs } = (OUTLINES as Outlines)[face];
-  return { ...profile, constructedStroke: stroke, allowResearchReplacement: false,
+  const { stroke, glyphs } = (OUTLINES as Outlines)[face], whole = (FACES as Record<string, { traced: boolean | string }>)[face].traced === true;
+  return { ...profile, ...(whole ? { constructedStroke: stroke, allowResearchReplacement: false } : { ownChars: [...new Set([...(profile.ownChars ?? ''), ...Object.keys(glyphs)])].join('') }),
     overrides: { ...profile.overrides, ...Object.fromEntries(Object.entries(glyphs).map(([char, glyph]): [string, SkeletonGlyph] => [char, { ...glyph, fill: true }])) } };
 }

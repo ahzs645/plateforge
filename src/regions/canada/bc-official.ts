@@ -45,6 +45,8 @@ function stackedYear(x: number, top: number, step: number, cap: number, die: str
 /** Fixed characters stacked in a column (Victoria 1913, PCMR, Vancouver 100). */
 const column = (chars: readonly string[], x: number, from: number, step: number, cap: number, die: string, role: string): KitText[] =>
   chars.map((c, i) => ({ text: c, x, baseline: from + i * step, cap, die, role: `${role}-${i}` }));
+/** The dates down both sides of the RCAF plates: square, wide figures as on the 1964–67 passenger plates, with a plain bar for the 1. */
+const comoxYear = (x: number, from: number, step: number, role: string) => column([...'1956'], x, from, step, 24.3, 'bc-year-1964', role).map((t) => (t.text === '1' ? { ...t, die: 'bc-legend-1955' } : t));
 
 /** Serial-less plates (arms, crests, event logos) draw no number. */
 const NO_NUMBER: KitSerial = { x: 0, baseline: 0, cap: 1, maxWidth: 1, die: 'bc-astro-4' };
@@ -440,7 +442,7 @@ const officialSpecs: Spec[] = [
   { id: 'official-defence-comox', label: 'RCAF Comox base plate', family: 'official', era: 'official-prefix-1938', period: [1956, 1957], status: 'uncertain',
     recipe: recipe('official-comox', 'RCAF Comox base plate', { w: 300, h: 165 }, SRC.nd, {
       radius: 6, background: '#17202e', ink: '#f0efe8', holes: 'round', holeAt: { x: [0.05, 0.95], y: [0.07, 0.93] }, rim: { inset: 4, width: 1.6 }, note: `${NOTE} Size unknown.`,
-      legends: [...COMOX, ...column([...'1956'], 25, 38, 34, 20, 'bc-legend-1964', 'year-left'), ...column([...'1956'], 268, 38, 34, 20, 'bc-legend-1964', 'year-right')],
+      legends: [...COMOX, ...comoxYear(23.5, 43, 33, 'year-left'), ...comoxYear(271.8, 44.5, 32.5, 'year-right')],
       layoutsByYear: { undated: { legends: COMOX, serial: { ...COMOX_SERIAL, x: 153, maxWidth: 178 } } },
       serial: COMOX_SERIAL }),
     palettes: [pal(1956, '#17202e', '#f0efe8', 'white on dark blue'), { id: 'undated', label: 'Undated · black on white', background: '#f0efe8', ink: '#151515' }],

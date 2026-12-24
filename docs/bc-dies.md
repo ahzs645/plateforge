@@ -74,10 +74,11 @@ A die here is one maker's setting: its spacing, its separator, the plates it was
 | Face | Where it appears | Dies | Letters drawn from |
 |---|---|---|---|
 | Rounded serial, 1936–54 | 1936–54 serials | `bc-tacey-1936`, `bc-early-1940`, `bc-commercial-1952-serial` | each die’s own; 4, 6 of `bc-tacey-1936` from its own photographs |
-| Oakalla serial, 1955–78 | 1955–77 serials. The 1955, 1970 and 1973 presses differ in spacing and in which 4 they used | `bc-oakalla-1955`, `bc-oakalla-1970`, `bc-oakalla-1973`, `municipal-stamp-exempt` | each die’s own; 6 of `bc-oakalla-1970` from its own photographs; 8 of `bc-oakalla-1973` from its own photographs |
+| Oakalla serial, 1955–78 | 1955–77 serials and the 1963–81 MUNICIPAL plate. The 1955, 1970 and 1973 presses differ in spacing | `bc-oakalla-1955`, `bc-oakalla-1970`, `bc-oakalla-1973` | 0–9 and most letters from photographs; 6 of `bc-oakalla-1970` and 1 of `bc-oakalla-1973` from their own photographs; D and the unseen letters built by rule |
+| Oakalla serial, small plates, 1963–82 | Exempt, 1979–82 municipal, 1973–74 motorcycle, 1973 motorcycle dealer and 1975 motor carrier serials. Thinner and wider, with a closed 4 | `municipal-stamp-exempt`, `municipal-stamp-exempt-1973`; other dies on those plates | 0–9 and N from photographs; 1 of `municipal-stamp-exempt` from its own photograph |
 | Small capitals, 1924–54 | 1924–54 wording, and the province line of the 1958 plates | `bc-legend-1924`, `bc-legend-1928`, `bc-legend-1936`, `bc-legend-1940`, `bc-commercial-1952-legend` | median of photographs |
-| Small capitals, 1955–63 | 1955–63 wording | `bc-legend-1955`, `bc-class-1955`, `bc-industrial-earlyProvince` | median of photographs |
-| Small capitals, 1930 and 1964–78 | 1964–78 wording and year figures; also the 1930 plates and the commercial-trailer lines of 1976 and 1979 | `bc-legend-1964`, `bc-class-1964`, `bc-legend-1930`, `bc-industrial-annualProvince`, `bc-industrial-annualSlogan`, `bc-class-1964-year` | median of photographs |
+| Small capitals, 1955–63 | 1955–63 wording | `bc-legend-1955`, `bc-class-1955`, `bc-industrial-earlyProvince`, `bc-year-1961` | median of photographs; 1 of `bc-year-1961` from its own |
+| Small capitals, 1930 and 1964–78 | 1964–78 wording and year figures; also the 1930 plates and the commercial-trailer lines of 1976 and 1979 | `bc-legend-1964`, `bc-class-1964`, `bc-legend-1930`, `bc-industrial-annualProvince`, `bc-industrial-annualSlogan`, `bc-class-1964-year`, `bc-year-1964`, `bc-year-1972` | median of photographs; 4, 5, 6, 7, 9 of `bc-year-1964` and 1 of `bc-year-1972` from their own |
 | Small capitals, 1978–85 | 1978–81 wording | `bc-legend-acme`, `bc-class-1979` | median of photographs |
 | Round-shouldered capitals, 1973–77 | 1973–78 passenger wording, and BEAUTIFUL and BRITISH COLUMBIA on every 1976 base | `bc-legend-1973` | median of photographs |
 | Small capitals, Hi-Signs | 1982–85 wording | `bc-legend-hisigns` | median of photographs |
@@ -105,6 +106,8 @@ A die here is one maker's setting: its spacing, its separator, the plates it was
 | Hi-Signs serial, 1982–85 | 1982–85 serials | `bc-hisigns-1982` | 2, 3, 5 from photographs, the rest each die’s own |
 | Upright serial, 1928–35 | 1928–30 and 1933–35 serials | `bc-straight-1928` | 2, 4, 5, 6, 7, 8 from photographs, the rest each die’s own |
 | Slanted serial, 1924–32 | 1924–27 and 1931–32 serials | `bc-tacey-1924` | 0, 1, 2, 6, 7, 8 from photographs, the rest each die’s own |
+
+For what is known, what is assumed and how the sets were worked out, see [bc-font-sets.md](bc-font-sets.md).
 
 Close, but **not** the same, so kept apart:
 

@@ -15,7 +15,10 @@ LABEL = {d: l for f in sorted(DIES.glob('*.ts')) for d, l in re.findall(r"id: '(
 FACE = {d: f for f, v in faces.items() for d in v['dies']}
 
 
-def name(die):
+def name(die, plate=''):
+    for f in faces.values():  # a set told apart by its plates, not its die
+        if plate in f.get('plates', []) and (die or '').startswith('bc-oakalla'):
+            return f['label']
     if not die or die == 'art:null':
         return 'drawn artwork'
     if die.startswith('font:'):
@@ -31,7 +34,7 @@ for r in json.loads((WORK/'renders/index.json').read_text()):
     for e in json.loads((WORK/f"renders/{r['format']}.elements.json").read_text()):
         text = e['line'] or e['text']
         if text or e['char']:
-            lines = on.setdefault(name(e['die']), OrderedDict())
+            lines = on.setdefault(name(e['die'], r['format']), OrderedDict())
             lines[text or e['char']] = 1
     many[len(on)] += 1
     used.update(on.keys())

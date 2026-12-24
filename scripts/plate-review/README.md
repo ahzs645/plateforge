@@ -1,5 +1,7 @@
 # Plate review
 
+What this work found, what it assumes and how it got there: [B.C. font sets](../../docs/bc-font-sets.md).
+
 Checks every B.C. plate against its photograph. One command renders all the designs, fetches and
 rectifies the photographs, measures layout and stroke weight, and writes contact sheets:
 
@@ -47,6 +49,12 @@ but from about 400 BCpl8s photographs of plates, most of them not in the review.
 the alphabet each plate shows. With `measure` it prints how far every plate's letters lie from each of the four
 alphabets, as a percentage of the letter height; a plate marked `!!` lies nearer another one than its own.
 `trace-faces.py` leaves these faces alone.
+
+`trace-oakalla.py <work> src/templates/dies/face-outlines.json [proof.png]` draws the Oakalla serials of 1955–78 at three
+times that size, so their millimetre-round corners survive: the full-size set, and the finer set of the small municipal,
+motorcycle and motor-carrier plates. `trace-years.py <photos> src/templates/dies/face-outlines.json [proof.png]` cuts the
+small year figures straight from the paint of the plates listed in `year-photos.json`; `src/templates/bc/year-figures.ts`
+says which set each year was struck with. `trace-faces.py` leaves both alone.
 
 ## Where each line sits: the placements
 

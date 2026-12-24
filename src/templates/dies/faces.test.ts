@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { britishColumbia } from '../../regions/canada';
 import { dieProfile } from './profiles';
 import { DIE_FACES, faceOf } from './faces';
-import { waldaleSmall } from './bc-specialty-dies';
+import { oakallaSmall, waldaleSmall } from './bc-specialty-dies';
 import OUTLINES from './face-outlines.json';
 import PLACEMENTS from './placements.json';
 import { placementOf, spreadRun } from './placements';
@@ -44,6 +44,19 @@ describe('die faces', () => {
       for (const char of 'AM') expect(dieProfile(die).overrides![char]).not.toEqual(dieProfile('bc-astro-4').overrides![char]);
     }
     expect(waldaleSmall()['bc-waldale'].overrides!.N.paths).toEqual(OUTLINES['serial-waldale-small'].glyphs.N.paths);
+  });
+
+  it('strikes the small Oakalla plates from their own finer figures, with a closed 4', () => {
+    const small = oakallaSmall()['bc-oakalla-1973'].overrides!, full = dieProfile('bc-oakalla-1973').overrides!;
+    for (const char of '0123456789') {
+      expect(small[char].paths, char).toEqual(OUTLINES['serial-oakalla-small'].glyphs[char as '0'].paths);
+      expect(small[char].paths, char).not.toEqual(full[char].paths);
+    }
+    // A closed 4 has a counter: a second contour.
+    const contours = (paths: string[]) => paths.join(' ').match(/M/g)!.length;
+    expect(contours(small['4'].paths!)).toBe(2);
+    expect(contours(full['4'].paths!)).toBe(1);
+    expect(dieProfile('municipal-stamp-exempt').overrides!['4'].paths).toEqual(small['4'].paths);
   });
 
   it('keeps look-alike alphabets apart', () => {

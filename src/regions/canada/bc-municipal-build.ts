@@ -3,6 +3,7 @@
  * measured layouts turned into kit recipes, and the short forms for each kind of issuer.
  * The designs are in bc-municipal.ts and bc-municipal-more.ts.
  */
+import '../../templates/dies/bc-class-legends';
 import '../../templates/bc/art-municipal';
 import '../../templates/bc/art-vancouver-municipal';
 import { textOverlay, type OverlayItem } from '../../templates/bc/art-municipal';

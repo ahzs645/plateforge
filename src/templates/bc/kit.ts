@@ -4,6 +4,7 @@
  * artwork, legends, serial die and renewal well; nothing here is drawn per plate.
  * Coordinates use millimetres unless a recipe explicitly marks its dimensions provisional.
  */
+import { yearDie } from './year-figures';
 import type { Parts } from '../../core/types';
 import { node as n, type SvgNode } from '../svg-scene';
 import { buildLeatherScene } from './leather-scene';
@@ -411,9 +412,10 @@ function drawKitScene(recipe: KitRecipe, parts: Parts, options: KitSceneOptions)
   const fontLegends = (recipe.fontLegends ?? []).flatMap((t) => [
     ...(t.shadow ? [fontLegend(t, t.x + t.shadow.dx, t.baseline + t.shadow.dy, t.shadow.color, `${t.role}-shadow`)] : []),
     fontLegend(t, t.x, t.baseline, t.color ?? ink, t.role)]);
+  const struck = (t: KitText): KitText => ({ ...t, text: fill(t.text), die: yearDie(t.text, t.die, Number(tokens.yyyy)) });
   const screenedLegends = recipe.legends.filter(t => t.screened).map(t => text({...t, text: fill(t.text)}, ink));
   const frames = recipe.incised ? (recipe.shapes ?? []).filter((sh) => sh.kind !== 'line') : [];
-  const inscriptions = [...(recipe.shapes ?? []).filter((sh) => !recipe.incised || sh.kind === 'line').map((sh) => shape(sh, ink)), ...recipe.legends.filter(t => !t.screened).map((t) => text({ ...t, text: fill(t.text) }, ink)), ...serialNode];
+  const inscriptions = [...(recipe.shapes ?? []).filter((sh) => !recipe.incised || sh.kind === 'line').map((sh) => shape(sh, ink)), ...recipe.legends.filter(t => !t.screened).map((t) => text(struck(t), ink)), ...serialNode];
   const panels = [...(recipe.panels ?? []), ...(recipe.renewalPanel && parts.renewal !== 'base-only' ? [recipe.renewalPanel] : [])]
     .map((p, i) => panel(p, serial, `${id}-panel${i}`, `${id}-lift`));
   const specimenRuns = recipe.serial.specimenRuns?.[serial]?.map(run => ({

@@ -3,6 +3,7 @@
  * photographs. The passenger scene builders draw from these, and so do the classes stamped on the same bases
  * (annual dealer plates), so a base is measured once.
  */
+import { yearDie } from './year-figures';
 import type { BcLaterRecipe } from '../../regions/canada/bc-later';
 import { between, type HoleSpec, type StampedLine } from './passenger-parts';
 
@@ -61,7 +62,7 @@ export const CENTENARY_1958: PassengerLayout = {
  *  legend that stops well short of the year at lower right. Slots moved 8 mm outward in 1958. */
 export function standardLayout(year: number, dateDie?: string): PassengerLayout {
   return { serial: { x: 150, baseline: 99, cap: 75, width: 270 }, rim: INSET_RIM,
-    lines: [province(15, 230, 127.7, 19), { text: String(year).slice(2), x: 268, baseline: 130, cap: 22, width: 35, role: 'base-year', ...(dateDie ? { die: dateDie } : {}) }],
+    lines: [province(15, 230, 127.7, 19), { text: String(year).slice(2), x: 268, baseline: 130, cap: 22, width: 35, role: 'base-year', die: dateDie ?? yearDie(String(year).slice(2), 'bc-legend-1955', year) }],
     holes: [...fourSlots(300, year >= 1958 ? 87.5 : 79.5, [15.3, 150 - 15.7], 24.5),
       // 1955–57 bases were also ready for a renewal tab at lower right that was never issued.
       ...(year <= 1957 ? [{ cx: 237.7, cy: 119.3, r: 1.9 }, { cx: 289.7, cy: 119.6, width: 3.5, height: 12, rx: 1.75 }] : [])] };
@@ -85,13 +86,14 @@ export function laterLayout(r: Pick<BcLaterRecipe, 'id' | 'layout' | 'width' | '
     // 1964 555·555, 1965 624·997, 1966 444·444, 1967 719·002, 1968 33·333, 1969 9·999.
     const yy = String(r.baseYear).slice(2), beautiful = between('BEAUTIFUL', 96.5, 206.5, 27, 14, 'slogan');
     const slots: LaterLayout['slots'] = [85, [15, 134], 34];
-    const year = (text: string, x: number, role: string): StampedLine => ({ text, x, baseline: 26.5, cap: 15.2, width: 34, role });
+    const figures = yearDie(yy, 'bc-legend-1964', r.baseYear);
+    const year = (text: string, x: number, role: string, die = 'bc-legend-1964'): StampedLine => ({ text, x, baseline: 26.5, cap: 15.2, width: 34, role, die });
     if (r.datePosition === 'bottom-right') return { serial: [109, 75], slots, lines: [beautiful,
       // 1964's short legend die, two words; the long 1955–63 die re-appears at random, as it was set in those years.
       ...(longDie ? [between('BRITISH COLUMBIA', 15, 240, 128.5, 19, 'province', 'bc-legend-1955')] : split([53, 128], [144, 250], 128, 13.5)),
-      between(yy, 256, 288, 133, 18.7, 'base-year')] };
+      between(yy, 256, 288, 133, 18.7, 'base-year', figures)] };
     return { serial: [108.7, 75], slots, lines: [beautiful, ...split([43, 120], [156, 260], 130, 14.5),
-      year(yy, 271, 'base-year'), ...(r.datePosition === 'split-top' ? [year('19', 28, 'base-century')] : [])] };
+      year(yy, 271, 'base-year', figures), ...(r.datePosition === 'split-top' ? [year('19', 28, 'base-century')] : [])] };
   }
   if (r.layout === 'bottom-small-decal') return { serial: [113, 77.5], slots: [85, [13.7, 140], 34],
     lines: [between('BEAUTIFUL', 96.5, 206.5, 27, 14, 'slogan'), ...split([42.6, 117.4], [185.6, 289.6], 134, 13.8)],
