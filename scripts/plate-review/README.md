@@ -42,6 +42,12 @@ lines that look more like another face than like their own.
 `trace-faces.py <work> src/templates/dies/face-outlines.json proof.png` then draws each letter of a face once,
 from the median of all its photographs. A letter needs three photographs that agree, or two that agree closely.
 
+`trace-serials.py <photos> src/templates/dies/face-outlines.json [measure]` draws the flag-era serials the same way,
+but from about 400 BCpl8s photographs of plates, most of them not in the review. `serial-photos.json` lists them under
+the alphabet each plate shows. With `measure` it prints how far every plate's letters lie from each of the four
+alphabets, as a percentage of the letter height; a plate marked `!!` lies nearer another one than its own.
+`trace-faces.py` leaves these faces alone.
+
 ## Where each line sits: the placements
 
 `place.py <work>` turns the overlap into `src/templates/dies/placements.json`: per line, a shift, a size, and

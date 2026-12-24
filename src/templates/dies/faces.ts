@@ -14,7 +14,6 @@ import FACES from './faces.json';
 import OUTLINES from './face-outlines.json';
 
 export interface DieFace { id: string; label: string; /** Drawn from photographs: every letter, or only the characters named. */ traced: boolean | string; dies: readonly string[];
-  /** Plates that set a die with these characters in place of its own (see `withFaceCharacters`). */ plates?: readonly string[];
   /** Characters in which a die departs from the rest of its face, drawn from its own photographs. */ own?: Readonly<Record<string, string>> }
 export const DIE_FACES: readonly DieFace[] = Object.entries(FACES).map(([id, face]) => ({ id, ...face }));
 const byDie = new Map(DIE_FACES.flatMap((face) => face.dies.map((die) => [die, face] as const)));
@@ -41,8 +40,9 @@ export function drawnFromFace(profile: DieProfile): DieProfile {
   return made;
 }
 
-/** A die that mixes in the characters of another face, as some plates do: Expo 86 has the Classic letters with a curled 6. */
-export function withFaceCharacters(profile: DieProfile, face: string): DieProfile {
-  const glyphs = Object.fromEntries(Object.entries((OUTLINES as Outlines)[face].glyphs).map(([char, glyph]): [string, SkeletonGlyph] => [char, { ...glyph, fill: true }]));
-  return { ...profile, overrides: { ...profile.overrides, ...glyphs }, ownChars: [...new Set([...(profile.ownChars ?? ''), ...Object.keys(glyphs)])].join('') };
+/** A die that strikes another face on some plates: Waldale stamped the small plates with a smaller, heavier set. */
+export function struckIn(profile: DieProfile, face: string): DieProfile {
+  const { stroke, glyphs } = (OUTLINES as Outlines)[face];
+  return { ...profile, constructedStroke: stroke, allowResearchReplacement: false,
+    overrides: { ...profile.overrides, ...Object.fromEntries(Object.entries(glyphs).map(([char, glyph]): [string, SkeletonGlyph] => [char, { ...glyph, fill: true }])) } };
 }

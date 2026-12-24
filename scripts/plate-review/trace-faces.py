@@ -33,8 +33,11 @@ PLATE = {p: f for f, v in LIBRARY.items() for p in v.get('plates', [])}
 OWN = {d: chars for v in LIBRARY.values() for d, chars in v.get('own', {}).items()}
 # These settings lean the whole run, so their letters are stored upright.
 SLANT = {'serial-tacey-1924': 5, 'bc-tacey-1936': 4}
+# The flag-era serials are drawn by trace-serials.py from many more photographs than the review holds.
+SERIALS = json.loads((HERE/'serial-photos.json').read_text())
+SERIALS = set(SERIALS) | {d for v in SERIALS.values() for d in v.get('early', {}).get('dies', [])}
 # `add` keeps the outlines already in the library and only fills in faces and dies that have none.
-KEPT = json.loads(OUT.read_text()) if ADD else {}
+KEPT = {k: v for k, v in (json.loads(OUT.read_text()) if OUT.exists() else {}).items() if ADD or k in SERIALS}
 
 
 def named(die, char):

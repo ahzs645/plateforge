@@ -1,7 +1,7 @@
 /** Dies seen only on B.C. specialty, consular and official plates, plus the spacing single plates gave a shared die. */
 import type { DieProfile } from './engine';
 import { dieProfile, registerDieProfile } from './profiles';
-import { skeletonGlyph } from './skeleton';
+import { struckIn } from './faces';
 import prototype91 from './antique-prototype-91.json';
 import antiqueThin from './antique-motorcycle-thin.json';
 import baseOutlines from './base-plate-outlines.json';
@@ -11,47 +11,11 @@ const photo = (file: string, title: string) => ({ title: `BCpl8s · ${title}`, u
 /** A shared die on the pitch one plate set it at: `cell` centre to centre, `separatorCell` for the dash or gap. */
 export const onPitch = (id: string, cell: number, separatorCell?: number): Record<string, DieProfile> =>
   ({ [id]: { ...dieProfile(id), cell, ...(separatorCell === undefined ? {} : { separatorCell }) } });
+/** Waldale's smaller, heavier letters, which every small plate of theirs shows (K7-4091, UES-03W, 08172X), on the pitch one plate set them at. */
+export const waldaleSmall = (cell?: number): Record<string, DieProfile> =>
+  ({ 'bc-waldale': { ...struckIn(dieProfile('bc-waldale'), 'serial-waldale-small'), ...(cell === undefined ? {} : { cell }) } });
 /**
- * A die drawn from its own construction at one stroke weight. The research outlines come from several photographs
- * whose strokes run from 8% to 13% of the height, so a serial that needs more than one of them mixes weights.
- */
-export const evenWeight = (id: string, cell: number, stroke: number, m = 1.06): Record<string, DieProfile> => {
-  const base = dieProfile(id);
-  return { [id]: { ...base, params: { ...base.params, stroke }, cell, allowResearchReplacement: false, overrides: { ...base.overrides, ...flatCutLetters({ ...base.params, stroke }, m) } } };
-};
-/**
- * Waldale's A, M, R, V and Y with their stroke ends cut level, and its 3 with hooked ends, as 005-MAA, UYM-69C,
- * 731-VBN and G9-0039 show them. The shared construction cuts a diagonal's end square to the stroke.
- */
-function flatCutLetters(params: DieProfile['params'], m: number): NonNullable<DieProfile['overrides']> {
-  const { width: w, stroke: s } = params, r = skeletonGlyph('R', params);
-  const n = (v: number) => Math.round(v * 100) / 100, c = w / 2, h = s / 2;
-  const poly = (points: number[][]) => `M${points.map(([x, y]) => `${n(x)} ${n(y)}`).join(' L')} Z`;
-  /** Level thickness of a stroke that crosses `dx` while it falls `dy`. */
-  const level = (dx: number, dy: number) => s * Math.hypot(dx, dy) / dy;
-  const mirrored = (left: number[][], width = w) => [...left, ...left.map(([x, y]) => [width - x, y]).reverse()];
-  const v = level(c - h, 100), foot = level(c - h, 100) / 2;
-  const top = s * 0.7, a = level(c - top, 100), inner = (y: number) => a + (c - top) * (100 - y) / 100, bar = [70 - h, 70 + h];
-  const join = 55, y = level(c - h, join);
-  const mw = w * m, vertex = 83, d = level(mw / 2 - s, 70);
-  return {
-    V: { advance: w, fill: true, paths: [poly([[0, 0], [v, 0], [c, 100 * (c - v) / (c - v / 2)], [w - v, 0], [w, 0], [c + foot, 100], [c - foot, 100]])] },
-    // The counter is part of the same path, so the even-odd fill leaves it open.
-    A: { advance: w, fill: true, paths: [`${poly(mirrored([[inner(bar[1]), bar[1]], [a, 100], [0, 100], [c - top, 0]]))
-    } ${poly([[c, 100 - 100 * (c - a) / (c - top)], [w - inner(bar[0]), bar[0]], [inner(bar[0]), bar[0]]])}`] },
-    Y: { advance: w, fill: true, paths: [poly([[0, 0], [y, 0], [c, join * (c - y) / (c - y / 2)], [w - y, 0], [w, 0],
-      [c + h, join * (c - h) / (c - y / 2)], [c + h, 100], [c - h, 100], [c - h, join * (c - h) / (c - y / 2)]])] },
-    M: { advance: mw, fill: true, paths: [poly([[0, 0], [d, 0], [mw / 2, vertex - d * (vertex / (mw / 2 - h))], [mw - d, 0], [mw, 0], [mw, 100], [mw - s, 100],
-      [mw - s, vertex - (mw / 2 - s) * (vertex / (mw / 2 - h))], [mw / 2, vertex], [s, vertex - (mw / 2 - s) * (vertex / (mw / 2 - h))], [s, 100], [0, 100]])] },
-    ...(r ? { R: { ...r, paths: [...r.paths.slice(0, -1), r.paths.at(-1)!.replace(/ L([\d.]+) ([\d.]+)$/, (_, x, bottom) => ` L${x} ${n(+bottom - 5)} V${bottom}`)] } } : {}),
-    3: { advance: w, paths: [`M${n(h)} ${n(h + 15)} C${n(h)} ${n(h + 5)} ${n(c * 0.55)} ${n(h)} ${n(c)} ${n(h)} C${n(w - h - 8)} ${n(h)} ${n(w - h - 1.5)} ${n(h + 8)} ${n(w - h - 1.5)} 27`
-      + ` C${n(w - h - 1.5)} 40 ${n(w - h - 9)} 48.5 ${n(c - 4)} 48.5 M${n(c - 4)} 48.5 C${n(w - h - 7)} 48.5 ${n(w - h)} 58 ${n(w - h)} 72 C${n(w - h)} ${n(88)} ${n(w - h - 9)} ${n(100 - h)} ${n(c)} ${n(100 - h)} C${n(c * 0.5)} ${n(100 - h)} ${n(h)} ${n(95 - h)} ${n(h)} ${n(82 - h)}`] },
-  };
-}
-/**
- * A shared die's construction at another letter width, for plates whose maker used a second set. The personalized
- * plates have narrower letters: 0.44–0.46 of their height wide on BCPL8S, SAMPLE, OL-PAPA and
- * ALL 4ME, where the same makers' passenger letters are 0.52. 
+ * A shared die's construction at another letter width, for plates set in a narrower or wider cut of the same die.
  */
 export const atWidth = (id: string, cell: number, width = 45): Record<string, DieProfile> => {
   const base = dieProfile(id);
@@ -90,9 +54,14 @@ registerDieProfile({
     notes: 'Oval 9 and 0, flat-topped 3 and curved 2 as on plate 3902 (open-hub car), drawn from the ACME 1978 construction at the width, stroke and pitch measured there. Who stamped it is not established.' },
 });
 registerDieProfile({
-  ...atWidth('bc-astro-4', 58)['bc-astro-4'], id: 'bc-personalized-astro', label: 'Personalized letters, Astrographic',
-  evidence: { status: 'legend-approximation', specimens: [{ title: 'BCpl8s · Personalized', url: 'https://www.bcpl8s.ca/Personalized.htm' }],
-    notes: 'The Astrographic construction at the 0.45 width measured on FREE 2B, OL-PAPA and SAMPLE; used where a registered number is drawn in two parts.' },
+  ...onPitch('bc-astro-3', 58)['bc-astro-3'], id: 'bc-personalized-astro', label: 'Personalized letters, Astrographic',
+  evidence: { status: 'photo-averaged', specimens: [{ title: 'BCpl8s · Personalized', url: 'https://www.bcpl8s.ca/Personalized.htm' }],
+    notes: 'The non-passenger letters, as every measured Astrographic personalized plate shows them (JASPER, HOOTR, MYXTC, JUNQUE); used where a registered number is drawn in two parts.' },
+});
+registerDieProfile({
+  ...onPitch('bc-astro-3', 58)['bc-astro-3'], id: 'bc-personalized-acme', label: 'Personalized letters, Acme', maker: 'ACME Signalisation',
+  evidence: { status: 'photo-averaged', specimens: [{ title: 'BCpl8s · Personalized', url: 'https://www.bcpl8s.ca/Personalized.htm' }],
+    notes: 'The six plates of 1979–83 photographed (A10IAM, BMX-ING, A-FRAME, ALPCA, BEACH, BOAT) show the alphabet of Astrographic’s later non-passenger dies, not the letters of ACME’s passenger plates.' },
 });
 registerDieProfile({
   id: 'bc-call-sign-booster', label: 'VE7ANQ call-sign booster', maker: 'unestablished', cell: 80, allowResearchReplacement: false,

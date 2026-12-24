@@ -31,7 +31,6 @@ function flagRecipe(id: string, label: string, die: string, period: string, dual
     rim: { inset: 4.5, width: 1.2, color: RIM }, panel: PANEL, holes: 'slots', holeGeometry: dualWells ? NARROW_SLOTS : WIDE_SLOTS,
     legends: [flagSlogan(LEGEND_BLUE, { x: 150, baseline: 37.5, cap: 15.8 })],
     serial: { x: 151.5, baseline: 108.3, cap: 65.5, maxWidth: 273, die, color: SERIAL_BLUE,
-      researchFormats: { 'bc-astro-4': '1985-flag', 'bc-waldale': '2001-flag' },
       separator: { kind: 'art', gap: 3.3, art: { art: 'bc-spirit-flag', x: 0, y: 63, width: 40, height: 30.4 } } },
     decal: dualWells ? monthWell : singleWell,
     extraWells: dualWells ? [dayWell] : [],

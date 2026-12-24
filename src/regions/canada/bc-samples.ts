@@ -123,7 +123,7 @@ const PROTOTYPES: PlateFormat[] = [
     recipe: proto('a-new-bc', '“A NEW BC” proposal', { background: '#eef1f2', ink: '#1b1f22', rim: { inset: 4, width: 1.2, color: '#c9d0d5' }, holes: 'slots', holeAt: { x: [0.22, 0.785], y: [0.105, 0.9] },
       art: [{ art: 'proto-whale-tail', x: 103, y: 101, width: 104, height: 42 }], legends: [],
       fontLegends: [{ text: 'British Columbia', x: 150.5, baseline: 26, size: 26, width: 146, font: 'sans', italic: true, weight: 700, color: '#4a6f8a', role: 'province' }],
-      serial: { x: 148.5, baseline: 97.3, cap: 64, maxWidth: 262, die: 'bc-waldale', separator: { kind: 'gap' } } }),
+      serial: { x: 148.5, baseline: 97.3, cap: 64, maxWidth: 262, die: 'bc-astro-3', separator: { kind: 'gap' } } }),
     grammar: { hint: 'A NEW BC', blocks: [{ pattern: '\\A NEW BC' }] },
     description: 'A 1990s proposal reading A NEW BC above a whale tail. Not issued.' }),
 ];

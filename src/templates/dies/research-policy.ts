@@ -9,16 +9,11 @@
  * registry ranking is retained within each pool, and only already-bound units
  * can be selected. Missing characters keep their production fallback.
  *
+ * The flag plates need no pool: their dies are drawn from photographs and refuse research lettering (faces.json).
+ *
  * Motorcycle, trailer, personalized and other class contexts are deliberately
  * absent. Similar names or overlapping dates do not establish the same tools.
  */
-const astro = {
-  'bc-astro-1': ['research-bc-astro-1-smooth-complete', 'research-bc-astro-1-chart-smooth-complete'],
-  'bc-astro-2': ['research-bc-astro-2-smooth-complete', 'research-bc-astro-2-chart-smooth-complete'],
-  'bc-astro-3': ['research-bc-astro-3-smooth-complete', 'research-bc-astro-3-chart-smooth-complete'],
-  'bc-astro-4': ['research-bc-astro-4-smooth-complete', 'research-bc-astro-4-chart-smooth-complete'],
-} as const;
-const passengerWaldale = ['research-bc-waldale-passenger-refinement-v2', 'research-bc-waldale-passenger-serial'] as const;
 // One rounded set struck the passenger serials of 1940–54. The registry also lists same-year trailer, trade and
 // commercial units, and the large trailer one (stadium zeros) had replaced the pear-shaped 0 of 100·000. A figure the
 // year's own passenger plates do not show comes from the averaged 1940–54 passenger tracing instead.
@@ -31,12 +26,4 @@ export const BC_PASSENGER_RESEARCH_BINDINGS: Readonly<Record<string, Readonly<Re
   '1908-porcelain': { 'bc-porcelain-1914': [] },
   // A faint trace of one discoloured plate; the averaged date dies are the right weight.
   '1926': { 'bc-date-1926': [] },
-  '1985-flag': {
-    ...astro,
-    'bc-waldale': ['research-bc-waldale-trial-run-1998-1999'],
-  },
-  '2001-flag': { 'bc-astro-4': astro['bc-astro-4'], 'bc-waldale': passengerWaldale },
-  '2013-flag-dual': { 'bc-waldale': passengerWaldale },
-  '2014-flag': { 'bc-waldale': passengerWaldale },
-  '2025-flag': { 'bc-waldale': passengerWaldale },
 };

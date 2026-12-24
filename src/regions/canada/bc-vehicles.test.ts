@@ -179,7 +179,7 @@ describe('B.C. vehicle-class plates', () => {
     }
     ok(format.validate!({serial: 'E26-000'}));
     for (const [id, serial, die, wells] of [
-      ['trailer-utility-flag-2000-astro', 'UAN-14H', 'bc-astro-3', 1],
+      ['trailer-utility-flag-2000-astro', 'UAN-14H', 'bc-astro-4', 1],
       ['trailer-utility-flag-waldale-single', 'UCK-18L', 'bc-waldale', 1],
       ['trailer-utility-flag-2000', 'UES-03W', 'bc-waldale', 2],
     ] as const) {

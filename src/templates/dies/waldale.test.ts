@@ -11,50 +11,59 @@ const previous: SkeletonParams = { width: 53, stroke: 11, curve: 'oval', trackin
 const CHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ- ';
 const CHANGED = '017AJP';
 
+/** The rule-built letters, still behind any character no photograph shows. */
+const built = (char: string) => skeletonGlyph(char, waldale.params);
+
 describe('Waldale serial die', () => {
+  it('draws every photographed character from its photographs and builds only the rest', () => {
+    const constructed = [...'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'].filter((c) => !waldale.overrides?.[c]);
+    expect(constructed).toEqual(['Q', 'Z']);
+    expect(waldale.allowResearchReplacement).toBe(false);
+  });
+
   it('draws a straight-sided 0 while other bowls stay oval', () => {
-    const zero = dieGlyph(waldale, '0')!.paths[0];
+    const zero = built('0')!.paths[0];
     expect(zero).toContain('A21 21');
     expect(zero).toMatch(/V\d/);
     expect(zero).not.toContain('C');
-    expect(dieGlyph(waldale, 'O')!.paths[0]).toContain('C');
+    expect(built('O')!.paths[0]).toContain('C');
   });
 
   it('draws the bent 7: the bar turns down early and the stem ends near-vertical', () => {
-    expect(dieGlyph(waldale, '7')!.paths).toEqual(['M5.5 5.5 H47.5 C31 30 23 57 23 94.5']);
+    expect(built('7')!.paths).toEqual(['M5.5 5.5 H47.5 C31 30 23 57 23 94.5']);
     expect(skeletonGlyph('7', { ...waldale.params, seven: 'curved' })!.paths).toEqual(['M5.5 5.5 H47.5 C43.26 38 24.5 62 22.5 94.5']);
   });
 
   it('draws the P bowl as a rounded rectangle', () => {
-    const bowl = dieGlyph(waldale, 'P')!.paths[1];
+    const bowl = built('P')!.paths[1];
     expect(bowl).toContain('A16 16');
     expect(bowl).not.toContain('C');
     expect(bowl).toMatch(/V\d/);
   });
 
   it('gives the J a short spur at the top', () => {
-    expect(dieGlyph(waldale, 'J')!.paths[0]).toMatch(/^M43.65 5.5 H47.5 M47.5 5.5 V/);
+    expect(built('J')!.paths[0]).toMatch(/^M43.65 5.5 H47.5 M47.5 5.5 V/);
   });
 
   it('draws the A with a flat top and a lower bar that stays inside the legs', () => {
-    const [legs, bar] = dieGlyph(waldale, 'A')!.paths;
+    const [legs, bar] = built('A')!.paths;
     expect(legs).toBe('M5.5 94.5 L23.32 5.5 H29.68 L47.5 94.5');
     expect(bar).toBe('M15.91 70 H37.09');
   });
 
   it('draws the 1 with a short, shallow flag', () => {
-    const one = dieGlyph(waldale, '1')!;
+    const one = built('1')!;
     expect(one.paths).toEqual(['M12.06 11.5 L19.06 5.5 V94.5']);
     expect(one.advance).toBe(skeletonGlyph('1', previous)!.advance);
   });
 
   it('leaves every other glyph unchanged', () => {
-    for (const c of CHARS) if (!CHANGED.includes(c)) expect(dieGlyph(waldale, c), c).toEqual(skeletonGlyph(c, previous));
+    for (const c of CHARS) if (!CHANGED.includes(c)) expect(built(c), c).toEqual(skeletonGlyph(c, previous));
   });
 
   it('keeps advances and the global oval bowl style', () => {
     expect(waldale.params.curve).toBe('oval');
-    for (const c of CHARS) expect(dieGlyph(waldale, c)!.advance, c).toBe(skeletonGlyph(c, previous)!.advance);
+    for (const c of CHARS) expect(built(c)!.advance, c).toBe(skeletonGlyph(c, previous)!.advance);
   });
 
   it('applies glyphCurve to the named glyphs only', () => {

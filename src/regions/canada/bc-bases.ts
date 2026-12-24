@@ -12,7 +12,7 @@ import '../../templates/dies/motorcycle-early';
 import '../../templates/dies/municipal-stamps';
 import './bc-flag'; // registers the passenger flag shell reused below
 import type {KitDecal, KitRecipe, KitSerial, KitShape, KitText} from '../../templates/bc/kit';
-import {dieProfile} from '../../templates/dies/profiles';
+import {waldaleSmall} from '../../templates/dies/bc-specialty-dies';
 import {flagSlogan} from '../../templates/dies/flag-slogan';
 import {kitRecipe} from './bc-kit';
 
@@ -177,19 +177,11 @@ export function flagSerial(b: Sized, die: string, more: Partial<KitSerial> = {},
 /**
  * Astrographic cut class plates with two sets of dies: the squarer non-passenger ones (0000-MB,
  * F6-6373, TR-0826) and the round Classic ones (G1-3660, T0-1942, H3-5176). Each recipe starts from
- * the set its photographed plate shows. Both use the reviewed passenger-flag alphabet whole; a few of
- * its traces come from blurred photographs and stand out as heavier or lighter than their neighbours,
- * so those characters are drawn at the alphabet's own weight.
+ * the set most of its photographed plates show.
  */
-export const FLAG_ALPHABET: Pick<KitSerial, 'profiles' | 'researchFormats'> = {
-  profiles: {'bc-astro-3': {...dieProfile('bc-astro-3'), researchExcept: '4B'}, 'bc-astro-4': {...dieProfile('bc-astro-4'), researchExcept: '24M', filledStroke: 1}},
-  researchFormats: {'bc-astro-3': '1985-flag', 'bc-astro-4': '1985-flag', 'bc-waldale': '2001-flag'},
-};
 export type AstroDie = 'bc-astro-3' | 'bc-astro-4';
 /** The round Classic dies. */
 export const CLASSIC: {die: AstroDie} = {die: 'bc-astro-4'};
-/** Waldale's characters on the small plates are painted heavier than on full-size ones; its traced 4 is heavier again. */
-export const WALDALE_SMALL = {...dieProfile('bc-waldale'), researchExcept: '4', filledStroke: 2.5, params: {...dieProfile('bc-waldale').params, stroke: 13}};
 export const DIES_FLAG = [{id: 'bc-astro-3', label: 'Astrographic · non-passenger dies'}, {id: 'bc-astro-4', label: 'Astrographic · Classic'}, {id: 'bc-waldale', label: 'Waldale'}];
 /** The same choice for plates photographed with the Classic dies. */
 export const DIES_FLAG_CLASSIC = [DIES_FLAG[1], DIES_FLAG[0], DIES_FLAG[2]];
@@ -220,7 +212,7 @@ export function flagBase(id: string, label: string, source: KitRecipe['source'],
     ...shell, id, label, source, ink: o.serialColor ?? shell.ink, fontLegends: [],
     legends: o.word ? [printed(b, o.word, FLAG_WORDS[o.word][0], FLAG_WORDS[o.word][1], 37.5, 15.2, 'bc-flag-slogan', 'class-word', FLAG_BLUE), ...flanks(b)] : [flagSlogan(o.sloganColor ?? FLAG_BLUE)],
     art: [],
-    serial: flagSerial(b, o.die ?? 'bc-astro-3', FLAG_ALPHABET),
+    serial: flagSerial(b, o.die ?? 'bc-astro-3'),
     ...(o.dual ? {} : {decal: wellAt(b, 94, 113, 112, 32)}),
     note: 'Flag-base reconstruction: flat screened legends and flag, embossed serial. The slogan and class words are outlined from photographs. Flag artwork, paint and dies are approximate. Validation checks the documented format, not a real registration.',
     ...o.extra,
@@ -299,7 +291,7 @@ export function smallFlag(b: Base, o: SmallFlagOptions): Pick<KitRecipe, 'legend
     legends: [...(o.word ? [printed(b, o.word, 97, 208, 46.5, 16, 'bc-flag-slogan', 'class-legend', FLAG_BLUE),
       printed(b, 'British', 20, 56, 149, 8, 'bc-flag-slogan-bold', 'province-left', FLAG_BLUE), printed(b, 'Columbia', 237, 288, 149, 8, 'bc-flag-slogan-bold', 'province-right', FLAG_BLUE)] : [smallSlogan(b, from, to, baseline)]),
       ...(o.left ? [side(o.left, 19, o.left === 'MC' ? 52 : 64, 'class-legend-left')] : []), ...(o.right ? [side(o.right, 227, 283, 'class-legend-right')] : [])],
-    serial: flagSerial(b, o.die ?? 'bc-astro-3', {...FLAG_ALPHABET, profiles: {...FLAG_ALPHABET.profiles, 'bc-waldale': WALDALE_SMALL}, researchFormats: {'bc-astro-3': '1985-flag', 'bc-astro-4': '1985-flag'}, color: shell.ink}, {...SMALL_FLAG, baseline: SMALL_FLAG.baseline + d / 2, ...o.place}),
+    serial: flagSerial(b, o.die ?? 'bc-astro-3', {profiles: waldaleSmall(), color: shell.ink}, {...SMALL_FLAG, baseline: SMALL_FLAG.baseline + d / 2, ...o.place}),
     decal: o.wells === 'none' ? null : o.wells === 'single' ? wellAt(b, 79, 133 + d, 148, 45) : wellAt(b, 135, 133 + d, 87, 44),
     extraWells: o.wells === 'dual' ? [wellAt(b, 79, 133 + d, 48, 44)] : [],
   };

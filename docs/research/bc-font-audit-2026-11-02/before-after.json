@@ -14,7 +14,7 @@
     "sourceTree": {
       "algorithm": "SHA-256 of JSON [relative path, file SHA-256] pairs sorted by path traversal",
       "files": 542,
-      "sha256": "916eded12b165e2df4ef7422d6884d7613229719c791689e73a63087f717a468"
+      "sha256": "672aa914316d76ee01721848aa3539599b66dfb01b42ed84aaaab06d8ff5dffe"
     },
     "registrySha256": "3929f31db1a126911f58e943960c36286935b0a5442f03142b140bf531793743"
   },
@@ -38,14 +38,14 @@
   "after": {
     "formats": 533,
     "defaultCases": 533,
-    "explicitDieCases": 224,
+    "explicitDieCases": 227,
     "focusCases": 13,
-    "totalCases": 770,
-    "sampledGlyphOccurrences": 20180,
-    "sampledNonWhitespace": 19577,
-    "research": 2458,
-    "profileOverride": 15590,
-    "constructed": 1529,
+    "totalCases": 773,
+    "sampledGlyphOccurrences": 20288,
+    "sampledNonWhitespace": 19683,
+    "research": 1589,
+    "profileOverride": 16856,
+    "constructed": 1238,
     "unlabelled": 0,
     "separateArtworkCharacters": 125,
     "structuralErrors": 0,
@@ -54,7 +54,7 @@
   },
   "caseCoverage": {
     "before": 653,
-    "after": 770,
+    "after": 773,
     "added": [
       "prototype-sam-dogwood/default",
       "commercial-1960-cf/default",
@@ -68,9 +68,9 @@
       "industrial-restricted/bc-astro-4",
       "carrier-mc-1972/default",
       "carrier-mc-1974-overrun/default",
-      "carrier-passenger-2005/bc-astro-3",
+      "carrier-passenger-2005/bc-astro-4",
       "carrier-passenger-2005/bc-waldale",
-      "carrier-passenger-2010/bc-astro-3",
+      "carrier-passenger-2010/bc-astro-4",
       "carrier-passenger-2010/bc-waldale",
       "carrier-prorate-1980/default",
       "carrier-prorate-1980/bc-acme-1979",
@@ -80,10 +80,14 @@
       "carrier-prorate-dash-1985/bc-astro-4",
       "carrier-prorate-dash-1985/bc-waldale",
       "carrier-reciprocity-1962/default",
+      "collector-passenger/bc-astro-3",
+      "collector-motorcycle-multi/bc-astro-3",
       "antique-motorcycle/bc-vintage-motorcycle",
       "antique-motorcycle-later/default",
       "antique-motorcycle-later/bc-antique-thin",
       "antique-motorcycle-later/bc-waldale",
+      "personalized-motorcycle/bc-astro-3",
+      "consular-flag/bc-astro-3",
       "official-defence-comox-undated/default",
       "official-defence-jericho-beach/default",
       "official-defence-tofino/default",
@@ -178,7 +182,8 @@
     ],
     "removed": [
       "industrial-restricted/bc-astro-3",
-      "antique-motorcycle/bc-oakalla-1973"
+      "antique-motorcycle/bc-oakalla-1973",
+      "personalized-motorcycle/bc-astro-4"
     ]
   },
   "additionalReview": {
@@ -700,35 +705,35 @@
         },
         {
           "id": "1985-flag/default",
-          "reason": "letter outlines corrected in serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "1985-flag/bc-astro-4",
-          "reason": "letter outlines corrected in serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "2001-flag/default",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "2001-flag/bc-waldale",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "2001-flag/bc-astro-4",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "2013-flag-dual/default",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "2014-flag/default",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "2025-flag/default",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "1908-porcelain/default",
@@ -900,43 +905,43 @@
         },
         {
           "id": "sample-flag/bc-astro-1",
-          "reason": "letter outlines corrected in serial-left; added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "sample-flag/bc-astro-2",
-          "reason": "letter outlines corrected in serial-left; added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "sample-flag/bc-astro-3",
-          "reason": "letter outlines corrected in serial-left; added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "sample-flag/bc-waldale",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "souvenir-bc0000/default",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "souvenir-bc0000/bc-astro-4",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "souvenir-bc0000/bc-astro-1",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "souvenir-bc0000/bc-astro-2",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "souvenir-bc0000/bc-astro-3",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "souvenir-bc0000/bc-waldale",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "prototype-1964-colours/default",
@@ -952,35 +957,39 @@
         },
         {
           "id": "prop-flag-xqz/default",
-          "reason": "letter outlines corrected in serial-left; added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "prop-flag-xqz/bc-astro-4",
-          "reason": "letter outlines corrected in serial-left; added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "prop-flag-xqz/bc-astro-1",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "prop-flag-xqz/bc-astro-2",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "prop-flag-xqz/bc-astro-3",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "prop-flag-xqz/bc-waldale",
-          "reason": "letter outlines corrected in serial-left; added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "prototype-super-natural/default",
           "reason": "letter outlines corrected in serial"
         },
         {
+          "id": "prototype-dogwood/default",
+          "reason": "letter outlines corrected in serial"
+        },
+        {
           "id": "prototype-a-new-bc/default",
-          "reason": "letter outlines corrected in serial (source or fit only)"
+          "reason": "serial moved from bc-waldale to bc-astro-3"
         },
         {
           "id": "commercial-1924/default",
@@ -1072,6 +1081,10 @@
         },
         {
           "id": "commercial-flag/default",
+          "reason": "sample or options changed; serial-left, serial-right moved from bc-astro-3 to bc-astro-4; added lines slogan “Beautiful British Columbia”; typeface text changed"
+        },
+        {
+          "id": "commercial-flag/bc-astro-4",
           "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
@@ -1079,12 +1092,8 @@
           "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
-          "id": "commercial-flag/bc-astro-4",
-          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
-        },
-        {
           "id": "commercial-flag/bc-waldale",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "commercial-flag-2008/default",
@@ -1092,7 +1101,7 @@
         },
         {
           "id": "commercial-flag-2008-dual/default",
-          "reason": "sample or options changed; added lines serial-left “HJ”, slogan “Beautiful British Columbia”; dropped lines serial-left “EJ”; typeface text changed"
+          "reason": "sample or options changed; letter outlines corrected in serial-right; added lines serial-left “HJ”, slogan “Beautiful British Columbia”; dropped lines serial-left “EJ”; typeface text changed"
         },
         {
           "id": "farm-tractor-1948/default",
@@ -1140,11 +1149,11 @@
         },
         {
           "id": "farm-tractor-flag/bc-waldale",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "farm-tractor-flag-dual/default",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "farm-truck-1961/default",
@@ -1184,15 +1193,15 @@
         },
         {
           "id": "farm-truck-flag/bc-waldale",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "farm-truck-flag-dual/default",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "farm-truck-2025/default",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "trailer-1949/default",
@@ -1236,11 +1245,11 @@
         },
         {
           "id": "trailer-comm-flag/bc-waldale",
-          "reason": "letter outlines corrected in serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "trailer-comm-flag-dual/default",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "trailer-utility-1955/default",
@@ -1260,11 +1269,11 @@
         },
         {
           "id": "trailer-utility-flag/bc-waldale",
-          "reason": "letter outlines corrected in serial-left; added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "trailer-utility-2016/default",
-          "reason": "letter outlines corrected in serial-right; added lines class-legend “TRAILER”, province-left “British”, province-right “Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines class-legend “TRAILER”, province-left “British”, province-right “Columbia”; typeface text changed"
         },
         {
           "id": "trailer-floater-1974/default",
@@ -1300,7 +1309,7 @@
         },
         {
           "id": "trailer-floater-flag/bc-waldale",
-          "reason": "added lines class-word “TRAILER FLOATER”, province-left “British”, province-right “Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “TRAILER FLOATER”, province-left “British”, province-right “Columbia”; typeface text changed"
         },
         {
           "id": "motorcycle-1974/default",
@@ -1336,7 +1345,7 @@
         },
         {
           "id": "motorcycle-flag/bc-waldale",
-          "reason": "added lines class-legend-left “M.C.”, slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines class-legend-left “M.C.”, slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "motorcycle-2011/default",
@@ -1368,6 +1377,10 @@
         },
         {
           "id": "motorcycle-dealer-flag/default",
+          "reason": "sample or options changed; serial-left, serial-right moved from bc-astro-3 to bc-astro-4; added lines class-legend-left “MC”, class-legend-right “TRLR”, slogan “Beautiful British Columbia”; typeface text changed"
+        },
+        {
+          "id": "motorcycle-dealer-flag/bc-astro-4",
           "reason": "letter outlines corrected in serial-left, serial-right; added lines class-legend-left “MC”, class-legend-right “TRLR”, slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
@@ -1375,12 +1388,8 @@
           "reason": "letter outlines corrected in serial-left, serial-right; added lines class-legend-left “MC”, class-legend-right “TRLR”, slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
-          "id": "motorcycle-dealer-flag/bc-astro-4",
-          "reason": "letter outlines corrected in serial-left, serial-right; added lines class-legend-left “MC”, class-legend-right “TRLR”, slogan “Beautiful British Columbia”; typeface text changed"
-        },
-        {
           "id": "motorcycle-dealer-flag/bc-waldale",
-          "reason": "letter outlines corrected in serial-left; added lines class-legend-left “MC”, class-legend-right “TRLR”, slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines class-legend-left “MC”, class-legend-right “TRLR”, slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "trade-dealer-1913/default",
@@ -1432,10 +1441,10 @@
         },
         {
           "id": "trade-dealer-flag/default",
-          "reason": "sample or options changed; serial-left, serial-right moved from bc-astro-3 to bc-waldale; added lines class-word “DEMONSTRATION”, province-left “British”, province-right “Columbia”; typeface text changed"
+          "reason": "sample or options changed; serial-left, serial-right moved from bc-astro-3 to bc-astro-4; added lines class-word “DEMONSTRATION”, province-left “British”, province-right “Columbia”; typeface text changed"
         },
         {
-          "id": "trade-dealer-flag/bc-waldale",
+          "id": "trade-dealer-flag/bc-astro-4",
           "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “DEMONSTRATION”, province-left “British”, province-right “Columbia”; typeface text changed"
         },
         {
@@ -1443,7 +1452,7 @@
           "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “DEMONSTRATION”, province-left “British”, province-right “Columbia”; typeface text changed"
         },
         {
-          "id": "trade-dealer-flag/bc-astro-4",
+          "id": "trade-dealer-flag/bc-waldale",
           "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “DEMONSTRATION”, province-left “British”, province-right “Columbia”; typeface text changed"
         },
         {
@@ -1464,6 +1473,10 @@
         },
         {
           "id": "trade-dealer-mc-flag/default",
+          "reason": "sample or options changed; serial-left, serial-right moved from bc-astro-3 to bc-astro-4; added lines class-legend-left “MC”, class-legend-right “TRLR”, slogan “Beautiful British Columbia”; typeface text changed"
+        },
+        {
+          "id": "trade-dealer-mc-flag/bc-astro-4",
           "reason": "letter outlines corrected in serial-left, serial-right; added lines class-legend-left “MC”, class-legend-right “TRLR”, slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
@@ -1471,12 +1484,8 @@
           "reason": "letter outlines corrected in serial-left, serial-right; added lines class-legend-left “MC”, class-legend-right “TRLR”, slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
-          "id": "trade-dealer-mc-flag/bc-astro-4",
-          "reason": "letter outlines corrected in serial-left, serial-right; added lines class-legend-left “MC”, class-legend-right “TRLR”, slogan “Beautiful British Columbia”; typeface text changed"
-        },
-        {
           "id": "trade-dealer-mc-flag/bc-waldale",
-          "reason": "letter outlines corrected in serial-left; added lines class-legend-left “MC”, class-legend-right “TRLR”, slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines class-legend-left “MC”, class-legend-right “TRLR”, slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "trade-manufacturer-1968/default",
@@ -1548,14 +1557,14 @@
         },
         {
           "id": "trade-repairer-flag/default",
+          "reason": "sample or options changed; serial-left, serial-right moved from bc-astro-3 to bc-astro-4; added lines class-word “REPAIRMAN”, province-left “British”, province-right “Columbia”; typeface text changed"
+        },
+        {
+          "id": "trade-repairer-flag/bc-astro-4",
           "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “REPAIRMAN”, province-left “British”, province-right “Columbia”; typeface text changed"
         },
         {
           "id": "trade-repairer-flag/bc-astro-3",
-          "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “REPAIRMAN”, province-left “British”, province-right “Columbia”; typeface text changed"
-        },
-        {
-          "id": "trade-repairer-flag/bc-astro-4",
           "reason": "letter outlines corrected in serial-left, serial-right; added lines class-word “REPAIRMAN”, province-left “British”, province-right “Columbia”; typeface text changed"
         },
         {
@@ -1655,6 +1664,10 @@
           "reason": "letter outlines corrected in serial; added lines class-word “RESTRICTED”; typeface text changed"
         },
         {
+          "id": "industrial-off-road/default",
+          "reason": "letter outlines corrected in serial"
+        },
+        {
           "id": "industrial-sa-1973/default",
           "reason": "century, province-left, province-right, top-legend moved from bc-legend-1973 to bc-class-1964; year moved from bc-legend-1973 to bc-class-1964-year; letter outlines corrected in serial"
         },
@@ -1752,14 +1765,14 @@
         },
         {
           "id": "carrier-mc-1988/default",
+          "reason": "sample or options changed; serial-left, serial-right moved from bc-astro-3 to bc-astro-4; added lines class-0 “MOTOR CARRIER”, province-left “British”, province-right “Columbia”; typeface text changed"
+        },
+        {
+          "id": "carrier-mc-1988/bc-astro-4",
           "reason": "letter outlines corrected in serial-left, serial-right; added lines class-0 “MOTOR CARRIER”, province-left “British”, province-right “Columbia”; typeface text changed"
         },
         {
           "id": "carrier-mc-1988/bc-astro-3",
-          "reason": "letter outlines corrected in serial-left, serial-right; added lines class-0 “MOTOR CARRIER”, province-left “British”, province-right “Columbia”; typeface text changed"
-        },
-        {
-          "id": "carrier-mc-1988/bc-astro-4",
           "reason": "letter outlines corrected in serial-left, serial-right; added lines class-0 “MOTOR CARRIER”, province-left “British”, province-right “Columbia”; typeface text changed"
         },
         {
@@ -1800,11 +1813,11 @@
         },
         {
           "id": "carrier-passenger-2005/default",
-          "reason": "sample or options changed; serial moved from bc-waldale to bc-astro-3"
+          "reason": "sample or options changed; serial moved from bc-waldale to bc-astro-4"
         },
         {
           "id": "carrier-passenger-2010/default",
-          "reason": "sample or options changed; serial-left, serial-right moved from bc-waldale to bc-astro-3"
+          "reason": "sample or options changed; serial-left, serial-right moved from bc-waldale to bc-astro-4"
         },
         {
           "id": "carrier-fuel-1961/default",
@@ -1932,11 +1945,11 @@
         },
         {
           "id": "parks-porteau/default",
-          "reason": "letter outlines corrected in serial (source or fit only); typeface text changed"
+          "reason": "letter outlines corrected in serial; typeface text changed"
         },
         {
           "id": "parks-prototype/default",
-          "reason": "letter outlines corrected in serial (source or fit only); typeface text changed"
+          "reason": "letter outlines corrected in serial; typeface text changed"
         },
         {
           "id": "olympic-passenger/default",
@@ -1991,8 +2004,44 @@
           "reason": "letter outlines corrected in serial; typeface text changed"
         },
         {
+          "id": "collector-passenger/default",
+          "reason": "letter outlines corrected in serial-left, serial-right"
+        },
+        {
+          "id": "collector-passenger/bc-astro-4",
+          "reason": "letter outlines corrected in serial-left, serial-right"
+        },
+        {
+          "id": "collector-passenger/bc-waldale",
+          "reason": "letter outlines corrected in serial-left, serial-right"
+        },
+        {
+          "id": "collector-passenger-dual/default",
+          "reason": "letter outlines corrected in serial-left, serial-right"
+        },
+        {
+          "id": "collector-multi/default",
+          "reason": "letter outlines corrected in serial-left, serial-right"
+        },
+        {
+          "id": "collector-multi/bc-waldale",
+          "reason": "letter outlines corrected in serial-left, serial-right"
+        },
+        {
           "id": "collector-multi/bc-astro-4",
-          "reason": "letter outlines corrected in serial-left"
+          "reason": "letter outlines corrected in serial-left, serial-right"
+        },
+        {
+          "id": "collector-motorcycle/default",
+          "reason": "letter outlines corrected in serial-left, serial-right"
+        },
+        {
+          "id": "collector-motorcycle/bc-astro-4",
+          "reason": "letter outlines corrected in serial-left, serial-right"
+        },
+        {
+          "id": "collector-motorcycle/bc-waldale",
+          "reason": "letter outlines corrected in serial-left, serial-right"
         },
         {
           "id": "collector-motorcycle-multi/default",
@@ -2000,6 +2049,10 @@
         },
         {
           "id": "collector-motorcycle-multi/bc-astro-4",
+          "reason": "letter outlines corrected in serial-left, serial-right"
+        },
+        {
+          "id": "collector-motorcycle-multi/bc-waldale",
           "reason": "letter outlines corrected in serial-left, serial-right"
         },
         {
@@ -2028,15 +2081,15 @@
         },
         {
           "id": "personalized-1979/default",
-          "reason": "letter outlines corrected in serial; dropped lines legend-top “BEAUTIFUL”"
+          "reason": "serial moved from bc-acme-1979 to bc-personalized-acme; dropped lines legend-top “BEAUTIFUL”"
         },
         {
           "id": "personalized-astro/default",
-          "reason": "letter outlines corrected in serial; dropped lines legend-top “BEAUTIFUL”"
+          "reason": "serial moved from bc-astro-4 to bc-astro-3; dropped lines legend-top “BEAUTIFUL”"
         },
         {
           "id": "personalized-reversed/default",
-          "reason": "letter outlines corrected in serial; dropped lines legend-top “BEAUTIFUL”"
+          "reason": "serial moved from bc-astro-4 to bc-astro-3; dropped lines legend-top “BEAUTIFUL”"
         },
         {
           "id": "personalized-waldale/default",
@@ -2044,7 +2097,7 @@
         },
         {
           "id": "personalized-sample/default",
-          "reason": "letter outlines corrected in serial; dropped lines legend-top “BEAUTIFUL”"
+          "reason": "serial moved from bc-astro-4 to bc-astro-3; dropped lines legend-top “BEAUTIFUL”"
         },
         {
           "id": "personalized-motorcycle/default",
@@ -2055,12 +2108,8 @@
           "reason": "letter outlines corrected in serial; dropped lines legend-top “BEAUTIFUL”"
         },
         {
-          "id": "personalized-motorcycle/bc-astro-4",
-          "reason": "letter outlines corrected in serial (source or fit only); dropped lines legend-top “BEAUTIFUL”"
-        },
-        {
           "id": "personalized-motorcycle-prototype/default",
-          "reason": "letter outlines corrected in serial; dropped lines legend-top “BEAUTIFUL”"
+          "reason": "serial moved from bc-astro-4 to bc-astro-3; dropped lines legend-top “BEAUTIFUL”"
         },
         {
           "id": "consular-1967/default",
@@ -2076,11 +2125,11 @@
         },
         {
           "id": "consular-flag/default",
-          "reason": "letter outlines corrected in serial (source or fit only); added lines legend-consul “CONSUL”, slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "sample or options changed; serial moved from bc-astro-4 to bc-astro-3; added lines legend-consul “CONSUL”, slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "consular-flag/bc-astro-4",
-          "reason": "letter outlines corrected in serial (source or fit only); added lines legend-consul “CONSUL”, slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial; added lines legend-consul “CONSUL”, slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "consular-flag/bc-waldale",
@@ -2088,7 +2137,7 @@
         },
         {
           "id": "consular-red/default",
-          "reason": "letter outlines corrected in serial-right; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; typeface text changed"
         },
         {
           "id": "ham-radio-1963/default",
@@ -2132,14 +2181,14 @@
         },
         {
           "id": "ham-radio-1986-flag/default",
+          "reason": "sample or options changed; serial moved from bc-astro-4 to bc-astro-3; added lines slogan “Beautiful British Columbia”; typeface text changed"
+        },
+        {
+          "id": "ham-radio-1986-flag/bc-astro-3",
           "reason": "letter outlines corrected in serial; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "ham-radio-1986-flag/bc-astro-4",
-          "reason": "letter outlines corrected in serial; added lines slogan “Beautiful British Columbia”; typeface text changed"
-        },
-        {
-          "id": "ham-radio-1986-flag/bc-astro-3",
           "reason": "letter outlines corrected in serial; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
@@ -2276,7 +2325,7 @@
         },
         {
           "id": "events-royal-1994/default",
-          "reason": "letter outlines corrected in serial"
+          "reason": "serial moved from bc-astro-4 to bc-astro-3"
         },
         {
           "id": "events-royal-1994-prototype/default",
@@ -2292,7 +2341,7 @@
         },
         {
           "id": "events-expo86-presentation/default",
-          "reason": "letter outlines corrected in serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "serial-left, serial-right moved from bc-astro-4 to bc-astro-3; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "events-expo86-booster/default",
@@ -2304,7 +2353,7 @@
         },
         {
           "id": "events-expo86-prototype/default",
-          "reason": "letter outlines corrected in serial; added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "serial moved from bc-astro-4 to bc-astro-3; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "events-expo86-souvenir/default",
@@ -2316,7 +2365,11 @@
         },
         {
           "id": "events-expo86-concours/default",
-          "reason": "expo-year moved from bc-astro-4 to bc-astro-4-expo86; letter outlines corrected in expo (source or fit only), serial; typeface text changed"
+          "reason": "expo, expo-year, serial moved from bc-astro-4 to bc-astro-3; typeface text changed"
+        },
+        {
+          "id": "events-expo86-nwt/default",
+          "reason": "added lines serial-expo “EXPO”, serial-gap “ ”, serial-year-6 “6”, serial-year-8 “8”; dropped lines serial “EXPO 86”"
         },
         {
           "id": "municipal-prov-1963/default",
@@ -2744,31 +2797,31 @@
         },
         {
           "id": "focus/3/1985-flag",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "focus/5/2001-flag",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "focus/6/2001-flag",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "focus/7/2001-flag",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "focus/8/2014-flag",
-          "reason": "added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "focus/9/2025-flag",
-          "reason": "letter outlines corrected in serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "focus/10/2025-flag",
-          "reason": "letter outlines corrected in serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines slogan “Beautiful British Columbia”; typeface text changed"
         },
         {
           "id": "focus/11/motorcycle-2011",
@@ -2776,7 +2829,7 @@
         },
         {
           "id": "focus/12/trailer-utility-2016",
-          "reason": "letter outlines corrected in serial-right; added lines class-legend “TRAILER”, province-left “British”, province-right “Columbia”; typeface text changed"
+          "reason": "letter outlines corrected in serial-left, serial-right; added lines class-legend “TRAILER”, province-left “British”, province-right “Columbia”; typeface text changed"
         }
       ],
       "added": [
@@ -2793,16 +2846,16 @@
           "reason": "New listed die choice on “Restricted (ATV)”, lettered with bc-astro-4."
         },
         {
-          "id": "carrier-passenger-2005/bc-astro-3",
-          "reason": "New listed die choice on “Passenger Carrier”, lettered with bc-astro-3."
+          "id": "carrier-passenger-2005/bc-astro-4",
+          "reason": "New listed die choice on “Passenger Carrier”, lettered with bc-astro-4."
         },
         {
           "id": "carrier-passenger-2005/bc-waldale",
           "reason": "New listed die choice on “Passenger Carrier”, lettered with bc-waldale."
         },
         {
-          "id": "carrier-passenger-2010/bc-astro-3",
-          "reason": "New listed die choice on “2010 Games Passenger Transportation”, lettered with bc-astro-3."
+          "id": "carrier-passenger-2010/bc-astro-4",
+          "reason": "New listed die choice on “2010 Games Passenger Transportation”, lettered with bc-astro-4."
         },
         {
           "id": "carrier-passenger-2010/bc-waldale",
@@ -2841,6 +2894,14 @@
           "reason": "New default sample on “1962 Reciprocity · year at right”, lettered with bc-oakalla-1955."
         },
         {
+          "id": "collector-passenger/bc-astro-3",
+          "reason": "New listed die choice on “Collector · passenger (single well)”, lettered with bc-astro-3."
+        },
+        {
+          "id": "collector-motorcycle-multi/bc-astro-3",
+          "reason": "New listed die choice on “Collector · motorcycle multi-vehicle”, lettered with bc-astro-3."
+        },
+        {
           "id": "antique-motorcycle/bc-vintage-motorcycle",
           "reason": "New listed die choice on “Antique · VINTAGE MOTORCYCLE”, lettered with bc-vintage-motorcycle."
         },
@@ -2855,6 +2916,14 @@
         {
           "id": "antique-motorcycle-later/bc-waldale",
           "reason": "New listed die choice on “Antique · VINTAGE MOTORCYCLE (later design)”, lettered with bc-waldale."
+        },
+        {
+          "id": "personalized-motorcycle/bc-astro-3",
+          "reason": "New listed die choice on “Personalized · motorcycle”, lettered with bc-astro-3."
+        },
+        {
+          "id": "consular-flag/bc-astro-3",
+          "reason": "New listed die choice on “CONSUL · flag graphic base”, lettered with bc-astro-3."
         },
         {
           "id": "official-defence-comox-undated/default",
@@ -3223,7 +3292,8 @@
       ],
       "removed": [
         "antique-motorcycle/bc-oakalla-1973",
-        "industrial-restricted/bc-astro-3"
+        "industrial-restricted/bc-astro-3",
+        "personalized-motorcycle/bc-astro-4"
       ]
     }
   ],
@@ -4048,6 +4118,13 @@
       "selectedDie": null
     },
     {
+      "id": "prototype-dogwood/default",
+      "format": "prototype-dogwood",
+      "kind": "default",
+      "serial": "000-000",
+      "selectedDie": null
+    },
+    {
       "id": "prototype-a-new-bc/default",
       "format": "prototype-a-new-bc",
       "kind": "default",
@@ -4220,14 +4297,7 @@
       "format": "commercial-flag",
       "kind": "default",
       "serial": "0498-RX",
-      "selectedDie": "bc-astro-3"
-    },
-    {
-      "id": "commercial-flag/bc-astro-3",
-      "format": "commercial-flag",
-      "kind": "explicit-die",
-      "serial": "0498-RX",
-      "selectedDie": "bc-astro-3"
+      "selectedDie": "bc-astro-4"
     },
     {
       "id": "commercial-flag/bc-astro-4",
@@ -4235,6 +4305,13 @@
       "kind": "explicit-die",
       "serial": "0498-RX",
       "selectedDie": "bc-astro-4"
+    },
+    {
+      "id": "commercial-flag/bc-astro-3",
+      "format": "commercial-flag",
+      "kind": "explicit-die",
+      "serial": "0498-RX",
+      "selectedDie": "bc-astro-3"
     },
     {
       "id": "commercial-flag/bc-waldale",
@@ -4794,14 +4871,7 @@
       "format": "motorcycle-dealer-flag",
       "kind": "default",
       "serial": "DM-0569",
-      "selectedDie": "bc-astro-3"
-    },
-    {
-      "id": "motorcycle-dealer-flag/bc-astro-3",
-      "format": "motorcycle-dealer-flag",
-      "kind": "explicit-die",
-      "serial": "DM-0569",
-      "selectedDie": "bc-astro-3"
+      "selectedDie": "bc-astro-4"
     },
     {
       "id": "motorcycle-dealer-flag/bc-astro-4",
@@ -4809,6 +4879,13 @@
       "kind": "explicit-die",
       "serial": "DM-0569",
       "selectedDie": "bc-astro-4"
+    },
+    {
+      "id": "motorcycle-dealer-flag/bc-astro-3",
+      "format": "motorcycle-dealer-flag",
+      "kind": "explicit-die",
+      "serial": "DM-0569",
+      "selectedDie": "bc-astro-3"
     },
     {
       "id": "motorcycle-dealer-flag/bc-waldale",
@@ -4906,14 +4983,14 @@
       "format": "trade-dealer-flag",
       "kind": "default",
       "serial": "D4-7462",
-      "selectedDie": "bc-waldale"
+      "selectedDie": "bc-astro-4"
     },
     {
-      "id": "trade-dealer-flag/bc-waldale",
+      "id": "trade-dealer-flag/bc-astro-4",
       "format": "trade-dealer-flag",
       "kind": "explicit-die",
       "serial": "D4-7462",
-      "selectedDie": "bc-waldale"
+      "selectedDie": "bc-astro-4"
     },
     {
       "id": "trade-dealer-flag/bc-astro-3",
@@ -4923,11 +5000,11 @@
       "selectedDie": "bc-astro-3"
     },
     {
-      "id": "trade-dealer-flag/bc-astro-4",
+      "id": "trade-dealer-flag/bc-waldale",
       "format": "trade-dealer-flag",
       "kind": "explicit-die",
       "serial": "D4-7462",
-      "selectedDie": "bc-astro-4"
+      "selectedDie": "bc-waldale"
     },
     {
       "id": "trade-dealer-mc-1976/default",
@@ -4962,14 +5039,7 @@
       "format": "trade-dealer-mc-flag",
       "kind": "default",
       "serial": "DM-0130",
-      "selectedDie": "bc-astro-3"
-    },
-    {
-      "id": "trade-dealer-mc-flag/bc-astro-3",
-      "format": "trade-dealer-mc-flag",
-      "kind": "explicit-die",
-      "serial": "DM-0130",
-      "selectedDie": "bc-astro-3"
+      "selectedDie": "bc-astro-4"
     },
     {
       "id": "trade-dealer-mc-flag/bc-astro-4",
@@ -4977,6 +5047,13 @@
       "kind": "explicit-die",
       "serial": "DM-0130",
       "selectedDie": "bc-astro-4"
+    },
+    {
+      "id": "trade-dealer-mc-flag/bc-astro-3",
+      "format": "trade-dealer-mc-flag",
+      "kind": "explicit-die",
+      "serial": "DM-0130",
+      "selectedDie": "bc-astro-3"
     },
     {
       "id": "trade-dealer-mc-flag/bc-waldale",
@@ -5109,14 +5186,7 @@
       "format": "trade-repairer-flag",
       "kind": "default",
       "serial": "R0-7687",
-      "selectedDie": "bc-astro-3"
-    },
-    {
-      "id": "trade-repairer-flag/bc-astro-3",
-      "format": "trade-repairer-flag",
-      "kind": "explicit-die",
-      "serial": "R0-7687",
-      "selectedDie": "bc-astro-3"
+      "selectedDie": "bc-astro-4"
     },
     {
       "id": "trade-repairer-flag/bc-astro-4",
@@ -5124,6 +5194,13 @@
       "kind": "explicit-die",
       "serial": "R0-7687",
       "selectedDie": "bc-astro-4"
+    },
+    {
+      "id": "trade-repairer-flag/bc-astro-3",
+      "format": "trade-repairer-flag",
+      "kind": "explicit-die",
+      "serial": "R0-7687",
+      "selectedDie": "bc-astro-3"
     },
     {
       "id": "trade-repairer-flag/bc-waldale",
@@ -5518,6 +5595,13 @@
       "selectedDie": "bc-waldale"
     },
     {
+      "id": "industrial-off-road/default",
+      "format": "industrial-off-road",
+      "kind": "default",
+      "serial": "5B6459",
+      "selectedDie": null
+    },
+    {
       "id": "industrial-sa-1973/default",
       "format": "industrial-sa-1973",
       "kind": "default",
@@ -5704,14 +5788,7 @@
       "format": "carrier-mc-1988",
       "kind": "default",
       "serial": "148-665",
-      "selectedDie": "bc-astro-3"
-    },
-    {
-      "id": "carrier-mc-1988/bc-astro-3",
-      "format": "carrier-mc-1988",
-      "kind": "explicit-die",
-      "serial": "148-665",
-      "selectedDie": "bc-astro-3"
+      "selectedDie": "bc-astro-4"
     },
     {
       "id": "carrier-mc-1988/bc-astro-4",
@@ -5719,6 +5796,13 @@
       "kind": "explicit-die",
       "serial": "148-665",
       "selectedDie": "bc-astro-4"
+    },
+    {
+      "id": "carrier-mc-1988/bc-astro-3",
+      "format": "carrier-mc-1988",
+      "kind": "explicit-die",
+      "serial": "148-665",
+      "selectedDie": "bc-astro-3"
     },
     {
       "id": "carrier-mc-1988/bc-waldale",
@@ -5788,14 +5872,14 @@
       "format": "carrier-passenger-2005",
       "kind": "default",
       "serial": "802-578",
-      "selectedDie": "bc-astro-3"
+      "selectedDie": "bc-astro-4"
     },
     {
       "id": "carrier-passenger-2010/default",
       "format": "carrier-passenger-2010",
       "kind": "default",
       "serial": "S10-219",
-      "selectedDie": "bc-astro-3"
+      "selectedDie": "bc-astro-4"
     },
     {
       "id": "carrier-fuel-1961/default",
@@ -6127,11 +6211,74 @@
       "selectedDie": null
     },
     {
+      "id": "collector-passenger/default",
+      "format": "collector-passenger",
+      "kind": "default",
+      "serial": "B19-984",
+      "selectedDie": "bc-astro-4"
+    },
+    {
+      "id": "collector-passenger/bc-astro-4",
+      "format": "collector-passenger",
+      "kind": "explicit-die",
+      "serial": "B19-984",
+      "selectedDie": "bc-astro-4"
+    },
+    {
+      "id": "collector-passenger/bc-waldale",
+      "format": "collector-passenger",
+      "kind": "explicit-die",
+      "serial": "B19-984",
+      "selectedDie": "bc-waldale"
+    },
+    {
+      "id": "collector-passenger-dual/default",
+      "format": "collector-passenger-dual",
+      "kind": "default",
+      "serial": "B30-123",
+      "selectedDie": null
+    },
+    {
+      "id": "collector-multi/default",
+      "format": "collector-multi",
+      "kind": "default",
+      "serial": "B6-1000",
+      "selectedDie": "bc-waldale"
+    },
+    {
+      "id": "collector-multi/bc-waldale",
+      "format": "collector-multi",
+      "kind": "explicit-die",
+      "serial": "B6-1000",
+      "selectedDie": "bc-waldale"
+    },
+    {
       "id": "collector-multi/bc-astro-4",
       "format": "collector-multi",
       "kind": "explicit-die",
       "serial": "B6-1000",
       "selectedDie": "bc-astro-4"
+    },
+    {
+      "id": "collector-motorcycle/default",
+      "format": "collector-motorcycle",
+      "kind": "default",
+      "serial": "0P-8533",
+      "selectedDie": "bc-astro-4"
+    },
+    {
+      "id": "collector-motorcycle/bc-astro-4",
+      "format": "collector-motorcycle",
+      "kind": "explicit-die",
+      "serial": "0P-8533",
+      "selectedDie": "bc-astro-4"
+    },
+    {
+      "id": "collector-motorcycle/bc-waldale",
+      "format": "collector-motorcycle",
+      "kind": "explicit-die",
+      "serial": "0P-8533",
+      "selectedDie": "bc-waldale"
     },
     {
       "id": "collector-motorcycle-multi/default",
@@ -6146,6 +6293,13 @@
       "kind": "explicit-die",
       "serial": "B7-5077",
       "selectedDie": "bc-astro-4"
+    },
+    {
+      "id": "collector-motorcycle-multi/bc-waldale",
+      "format": "collector-motorcycle-multi",
+      "kind": "explicit-die",
+      "serial": "B7-5077",
+      "selectedDie": "bc-waldale"
     },
     {
       "id": "antique-1966/default",
@@ -6239,13 +6393,6 @@
       "selectedDie": "bc-waldale"
     },
     {
-      "id": "personalized-motorcycle/bc-astro-4",
-      "format": "personalized-motorcycle",
-      "kind": "explicit-die",
-      "serial": "BCPL8S",
-      "selectedDie": "bc-astro-4"
-    },
-    {
       "id": "personalized-motorcycle-prototype/default",
       "format": "personalized-motorcycle-prototype",
       "kind": "default",
@@ -6278,7 +6425,7 @@
       "format": "consular-flag",
       "kind": "default",
       "serial": "892",
-      "selectedDie": "bc-astro-4"
+      "selectedDie": "bc-astro-3"
     },
     {
       "id": "consular-flag/bc-astro-4",
@@ -6383,14 +6530,7 @@
       "format": "ham-radio-1986-flag",
       "kind": "default",
       "serial": "VE7COJ",
-      "selectedDie": "bc-astro-4"
-    },
-    {
-      "id": "ham-radio-1986-flag/bc-astro-4",
-      "format": "ham-radio-1986-flag",
-      "kind": "explicit-die",
-      "serial": "VE7COJ",
-      "selectedDie": "bc-astro-4"
+      "selectedDie": "bc-astro-3"
     },
     {
       "id": "ham-radio-1986-flag/bc-astro-3",
@@ -6398,6 +6538,13 @@
       "kind": "explicit-die",
       "serial": "VE7COJ",
       "selectedDie": "bc-astro-3"
+    },
+    {
+      "id": "ham-radio-1986-flag/bc-astro-4",
+      "format": "ham-radio-1986-flag",
+      "kind": "explicit-die",
+      "serial": "VE7COJ",
+      "selectedDie": "bc-astro-4"
     },
     {
       "id": "ham-radio-1986-flag/bc-astro-1",
@@ -6705,6 +6852,13 @@
       "format": "events-expo86-concours",
       "kind": "default",
       "serial": "253",
+      "selectedDie": null
+    },
+    {
+      "id": "events-expo86-nwt/default",
+      "format": "events-expo86-nwt",
+      "kind": "default",
+      "serial": "EXPO 86",
       "selectedDie": null
     },
     {
@@ -7542,7 +7696,7 @@
     }
   ],
   "unchangedDefaultCasesDefinition": "Identical sampled glyph-outline/provenance signatures, including text and fit; not pixel, spacing or full-scene equivalence.",
-  "unchangedDefaultCases": 29,
+  "unchangedDefaultCases": 22,
   "unexpectedChangedCases": [],
   "focusedChanges": [
     {
@@ -7885,9 +8039,9 @@
             "outlineSha256": "e66c7775895054fbf965786a89345cef3aa54860993148412db90c8c80851f5d"
           },
           "after": {
-            "unit": "research-bc-astro-1-smooth-complete",
-            "provenance": "research-candidate",
-            "outlineSha256": "6e57f04f979abfa963adca641d0ee077878fd62eff2f7ccd66d2e382ad01eec8"
+            "unit": null,
+            "provenance": "profile-override",
+            "outlineSha256": "97a5d40f9e29e19167a850d9ac9a321e6facec4a91235722618b9c3ef18b49e0"
           }
         },
         {
@@ -7902,8 +8056,8 @@
           },
           "after": {
             "unit": null,
-            "provenance": "constructed",
-            "outlineSha256": "253f07e33f1dfa1965656080123517a81028f9dfe8d5725c5054b53e1da5d7de"
+            "provenance": "profile-override",
+            "outlineSha256": "aed90b8324e5d17ae0363f8bbad45cba8ac5fd89e149d698be94b4a22601428e"
           }
         },
         {
@@ -7918,8 +8072,8 @@
           },
           "after": {
             "unit": null,
-            "provenance": "constructed",
-            "outlineSha256": "22629db7aaf4429990da9001b81b206119a133b83bd288b154de172b4dd45c1e"
+            "provenance": "profile-override",
+            "outlineSha256": "ea8cffb6bb29258077825552690cfb98a4e1aa5ce263b29ff903515588ebbf64"
           }
         },
         {
@@ -7929,9 +8083,9 @@
           "character": "1",
           "before": null,
           "after": {
-            "unit": "research-bc-astro-1-chart-smooth-complete",
-            "provenance": "research-candidate",
-            "outlineSha256": "17db673b25a3d6bd3a373e12191c06d38ca5b416f6a36b46c6351a4f175734f3"
+            "unit": null,
+            "provenance": "profile-override",
+            "outlineSha256": "e73c3cd239164d0a738765e318f08e30cf2e2b95197ca38eb6cfaa7d428983a8"
           }
         },
         {
@@ -7941,9 +8095,9 @@
           "character": "2",
           "before": null,
           "after": {
-            "unit": "research-bc-astro-1-chart-smooth-complete",
-            "provenance": "research-candidate",
-            "outlineSha256": "ea70a21e320c57c8b8a133805230b3a37b2352cac965a3e80960ee0277eba4c3"
+            "unit": null,
+            "provenance": "profile-override",
+            "outlineSha256": "e455b4b0f65e08cbc6525339d4ed09fe57ec0c8ae898735cff4df90a0f6fed8e"
           }
         },
         {
@@ -7953,9 +8107,9 @@
           "character": "3",
           "before": null,
           "after": {
-            "unit": "research-bc-astro-1-chart-smooth-complete",
-            "provenance": "research-candidate",
-            "outlineSha256": "d8a12b4e5a41229f5d3311155528c2ccfc54e29acba23b0092289e3f5b848c36"
+            "unit": null,
+            "provenance": "profile-override",
+            "outlineSha256": "407dc2f5921187a51ce81de3361cc239987f1b3b9bd5f275c9e2f21ec4c476a4"
           }
         }
       ]
@@ -8301,8 +8455,8 @@
           },
           "after": {
             "unit": null,
-            "provenance": "constructed",
-            "outlineSha256": "349e9e50d40059cab482917b80a90dde7683fdfaf559e140171db15c10a38acc"
+            "provenance": "profile-override",
+            "outlineSha256": "97a5d40f9e29e19167a850d9ac9a321e6facec4a91235722618b9c3ef18b49e0"
           }
         },
         {
@@ -8317,8 +8471,8 @@
           },
           "after": {
             "unit": null,
-            "provenance": "constructed",
-            "outlineSha256": "bfea97ef5d093a4ee6ae803f311c082c48b8ff976d60e4c0e8b96ed9b38bdaa5"
+            "provenance": "profile-override",
+            "outlineSha256": "aed90b8324e5d17ae0363f8bbad45cba8ac5fd89e149d698be94b4a22601428e"
           }
         },
         {
@@ -8332,9 +8486,9 @@
             "outlineSha256": "180f368a23948992ffc4d20808a2262f9fbe5719bec0d09f050b45b4e25717f3"
           },
           "after": {
-            "unit": "research-bc-astro-2-smooth-complete",
-            "provenance": "research-candidate",
-            "outlineSha256": "8f4109e40bccf4ba1087a3c29cddc0570c2471815b96d11496ce12fd1bdf0b40"
+            "unit": null,
+            "provenance": "profile-override",
+            "outlineSha256": "ea8cffb6bb29258077825552690cfb98a4e1aa5ce263b29ff903515588ebbf64"
           }
         },
         {
@@ -8344,9 +8498,9 @@
           "character": "1",
           "before": null,
           "after": {
-            "unit": "research-bc-astro-2-chart-smooth-complete",
-            "provenance": "research-candidate",
-            "outlineSha256": "35386d695e79ab973ffa158aa368196794e5b1a3ebe3005f5fad8d65430b5f22"
+            "unit": null,
+            "provenance": "profile-override",
+            "outlineSha256": "e73c3cd239164d0a738765e318f08e30cf2e2b95197ca38eb6cfaa7d428983a8"
           }
         },
         {
@@ -8356,9 +8510,9 @@
           "character": "2",
           "before": null,
           "after": {
-            "unit": "research-bc-astro-2-chart-smooth-complete",
-            "provenance": "research-candidate",
-            "outlineSha256": "ec82e1882d00e6ce5d461d6abb3ff60f027d3dd4d06fb9758f9435002769a2a1"
+            "unit": null,
+            "provenance": "profile-override",
+            "outlineSha256": "e455b4b0f65e08cbc6525339d4ed09fe57ec0c8ae898735cff4df90a0f6fed8e"
           }
         },
         {
@@ -8368,9 +8522,9 @@
           "character": "3",
           "before": null,
           "after": {
-            "unit": "research-bc-astro-2-chart-smooth-complete",
-            "provenance": "research-candidate",
-            "outlineSha256": "a206651d32b568544eb90e442308e4493c75ca7f85420caa3defe7eeb4337ae6"
+            "unit": null,
+            "provenance": "profile-override",
+            "outlineSha256": "407dc2f5921187a51ce81de3361cc239987f1b3b9bd5f275c9e2f21ec4c476a4"
           }
         }
       ]
@@ -8716,8 +8870,8 @@
           },
           "after": {
             "unit": null,
-            "provenance": "constructed",
-            "outlineSha256": "35ea37dd7e3b3cb12049d2c42b245b89c224eda49ff38c6c3d0611a3221c74ed"
+            "provenance": "profile-override",
+            "outlineSha256": "0584119daffda20308f58ac1d56250c6e5cb0d98183f61761ced0d58f5d8eee6"
           }
         },
         {
@@ -8731,9 +8885,9 @@
             "outlineSha256": "0ac82b08f11e95938d6bf7a1797b893b57f2cce07a149259b8950c93364d5d48"
           },
           "after": {
-            "unit": "research-bc-astro-3-smooth-complete",
-            "provenance": "research-candidate",
-            "outlineSha256": "c40e7796a1cf34a9f74cb1432406a61a6e6e5f6773c7b79ff5387908ef8db173"
+            "unit": null,
+            "provenance": "profile-override",
+            "outlineSha256": "2f3efe8ea154c5ed53ef9736c8f51ff107a8d4a5e688eb471fd1b452824dfddf"
           }
         },
         {
@@ -8748,8 +8902,8 @@
           },
           "after": {
             "unit": null,
-            "provenance": "constructed",
-            "outlineSha256": "dcc7de383cd3a03e124215508f9c07d32df2075fd8bc58a4b9bad7e05bc4fcc1"
+            "provenance": "profile-override",
+            "outlineSha256": "47f7ee6d569d9e8ed58f8571384f20e26b06ae99032d99ab4adae799fcd0c3d9"
           }
         },
         {
@@ -8759,9 +8913,9 @@
           "character": "1",
           "before": null,
           "after": {
-            "unit": "research-bc-astro-3-chart-smooth-complete",
-            "provenance": "research-candidate",
-            "outlineSha256": "fff80bc6dfa5c92c3d437af48679b2870e34ec5e09f2b447d69371b809438ab8"
+            "unit": null,
+            "provenance": "profile-override",
+            "outlineSha256": "669f3d73e739c52844208247fbcfc9960888be387301e6ac995b8df1734578d6"
           }
         },
         {
@@ -8771,9 +8925,9 @@
           "character": "2",
           "before": null,
           "after": {
-            "unit": "research-bc-astro-3-chart-smooth-complete",
-            "provenance": "research-candidate",
-            "outlineSha256": "1a5263f35e256ca2d02677053e32ec0180df9be3c0576fe9c1436b749cdffc6b"
+            "unit": null,
+            "provenance": "profile-override",
+            "outlineSha256": "578e1fbcb7b26b132b723db9ec5532e752886dc4f5bfaa6962c9fbc7f21740ca"
           }
         },
         {
@@ -8783,9 +8937,9 @@
           "character": "3",
           "before": null,
           "after": {
-            "unit": "research-bc-astro-3-chart-smooth-complete",
-            "provenance": "research-candidate",
-            "outlineSha256": "36777a85e6dfa3911e6c2f26a6e7089cdcc97e62b6978884ad5e6ef206aa6bc2"
+            "unit": null,
+            "provenance": "profile-override",
+            "outlineSha256": "fa57691c2386404f35aa6a34db6b3097e64b53b8c3a16892cb228dc1e447dc81"
           }
         }
       ]
@@ -9130,9 +9284,9 @@
             "outlineSha256": "7f0879af290ff2d08fcccc08c0c0da5bf4c4911de503d5de6729d5f7d41e55fe"
           },
           "after": {
-            "unit": "research-bc-waldale-trial-run-1998-1999",
-            "provenance": "research-candidate",
-            "outlineSha256": "6f1f492320f8c0eb246182107fda49b215d69058cf018080a3154bfcc0f2d94e"
+            "unit": null,
+            "provenance": "profile-override",
+            "outlineSha256": "9317bf36d5f57114c614efa004fced10674bbd4ef6f023b3d35f2b2f933f6642"
           }
         },
         {
@@ -9147,8 +9301,8 @@
           },
           "after": {
             "unit": null,
-            "provenance": "constructed",
-            "outlineSha256": "47145358577ab816e64bfac83cefbbee2d3f1a5b5de7d7329f37494724fe94a7"
+            "provenance": "profile-override",
+            "outlineSha256": "f69c6f51e3cd406b66d19a68bccd99e4d2915db3444ada6a669f1c99e26b4230"
           }
         },
         {
@@ -9163,8 +9317,8 @@
           },
           "after": {
             "unit": null,
-            "provenance": "constructed",
-            "outlineSha256": "5bd5daef8b13b69cecfaa26e85160aa729b9360ffbe485c8a8a06d771320efcd"
+            "provenance": "profile-override",
+            "outlineSha256": "ecd75471f55352104cff899dfc441690280625aa9d8c4c52129507ba9ece3bc2"
           }
         },
         {
@@ -9174,9 +9328,9 @@
           "character": "9",
           "before": null,
           "after": {
-            "unit": "research-bc-waldale-trial-run-1998-1999",
-            "provenance": "research-candidate",
-            "outlineSha256": "b77495f776763b847dd874e7a073c152d95dfb14f3afdd88741f29f63e55a03f"
+            "unit": null,
+            "provenance": "profile-override",
+            "outlineSha256": "a7fc3b1177636031743a6b7cd0a5c57f48e7506dd1221fa763169cf82f99fe7e"
           }
         },
         {
@@ -9186,9 +9340,9 @@
           "character": "7",
           "before": null,
           "after": {
-            "unit": "research-bc-waldale-trial-run-1998-1999",
-            "provenance": "research-candidate",
-            "outlineSha256": "5d6560b816df43fe94959056477e269792fd5b60e6a29bbb7dba6c12544abad0"
+            "unit": null,
+            "provenance": "profile-override",
+            "outlineSha256": "a7522e5cde46821d2ccf2e54e14f55c04d1888aa526ffc4dc4035d5473af7d71"
           }
         },
         {
@@ -9198,9 +9352,9 @@
           "character": "8",
           "before": null,
           "after": {
-            "unit": "research-bc-waldale-trial-run-1998-1999",
-            "provenance": "research-candidate",
-            "outlineSha256": "6cc51bbe795599969df43532929933b5dcf3fdf8cc40cd69b5fc53b5d9042b2b"
+            "unit": null,
+            "provenance": "profile-override",
+            "outlineSha256": "d841cb6703126ab66b649ac5213cfccead81fc860dac0b57cb13bd8db79f4dd1"
           }
         }
       ]
@@ -9241,17 +9395,13 @@
       "id": "focus/9/2025-flag",
       "serial": "A12-3UY",
       "unchanged": false,
-      "constructedLetters": [
-        "U",
-        "Y"
-      ]
+      "constructedLetters": []
     },
     {
       "id": "focus/10/2025-flag",
       "serial": "B45-6YZ",
       "unchanged": false,
       "constructedLetters": [
-        "Y",
         "Z"
       ]
     },
@@ -9265,11 +9415,7 @@
       "id": "focus/12/trailer-utility-2016",
       "serial": "WKF-62B",
       "unchanged": false,
-      "constructedLetters": [
-        "W",
-        "K",
-        "B"
-      ]
+      "constructedLetters": []
     }
   ]
 }

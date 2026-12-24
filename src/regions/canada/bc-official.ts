@@ -13,17 +13,10 @@ import { kitFormat, NO_SERIAL, numericGrammar, type KitPalette, type SerialGramm
 import '../../templates/bc/art-official';
 import '../../templates/dies/commonwealth-times';
 import { atWidth, onPitch } from '../../templates/dies/bc-specialty-dies';
-import { withFaceCharacters } from '../../templates/dies/faces';
-import { dieProfile, registerDieProfile } from '../../templates/dies/profiles';
 import { printed } from '../../templates/bc/printed-legends';
 import { flagSlogan } from '../../templates/dies/flag-slogan';
 import {NWT_POLAR_BEAR_PATH, NWT_POLAR_BEAR_SLOTS} from '../../templates/shapes/nwt-polar-bear';
 import {federalCanadaLayout} from './federal-canada-layout';
-
-/** Both Expo 86 plates photographed carry the Classic letters with the curled 6 of the squarer set. */
-const EXPO_86 = withFaceCharacters(dieProfile('bc-astro-4'), 'serial-astro-curled');
-const EXPO_86_LEGEND = { ...EXPO_86, id: 'bc-astro-4-expo86', label: 'Astrographic · Classic dies with the curled 6 (Expo 86)' };
-registerDieProfile(EXPO_86_LEGEND);
 
 const page = (slug: string, title: string) => ({ title: `BCpl8s · ${title}`, url: `https://www.bcpl8s.ca/${slug}` });
 const SRC = {
@@ -287,9 +280,9 @@ const hamSpecs: Spec[] = [
     grammar: call(VE7, 'VE7 + two or three letters'), decals: [1981, 1986], dies: [{ id: 'bc-acme-1979' }, { id: 'bc-hisigns-1982' }],
     description: 'White on blue aluminium, 300 × 150 mm (ACME Signalisation), with the wide decal box between BRITISH and COLUMBIA for the 1981–86 passenger decals.' },
   { id: 'ham-radio-1986-flag', label: 'Flag base · Astrographic', family: 'ham-radio', era: 'ham-flag-1986', period: [1986, 2002],
-    recipe: flagBase('ham-1986', 'Ham radio flag base (Astrographic)', SRC.ham, 'bc-astro-4', 'single', { background: '#e9ecf0', ink: '#2e5089' }),
+    recipe: flagBase('ham-1986', 'Ham radio flag base (Astrographic)', SRC.ham, 'bc-astro-3', 'single', { background: '#e9ecf0', ink: '#2e5089' }),
     grammar: call([...VE7, ...VA7], 'VE7 or VA7 (from 1999) + two or three letters'), decals: [1986, 2002],
-    dies: [{ id: 'bc-astro-4' }, { id: 'bc-astro-3' }, { id: 'bc-astro-1' }, { id: 'bc-astro-2' }],
+    dies: [{ id: 'bc-astro-3' }, { id: 'bc-astro-4' }, { id: 'bc-astro-1' }, { id: 'bc-astro-2' }],
     description: 'Flag-graphic base by Astrographic: the slogan above, the small flag in the bottom-left corner and the passenger decal well at the bottom. Out-of-province call signs (VE1, VE3) and a VEBGM error plate exist but are not in the grammar.' },
   { id: 'ham-radio-2002-flag', label: 'Flag base · Waldale', family: 'ham-radio', era: 'ham-flag-1986', period: [2002, 2014],
     recipe: flagBase('ham-2002', 'Ham radio flag base (Waldale)', SRC.ham, 'bc-astro-3', 'single', { ink: '#2241b5' }),
@@ -603,7 +596,7 @@ const eventSpecs: Spec[] = [
       panels: [{ x: 93.5, y: 113.5, width: 110, height: 26.5, radius: 0, rim: false, background: '#1e4fb0', ink: '#ffffff', role: 'games-city-decal',
         texts: [{ text: 'VICTORIA B.C.', x: 55, baseline: 20, cap: 14, maxWidth: 94, die: 'bc-commonwealth-helvetica-compressed', role: 'city', screened: true }] }],
       legends: [{ text: 'XV COMMONWEALTH GAMES', x: 149.5, baseline: 34, cap: 11.5, maxWidth: 230, die: 'bc-commonwealth-times-bolditalic', color: '#3a64b8', role: 'slogan', screened: true }],
-      serial: { x: 206, baseline: 105.5, cap: 64.5, maxWidth: 110, die: 'bc-astro-4', color: '#1e4fb0', separator: { kind: 'none' } } }),
+      serial: { x: 206, baseline: 105.5, cap: 64.5, maxWidth: 110, die: 'bc-astro-3', color: '#1e4fb0', separator: { kind: 'none' } } }),
     grammar: { blocks: [{ pattern: '[CFPRS][1-5]' }], hint: 'C, F, P, R or S + 1–5' },
     description: 'Plates for the royal party at the XV Commonwealth Games, Victoria: the Ham Radio blank with the Visit Badge (E II R, crown and maple leaf on gold), and VICTORIA B.C. in a blue panel over the decal area. Alphanumeric serials such as R1, C1, S3 (19 sets); 18 pairs were later sold by sealed bid.' },
   { id: 'events-royal-1994-prototype', label: '1994 Commonwealth Games prototype', family: 'events', era: 'events-royal', period: [1994, 1994], status: 'prototype',
@@ -656,8 +649,8 @@ const eventSpecs: Spec[] = [
       {title:'APEC military variant comparison',url:'https://projects.ahmadjalil.com/plateforge/apec-military-review/'}],
     description:'Photographed APEC 1997 Canadian military plate No. 134: red maple leaves flank CANADA, an APEC CANADA 1997 sticker sits at left, and a black three-digit number sits at right. BCpl8s explicitly distinguishes its leaves from the leafless 180 and 149 plates. Uses the shared federal CANADA template; the photograph shows individual maple leaves rather than rectangular flags. The serial range and exact historical dies remain unconfirmed.'},
   { id: 'events-expo86-presentation', label: 'EXPO 86 presentation plate', family: 'events', era: 'events-expo-1985', period: [1985, 1986],
-    recipe: { ...flagBase('events-expo86', 'EXPO 86 presentation plate', SRC.expo, 'bc-astro-4', 'single', { ink: '#193780', art: [] }),
-      serial: { x: 152.5, baseline: 109.7, cap: 65, maxWidth: 276, die: 'bc-astro-4', profiles: { 'bc-astro-4': EXPO_86 }, color: '#193780', separator: { kind: 'art', gap: 9, art: { art: 'bc-spirit-flag', x: 0, y: 62, width: 42, height: 32 } } } },
+    recipe: { ...flagBase('events-expo86', 'EXPO 86 presentation plate', SRC.expo, 'bc-astro-3', 'single', { ink: '#193780', art: [] }),
+      serial: { x: 152.5, baseline: 109.7, cap: 65, maxWidth: 276, die: 'bc-astro-3', color: '#193780', separator: { kind: 'art', gap: 9, art: { art: 'bc-spirit-flag', x: 0, y: 62, width: 42, height: 32 } } } },
     grammar: { blocks: [{ pattern: 'EXPO-86' }], hint: 'EXPO-86 (the flag stands in for the dash)' },
     description: 'On 21 March 1985 Premier Bill Bennett presented Rick Hansen with the first set of the new flag-series plates, reading EXPO [flag] 86.' },
   { id: 'events-expo86-booster', label: 'Expo 86 motorcycle-base booster', family: 'events', era: 'events-expo-1985', period: [1985, 1986], status: 'souvenir',
@@ -671,7 +664,7 @@ const eventSpecs: Spec[] = [
       radius: 7, background: '#e6e7e3', ink: '#1a2a5a', holes: 'round', holeAt: { x: [0.25, 0.75], y: [0.07, 0.93] }, rim: { inset: 4.5, width: 1.2, color: '#c5cfda' },
       art: [{ ...cornerFlag, x: 12, y: 112, width: 36, height: 28 }, { ...cornerFlag, x: 252, y: 112, width: 36, height: 28 },
         printed('expo-coming', { x: 149.5, baseline: 109.5, width: 207, color: '#111111', role: 'expo-slogan' })],
-      legends: [flagSlogan('#1f3a8a', { x: 150.5, baseline: 32, cap: 16.2 }), expoWordmark(149.5, 95, 53, 264)], serial: { x: 149.5, baseline: 143.5, cap: 26, maxWidth: 124, spacing: 12, die: 'bc-astro-4', separator: { kind: 'none' } } }),
+      legends: [flagSlogan('#1f3a8a', { x: 150.5, baseline: 32, cap: 16.2 }), expoWordmark(149.5, 95, 53, 264)], serial: { x: 149.5, baseline: 143.5, cap: 26, maxWidth: 124, spacing: 12, die: 'bc-astro-3', separator: { kind: 'none' } } }),
     grammar: { blocks: [{ pattern: '999 999' }], hint: '999 999 (stamped in the decal area)' },
     description: 'Prototype of the promotional plate on the full-size passenger base, with a number stamped in the decal area (201 307); the plate was eventually produced on the motorcycle base.' },
   { id: 'events-expo86-souvenir', label: 'Expo 86 souvenir (Universal Exchange)', family: 'events', era: 'events-expo-1985', period: [1986, 1986], status: 'souvenir',
@@ -698,8 +691,8 @@ const eventSpecs: Spec[] = [
       art: [{ art: 'bc-spirit-flag', x: 170.5, y: 62, width: 39.5, height: 28 }, { art: 'official-maple-leaf', x: 249, y: 125, width: 15, height: 15 },
         printed('concours-title', { x: 151, baseline: 20.3, color: '#c83030', role: 'concours-title' }), printed('concours-vintage', { x: 150.6, baseline: 36, color: '#1a1a1a', role: 'concours-event' }),
         printed('concours-vancouver', { x: 42.8, baseline: 124.3, color: '#1a1a1a', role: 'city' }), printed('concours-bc', { x: 42, baseline: 133.8, color: '#1a1a1a', role: 'province' }), printed('concours-canada', { x: 256.5, baseline: 122, color: '#1a1a1a', role: 'country' })],
-      legends: [{ text: 'EXPO', x: 86, baseline: 102, cap: 63, maxWidth: 144, die: 'bc-astro-4', role: 'expo' }, { text: '86', x: 251, baseline: 102, cap: 63, maxWidth: 68, die: EXPO_86_LEGEND.id, role: 'expo-year' }],
-      serial: { x: 149.5, baseline: 136.5, cap: 26, maxWidth: 70, die: 'bc-astro-4', spacing: 26, separator: { kind: 'none' } } }),
+      legends: [{ text: 'EXPO', x: 86, baseline: 102, cap: 63, maxWidth: 144, die: 'bc-astro-3', role: 'expo' }, { text: '86', x: 251, baseline: 102, cap: 63, maxWidth: 68, die: 'bc-astro-3', role: 'expo-year' }],
+      serial: { x: 149.5, baseline: 136.5, cap: 26, maxWidth: 100, die: 'bc-astro-3', spacing: 50, separator: { kind: 'none' } } }),
     grammar: listed('001 … 500 (stall number)', [1, 500, (n) => String(n).padStart(3, '0')]),
     description: 'Plates for the Vintage International antique auto show at BC Place during Expo 86: EXPO [flag] 86 with the car’s stall number (1–500) stamped in the decal box. Late registrants got un-numbered plates; a few higher numbers (1931, 1957 …) were probably special orders.' },
   { id: 'events-expo86-nwt', label: 'Expo 86 · NWT pavilion polar bear', family: 'events', era: 'events-expo-1985', period: [1986, 1986], status: 'uncertain',
@@ -709,8 +702,10 @@ const eventSpecs: Spec[] = [
       holeGeometry: NWT_POLAR_BEAR_SLOTS.map(({cx, cy, width, height, rx}) => ({cx: cx / 2, cy: cy / 2, width: width / 2, height: height / 2, rx: rx / 2})),
       note: `${NOTE} Uses the shared NWT reference reconstruction and independent inset border, with transparent cut edges and slotted mounts. Exact Expo-era tooling and overall size remain unverified.`,
       art: [{ art: 'official-polar-bear', x: 0, y: 0, width: 300, height: 150, role: 'bear-shape' }],
-      fontLegends: [sans('EXPLORE CANADA’S ARCTIC', 136, 39, 17, '#3262bc', 220, 600), sans('NORTHWEST TERRITORIES', 127, 118, 17, '#3262bc', 198, 600)],
-      legends: [], serial: { x: 130, baseline: 100, cap: 57, maxWidth: 204, die: 'bc-astro-3', separator: { kind: 'none' } } }),
+      fontLegends: [sans('EXPLORE CANADA’S ARCTIC', 135, 37.8, 20, '#3262bc', 220, 600), sans('NORTHWEST TERRITORIES', 128, 119, 19, '#3262bc', 198, 600)],
+      legends: [], serial: { x: 130, baseline: 100, cap: 57, maxWidth: 204, die: 'bc-astro-3', separator: { kind: 'none' },
+        // On the EXPO 86 plates the year is struck smaller, and its 6 steps down past the bear's chest.
+        specimenRuns: { 'EXPO 86': [{ text: 'EXPO', x: 94, baseline: 101, cap: 58.5, die: 'bc-astro-3', role: 'serial-expo' }, { text: ' ', x: 160, baseline: 101, cap: 58.5, die: 'bc-astro-3', role: 'serial-gap' }, { text: '8', x: 183, baseline: 88.5, cap: 45.5, die: 'bc-astro-3', role: 'serial-year-8' }, { text: '6', x: 215, baseline: 101, cap: 45, die: 'bc-astro-3', role: 'serial-year-6' }] } } }),
     grammar: { blocks: [{ pattern: 'EXPO [1-9]' }, { pattern: 'EXPO 86' }], hint: 'EXPO 9 (pavilion vehicles) or EXPO 86 (samples/souvenirs)' },
     description: 'Northwest Territories plates in the polar-bear shape for its Expo 86 pavilion: single-digit EXPO plates were used on pavilion vehicles; the commoner EXPO 86 plates were samples or souvenirs.' },
   { id: 'events-vancouver-100', label: 'Vancouver 100 souvenir', family: 'events', era: 'events-expo-1985', period: [1986, 1986], status: 'souvenir',

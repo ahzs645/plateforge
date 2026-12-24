@@ -32,7 +32,7 @@ averaged glyphs, photo overlays and the BCpl8s excerpts this survey is based on 
 | 1978 | ACME Signalisation, Montreal | Narrower **"Quebec dies"**, identical to the 1977 Quebec dies. | `bc-acme-1978` |
 | 1979–82 | ACME | Same dies on the 1979 base. The first block is crisp; the second is "sloppy", except about EAX–FKS (maybe to GDN), which is crisp again; about 50,000 sets of the third block. | `bc-acme-1979` |
 | 1982–85 | Hi-Signs, Edmonton | **"Nova Scotia dies"**: the same dies Hi-Signs used on Nova Scotia plates from 1980. | `bc-hisigns-1982` |
-| 1985–2001 | Astrographic Industries, Surrey | Four die types: male/female (early LAA), neoprene-top, narrow **non-passenger** dies (N/P block and the 1984 reveal plates), and **Classic** for the rest. A short **Waldale** run (KRL–ARC) appeared in 1998–99. | `bc-astro-1` to `bc-astro-4`, `bc-waldale` |
+| 1985–2001 | Astrographic Industries, Surrey | Four die types: male/female (early LAA), neoprene-top, narrow **non-passenger** dies (N/P block and the 1984 reveal plates), and **Classic** for the rest. The first two strike the Classic letters. A short **Waldale** run (KRL–ARC) appeared in 1998–99. | `bc-astro-1` to `bc-astro-4`, `bc-waldale` |
 | 2002– | Waldale, Amherst NS | Waldale dies from 000-HGA (December 2002), with some overlap (HFE; JFG–JFK). | `bc-waldale` |
 
 **Legends and layout, 1924–39.** Each die family has its own traced BRITISH COLUMBIA legend (`bc-legend-1924`,

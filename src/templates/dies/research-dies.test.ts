@@ -56,8 +56,8 @@ describe('research dies in the B.C. renderer', () => {
       }
     }
     // Most municipal and bicycle plates draw their own measured dies, which opt out of research lettering;
-    // so do the Olympic and veteran numbers, whose outlines came from photographs of different stroke weights.
-    expect(withResearch.size).toBeGreaterThan(270);
+    // so do all the serials of the flag plates and later, which are drawn from the median of their photographs.
+    expect(withResearch.size).toBeGreaterThan(200);
   });
 
   it('uses the best-ranked unit for the format and keeps production glyphs elsewhere', () => {
@@ -120,7 +120,8 @@ describe('research dies in the B.C. renderer', () => {
         const parts = {...format.generate(createRng(id)), die};
         const selected = {...recipe, serial: {...recipe.serial, die}};
         const root = withResearchContext(id, () => applyResearchTypefaces(buildKitScene(selected, parts, {scope: 'collector-test'})));
-        const passenger = withResearchContext(die === 'bc-astro-4' ? '1985-flag' : '2001-flag', () => dieProfile(die));
+        // The small plates carry Waldale's heavier letters.
+        const passenger = recipe.serial.profiles?.[die] ?? dieProfile(die);
         for (const role of ['legend-top', 'legend-left', 'legend-right']) {
           const legend = byRole(root, role)!;
           expect(legend.attrs['data-die']).toBe('bc-harrington-collector');
@@ -138,114 +139,63 @@ describe('research dies in the B.C. renderer', () => {
     }
   });
 
-  it.each([1, 2, 3, 4])('keeps Astrographic type %i within its own reviewed candidate pool', (type) => {
-    const die = `bc-astro-${type}`;
-    const { format, design } = designOf('1985-flag');
-    const parts = { ...format.generate(createRng(`astro-pool-${type}`)), serial: 'ABC-067', die };
-    const root = withResearchContext('1985-flag', () => scene(design, parts));
-    const serial = byRole(root, 'serial')!;
-    const glyphs = all(serial).filter(n => n.attrs['data-character']);
-    const allowed = BC_PASSENGER_RESEARCH_BINDINGS['1985-flag'][die];
-    const selected = withResearchContext('1985-flag', () => dieProfile(die));
-    const units = glyphs.map(n => n.attrs['data-research-unit']).filter(Boolean);
-    expect(units.length).toBeGreaterThan(0);
-    for (const unit of units) expect(allowed).toContain(unit);
-    for (const glyph of glyphs) {
-      const char = String(glyph.attrs['data-character']);
-      const paths = glyph.children.filter((n): n is SvgNode => typeof n !== 'string' && n.tag === 'path').map(n => n.attrs.d);
-      expect(paths, `${die} ${char}`).toEqual(dieGlyph(selected, char)!.paths);
-      if (selected.ownChars?.includes(char)) {
-        // Redrawn from this type's own photographs: research must not replace it.
-        expect(glyph.attrs['data-provenance']).toBe('profile-override');
-        expect(paths).toEqual(dieProfile(die).overrides![char].paths);
-      } else if (!selected.researchChars?.has(char)) {
-        // Still the selected type's own construction, drawn at the weight of the traced letters beside it.
-        expect(glyph.attrs['data-source']).toBeUndefined();
-        expect(glyph.attrs['data-provenance']).toBe('constructed');
-        const { constructedStroke: stroke } = selected, own = dieProfile(die);
-        expect(paths).toEqual(skeletonGlyph(char, { ...own.params, stroke: stroke! })!.paths);
+  it.each(['1985-flag', '2001-flag', '2025-flag', 'sample-flag', 'souvenir-bc0000', 'prop-flag-xqz', 'commercial-flag', 'commercial-flag-2008',
+    'farm-tractor-flag', 'farm-truck-flag', 'farm-truck-2025', 'trailer-comm-flag', 'trailer-floater-flag'])(
+    'never replaces the photographed letters of %s with research lettering', (id) => {
+      const { format, design } = designOf(id);
+      for (const die of ['bc-astro-1', 'bc-astro-2', 'bc-astro-3', 'bc-astro-4', 'bc-waldale']) {
+        const parts = { ...format.generate(createRng(`photographed-${id}`)), die };
+        const root = withResearchContext(id, () => scene(design, parts)), own = dieProfile(die);
+        expect(withResearchContext(id, () => dieProfile(die)), `${id} ${die}`).toBe(own);
+        for (const glyph of all(root).filter(n => n.attrs['data-character'] && String(n.attrs['data-role'] ?? 'serial').startsWith('serial'))) {
+          expect(glyph.attrs['data-source'], `${id} ${die}`).not.toBe('research');
+        }
+        const serial = byRole(root, 'serial')!;
+        for (const glyph of all(serial).filter(n => n.attrs['data-character'])) {
+          const char = String(glyph.attrs['data-character']);
+          const paths = glyph.children.filter((n): n is SvgNode => typeof n !== 'string' && n.tag === 'path').map(n => n.attrs.d);
+          expect(paths, `${id} ${die} ${char}`).toEqual(dieGlyph(own, char)!.paths);
+        }
       }
-    }
-  });
+    });
 
   it('keeps a digit contour and advance stable when the serial is edited, measured or split', () => {
-    withResearchContext('1985-flag', () => {
-      const profile = dieProfile('bc-astro-1');
-      // The broad registry's whole-run heuristic previously picked Classic for
-      // "0", its type-1 chart for "06", and its type-1 plate for "A0".
-      // Filtering families alone still lets "0" switch from chart to plate.
-      const zero = dieGlyph(profile, '0')!;
-      for (const text of ['0', '06', 'A0', '0A']) {
+    withResearchContext('1940', () => {
+      const profile = dieProfile('bc-early-1940'), zero = dieGlyph(profile, '0')!;
+      for (const text of ['0', '06', '10', '201']) {
         for (const role of ['x', 'serial-left', 'serial-right', 'serial']) {
           const run = buildDieText({ text, profile, x: 0, baseline: 100, capHeight: 100, anchor: 'start', ink: '#000', role });
           const glyph = all(run.node).find(n => n.attrs['data-character'] === '0')!;
           expect(glyph.attrs['data-research-unit']).toBe(profile.researchSourceUnits!['0']);
           expect(glyph.children.filter((n): n is SvgNode => typeof n !== 'string' && n.tag === 'path').map(n => n.attrs.d)).toEqual(zero.paths);
-          // Measured and drawn with the same alphabet: every character takes its die block, or its own advance if wider.
           expect(run.width).toBeCloseTo(dieRunWidth(profile, text), 8);
-          expect(run.width).toBeCloseTo((text.length - 1) * profile.cell! + profile.params.width, 8);
         }
       }
     });
   });
 
-  it('uses the separately labelled Waldale trial-run source for the 1985 option', () => {
-    const { format, design } = designOf('1985-flag');
-    const parts = { ...format.generate(createRng('waldale-trial')), serial: 'KRL-018', die: 'bc-waldale' };
-    const root = withResearchContext('1985-flag', () => scene(design, parts));
-    const glyphs = all(byRole(root, 'serial')!).filter(n => n.attrs['data-character']);
-    const sources = glyphs.map(n => n.attrs['data-research-unit']).filter(Boolean);
-    expect(new Set(sources)).toEqual(new Set(['research-bc-waldale-trial-run-1998-1999']));
-    // R/L are not observed in this trial-run subset and must not be borrowed
-    // from ACME, Hi-Signs, modern passenger or another plate class.
-    for (const char of ['R', 'L']) {
-      const glyph = glyphs.find(n => n.attrs['data-character'] === char)!;
-      expect(glyph.attrs['data-research-unit']).toBeUndefined();
-      expect(glyph.attrs['data-provenance']).toBe('constructed');
-    }
+  it('builds a letter no photograph shows at the weight of the photographed ones', () => {
+    const { format, design } = designOf('2025-flag'), own = dieProfile('bc-waldale');
+    const root = scene(design, { ...format.generate(createRng('new-series-letters')), serial: 'A12-3UZ', die: 'bc-waldale' });
+    const z = all(byRole(root, 'serial')!).find(n => n.attrs['data-character'] === 'Z')!;
+    expect(z.attrs['data-provenance']).toBe('constructed');
+    expect(z.children.filter((n): n is SvgNode => typeof n !== 'string' && n.tag === 'path').map(n => n.attrs.d))
+      .toEqual(skeletonGlyph('Z', { ...own.params, stroke: own.constructedStroke! })!.paths);
   });
 
-  it.each(['sample-flag', 'souvenir-bc0000', 'prop-flag-xqz', 'commercial-flag', 'commercial-flag-2008',
-    'farm-tractor-flag', 'farm-truck-flag', 'farm-truck-2025', 'trailer-comm-flag', 'trailer-floater-flag'])(
-    'does not pass the passenger trial-run exception to the cloned %s recipe', (id) => {
-      const { format, design } = designOf(id);
-      const parts = { ...format.generate(createRng(`independent-class-${id}`)), die: 'bc-waldale' };
-      const root = withResearchContext(id, () => scene(design, parts));
-      const glyphs = all(byRole(root, 'serial')!).filter(n => n.attrs['data-character']);
-      const modern = withResearchContext('2001-flag', () => dieProfile('bc-waldale'));
-      const units = glyphs.map(n => n.attrs['data-research-unit']).filter(Boolean);
-      expect(units.length).toBeGreaterThan(0);
-      for (const glyph of glyphs) {
-        const char = String(glyph.attrs['data-character']);
-        expect(glyph.attrs['data-research-unit']).toBe(modern.researchSourceUnits?.[char]);
-        const paths = glyph.children.filter((n): n is SvgNode => typeof n !== 'string' && n.tag === 'path').map(n => n.attrs.d);
-        expect(paths, `${id} ${char}`).toEqual(dieGlyph(modern, char)!.paths);
-      }
-    });
-
-  it('keeps unobserved new-series letters as constructed fallbacks', () => {
-    const { format, design } = designOf('2025-flag');
-    const parts = { ...format.generate(createRng('new-series-letters')), serial: 'A12-3UZ', die: 'bc-waldale' };
-    for (const serial of [parts.serial, 'A12-3YY']) {
-      const root = withResearchContext('2025-flag', () => scene(design, { ...parts, serial }));
-      for (const glyph of all(byRole(root, 'serial')!).filter(n => ['U', 'Y', 'Z'].includes(String(n.attrs['data-character'])))) {
-        expect(glyph.attrs['data-research-unit']).toBeUndefined();
-        expect(glyph.attrs['data-provenance']).toBe('constructed');
-      }
-    }
-  });
-
-  it('leaves small-format candidate selection independent of the passenger policy', () => {
-    for (const format of ['motorcycle-2011', 'trailer-utility-2016', 'personalized-motorcycle']) {
+  it('leaves other classes their own bindings, never the passenger pool', () => {
+    let checked = 0;
+    for (const format of ['commercial-1949', 'farm-tractor-1948', 'trade-dealer-1950', 'trailer-1949']) {
       expect(BC_PASSENGER_RESEARCH_BINDINGS[format]).toBeUndefined();
-      const profile = withResearchContext(format, () => dieProfile('bc-waldale'));
-      for (const char of Object.keys(profile.researchSourceUnits ?? {})) {
-        // Ranking is kept among the units of one weight: the format's own bindings, never the passenger pool.
-        const id = profile.researchSourceUnits![char];
-        expect(registry.bindings[format]['bc-waldale']).toContain(id);
+      const profile = withResearchContext(format, () => dieProfile('bc-early-1940'));
+      for (const [char, id] of Object.entries(profile.researchSourceUnits ?? {})) {
+        // Ranking is kept among the units of one weight: the format's own bindings.
+        expect(registry.bindings[format]['bc-early-1940']).toContain(id);
         expect(Object.hasOwn(registry.units[id].glyphs, char)).toBe(true);
+        checked++;
       }
     }
+    expect(checked).toBeGreaterThan(0);
   });
 
   it('has a weight for every registry outline', () => {
@@ -283,16 +233,16 @@ describe('research dies in the B.C. renderer', () => {
   });
 
   it('drops a previous context’s merged research when a protected pool has no eligible source', () => {
-    const production = dieProfile('bc-waldale');
-    const inherited = withResearchContext('motorcycle-2011', () => dieProfile('bc-waldale'));
+    const production = dieProfile('bc-early-1940');
+    const inherited = withResearchContext('1941', () => dieProfile('bc-early-1940'));
     expect(inherited.researchChars?.size).toBeGreaterThan(0);
     try {
       // Both an absent archive binding and a binding containing only another
       // class must fall back safely, even when given an already merged profile.
       for (const candidates of [[], ['research-later-class-motorcycle-waldale']]) {
         installResearchRegistry({ ...registry, bindings: { ...registry.bindings,
-          '2001-flag': { ...registry.bindings['2001-flag'], 'bc-waldale': candidates } } });
-        const selected = withResearchContext('2001-flag', () => researchVariant(inherited, 'serial', 'K1'));
+          '1940': { ...registry.bindings['1940'], 'bc-early-1940': candidates } } });
+        const selected = withResearchContext('1940', () => researchVariant(inherited, 'serial', '12'));
         expect(selected).toBe(production);
         expect(selected.researchSourceUnits).toBeUndefined();
         expect(dieGlyph(selected, '1')).toEqual(dieGlyph(production, '1'));

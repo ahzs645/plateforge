@@ -23,28 +23,31 @@ Each profile records how it was derived (`evidence.status`):
 
 | Status | Meaning | Profiles |
 |---|---|---|
-| `specimen-matched` | Width, stroke and digit shapes read from BCpl8s straight-on 0–9 digit comparisons (measured ratios ±0.02). | ACME 1978 and 1979, Hi-Signs 1982, the four Astrographic forms (male/female, neoprene-top, non-passenger, Classic), Waldale |
-| `photo-averaged` | Filled outlines traced from the average of many labelled photo samples (see [scripts/trace-bc-dies](../scripts/trace-bc-dies/README.md)). | 1915–16 MacDonald and 1916–17 Tacey tin numerals; the 1924–39 slanted (1924–27, 1931–32), straight (1928–29, 1933–35) and slimline (1936–39) serial and legend dies; the 1930 Thompson serial and legend; each 1924–39 year's date stamp; the 1940–54 serial digits and A/B/F, BRITISH COLUMBIA legend, 1940–51 stacked year, 1952 52, 1951 strip and 1953/54 tab year |
+| `specimen-matched` | Width, stroke and digit shapes read from BCpl8s straight-on 0–9 digit comparisons (measured ratios ±0.02). | ACME 1978 and 1979, Hi-Signs 1982 |
+| `photo-averaged` | Filled outlines traced from the average of many labelled photo samples (see [scripts/trace-bc-dies](../scripts/trace-bc-dies/README.md)). | 1915–16 MacDonald and 1916–17 Tacey tin numerals; the 1924–39 slanted (1924–27, 1931–32), straight (1928–29, 1933–35) and slimline (1936–39) serial and legend dies; the 1930 Thompson serial and legend; each 1924–39 year's date stamp; the 1940–54 serial digits and A/B/F, BRITISH COLUMBIA legend, 1940–51 stacked year, 1952 52, 1951 strip and 1953/54 tab year; the four Astrographic forms (male/female, neoprene-top, non-passenger, Classic) and Waldale |
 | `legend-approximation` | Read from gallery plate photographs; BCpl8s has no digit comparison for these years. | 1913–14 porcelain, 1918–23 block, Oakalla 1955–77, other legend dies, and constructed fallbacks for characters the photos don't cover (most prefix letters, and the committed, synthesized 1930 8) |
 
 Letters on every profile use the same construction as its digits. They were checked against plate photos only, so they are less certain than the digits.
 
-## Waldale glyph fixes (September 2026)
+## The flag-era serials
 
-The study in [studies/bc-font-comparison-2026](studies/bc-font-comparison-2026/README.md) compared the Waldale die with BCpl8s photographs of 098 SJF, 976 SKP and JA7 91L. Open `output/bc-font-comparison.html` in that folder for the side-by-side comparison. The study's scripts use a transcription of the die as it was before these changes. They record the evidence and are not tests of the current code.
+Plates from 1985 on are struck from four alphabets. `scripts/plate-review/trace-serials.py` drew each one from the median of every usable BCpl8s photograph, about 400 plates in all:
 
-The Waldale die now changes these glyphs:
+| Alphabet | Dies | Plates |
+|---|---|---|
+| Classic | `bc-astro-4`; also the male/female and neoprene-top dies, `bc-astro-1` and `bc-astro-2` | Most Astrographic flag plates, full size and small |
+| Non-passenger | `bc-astro-3` | N/P-block passenger plates, personalized plates from 1979, most ham plates, early industrial X, farm tractor F, transporter, special agreement, consular 178, Expo 86, and samples 0000-MB and B00-000 |
+| Waldale | `bc-waldale` | Waldale's full-size plates |
+| Waldale, small | `bc-waldale` with `waldaleSmall()` | Waldale's motorcycle, utility-trailer, off-road and collector-motorcycle plates |
 
-- **0**: straight sides (`glyphCurve: { '0': 'stadium' }`). The other bowls stay oval. Switching the whole profile to stadium bowls would also have changed 6, 8, 9 and P, and that was not an improvement.
-- **7**: `bent`. The bar turns down early, and the stem ends almost vertical. The older `curved` 7 leaves the bar too steeply.
-- **P**: a rounded-rectangle bowl (`glyphCurve: { P: 'box' }`, `boxRadius: 16`), with a straight top, right side and bottom.
-- **J**: a short spur to the left at the top of the stem (`j: 'spur'`).
-- **A**: the legs meet in a short flat top, and the bar is lower, at 70 (`a: 'flat'`).
-- **1**: a short, shallow flag (`one: 'short-flag'`) instead of the long diagonal one.
+A plate was put with an alphabet by measuring its letters against all four. Letters of one alphabet lie within about 1.5–2.5% of the letter height of each other, and 4–12% from the others.
 
-Every other glyph, advance and stroke weight is unchanged (`src/templates/dies/waldale.test.ts`). The 7's bend and the letter details are set by eye from the photos, not fitted.
+- **N**: about half as wide as it is high, with rounded notches that stop near the middle. The rule-built N was narrower, with notches running almost the full height.
+- **A and M of the first plates** (`bc-astro-1`, `bc-astro-2`): heavier than on the Classic plates. These two dies share every other letter with Classic.
+- **Letters seen on one photograph only**: K of the non-passenger set, U of Waldale, J of the small set, Q of Classic, and the early M.
+- **Letters not seen**: Q and Z of both Waldale sets and Z of the non-passenger set are built by rule at the set's weight. O is the set's own 0. I of every set but the non-passenger one is a plain bar with short feet.
 
-The study also compared published Driver Gothic and License Plate specimens. Their upright, hooked 6 and 9 do not match the sweeping B.C. forms, so neither font replaces the die.
+The September 2026 study in [studies/bc-font-comparison-2026](studies/bc-font-comparison-2026/README.md) compared an earlier, rule-built Waldale die. That construction now stands behind the unseen letters only.
 
 The narrower Waldale **"Mississippi"** die on Memorial Cross plates was checked against MC000R, MC1000 and MC127R. It has straight-sided bowls throughout (O, 0, C and R), so the whole profile is `stadium`. Its 1 has a flag and a base, and its 7 is close to a straight diagonal.
 
@@ -94,19 +97,21 @@ A die here is one maker's setting: its spacing, its separator, the plates it was
 | Municipal number stamps, slab-footed | Municipal and bicycle plates | `municipal-stamp-block-slab` | median of photographs |
 | Municipal number stamps, square date | Municipal and bicycle plates | `municipal-stamp-date-box` | median of photographs |
 | Narrow class legend | Carrier and class wording | `bc-class-narrow` | median of photographs |
-| Astrographic Classic serial, 1985 on | Flag plates with the Classic letters; slanted 6 | `bc-astro-4` | 6, 7, 9 from photographs, the rest each die’s own |
+| Astrographic Classic serial, 1985 on | Most Astrographic flag plates; slanted 6 | `bc-astro-4`, `bc-astro-1`, `bc-astro-2` | median of photographs; A, M of `bc-astro-1` and `bc-astro-2` from their own photographs |
+| Astrographic non-passenger serial | N/P-block, personalized and most class plates; curled 6 | `bc-astro-3`, `bc-personalized-astro`, `bc-personalized-acme` | median of photographs |
+| Waldale serial, 1998 on | Waldale's full-size plates | `bc-waldale` | median of photographs |
+| Waldale serial, small plates | Waldale's small plates | `bc-waldale` on those plates | median of photographs |
 | ACME serial, 1979–81 | 1979–81 serials | `bc-acme-1979` | 2, 4, 8 from photographs, the rest each die’s own |
 | Hi-Signs serial, 1982–85 | 1982–85 serials | `bc-hisigns-1982` | 2, 3, 5 from photographs, the rest each die’s own |
 | Upright serial, 1928–35 | 1928–30 and 1933–35 serials | `bc-straight-1928` | 2, 4, 5, 6, 7, 8 from photographs, the rest each die’s own |
 | Slanted serial, 1924–32 | 1924–27 and 1931–32 serials | `bc-tacey-1924` | 0, 1, 2, 6, 7, 8 from photographs, the rest each die’s own |
-| Astrographic Classic serial with the curled 6, Expo 86 | The two EXPO 86 number plates | `events-expo86-presentation`, `events-expo86-concours` (`bc-astro-4` otherwise) | 6 from photographs, the rest each die’s own |
 
 Close, but **not** the same, so kept apart:
 
 - **1955 and 1964 wording.** The 1955 letters are narrower and heavier.
 - **1973 wording and everything else.** Its A and M have round shoulders.
 - **1978 ACME and 1982 Hi-Signs wording.** Alike in shape, but Hi-Signs is heavier.
-- **Astrographic neoprene-top, Classic and Waldale serials.** The closest of the serial faces to one another. The 6 tells the two Astrographic sets apart: curled on the non-passenger dies (`bc-astro-3`), a straight slanted tail on the Classic ones (`bc-astro-4`). Both Expo 86 plates have the Classic letters with the curled 6.
+- **Astrographic Classic, non-passenger and Waldale serials.** The 6 is curled on the non-passenger dies (`bc-astro-3`) and has a straight slanted tail on the Classic ones (`bc-astro-4`). The Expo 86 plates, once drawn as Classic with a curled 6, are non-passenger throughout.
 - **City of Victoria 1913 porcelain.** Square-shouldered, with a hooked 6 and 2; not the 1914 provincial figures.
 - **1924 Tacey and 1936–54 serials.** Both round and slanted; photographed lines match their own.
 - **Municipal light and bold figures**, and the municipal letter stamps of different widths. Separate punches in one style.

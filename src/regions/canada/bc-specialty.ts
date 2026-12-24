@@ -14,7 +14,7 @@ import type { PlateEra, PlateFamily, PlateFormat } from '../../core/types';
 import type { KitArt, KitDecal, KitRecipe, KitSerial, KitText } from '../../templates/bc/kit';
 import { PERSONALIZED_BRITISH, PERSONALIZED_COLUMBIA, PERSONALIZED_DOGWOOD, PERSONALIZED_FRAME } from '../../templates/bc/personalized-art';
 import { printed, printedWithShadow } from '../../templates/bc/printed-legends';
-import { atWidth, evenWeight, onPitch } from '../../templates/dies/bc-specialty-dies';
+import { onPitch, waldaleSmall } from '../../templates/dies/bc-specialty-dies';
 import { FLAG_SLOGAN_PROFILE, flagSlogan } from '../../templates/dies/flag-slogan';
 import { BC_AK, BC_LX, kitFormat, numericGrammar, type SerialGrammar } from './bc-kit';
 
@@ -128,7 +128,7 @@ function olympicRecipe(id: string, label: string, size: Size): KitRecipe {
     : { logo: { x: 25.5, y: 16.5, width: 18.5, height: 12 }, slogan: [104, 24.4, 110], left: [24.5, 106, 27.5], right: [177.5, 106, 35], serial: [102, 80.8, 42, 184], emblem: [23.5, 29, 3.5],
       wells: dual(well(47, 93, 34, 25), well(89, 92, 68, 27)) };
   const [sx, sb, scap, smax] = s.serial, [ew, eh, gap] = s.emblem;
-  const serial: KitSerial = { x: sx, baseline: sb, cap: scap, maxWidth: smax, die: 'bc-waldale', profiles: full ? evenWeight('bc-waldale', 63, 9.4) : evenWeight('bc-waldale', 63, 12.3, 1.14), color: '#1a1a1a',
+  const serial: KitSerial = { x: sx, baseline: sb, cap: scap, maxWidth: smax, die: 'bc-waldale', profiles: full ? onPitch('bc-waldale', 63) : waldaleSmall(63), color: '#1a1a1a',
     separator: { kind: 'art', gap, art: { art: 'bc-olympic-emblem', x: 0, y: sb - scap / 2 - eh / 2, width: ew, height: eh } } };
   // Gold lettering with a hard dark drop shadow; BRITISH / COLUMBIA are small capitals.
   const gold = (id: 'olympic-slogan' | 'olympic-british' | 'olympic-columbia', [x, baseline, width]: number[], role: string) =>
@@ -171,7 +171,7 @@ function veteranRecipe(id: string, label: string, wells: 'single' | 'dual'): Kit
     art: [{ art: 'bc-veteran-memorial', x: 0, y: 0, width: 300, height: 150 }, { art: 'bc-poppy', x: 17, y: 76.5, width: 32, height: 31, role: 'poppy' },
       { art: 'canada-flag', x: 257.5, y: 16.5, width: 29, height: 14.5, role: 'canada-flag' }, printed('veteran-title', { x: 152, baseline: 30.5, color: VET_INK, role: 'legend-top' })],
     legends: [times('British', 66, 127, 11.6, VET_INK, 'legend-left'), times('Columbia', 251.5, 127, 11.6, VET_INK, 'legend-right')],
-    serial: { x: 170, baseline: 109.5, cap: 65.5, maxWidth: 240, die: 'bc-waldale', profiles: evenWeight('bc-waldale', 61.5, 9.4), color: VET_INK },
+    serial: { x: 170, baseline: 109.5, cap: 65.5, maxWidth: 240, die: 'bc-waldale', profiles: onPitch('bc-waldale', 61.5), color: VET_INK },
     ...(wells === 'dual' ? dual(well(93, 115, 43, 29), well(139, 115, 69, 29)) : { decal: well(93, 115, 114, 30) }),
   });
 }
@@ -202,7 +202,7 @@ const veteran: PlateFormat[] = [
       art: [{ art: 'bc-veteran-memorial-small', x: 0, y: 0, width: 203, height: 127 }, { art: 'bc-poppy', x: 8.5, y: 64, width: 28.5, height: 28, role: 'poppy' },
         { art: 'canada-flag', x: 164, y: 19, width: 24.5, height: 12.25, role: 'canada-flag' }, printed('veteran-title', { x: 105, baseline: 27.3, width: 80, color: VET_INK, role: 'legend-top' })],
       legends: [times('British', 182.5, 98.7, 5.7, VET_INK, 'legend-1'), times('Columbia', 182.5, 107.5, 5.7, VET_INK, 'legend-2')],
-      serial: { x: 119.8, baseline: 81.8, cap: 43.3, maxWidth: 156, die: 'bc-waldale', profiles: evenWeight('bc-waldale', 60, 12.3), color: VET_INK },
+      serial: { x: 119.8, baseline: 81.8, cap: 43.3, maxWidth: 156, die: 'bc-waldale', profiles: waldaleSmall(60), color: VET_INK },
       // One stamped box; the day sticker goes at its left and the month/year sticker beside it (V0-0263).
       shapes: [{ kind: 'rect', x: 46, y: 91, width: 116, height: 30, rx: 2, stroke: '#f6f6f2', strokeWidth: 0.8 }],
       decal: { ...well(83, 92.5, 69, 28), frame: false }, extraWells: [{ ...well(47, 93, 35, 27), frame: false }],
@@ -252,7 +252,6 @@ const memorial: PlateFormat[] = [
 // ── Collector (1990–): black on white, ornamental serif legends, wavy separator ──
 const COL_NOTE = 'Collector reconstruction: Collector, British and Columbia use the supplied Harrington Regular outlines. Serial alphabets share the corresponding Astrographic/Waldale passenger masters; the filled wavy separator is source-guided artwork. Glyph contours, paint and positions remain approximate. Validation checks the documented block pattern, not a real registration.';
 const COL_INK = '#111111';
-const COL_SHARED_DIES = { 'bc-astro-4': '1985-flag', 'bc-waldale': '2001-flag' };
 const harrington = (text: string, x: number, baseline: number, cap: number, role: string) =>
   die(text, x, baseline, cap, 'bc-harrington-collector', role, {color: COL_INK, screened: true, ...(text==='Collector'?{spacing:-3}:{})});
 function collectorFull(id: string, label: string, multi: boolean, wells: 'single' | 'dual', dieId: string): KitRecipe {
@@ -264,7 +263,7 @@ function collectorFull(id: string, label: string, multi: boolean, wells: 'single
       harrington('British', multi ? 42 : 47, side, 12, 'legend-left'), harrington('Columbia', 251, side, 12.3, 'legend-right'),
       ...(multi?[die('MULTI-VEHICLE',147,29,4.2,'bc-corrected-collector-multi','legend-multi',{color:COL_INK,screened:true})]:[])],
     fontLegends: [],
-    serial: { x: wells === 'single' ? 151 : 148.5, baseline, cap: multi ? 69 : 66, maxWidth: wells === 'single' ? 262 : 279, die: dieId, researchFormats: COL_SHARED_DIES, color: COL_INK,
+    serial: { x: wells === 'single' ? 151 : 148.5, baseline, cap: multi ? 69 : 66, maxWidth: wells === 'single' ? 262 : 279, die: dieId, color: COL_INK,
       separator: { kind: 'art', gap: 12.5, art: { art: 'bc-collector-tilde', x: 0, y: baseline - 36.25, width: 19, height: 6.5 } } },
     ...(wells === 'dual' ? dual(well(99, 113, 36, 30), well(137, 113, 70, 30)) : { decal: well(100, 113, 104, 30) }),
   });
@@ -276,12 +275,12 @@ function collectorSmall(id: string, label: string, multi: boolean): KitRecipe {
       harrington('British', 26.5, 109, 6.3, 'legend-left'), harrington('Columbia', 178, 109, 6.1, 'legend-right'),
       ...(multi?[die('MULTI-VEHICLE',100,26,2.9,'bc-corrected-collector-multi','legend-multi',{color:COL_INK,screened:true})]:[])],
     fontLegends: [],
-    serial: { x: 103.5, baseline: multi ? 86 : 80.5, cap: 47, maxWidth: 182, die: 'bc-astro-4', researchFormats: COL_SHARED_DIES, color: COL_INK,
+    serial: { x: 103.5, baseline: multi ? 86 : 80.5, cap: 47, maxWidth: 182, die: 'bc-astro-4', profiles: waldaleSmall(), color: COL_INK,
       separator: {kind:'art',gap:8,art:{art:'bc-collector-mc-wave',x:0,y:multi?60:54.5,width:13,height:3.5}} },
     decal: multi ? well(52, 97, 97, 27) : well(52, 92, 98, 29),
   });
 }
-const COL_DIES = [{ id: 'bc-astro-4', label: 'Astrographic (1990 to the mid-B54 bloc)' }, { id: 'bc-waldale', label: 'Waldale (from the mid-B54 bloc)' }];
+const COL_DIES = [{ id: 'bc-astro-4', label: 'Astrographic (1990 to the mid-B54 bloc)' }, { id: 'bc-waldale', label: 'Waldale (from the mid-B54 bloc)' }, { id: 'bc-astro-3', label: 'Astrographic · non-passenger dies (sample B00-000)' }];
 const COL_DESC = 'Permanent plates for vehicles at least 25 years old: “Collector” above the serial and British … Columbia below, in an ornamental serif.';
 const collector: PlateFormat[] = [
   kitFormat({
@@ -376,7 +375,7 @@ const antique: PlateFormat[] = [
       legends: [die('VINTAGE', 98.5, 33, 15, 'bc-legend-1973', 'legend-top', { maxWidth: 109, spread: true }),
         die('MOTORCYCLE', 97.5, 107, 15, 'bc-legend-1973', 'legend-bottom', { maxWidth: 119, spread: true })],
       // BC and the first figure keep their places whatever the number: BC 5 is a three-figure plate with two blanks.
-      serial: { x: 96.5, baseline: 85.5, cap: 43.5, maxWidth: 170, die: 'bc-vintage-motorcycle',
+      serial: { x: 96.5, baseline: 85.5, cap: 43.5, maxWidth: 170, die: 'bc-vintage-motorcycle', profiles: waldaleSmall(),
         specimenRuns: { 'BC 5': [{ text: 'BC', x: 44.5, baseline: 85.5, cap: 43.5, die: 'bc-vintage-motorcycle', role: 'serial-class' }, { text: ' ', x: 86, baseline: 85.5, cap: 43.5, die: 'bc-vintage-motorcycle', role: 'serial-gap' }, { text: '5', x: 116.6, baseline: 85.5, cap: 43.5, die: 'bc-vintage-motorcycle', role: 'serial-number' }] } },
     }),
     grammar: { hint: 'BC 1 to BC 999 (BC prefix, a space, one to three digits)', blocks: blocks('BC [1-9]', 'BC [1-9]9', 'BC [1-9]99') },
@@ -391,7 +390,7 @@ const antique: PlateFormat[] = [
       art: [printed('antique-mc-vintage', { x: 101.3, baseline: 31.2, color: '#141414', role: 'legend-top' }),
         printed('antique-mc-motorcycle', { x: 101, baseline: 111.4, color: '#141414', role: 'legend-bottom' })],
       shapes: [{ kind: 'rect', x: 50.5, y: 90.5, width: 102, height: 28, rx: 1.5, stroke: '#cfcfc4', strokeWidth: 0.7 }],
-      serial: { x: 101.2, baseline: 83, cap: 46.5, maxWidth: 176, die: 'bc-antique-thin', profiles: onPitch('bc-waldale', 56, 63) },
+      serial: { x: 101.2, baseline: 83, cap: 46.5, maxWidth: 176, die: 'bc-antique-thin', profiles: { 'bc-waldale': { ...waldaleSmall(56)['bc-waldale'], separatorCell: 63 } } },
     }),
     grammar: { hint: 'BC 400 to BC 999 (BC prefix, a space, three digits)', blocks: blocks('BC [4-9]99') },
     dies: [{ id: 'bc-antique-thin', label: 'Thin dies (BC 400, BC 522)' }, { id: 'bc-waldale', label: 'Waldale dies (BC 630)' }],
@@ -425,7 +424,7 @@ function personalizedPieces(size: Size, dy: number, moved?: typeof PROTOTYPE_PIE
   });
 }
 function personalizedRecipe(id: string, label: string, size: Size, graphic: Graphic, o: { ink: string; baseline: number; die: string; dualWells: boolean; mountains: number; sea: number }): KitRecipe {
-  const full = size === FULL, ocean = OCEAN[graphic], prototype = !full && o.die === 'bc-astro-4';
+  const full = size === FULL, ocean = OCEAN[graphic], prototype = !full && o.die !== 'bc-waldale';
   // FREE 2B is stamped with a gap the registered number does not record.
   const run = (text: string, x: number) => ({ text, x, baseline: o.baseline, cap: 66, die: 'bc-personalized-astro', role: 'serial-part' });
   const specimenRuns = graphic === 'astro' ? { FREE2B: [run('FREE', 102.5), run('2B', 239.5)] } : undefined;
@@ -438,10 +437,10 @@ function personalizedRecipe(id: string, label: string, size: Size, graphic: Grap
     art: [{ art: `bc-personalized-${graphic}-mountains`, x: 0, y: o.mountains, width: size.w, height: size.h },
       { art: `bc-personalized-${graphic}-sea-${full ? 'full' : 'small'}`, x: 0, y: o.sea, width: size.w, height: size.h }, ...personalizedPieces(size, o.sea, prototype ? PROTOTYPE_PIECES : undefined),
       full ? printed('personalized-beautiful', { x: 151, baseline: 25, color: ocean, role: 'legend-top' }) : printed('personalized-beautiful-small', { x: 101.5, baseline: prototype ? 17.5 : 22, color: ocean, role: 'legend-top' })],
-    serial: full ? { x: 151.5, baseline: o.baseline, cap: 66, maxWidth: 248, die: o.die, profiles: atWidth(o.die, 58), specimenRuns }
+    serial: full ? { x: 151.5, baseline: o.baseline, cap: 66, maxWidth: 248, die: o.die, profiles: onPitch(o.die, 58), specimenRuns }
       // The prototype's figures stand in two groups of three: 3 and 6 are 3.4 mm further apart than the other pairs.
       : prototype ? { x: 105.6, baseline: o.baseline, cap: 46.5, maxWidth: 182, die: o.die, profiles: onPitch(o.die, 63), kerning: { 36: 7.3 } }
-        : { x: 102.5, baseline: o.baseline, cap: 53, maxWidth: 177, die: o.die, profiles: atWidth(o.die, 48) },
+        : { x: 101.5, baseline: o.baseline, cap: 42.2, maxWidth: 177, die: o.die, profiles: waldaleSmall() },
     ...wells,
   });
 }
@@ -449,20 +448,20 @@ const PER_DESC = 'Vanity plates of two to six characters on the mountain-ocean g
 const personalized: PlateFormat[] = [
   kitFormat({
     id: 'personalized-1979', label: 'Personalized · 1979 Acme', family: 'specialty', period: [1979, 1984], era: 'specialty-personalized',
-    recipe: personalizedRecipe('personalized-1979', 'Personalized · 1979 Acme', FULL, 'acme', { ink: '#151a22', baseline: 107, die: 'bc-acme-1979', dualWells: false, mountains: 1, sea: 1 }),
+    recipe: personalizedRecipe('personalized-1979', 'Personalized · 1979 Acme', FULL, 'acme', { ink: '#151a22', baseline: 107, die: 'bc-personalized-acme', dualWells: false, mountains: 1, sea: 1 }),
     grammar: vanity, decals: [1979, 1984],
-    description: `${PER_DESC} The originals were made by Acme Signal Signs of Montreal; the photo (DAZZLE) shows a near-black slogan and darker green and navy graphics. The changeover to Astrographic (mid-1980s) is not dated exactly.`,
+    description: `${PER_DESC} The originals were made by Acme Signal Signs of Montreal; their letters are the squarer set later seen on Astrographic’s non-passenger plates (A10IAM, BMX-ING, BEACH). The photo (DAZZLE) shows a near-black slogan and darker green and navy graphics. The changeover to Astrographic (mid-1980s) is not dated exactly.`,
   }),
   kitFormat({
     id: 'personalized-astro', label: 'Personalized · Astrographic', family: 'specialty', period: [1984, 2002], era: 'specialty-personalized',
-    recipe: personalizedRecipe('personalized-astro', 'Personalized · Astrographic', FULL, 'astro', { ink: '#141c30', baseline: 102, die: 'bc-astro-4', dualWells: false, mountains: -1, sea: -4 }),
-    grammar: vanity, decals: [1984, 2002],
+    recipe: personalizedRecipe('personalized-astro', 'Personalized · Astrographic', FULL, 'astro', { ink: '#141c30', baseline: 102, die: 'bc-astro-3', dualWells: false, mountains: -1, sea: -4 }),
+    grammar: vanity, decals: [1984, 2003],
     palettes: [{ id: 'dark', label: 'Near-black blue digits (usual)', background: '#f0f0ee', ink: '#141c30' }, { id: 'light', label: 'Mid-1990s light blue digits', background: '#f0f0ee', ink: '#2f55b5' }],
     description: `${PER_DESC} Astrographic plates (mid-1980s to 2002) use a dark blue slogan and navy ocean, with the slogan sitting low into the ocean band; a brief mid-1990s run has very noticeable light blue digits (MURALS).`,
   }),
   kitFormat({
     id: 'personalized-reversed', label: 'Personalized · reversed mountains', family: 'specialty', period: [1984, 1986], era: 'specialty-personalized',
-    recipe: personalizedRecipe('personalized-reversed', 'Personalized · reversed mountain graphic', FULL, 'reversed', { ink: '#141c30', baseline: 101.5, die: 'bc-astro-4', dualWells: false, mountains: -3, sea: -4 }),
+    recipe: personalizedRecipe('personalized-reversed', 'Personalized · reversed mountain graphic', FULL, 'reversed', { ink: '#141c30', baseline: 101.5, die: 'bc-astro-3', dualWells: false, mountains: -3, sea: -4 }),
     grammar: vanity, decals: [1984, 1986],
     description: `${PER_DESC} A brief mid-1980s run on which the mountain graphic was erroneously reversed left to right (OL-PAPA); exact years are not given.`,
   }),
@@ -474,19 +473,19 @@ const personalized: PlateFormat[] = [
   }),
   kitFormat({
     id: 'personalized-sample', label: 'Personalized · SAMPLE', family: 'specialty', period: [1985, 2002], era: 'specialty-personalized', status: 'official-sample',
-    recipe: personalizedRecipe('personalized-sample', 'Personalized · SAMPLE', FULL, 'sample', { ink: '#1a1232', baseline: 106, die: 'bc-astro-4', dualWells: false, mountains: -5, sea: -4 }),
+    recipe: personalizedRecipe('personalized-sample', 'Personalized · SAMPLE', FULL, 'sample', { ink: '#1a1232', baseline: 106, die: 'bc-astro-3', dualWells: false, mountains: -5, sea: -4 }),
     grammar: { hint: 'SAMPLE', blocks: blocks('S\\AMPLE') },
     description: `${PER_DESC} Sample plate: dark green mountains with the slogan, sea and SAMPLE in a very dark violet-navy. Undated; Astrographic dies and layout.`,
   }),
   kitFormat({
     id: 'personalized-motorcycle', label: 'Personalized · motorcycle', family: 'specialty', period: [2000, 2026], era: 'specialty-personalized',
-    recipe: personalizedRecipe('personalized-motorcycle', 'Personalized · motorcycle', SMALL, 'waldale', { ink: '#0a45a0', baseline: 90.5, die: 'bc-waldale', dualWells: true, mountains: -8, sea: -2 }),
-    grammar: vanity, dies: [{ id: 'bc-waldale', label: 'Waldale (late 2002 on)' }, { id: 'bc-astro-4', label: 'Astrographic (2000–02)' }], decals: [2000, 2023],
+    recipe: personalizedRecipe('personalized-motorcycle', 'Personalized · motorcycle', SMALL, 'waldale', { ink: '#0a45a0', baseline: 82.8, die: 'bc-waldale', dualWells: true, mountains: -8, sea: -2 }),
+    grammar: vanity, dies: [{ id: 'bc-waldale', label: 'Waldale (late 2002 on)' }, { id: 'bc-astro-3', label: 'Astrographic (2000–02)' }], decals: [2000, 2023],
     description: `${PER_DESC} Personalized plates first appeared on motorcycles in 2000; the same graphic is compressed onto the small plate (NUTBAR, 2016). The maximum length on motorcycles is not stated, so the car rule is used. Colours follow the Waldale plates.`,
   }),
   kitFormat({
     id: 'personalized-motorcycle-prototype', label: 'Personalized · motorcycle prototype', family: 'specialty', period: [2001, 2001], era: 'specialty-personalized', status: 'prototype',
-    recipe: personalizedRecipe('personalized-motorcycle-prototype', 'Personalized · motorcycle prototype', SMALL, 'waldale', { ink: '#0a45a0', baseline: 87.3, die: 'bc-astro-4', dualWells: true, mountains: -16, sea: 3 }),
+    recipe: personalizedRecipe('personalized-motorcycle-prototype', 'Personalized · motorcycle prototype', SMALL, 'waldale', { ink: '#0a45a0', baseline: 87.3, die: 'bc-astro-3', dualWells: true, mountains: -16, sea: 3 }),
     grammar: { hint: '123678 (the prototype’s number)', blocks: blocks('123678') },
     description: `${PER_DESC} Astrographic prototype of the personalized motorcycle plate, assumed by BCpl8s to date from about 2001, numbered 123678.`,
   }),
@@ -546,11 +545,11 @@ const consular: PlateFormat[] = [
       art: [{ art: 'bc-spirit-flag', x: 18.5, y: 117, width: 27, height: 20, role: 'flag' }],
       legends: [flagSlogan('#10307e'), { text: 'CONSUL', x: 92.2, baseline: 91.3, cap: 29.7, die: FLAG_SLOGAN_PROFILE.id, color: '#10307e', role: 'legend-consul', screened: true,
         kerning: { CO: 5.5, ON: -3.7, NS: -4.4, SU: -1.4, UL: 1.1 } }],
-      serial: { x: 235, baseline: 108, cap: 64, maxWidth: 110, die: 'bc-astro-4', color: '#051560' },
+      serial: { x: 235, baseline: 108, cap: 64, maxWidth: 110, die: 'bc-astro-3', color: '#051560' },
       decal: well(92, 114, 112, 30),
     }),
     grammar: { ...numericGrammar([[101, 999]], false), blocks: blocks('[A-D]0[1-9]', '[A-D][1-9]9'), hint: '101–999 (1985–2001), then A01–D99 (2001; D99 unconfirmed)' },
-    dies: [{ id: 'bc-astro-4', label: 'Astrographic' }, { id: 'bc-waldale', label: 'Waldale (late plates)' }], decals: [1986, 2007],
+    dies: [{ id: 'bc-astro-3', label: 'Astrographic · non-passenger dies (178)' }, { id: 'bc-astro-4', label: 'Astrographic · Classic' }, { id: 'bc-waldale', label: 'Waldale (late plates)' }], decals: [1986, 2007],
     description: 'Flag-base era: “Beautiful British Columbia” in serif above, CONSUL in serif capitals before the three-character number, and a small flag at bottom left. Numbers 101–500 (1985), 501–999 (1991), then A01 onward from 2001 (A02, D17 seen). BCpl8s headings give both 1985 and 1986 for the start.',
   }),
   kitFormat({

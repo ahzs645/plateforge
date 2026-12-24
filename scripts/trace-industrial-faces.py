@@ -19,7 +19,7 @@ cache = Path(sys.argv[1])
 rows = json.loads(review.INVENTORY.read_text())
 ledger = json.loads((review.ROOT/'docs/research/bc-industrial/glyph-sources.json').read_text())
 # Independent measured advances, in cap-height units. Numeral 1 retains its slot.
-advances = {'early':49, 'annual':48, 'acme':43, 'highSigns':50, 'flagEarly':47, 'flagMiddle':47, 'flagLate':52}
+advances = {'early':49, 'annual':48, 'acme':43, 'highSigns':50}
 registered = {}
 # These crops describe the historical 1200 x 600 tracing workspace. Keep that
 # mapping with its master boxes when the display photograph is re-registered.

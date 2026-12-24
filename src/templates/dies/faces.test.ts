@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { britishColumbia } from '../../regions/canada';
 import { dieProfile } from './profiles';
 import { DIE_FACES, faceOf } from './faces';
+import { waldaleSmall } from './bc-specialty-dies';
 import OUTLINES from './face-outlines.json';
 import PLACEMENTS from './placements.json';
 import { placementOf, spreadRun } from './placements';
@@ -20,6 +21,7 @@ describe('die faces', () => {
       const face = DIE_FACES.find((f) => f.id === id), own = DIE_FACES.find((f) => f.own?.[id]);
       expect(face ? face.traced : own, id).toBeTruthy();
       for (const [char, glyph] of Object.entries(glyphs)) for (const die of face?.dies ?? [id]) {
+        if (face?.own?.[die]?.includes(char)) continue;
         const named = face ? face.traced === true || String(face.traced).includes(char) : own!.own![id].includes(char);
         expect(named, `${id} ${char}`).toBe(true);
         expect(dieProfile(die).overrides?.[char]?.paths, `${die} ${char}`).toEqual(glyph.paths);
@@ -27,14 +29,21 @@ describe('die faces', () => {
     }
   });
 
-  it('gives Expo 86 the curled 6 and keeps the slanted one for the other Classic plates', () => {
-    const classic = dieProfile('bc-astro-4'), expo = dieProfile('bc-astro-4-expo86');
-    expect(expo.overrides!['6'].paths).toEqual(OUTLINES['serial-astro-curled'].glyphs['6'].paths);
-    expect(classic.overrides!['6'].paths).not.toEqual(expo.overrides!['6'].paths);
-    expect(expo.overrides!['7']).toEqual(classic.overrides!['7']);
-    // Research lettering must not draw over the corrected figures.
-    expect(classic.ownChars).toContain('6');
-    expect(expo.ownChars).toContain('6');
+  it('strikes the flag plates from four alphabets, each with its own N', () => {
+    const serials = ['serial-astro', 'serial-astro-nonpassenger', 'serial-waldale', 'serial-waldale-small'] as const;
+    expect(new Set(serials.map((id) => OUTLINES[id].glyphs.N.paths[0])).size).toBe(4);
+    for (const id of serials) {
+      const { N } = OUTLINES[id].glyphs;
+      // The photographed N is about half as wide as it is high; the constructed one was 0.44.
+      expect(N.advance, id).toBeGreaterThan(44);
+      expect(N.advance, id).toBeLessThan(56);
+    }
+    // Neoprene and male/female presses strike the Classic letters, with a heavier A and M on the first plates.
+    for (const die of ['bc-astro-1', 'bc-astro-2']) {
+      expect(dieProfile(die).overrides!.N).toEqual(dieProfile('bc-astro-4').overrides!.N);
+      for (const char of 'AM') expect(dieProfile(die).overrides![char]).not.toEqual(dieProfile('bc-astro-4').overrides![char]);
+    }
+    expect(waldaleSmall()['bc-waldale'].overrides!.N.paths).toEqual(OUTLINES['serial-waldale-small'].glyphs.N.paths);
   });
 
   it('keeps look-alike alphabets apart', () => {
@@ -42,7 +51,8 @@ describe('die faces', () => {
     expect(faceOf('bc-legend-1964')).not.toBe(faceOf('bc-legend-1973'));
     expect(faceOf('bc-oakalla-1955')).toBe(faceOf('bc-oakalla-1973'));
     expect(faceOf('bc-tacey-1924')).not.toBe(faceOf('bc-tacey-1936'));
-    expect(faceOf('bc-astro-3')).toBeUndefined();
+    expect(faceOf('bc-astro-3')).not.toBe(faceOf('bc-astro-4'));
+    expect(faceOf('bc-waldale')).not.toBe(faceOf('bc-astro-4'));
   });
 });
 

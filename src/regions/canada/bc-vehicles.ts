@@ -8,6 +8,7 @@
  * those formats differ only in serial format. The plate layouts themselves are
  * shared with the other classes and live in bc-bases.ts.
  */
+import { waldaleSmall } from '../../templates/dies/bc-specialty-dies';
 import '../../templates/bc/art-vehicles';
 import type { PlateEra, PlateFamily, PlateFormat, PlateStatus } from '../../core/types';
 import {photographedFace} from '../../templates/dies/bc-family-faces';
@@ -271,7 +272,7 @@ const commercial: Spec[] = [
     grammar: g('99-99-AA, suffixes FA to LY', ['99-99-[FGHJKL]{s}'], { s: 'ABCDEFGHJKLMNPRSTVWXY' }),
     description: 'Green on white, the passenger 1979 layout with BEAUTIFUL on top and a bottom-centre decal box. Suffixes ran from F to L. Some plates were on an experimental reflectorized base (FA-5380). Photos show both raised dots and dashes between the pairs. The photographed 15·17·FB uses dots.' },
   { id: 'commercial-flag', label: 'Commercial flag · 9999-AA', family: 'commercial', era: 'commercial-flag', period: [1985, 2009],
-    recipe: flagClass('commercial-flag', 'Commercial truck flag base · 9999-AA', SRC.c1985, false), dies: DIES_FLAG, decals: [1985, 2012],
+    recipe: flagClass('commercial-flag', 'Commercial truck flag base · 9999-AA', SRC.c1985, false, {}, 'bc-astro-4'), dies: DIES_FLAG_CLASSIC, decals: [1985, 2012],
     grammar: g('9999-AA (I, O, Q, U, Z excluded)', ['9999-{s}{s}'], { s: 'ABCDEFGHJKLMNPRSTVWXY' }, (s) => /-(M[ADP]|L[V-Y])$/.test(s)),
     description: 'The ordinary flag plate with no class word; commercial trucks are identified by the numbers-first 9999-AA serial, continuing from the 1979 base at 0000-MB (1985) and cycling back to AA in 1994. MA, MD and MP were skipped; LV–LY were set aside for the Veteran base (not drawn). Astrographic made the plates until about GD, then Waldale.' },
   { id: 'commercial-flag-2008', label: 'Commercial flag 2008 · AA-9999', family: 'commercial', era: 'commercial-flag', period: [2008, 2013],
@@ -561,8 +562,8 @@ const trailers: Spec[] = [
     grammar: g('999-999', ['999-999']),
     description: 'Small (5 × 8 in) flag plate with the slogan and the flag between two groups of three figures (354-650), one bottom-centre decal well.' },
   { id: 'trailer-utility-flag-2000-astro', label: 'Utility trailer U-series · Astrographic, one well', family: 'trailer', era: 'trailer-flag', period: [2000, 2004],
-    recipe: smallFlagPlate('trailer-utility-flag-2000-astro', 'Utility U-series · Astrographic, single well', SRC.utility, UTIL, { wells: 'single' }),
-    dies: [{id: 'bc-astro-3', label: 'Astrographic · non-passenger reconstruction'}], decals: [2000, 2023], grammar: utilityUGrammar(),
+    recipe: smallFlagPlate('trailer-utility-flag-2000-astro', 'Utility U-series · Astrographic, single well', SRC.utility, UTIL, { wells: 'single', ...CLASSIC }),
+    dies: [{id: 'bc-astro-4', label: 'Astrographic · Classic'}], decals: [2000, 2023], grammar: utilityUGrammar(),
     references: [utilityPhoto('2001-UAN14H.jpg', 'UAN-14H · Astrographic · single bottom well'), utilityPhoto('2004-UCR21H.jpg', 'UCR-21H · Astrographic · single bottom well')],
     description: 'The source groups the first lettered utility series under Astrographics, 2000–04. UAN-14H and UCR-21H show a single bottom-centre month/year well; their day stickers sit near the flag, not in a second embossed well. The reused Astrographic alphabet is an approximate family reconstruction, not proof of identical small-plate tooling. Source-caption spans overlap Waldale 2002–16, and renewal dates do not date manufacture. UYM is reserved here for the separate Olympic utility preset.' },
   { id: 'trailer-utility-flag-waldale-single', label: 'Utility trailer U-series · Waldale, one well', family: 'trailer', era: 'trailer-flag', period: [2002, 2016],
@@ -648,7 +649,7 @@ const motorcycles: Spec[] = [
     description: 'Small flag plate with the slogan, M.C. at bottom left and a letter-figure-flag-four figures serial (H3-5176). Waldale took over in the E series. Veteran (V0–V1) and Olympic (V2 on) bases are not drawn. Size estimated (203 mm at the photo aspect).' },
   { id: 'motorcycle-2011', label: 'Motorcycle 2011 · BC Mark', family: 'motorcycle', era: 'motorcycle-flag', period: [2011, 2025],
     recipe: smallFlagPlate('motorcycle-2011', 'Motorcycle 2011 base', SRC.mc, SMALL, { wells: 'dual', left: 'M.C.' }, {
-      serial: serialOn(mcBase, { x: 151, baseline: 131.7, cap: 79, pitch: 46.4 }, 'bc-waldale', { color: kitRecipe('flag-1985').ink }),
+      serial: serialOn(mcBase, { x: 151, baseline: 131.7, cap: 79, pitch: 46.4 }, 'bc-waldale', { color: kitRecipe('flag-1985').ink, profiles: waldaleSmall() }),
       art: [{ art: 'bc-logo-wordmark', x: units(mcBase, 243), y: units(mcBase, 135), width: units(mcBase, 42), height: units(mcBase, 35), role: 'bc-mark' }],
       decal: wellAt(mcBase, 135, 140, 102, 44), extraWells: [wellAt(mcBase, 67, 140, 62, 44)] }),
     dies: WALDALE, decals: [2011, 2023],
@@ -672,7 +673,7 @@ const motorcycles: Spec[] = [
     grammar: g('D9-999', ['D[1-9]-999']),
     description: 'Red on white 1979 base for motorcycle (and trailer) dealers: B.C. at top left, a top decal box, and M.C./TRLR. along the bottom (D5-305). Size 8 × 5 in, from the photographed proportions.' },
   { id: 'motorcycle-dealer-flag', label: 'Motorcycle dealer flag · DM-9999', family: 'motorcycle', era: 'motorcycle-flag', period: [1985, 2025],
-    recipe: { ...MC_DEALER.flag, id: 'motorcycle-dealer-flag', label: 'Motorcycle dealer flag base' }, dies: DIES_FLAG, decals: [1985, 2012],
+    recipe: { ...MC_DEALER.flag, id: 'motorcycle-dealer-flag', label: 'Motorcycle dealer flag base' }, dies: DIES_FLAG_CLASSIC, decals: [1985, 2012],
     grammar: g('DM-0000 onward (1985: DM-0000 to DM-2119)', ['DM-[0-3]999']),
     description: 'Small flag plate with MC at bottom left and TRLR at bottom right (DM0325; later plates read M.C.). Size 8 × 5 in, from the photographed proportions.' },
 ];

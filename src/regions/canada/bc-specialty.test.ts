@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createRng } from '../../core/random';
 import { BC_SPECIALTY_ERAS, BC_SPECIALTY_FAMILIES, BC_SPECIALTY_FORMATS } from './bc-specialty';
 import { britishColumbia } from './index';
+import OUTLINES from '../../templates/dies/face-outlines.json';
 import { kitRecipe } from './bc-kit';
 
 const byId = (id: string) => BC_SPECIALTY_FORMATS.find((f) => f.id === id)!;
@@ -48,7 +49,10 @@ describe('B.C. specialty and consular plates', () => {
       const serial = kitRecipe(String(f.design!.kit)).serial, die = serial.profiles?.['bc-waldale'];
       expect(die?.allowResearchReplacement, f.id).toBe(false);
       expect(die?.cell, f.id).toBeGreaterThanOrEqual(60);
-      expect(die?.overrides?.A?.advance, f.id).toBe(die?.params.width);
+      // Full-size plates carry Waldale's ordinary letters, small ones its heavier set.
+      const face = OUTLINES[kitRecipe(String(f.design!.kit)).width > 250 ? 'serial-waldale' : 'serial-waldale-small'];
+      expect(die?.overrides?.A?.paths, f.id).toEqual(face.glyphs.A.paths);
+      expect(die?.constructedStroke, f.id).toBe(face.stroke);
     }
   });
 

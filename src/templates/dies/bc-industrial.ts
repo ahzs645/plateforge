@@ -8,7 +8,8 @@ const evidence = {
   notes: 'Industrial plate face-paint reconstructions. Known occurrences and normalized crop boxes are in the Industrial Vehicle glyph ledger. An unobserved glyph uses the selected die’s constructed form. Colour, manufacturing tolerances and exact die contours are unmeasured.',
 };
 
-export function industrialFace(base: DieProfile, master: keyof typeof masters, tracking: number): DieProfile {
+/** `flag` keeps the die's own shared letters: X0-0330, X2-0123 and X5-3030 are struck in the same three sets as every other flag plate. */
+export function industrialFace(base: DieProfile, master: keyof typeof masters | 'flag', tracking: number): DieProfile {
   // Inter-group dots occupy much less than a digit slot. Their painted width
   // and advance are independent, so neither side of the serial drifts outward.
   const green = master === 'acme' || master === 'highSigns';
@@ -19,8 +20,8 @@ export function industrialFace(base: DieProfile, master: keyof typeof masters, t
     '·': {advance, fill: true, paths: [`M${x-half} 47 q0 -1 1 -1 h${2*half-2} q1 0 1 1 v7 q0 1 -1 1 h-${2*half-2} q-1 0 -1 -1 Z`]},
     ' ': {advance: 3, paths: []},
   };
-  return {...base, params: {...base.params, tracking}, overrides: {...base.overrides, ...masters[master], ...punctuation},
-    allowResearchReplacement: false, evidence};
+  return {...base, params: {...base.params, tracking}, overrides: {...base.overrides, ...(master === 'flag' ? {} : masters[master]), ...punctuation},
+    allowResearchReplacement: false, evidence: master === 'flag' ? base.evidence : evidence};
 }
 
 export const INDUSTRIAL_LEGENDS: DieProfile[] = (['earlyProvince', 'earlyDate', 'annualDate', 'annualSlogan', 'annualProvince', 'greenSlogan', 'greenProvince'] as const)
