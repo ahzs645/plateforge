@@ -13,8 +13,8 @@
   "current": {
     "sourceTree": {
       "algorithm": "SHA-256 of JSON [relative path, file SHA-256] pairs sorted by path traversal",
-      "files": 542,
-      "sha256": "672aa914316d76ee01721848aa3539599b66dfb01b42ed84aaaab06d8ff5dffe"
+      "files": 543,
+      "sha256": "b7dced12fef260fae8e5e4a715dd1fde8bdc0cd5be911f47990f4f48fdd95a66"
     },
     "registrySha256": "3929f31db1a126911f58e943960c36286935b0a5442f03142b140bf531793743"
   },
