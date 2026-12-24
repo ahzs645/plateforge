@@ -15,3 +15,7 @@ registerRegion(britishColumbia);
 
 /** Every B.C. design PlateForge draws: 16 families, 1901–2026. */
 export const BRITISH_COLUMBIA: Region = britishColumbia;
+
+/** The passenger renewal decals, 1970–2023, and the drawing of one. */
+export { DecalDrawing } from '../ui/DecalDrawing';
+export { BC_DECAL_SOURCE, applyDecal, decalPhoto, renewalDecals, wornBy, type RenewalDecal } from './decals';

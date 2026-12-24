@@ -14,6 +14,7 @@ import { dieProfile } from '../dies/profiles';
 import { researchVariant, serialResearchContext, withResearchContext } from '../dies/research-dies';
 import { artwork } from './art';
 import { buildDaySticker, buildDecal, decalBox, type Box, type DecalArt } from './decal';
+import { SCREEN_BLUE } from '../dies/flag-slogan';
 
 /** Screened legends set in a typeface (e.g. the flag base's serif slogan) rather than a stamping die. */
 export interface KitFontText {
@@ -209,6 +210,20 @@ function textRun(t: KitText, ink: string): DieRun {
 
 const text = (t: KitText, ink: string): SvgNode => textRun(t, ink).node;
 
+/**
+ * The blue the waving flag is drawn in. The slogan and the flag were screened on the sheeting together, in
+ * one blue; the serial was embossed and painted afterwards, in its own. Photographs of NPN-030, 484-AAE,
+ * 525-LWX, AA0-00A and A17-5AA show the flag in the slogan's blue whatever the serial's is. Where the
+ * wording was screened in red (P4-4433), the flag kept its blue.
+ */
+export const flagInk = (recipe: Pick<KitRecipe, 'legends'>): string => {
+  const ink = recipe.legends.find(({ role }) => /^(slogan|class-word|province-left)$/.test(role))?.color;
+  if (!ink || !/^#[\da-f]{6}$/i.test(ink)) return SCREEN_BLUE;
+  const [red, , blue] = [1, 3, 5].map((at) => parseInt(ink.slice(at, at + 2), 16));
+  return blue > red ? ink : SCREEN_BLUE;
+};
+const artColor = (recipe: KitRecipe, art: KitArt): string | undefined => art.color ?? (art.art === 'bc-spirit-flag' ? flagInk(recipe) : undefined);
+
 /** Serial, split around an artwork separator when the recipe asks for one. */
 const FONTS = { serif: 'Georgia, "Times New Roman", serif', sans: '"Barlow Condensed", "Arial Narrow", sans-serif' };
 
@@ -266,7 +281,7 @@ function serialNodesInContext(recipe: KitRecipe, serial: string, ink: string): S
     const l = buildDieText({ ...run, text: left, x, capHeight: cap, role: 'serial-left' });
     x += l.width + sep.gap * k;
     const separatorCenterX = x + sep.art.width * k / 2;
-    const artNode = artwork(sep.art.art, { x, y: sep.art.y + (sep.art.height * (1 - k)) / 2, width: sep.art.width * k, height: sep.art.height * k, color: sep.art.color ?? color }, 'serial-separator');
+    const artNode = artwork(sep.art.art, { x, y: sep.art.y + (sep.art.height * (1 - k)) / 2, width: sep.art.width * k, height: sep.art.height * k, color: artColor(recipe, sep.art) ?? color }, 'serial-separator');
     x += sep.art.width * k + sep.gap * k;
     const r = buildDieText({ ...run, text: right, x, capHeight: cap, role: 'serial-right' });
     return { nodes: [n('g', { 'data-role': 'serial', 'aria-label': serial }, l.node, artNode, r.node)], fit: k < 1 ? 'reduced' : 'natural', separatorCenterX };
@@ -451,7 +466,7 @@ function drawKitScene(recipe: KitRecipe, parts: Parts, options: KitSceneOptions)
       n('rect', { width: w, height: h, rx: recipe.radius, fill: bg, 'data-role': 'base' }),
       // Its line stands in for the step on a flat drawing; the light replaces it.
       ...(recipe.panel ? [n('path', { d: panelPath(recipe.panel, w, h, [...(recipe.decal && recipe.decal.frame !== false ? [recipe.decal] : []), ...(recipe.extraWells ?? []).filter((well) => well.frame !== false)]), fill: bg, stroke: recipe.rim?.color ?? ink, strokeWidth: 0.8, 'data-relief': 'panel' })] : []),
-      n('g', { clipPath: `url(#${id}-shell)`, color: ink, 'data-role': 'artwork' }, ...(recipe.art ?? []).map((a) => artwork(a.art, a, a.role ?? 'artwork'))),
+      n('g', { clipPath: `url(#${id}-shell)`, color: ink, 'data-role': 'artwork' }, ...(recipe.art ?? []).map((a) => artwork(a.art, { ...a, color: artColor(recipe, a) }, a.role ?? 'artwork'))),
       ...(rim ? [n('rect', { x: rim.inset, y: rim.inset, width: w - 2 * rim.inset, height: h - 2 * rim.inset, rx: rim.radius ?? Math.max(1, recipe.radius - rim.inset), fill: 'none', stroke: rim.color ?? ink, strokeWidth: rim.width, 'data-relief': 'rim' })] : []),
       ...wells, ...decalNodes, ...(placement ? [] : appliedNodes), ...fontLegends, ...screenedLegends,
       ...(frames.length ? [n('g', { 'data-relief': 'raised' }, ...frames.map((sh) => shape(sh, ink)))] : []),

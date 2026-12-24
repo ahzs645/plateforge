@@ -39,10 +39,20 @@ for (const section of regionSections(BRITISH_COLUMBIA, { family: family.id })) {
 | `makePlate`, `generatePlate`, `createRng` | Build a plate from edited parts, or a random one. `format.fields` describes the editable parts; `format.validate(parts)` returns an error message or `null`. |
 | `regionFamilies`, `regionSections`, `gallerySectionsFor`, `buildTimeline`, `stepTimeline`, `formatPeriod`, `statusBadge` | The same family → era → design grouping PlateForge's gallery uses (`src/core/gallery.ts`), with documented gaps kept in place. |
 | `formatsForFamily(region, family?, {subtype?, includeRelated?})`, `regionSubtypes(region, family?)` | Shared subtype labels and filtered formats. Explicit family browsing includes cross-listed formats by default; no format is copied. |
-| `SpecimenEvidence` | Source photograph, observations, provenance and issuing-authority link from `format.specimens`. The `onUse(specimen)` callback applies its recorded `parts` in the host editor. Includes its own scoped CSS. |
+| `SpecimenEvidence` | Source photograph, observations, provenance and issuing-authority link from `format.specimens`. The `onUse(specimen)` callback applies its recorded `parts` in the host editor. What is known of the photograph (observations, provenance, limits, issuing authority) opens from an “i”, in PlateForge's `InfoDialog` or in the host's own given as `Info` (`{title, children}`). Includes its own scoped CSS. |
 | `exportPlate(svg, plate, 'svg' \| 'png')`, `exportName`, `download` | A portable file with its fonts embedded and checked against their recorded SHA-256. Rejects an invalid serial. |
 | `plateforgeLink(region, format?)` | The design in the full editor (`#/ca-bc/1953`), or the region's gallery. |
 | `researchDiesEnabled`, `setResearchDiesEnabled`, `useResearchDiesVersion` | The research-lettering switch PlateForge's inspector shows. |
+
+From `plateforge/bc`, for a host's own gallery of the passenger renewal decals (1970–2023):
+
+| Export | Use |
+|---|---|
+| `renewalDecals` | Every decal in order of year: `id`, `label`, `year`, `variant`, `colours`, `style`, its photograph's page (`image`) and `specimen` (photographed month, control number, review note). |
+| `DecalDrawing` | One decal as an SVG, with its photographed month and control number unless given `month` or `control`. |
+| `decalPhoto(decal)` | URL of the reviewed photograph, bundled by the host's build. |
+| `wornBy(formats, decal)` | The designs that took that decal. Set `parts.decal` to its `id` to show it on one. |
+| `BC_DECAL_SOURCE` | The BCpl8s chapter the records come from. |
 
 ## Classification and photographed specimens
 
@@ -81,7 +91,7 @@ the flat vector artwork, as one `<image data-role="light">` inside the SVG. Flat
 keeps its exact colour and letters stay vectors; only slopes, edges and shadows are lit. The way the plate was
 pressed, its material and its separate tabs all show, because they are the model's. A wrong die, slope or frame
 therefore looks wrong beside the photograph instead of being hidden by drawn shading. `SpecimenEvidence` uses it for
-**Compare overlay**, where **Show only the differences** subtracts the reconstruction from the photograph.
+**Overlay**, where **Show only the differences** subtracts the reconstruction from the photograph.
 
 The flat drawing shows until the light is ready, and stays if it cannot be made. Plates are lit one at a time, and the
 code for it loads with the first one. No three.js is involved.
@@ -120,6 +130,8 @@ await createPlateModel(svg, plate, { pressing: 'rubber' })   // pressed the othe
 
 How it works, in `src/model3d/`:
 
+0. Each layer is an SVG image with the other parts hidden. Hide them on the root's children, never on the
+   root: Safari draws nothing of an image whose root `<svg>` is hidden, and the plate vanishes.
 1. `pieces.ts` splits the exported SVG by the marks the scene builders put on it: `data-piece`
    (`tab`, `sticker`, `letters`, `fastener`) on a separately made part, `data-relief` (`raised`,
    `rim`, `groove`) on what stands up or is cut in.

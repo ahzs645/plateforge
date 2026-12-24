@@ -60,8 +60,10 @@ export function plateDrawings(source: SVGSVGElement, material: MaterialId): Plat
   /** A copy showing only what `show` picks. Hidden by `visibility`, which a drawn part can turn back on inside a hidden group. */
   const layer = (nodes: number[] | null, show: (piece: Element) => Element[], hide: (piece: Element) => Element[] = () => [], solid = false): string | undefined => {
     const copy = root.cloneNode(true) as SVGSVGElement, parts = all(copy, separate);
-    copy.setAttribute('visibility', 'hidden');
-    // Masks and clips are drawings too, and inherit from the root.
+    // On what the root holds, not the root itself: Safari draws nothing of an image whose root is hidden,
+    // whatever is turned back on inside it.
+    [...copy.children].forEach((node) => node.setAttribute('visibility', 'hidden'));
+    // Masks and clips are drawings too, and inherit from what holds them.
     all(copy, 'mask,clipPath').forEach((node) => node.setAttribute('visibility', 'visible'));
     const inPiece = (node: Element) => { const owner = node.closest(separate); return nodes ? !!owner && nodes.includes(parts.indexOf(owner)) : !owner && !node.closest('mask,clipPath,defs'); };
     const roots = nodes ? nodes.map((n) => parts[n]) : [copy];

@@ -7,11 +7,11 @@
  */
 import type { PlateFormat } from '../../core/types';
 import type { KitDecal, KitRecipe } from '../../templates/bc/kit';
-import { flagSlogan } from '../../templates/dies/flag-slogan';
+import { SCREEN_BLUE, flagSlogan } from '../../templates/dies/flag-slogan';
 import { BC_AK, BC_LX, kitFormat } from './bc-kit';
 
 const source = (period: string) => ({ title: `BCpl8s · Passenger ${period.replace('-', '–')}`, url: `https://www.bcpl8s.ca/Passenger-${period}.html` });
-const SERIAL_BLUE = '#1a45a0', LEGEND_BLUE = '#2b7cd1', SHEETING = '#eef2f5', RIM = '#c5cfda';
+const SERIAL_BLUE = '#1a45a0', SHEETING = '#eef2f5', RIM = '#c5cfda';
 const FLAG_NOTE = 'Flag-base reconstruction: flat screened slogan and flag, embossed serial. The slogan is traced from photographs and shared with the other flag-base classes; flag artwork, paint and dies are approximate. Validation checks the documented block pattern, not a real registration.';
 
 const singleWell: KitDecal = { x: 93.5, y: 111.5, width: 114.5, height: 34, rx: 2 };
@@ -29,7 +29,7 @@ function flagRecipe(id: string, label: string, die: string, period: string, dual
   return {
     id, label, width: 300, height: 150, radius: 7, background: SHEETING, ink: SERIAL_BLUE,
     rim: { inset: 4.5, width: 1.2, color: RIM }, panel: PANEL, holes: 'slots', holeGeometry: dualWells ? NARROW_SLOTS : WIDE_SLOTS,
-    legends: [flagSlogan(LEGEND_BLUE, { x: 150, baseline: 37.5, cap: 15.8 })],
+    legends: [flagSlogan(SCREEN_BLUE, { x: 150, baseline: 37.5, cap: 15.8 })],
     serial: { x: 151.5, baseline: 108.3, cap: 65.5, maxWidth: 273, die, color: SERIAL_BLUE,
       separator: { kind: 'art', gap: 3.3, art: { art: 'bc-spirit-flag', x: 0, y: 63, width: 40, height: 30.4 } } },
     decal: dualWells ? monthWell : singleWell,

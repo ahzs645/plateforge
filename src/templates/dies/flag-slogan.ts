@@ -8,6 +8,10 @@ import type {KitText} from '../bc/kit';
 import glyphs from './flag-slogan.json';
 import bold from './flag-slogan-bold.json';
 
+/** The blue the slogan and the waving flag were screened in on the 1985– sheeting. Read from photographs of
+ * NPN-030, 484-AAE and 525-LWX, whose slogans run from #0f5ec4 to #154382 and whose flags match them. */
+export const SCREEN_BLUE = '#2563ae';
+
 const photo = (file: string, title: string) => ({title: `BCpl8s · ${title}`, url: `https://www.bcpl8s.ca/images/${file}`});
 const face = {
   params: {width: 70, stroke: 0, curve: 'oval', tracking: 0}, allowConstructedFallback: false, allowResearchReplacement: false,

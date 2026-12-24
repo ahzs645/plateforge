@@ -51,7 +51,9 @@ try {
   await image.scrollIntoViewIfNeeded();
   await image.evaluate(img => img.decode());
   assert(await image.evaluate(img => img.naturalWidth > 1000));
+  await page.getByRole('button', {name: 'About this photograph', exact: true}).click();
   assert((await page.locator('.plate-specimens a').filter({hasText: 'Public Utilities Commission'}).getAttribute('href')).includes('node=public-utilities-commission'));
+  await page.keyboard.press('Escape');
   await page.screenshot({path: `${output}/carrier-desktop.png`});
 
   await page.locator('#field-serial').fill('13-990');

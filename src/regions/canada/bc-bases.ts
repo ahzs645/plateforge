@@ -13,7 +13,7 @@ import '../../templates/dies/municipal-stamps';
 import './bc-flag'; // registers the passenger flag shell reused below
 import type {KitDecal, KitRecipe, KitSerial, KitShape, KitText} from '../../templates/bc/kit';
 import {waldaleSmall} from '../../templates/dies/bc-specialty-dies';
-import {flagSlogan} from '../../templates/dies/flag-slogan';
+import {SCREEN_BLUE, flagSlogan} from '../../templates/dies/flag-slogan';
 import {kitRecipe} from './bc-kit';
 
 /** Plate size and paint. Heights only matter to layouts placed by fractions. */
@@ -162,7 +162,7 @@ export function base1979(b: Sized, top: string | null, more: Partial<KitSerial> 
 }
 
 // ── Flag base, 1985– ─────────────────────────────────────────────────────────
-export const FLAG_BLUE = '#2563ae';
+export const FLAG_BLUE = SCREEN_BLUE;
 /** The slogan as the small plates print it: heavier, and wider set for its height. */
 export const smallSlogan = (b: Sized, from: number, to: number, baseline: number, color = FLAG_BLUE): KitText =>
   printed(b, 'Beautiful British Columbia', from, to, baseline, 14.4, 'bc-flag-slogan-heavy', 'slogan', color);
