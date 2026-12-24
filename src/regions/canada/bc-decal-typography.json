@@ -3396,36 +3396,37 @@
   },
   "2009": {
     "lineBreaks": "BRITISH / COLUMBIA between month and two-digit year; barcode/control footer.",
-    "finding": "Every line was measured again on the photograph. Changed: month (face, 4% taller, position); year (face, 9% taller, position); province (face, 16% smaller, position); control number (5% smaller, position); border, panels or corners.",
-    "fontEvidence": "Visual candidate; historical typeface unconfirmed. Selected candidate glyph proportions retained; whole runs reduce uniformly only when needed. December 2026: the faces were chosen by laying each candidate over the photograph; the typeface names stay unconfirmed.",
+    "finding": "Every line was measured on the photographs of all twelve months. Changed: month and year (redrawn: the J is hooked, the A has a higher crossbar, the G a foot, the 9 a shorter tail); province (face, 16% smaller, position by month); control number (5% smaller, position); border, panels or corners.",
+    "fontEvidence": "Most month letters and the 0 follow Bebas Neue. J, A, G, S and 9 are drawn from the photographs. The typeface name stays unconfirmed.",
     "runs": {
       "decal-month": [
         {
-          "x": 0.0485,
-          "baseline": 0.7118,
-          "cap": 0.6318,
-          "width": 0.4065,
-          "profile": "bebasneue-400",
-          "tracking": 0.5,
+          "x": 0.046,
+          "baseline": 0.728,
+          "cap": 0.63,
+          "width": 0.47,
+          "profile": "decal-2009-reconstruction",
+          "tracking": 2.0,
           "anchor": "start",
-          "proportion": 0.933
+          "proportion": 0.921
         }
       ],
       "decal-year": [
         {
-          "x": 0.9561,
-          "baseline": 0.7315,
-          "cap": 0.6655,
-          "width": 0.2856,
-          "profile": "modern-year-reconstruction",
-          "tracking": 1.7,
-          "anchor": "end"
+          "x": 0.948,
+          "baseline": 0.722,
+          "cap": 0.61,
+          "width": 0.3,
+          "profile": "decal-2009-reconstruction",
+          "tracking": 0,
+          "anchor": "end",
+          "proportion": 0.93
         }
       ],
       "decal-legend": [
         {
-          "x": 0.5618,
-          "baseline": 0.3831,
+          "x": 0.5688,
+          "baseline": 0.4051,
           "cap": 0.0801,
           "width": 0.1309,
           "profile": "control-bold",
@@ -3434,8 +3435,8 @@
           "proportion": 0.803
         },
         {
-          "x": 0.5585,
-          "baseline": 0.4878,
+          "x": 0.5655,
+          "baseline": 0.5098,
           "cap": 0.0847,
           "width": 0.1757,
           "profile": "control-bold",
@@ -3474,6 +3475,100 @@
     },
     "monthVariants": [
       {
+        "fromMonth": 1,
+        "throughMonth": 1,
+        "evidence": "The JAN photograph sits slightly up and to the left of the other eleven. https://www.bcpl8s.ca/images/Decals/Passenger/2009.jpg",
+        "runs": {
+          "decal-month": [
+            {
+              "x": 0.031,
+              "baseline": 0.713,
+              "cap": 0.632,
+              "width": 0.47,
+              "profile": "decal-2009-reconstruction",
+              "tracking": 2.0,
+              "anchor": "start",
+              "proportion": 0.921
+            }
+          ],
+          "decal-year": [
+            {
+              "x": 0.955,
+              "baseline": 0.708,
+              "cap": 0.622,
+              "width": 0.3,
+              "profile": "decal-2009-reconstruction",
+              "tracking": 0,
+              "anchor": "end",
+              "proportion": 0.93
+            }
+          ],
+          "decal-legend": [
+            {
+              "x": 0.5618,
+              "baseline": 0.3831,
+              "cap": 0.0801,
+              "width": 0.1309,
+              "profile": "control-bold",
+              "tracking": 0.8,
+              "anchor": "middle",
+              "proportion": 0.803
+            },
+            {
+              "x": 0.5585,
+              "baseline": 0.4878,
+              "cap": 0.0847,
+              "width": 0.1757,
+              "profile": "control-bold",
+              "tracking": -0.1,
+              "anchor": "middle",
+              "proportion": 0.766
+            }
+          ]
+        }
+      },
+      {
+        "fromMonth": 3,
+        "throughMonth": 3,
+        "evidence": "MAR is set narrower as a whole. https://www.bcpl8s.ca/images/Decals/Passenger/2009-52264161.jpg",
+        "runs": {
+          "decal-month": [
+            {
+              "x": 0.046,
+              "baseline": 0.728,
+              "cap": 0.63,
+              "width": 0.47,
+              "profile": "decal-2009-reconstruction",
+              "tracking": 2.0,
+              "anchor": "start",
+              "proportion": 0.765
+            }
+          ],
+          "decal-legend": [
+            {
+              "x": 0.5618,
+              "baseline": 0.3831,
+              "cap": 0.0801,
+              "width": 0.1309,
+              "profile": "control-bold",
+              "tracking": 0.8,
+              "anchor": "middle",
+              "proportion": 0.803
+            },
+            {
+              "x": 0.5585,
+              "baseline": 0.4878,
+              "cap": 0.0847,
+              "width": 0.1757,
+              "profile": "control-bold",
+              "tracking": -0.1,
+              "anchor": "middle",
+              "proportion": 0.766
+            }
+          ]
+        }
+      },
+      {
         "fromMonth": 4,
         "throughMonth": 4,
         "evidence": "Raise COLUMBIA to the compact observed line gap; retain the existing native face and cap. BRITISH remains visibly broad and is explicitly unresolved. Exact photographed APR placement; merge with existing month variant roles/layout. https://www.bcpl8s.ca/images/Decals/Passenger/2009-53054167.jpg",
@@ -3495,6 +3590,47 @@
               "width": 0.1757,
               "profile": "control-bold",
               "tracking": -0.1,
+              "proportion": 0.766
+            }
+          ]
+        }
+      },
+      {
+        "fromMonth": 5,
+        "throughMonth": 5,
+        "evidence": "MAY is set narrower as a whole. https://www.bcpl8s.ca/images/Decals/Passenger/2009-54355589.jpg",
+        "runs": {
+          "decal-month": [
+            {
+              "x": 0.046,
+              "baseline": 0.728,
+              "cap": 0.63,
+              "width": 0.47,
+              "profile": "decal-2009-reconstruction",
+              "tracking": 2.0,
+              "anchor": "start",
+              "proportion": 0.848
+            }
+          ],
+          "decal-legend": [
+            {
+              "x": 0.5618,
+              "baseline": 0.4001,
+              "cap": 0.0801,
+              "width": 0.1309,
+              "profile": "control-bold",
+              "tracking": 0.8,
+              "anchor": "middle",
+              "proportion": 0.803
+            },
+            {
+              "x": 0.5585,
+              "baseline": 0.5048,
+              "cap": 0.0847,
+              "width": 0.1757,
+              "profile": "control-bold",
+              "tracking": -0.1,
+              "anchor": "middle",
               "proportion": 0.766
             }
           ]

@@ -4,6 +4,7 @@ import {decalArt} from '../../regions/canada/bc-kit';
 import {serializeSvgNode, type SvgNode} from '../svg-scene';
 import {buildDecal} from './decal';
 import {DECAL_TYPOGRAPHY} from './decal-typography';
+import {DECAL_LATE_PRINTING_PROFILES} from '../dies/decal-late-printing';
 
 const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
 
@@ -91,5 +92,22 @@ describe('Source-supported renewal decal corrections', () => {
     expect([sheet.x, sheet.y]).toEqual([100 * x, 100 * y]);
     // 1989 is the thin one; every later border is about a tenth of the height.
     if (id === '1989') expect(y).toBeLessThan(.06); else expect(y).toBeGreaterThan(.09);
+  });
+
+  it.each(MONTHS)('draws %s 2009 in the lettering of its photograph, at its natural width', month => {
+    const decal = BC_DECALS.find(d => decalId(d) === '2009')!;
+    const art = decalArt(decal, {decalMonth: month, decalSerial: '50214717'});
+    const scene = buildDecal(art, {x: 0, y: 0, width: 236, height: 100});
+    for (const role of ['decal-month', 'decal-year']) {
+      const run = find(scene, role)[0].attrs;
+      expect(run['data-die']).toMatch(/decal-2009-reconstruction$/);
+      expect(run['data-fit']).toBe('natural');
+    }
+  });
+
+  it('hooks the J of 2009 up at the left, unlike the plain face', () => {
+    const leftOf = (id: string) => DECAL_LATE_PRINTING_PROFILES.find(p => p.id === id)!.overrides!.J!.paths[0];
+    expect(leftOf('bc-decal-print-decal-2009-reconstruction')).toContain('V67');
+    expect(leftOf('bc-decal-print-decal-2009-reconstruction')).not.toBe(leftOf('bc-decal-print-bebasneue-400'));
   });
 });

@@ -34,4 +34,34 @@ export const DECAL_LATE_PRINTING_PROFILES: DieProfile[] = [
     evidence:{status:'legend-approximation',specimens:[{title:'2013 OCT passenger decal',url:'https://www.bcpl8s.ca/images/Decals/Passenger/2013.jpg'}],
       notes:'Independent O/C/T constructions from the clean 59-pixel-high source. Preserves observed narrow outer widths, O counter, C opening and T stem; no font x scaling. Only the exact 2013 OCT selection is supported. Other months must retain their prior profile. Fine curves remain uncertain at this source resolution; no historical font identity claimed. See docs/research/bc-late-two-digit-printing.'},
   },
+  {
+    id: 'bc-decal-print-decal-2009-reconstruction',
+    label: '2009 decal · month and year reconstruction',
+    params: { width: 60, stroke: 0, curve: 'oval', tracking: 0 },
+    overrides: {
+      ...nativeOutlines['bebasneue-400'],
+      J: { advance: 43.9, fill: true, paths: [
+        'M24 0 H38.5 V76 C38.5 94 33 101.5 20.4 101.5 C7.5 101.5 2 93.5 2 78 V67 H14.75 V77.5 C14.75 83 16.3 85.5 19.4 85.5 C22.5 85.5 24 83 24 77.5 Z',
+      ] },
+      A: { advance: 57.286, fill: true, paths: [
+        'M18 0 H39.286 L55.571 100 H39.857 L36.1 73.8 H20.1 L16.286 100 H1.714 Z M33.93 58.3 L28.143 17.429 H27.857 L22.17 58.3 Z',
+      ] },
+      G: { advance: 57.3, fill: true, paths: [
+        'M38.5 33 V25 C38.5 18 35.5 14 29.2 14 C22.5 14 19.5 18.5 19.5 27 V72 C19.5 81 22.5 85.5 29 85.5 C35.5 85.5 38.5 80.5 38.5 74 V62 H30 V45.5 H53.25 V99.5 H43.7 L42.3 92.5 C39 98.5 33.5 101.5 26.8 101.5 C12 101.5 5.5 90 5.5 70 V30 C5.5 8 13 -2 29 -2 C45 -2 53 7 53 25 V33 Z',
+      ] },
+      S: { advance: 53.143, fill: true, paths: [
+        'M3.143 76.286V66H18.0V77.429Q18.0 87.143 26.143 87.143Q30.143 87.143 32.2145 84.786Q34.286 82.429 34.286 77.143Q34.286 70.857 31.4285 66.0715Q28.571 61.286 20.857 54.571Q11.143 46.0 7.2860000000000005 39.0715Q3.429 32.143 3.429 23.429Q3.429 11.571 9.429 5.071Q15.429 -1.429 26.857 -1.429Q38.143 -1.429 43.9285 5.071Q49.714 11.571 49.714 23.714V32.5H34.857V22.714Q34.857 17.571 32.857 15.214Q30.857 12.857 27.0 12.857Q19.143 12.857 19.143 22.429Q19.143 27.857 22.0715 32.5715Q25.0 37.286 32.714 44.0Q42.571 52.571 46.2855 59.571Q50.0 66.571 50.0 76.0Q50.0 88.286 43.9285 94.8575Q37.857 101.429 26.286 101.429Q14.857 101.429 9.0 94.929Q3.143 88.429 3.143 76.286Z',
+      ] },
+      '9': { advance: 57.143, fill: true, paths: [
+        'M37 63 C34 66.5 30.5 67.9 26 67.9 C11 67.9 5 57 5 38 V30 C5 8 12.5 -1.43 28.6 -1.43 C45 -1.43 52.2 9 52.2 30 V68 C52.2 92 45.5 101.4 28.5 101.4 C14.5 101.4 7 93.5 7 80 V77.5 H23 V78 C23 83 25.3 85.7 29.8 85.7 C35 85.7 37 82 37 75 Z M28.7 12.8 C23 12.8 20.25 16.5 20.25 24 V41 C20.25 48.5 23 52.6 28.7 52.6 C34.3 52.6 37 48.5 37 41 V24 C37 16.5 34.3 12.8 28.7 12.8 Z',
+      ] },
+    },
+    allowConstructedFallback: false, allowResearchReplacement: false,
+    evidence: { status: 'legend-approximation', specimens: [
+      { title: '2009 JAN passenger decal', url: 'https://www.bcpl8s.ca/images/Decals/Passenger/2009.jpg' },
+      { title: '2009 JUL passenger decal', url: 'https://www.bcpl8s.ca/images/Decals/Passenger/2009-56293749.jpg' },
+      { title: '2009 AUG passenger decal', url: 'https://www.bcpl8s.ca/images/Decals/Passenger/2009-57190513.jpg' },
+    ],
+      notes: 'All twelve 2009 months are photographed. Bebas Neue fits most of their letters. J (hooked), A (higher crossbar), G (foot), S and 9 differ and are drawn from the mean of every photograph that shows them. Historical font identity unconfirmed.' },
+  },
 ];

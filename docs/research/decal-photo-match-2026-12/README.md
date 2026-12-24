@@ -73,7 +73,7 @@ The 67 photographed plates that wear a decal were then squared up and compared t
 | 2006 | month (face, position); year (spacing); province (face, 13% smaller, position); control number (10% smaller, position); border, panels or corners |
 | 2007 | month (face, position); year (position); province (21% taller, position); control number (6% smaller, position); border, panels or corners |
 | 2008 | month (face, position); year (4% smaller, position); province (20% taller, position); control number (4% taller, position); border, panels or corners |
-| 2009 | month (face, 4% taller, position); year (face, 9% taller, position); province (face, 16% smaller, position); control number (5% smaller, position); border, panels or corners |
+| 2009 | month and year (redrawn from all twelve months, see below); province (face, 16% smaller, position by month); control number (5% smaller, position); border, panels or corners |
 | 2010 | month (5% smaller, position); year (face, 5% smaller, position); province (position); control number (5% smaller, position); border, panels or corners |
 | 2011 | month (6% smaller, position); year (face, position); province (position); control number (7% smaller, position); border, panels or corners |
 | 2012 | month (6% smaller, position); year (face, 4% smaller, position); province (position); control number (position); border, panels or corners |
@@ -88,3 +88,11 @@ The 67 photographed plates that wear a decal were then squared up and compared t
 | 2021 | month (face, position); year (position); province (17% taller); control number (7% taller, position); border, panels or corners |
 | 2022 | month (position); year (position); province (18% taller); control number (4% taller, position); border, panels or corners |
 | 2023 | month (spacing); year (spacing); province (18% taller); control number (8% taller); border, panels or corners |
+
+## 2009, corrected again
+
+The first pass gave 2009 an unmodified Bebas Neue month and a heavy year. Both were wrong. The overlap score was close, but the letter shapes were not: the photographed J has a hook that turns up at the left, the A has a higher crossbar and the year has wider counters.
+
+All twelve months were then squared and compared (JAN 50214717, FEB 51201073, MAR 52264161, APR 53054167, MAY 54355589, JUN 55258745, JUL 56293749, AUG 57190513, SEP 58205314, OCT 59373776, NOV 94218609, DEC 94731418). Bebas Neue still fits most letters and the 0. J, A, G, S and 9 are drawn from the photographs: J from three, A from five, 9 from twelve, G and S from one each. K, Q, W, X and Z and the other digits are plain Bebas Neue and no 2009 decal shows them.
+
+MAR and MAY are set narrower as a whole, never letter by letter. JAN sits slightly up and to the left, and the province sits about 2% lower in most months than in JAN and MAR. The typeface name stays unconfirmed.
