@@ -5,7 +5,10 @@
 A line is one run of lettering. What it is off by is told apart: `place` and `width` against the whole
 plate (a shift all lines share is how the photograph's corners were marked, and is taken out up to
 1.5 units), `height`, `weight` of stroke, and `shape`, the outline once the rest is set right.
-Positions are 1/300 of the plate's width. <work>/corrections.json lists every line, worst first.
+`letters`: single letters that sit apart from where the line
+puts them, or do not match in a line that otherwise reads clearly, named in `odd`; the other figures are
+middle values and would hide them. `unclear` lines were not confirmed either way: the photograph or the
+drawing may be at fault. Positions are 1/300 of the plate's width. <work>/corrections.json lists every line, worst first.
 """
 import collections
 import json
@@ -51,7 +54,14 @@ for p in plates:
         off = {'place': round(max(abs(dx), abs(dy)), 1), 'width': round(100*(1/width-1), 1), 'height': round(100*(1/med(l['sy'] for l in G)-1), 1),
                'weight': round(100*(med(l['weight'] for l in G)/usual-1)), 'shape': round(med(l['edge'] for l in G), 2)}
         faults = [k for k, v in off.items() if abs(v) > LIMIT[k]]
-        rows.append(row | {'dx': round(dx, 1), 'dy': round(dy, 1)} | off | {'iou': round(med(l['iou'] for l in G), 3), 'faults': faults,
+        real = [l for l in L if l['char'] not in tuple('-·.‒,/')]
+        mx, my, crisp = med(l['dx'] for l in G), med(l['dy'] for l in G), med(l['score'] for l in real) > .87 if real else False
+        odd = [l['char'] or l['text'] for l in real if len(real) > 1 and (
+            l['score'] > .88 and l.get('edge', 9) < 1.8 and max(abs(l['dx']-mx), abs(l['dy']-my)) > LIMIT['place']
+            or crisp and (l['score'] < .78 or l.get('edge', 9) > 3.6))]
+        if odd:
+            faults.append('letters')
+        rows.append(row | {'dx': round(dx, 1), 'dy': round(dy, 1)} | off | {'iou': round(med(l['iou'] for l in G), 3), 'faults': faults, 'odd': odd,
                     'badness': round(sum(max(0, abs(off[k])/LIMIT[k]-1) for k in off), 2)})
     states['judged' if judged else p.get('status') if p.get('status') != 'measured' else 'registered, nothing legible'] += 1
 rows.sort(key=lambda r: -r.get('badness', -1))

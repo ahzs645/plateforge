@@ -20,7 +20,7 @@ export interface PlateLayout {
   lines: readonly LayoutLine[];
   /** The photographed number, its die and box. A passenger die is redrawn per format by the research lettering,
    *  so its extra spacing is stated instead of worked out. */
-  serial?: readonly [text: string, die: string, left: number, top: number, right: number, bottom: number, spacing?: number, pitch?: number];
+  serial?: readonly [text: string, die: string, left: number, top: number, right: number, bottom: number, spacing?: number];
   /** Holes at every x with every y; slot width or hole radius as a percentage of the plate width. */
   holes?: readonly (readonly ['slot' | 'round', x: readonly number[], y: readonly number[], size: number])[];
   /** Upright rules: x, top, bottom, and thickness when it is not the usual hairline. */
@@ -75,7 +75,7 @@ export const MUNICIPAL_LAYOUTS: Readonly<Record<string, PlateLayout>> = {
       ['82', 'serial-bold', 'across', 77.8, 13.3, 90.7, 25, '{yy}'],
       ['MUNICIPAL', 'medium', 'across', 23.4, 72.3, 76.3, 84.6],
     ],
-    serial: ['019426', 'bc-oakalla-1973', 6.6, 32, 92.8, 67.4, 3, 14.93],
+    serial: ['019426', 'municipal-stamp-exempt', 6.4, 32.5, 92.4, 66.8],
     holes: [['slot', [17.7, 82.8], [12, 88], 11.5]],
   },
   'municipal-prov-1983': {

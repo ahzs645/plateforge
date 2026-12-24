@@ -152,11 +152,12 @@ for p in json.loads((WORK/f'{NAME}.json').read_text()):
         letters = None
         if fixed:
             # Wording comes from one die, whose letters sit where they sit: take each one's own shift, unless it
-            # strays from its neighbours, when theirs stands in for it.
+            # strays from its neighbours, when theirs stands in for it. One matched almost perfectly really is there.
             d = to[:, 0]-at[:, 0]
             order = np.argsort(at_i)
             near = np.array([np.median(d[order][max(0, j-2):j+3]) for j in range(len(d))])
-            d = np.where(abs(d[order]-near) > .16*tall, near, d[order])
+            sharp = np.array([seen[n]['score'] > .9 and seen[n].get('edge', 9) < 1.8 and (elements[n]['char'] not in '1I' or seen[n]['score'] > .93 and seen[n].get('edge', 9) < 1.2) for n in got])[order]
+            d = np.where((abs(d[order]-near) > .16*tall) & ~sharp, near, d[order])
             whole = np.interp(np.arange(len(chars)), at_i[order], d)
             k = [float(np.median(whole)), 0., 0.]
             letters, rest = (whole-k[0])/tall*100, 0.
@@ -180,7 +181,7 @@ for p in json.loads((WORK/f'{NAME}.json').read_text()):
         wide = wide if .035 < abs(wide-1) and (name in free or np.median(abs(np.array(broad)-wide)) < .03) and (len(broad) > 1 or abs(wide-1) > .055) else 1.
         now = {'x': old.get('x', 0)+k[0], 'y': old.get('y', 0)+y+(high-1)*tall/2, 'spread': old.get('spread', 1)*(1+k[1]),
                'gap': old.get('gap', 0)+k[2]/tall*100, 'height': float(np.clip(old.get('height', 1)*high, .75, 1.33)), 'wide': float(np.clip(old.get('wide', 1)*wide/high, .75, 1.33))}
-        error = max(abs(k[0]), abs(y), abs(k[1])*np.ptp(allx)/2, abs(k[2])/2, float(np.quantile(abs(letters/100*tall), .8)) if fixed else 0)/unit
+        error = max(abs(k[0]), abs(y), abs(k[1])*np.ptp(allx)/2, abs(k[2])/2, max(float(np.quantile(abs(letters/100*tall), .8)), float(abs(letters/100*tall).max())/3) if fixed else 0)/unit
         left.append(error)
         tally['measured'] += 1
         lift = 0.

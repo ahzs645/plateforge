@@ -662,9 +662,14 @@ const fuel1961 = small('carrier-fuel-1961', '1961–68 Motive Fuel', SMALL('#dcd
   legends: [across(S203, 'B.C. MOTIVE FUEL', 40, 262, 48, 22, 'bc-class-1964', 'class'), across(S203, 'EXP.-JUNE-1-{yy}', 47, 254, 152.7, 20, 'bc-class-1964', 'expiry')],
   serial: serialOn(S203, { x: 150, baseline: 124, cap: 66.5, pitch: 41.7, max: 270 }, 'bc-oakalla-1955'),
 });
+// The M and F of the 1969–70 plates are a larger pair of dies than the figures beside them, the M far wider. Drawn from MF 12-864.
+const FUEL_1969 = { ...dieProfile('bc-oakalla-1970'), ownChars: 'FM', overrides: { ...dieProfile('bc-oakalla-1970').overrides,
+  M: { advance: 49, fill: true, paths: ['M-59.2 -6 Q-59.2 -9.2 -56.2 -9.2 L-49.2 -9.2 Q-47.2 -9.2 -46.2 -7 L-12.7 55 Q-9.6 60 -6.5 55 L23.8 -7 Q24.8 -9.2 26.8 -9.2 L33.8 -9.2 Q36.7 -9.2 36.7 -6 L36.7 112 Q36.7 115 33.8 115 L28.3 115 Q26.2 115 26.4 112 L26.4 36 Q26.4 30.3 23.5 30.3 Q21.3 30.3 19.8 34 L-8.2 84 Q-9.6 86.4 -11 84 L-39.2 32 Q-42.2 28 -44.4 28 Q-46.8 28 -46.8 33 L-46.8 112 Q-46.8 115.6 -50.2 115.6 L-56.2 115.6 Q-59.2 115.6 -59.2 112 Z'] },
+  F: { advance: 49, fill: true, paths: ['M4.3 -2.7 Q4.3 -5.7 7.3 -5.7 L67.6 -5.7 L67.6 4.6 L17.3 4.6 Q13.1 4.6 13.1 9 L13.1 36 Q13.1 41.8 17.8 41.8 L57.3 41.8 Q59.3 41.8 59.3 44 L59.3 51 Q59.3 53.2 57.3 53.2 L17.3 53.2 Q13.1 53.2 13.1 58 L13.1 111 Q13.1 113.9 10.3 113.9 L7.3 113.9 Q4.3 113.9 4.3 111 Z'] },
+} };
 const fuel1969 = small('carrier-fuel-1969', '1969–70 Motive Fuel · MF', SMALL('#e0e070', '#202020'), SRC.fuel, {
   legends: [across(S203, 'BRITISH COLUMBIA', 40, 262, 48, 20, 'bc-class-1964', 'province'), across(S203, 'EXP.-JUNE-1 {yy}', 47, 254, 160, 19, 'bc-class-1964', 'expiry')],
-  serial: serialOn(S203, { x: 150.5, baseline: 113, cap: 40, pitch: 29, gaps: { dash: 20 } }, 'bc-oakalla-1970', { displayText: (s) => s.replace(/^MF/, 'MF ') }),
+  serial: serialOn(S203, { x: 150.5, baseline: 113, cap: 40, pitch: 29, gaps: { dash: 20 } }, 'bc-oakalla-1970', { profiles: { 'bc-oakalla-1970': FUEL_1969 }, displayText: (s) => s.replace(/^MF/, 'MF ') }),
 });
 
 const prorate1962 = recipe('carrier-prorate-1962', '1962–63 Prorate · P', B302('#5a1a28', '#e8b8b0'), SRC.prorate, base1955(B302('', '')));

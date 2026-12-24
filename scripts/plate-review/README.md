@@ -28,7 +28,9 @@ corrections.py <work>                # the list to correct, worst line first (co
 
 A line is off when it sits more than 2.5/300 of the plate width from its photograph, is more than 4% off in
 width or 6% in height, more than 16% off in weight, or when its outlines stray more than 2.4% of the letter
-height. Plates with no recorded corners are found by their outline, or by the frames in `frames.json`.
+height. Those are middle values, so single letters are judged too: one that sits apart from its line, or does not
+match while the rest of the line reads clearly, puts the line on the list (`letters`, named in `odd`). A line marked
+`unclear` was not confirmed either way. Plates with no recorded corners are found by their outline, or by the frames in `frames.json`.
 
 ## Which letters are the same: the faces
 

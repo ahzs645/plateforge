@@ -217,6 +217,18 @@ def plate(row):
                     again = match(field, f[1], *sizes(f[3], fx, fy), want, (CAP*.1, CAP*.07))
                     if len(again) == 5 and again[0] > .82*f[4][0]:
                         f[4] = again
+        # A letter still not found while its line reads clearly may only be further off than the search reached.
+        sharp = [f[4][0] for f in found if len(f[4]) == 5 and not f[3]]
+        if len(sharp) > 2 and np.median(np.abs(sharp)) > .85:
+            for f in found:
+                if not f[3] and (len(f[4]) < 5 or abs(f[4][0]) < .78):
+                    guess = (cx+(f[2][0]-centre[0])*sx, cy+(f[2][1]-centre[1])*sy)
+                    again = match(field, f[1], *sizes(False, fx, fy), guess, (CAP*1.1, CAP*.15))
+                    others = [g for g in found if g is not f and len(g[4]) == 5 and abs(g[4][0]) > .8]
+                    taken = any(abs(again[3]-g[4][3]) < .35*(f[1].shape[1]+g[1].shape[1]) for g in others) if len(again) == 5 else True
+                    order = not taken and all((again[3] < g[4][3]) == (f[2][0] < g[2][0]) for g in others)
+                    if order and again[0] > .87:
+                        f[4] = again
         for e, glyph, own, tiny, r, (gx0, gx1, gy0, gy1) in found:
             whole = not e['char']
             if len(r) == 1 or r[0] <= 0:
