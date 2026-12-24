@@ -7,6 +7,7 @@
  * method, the shading on the design's photograph can still show a tight bend or a gentle one (scripts/plate-review/press-edges.py).
  */
 import type { Construction } from './construction';
+import type { Relief } from './field';
 import PHOTOGRAPHED from './photographed-pressing.json';
 
 export type PressMethod = 'steel' | 'rubber';
@@ -63,8 +64,10 @@ export const chosenPressing = (method: PressMethod): Pressing => ({ method, basi
 export const isPressed = (c: Construction): boolean => c.material === 'pressed' && c.back === 'pressed';
 
 /**
- * How the sheet bends for each method: 0.8 mm between steel dies, 1.5 mm against rubber, for a 3 mm slope. Of the shapes tried,
- * this one explained most of the shading on photographs of 15 plates from 1938 to 1989.
+ * How the sheet bends for each method. On photographs of 56 plates a 2.5 to 3 mm slope bent over 0.6 to 0.8 mm (steel) or
+ * 1.5 mm (rubber) explains most of the shading. It is drawn tighter than that, 0.45 and 0.8 mm for a 2.2 mm slope, by eye:
+ * a drawing is seen smaller than a plate, and its letters need their edges.
  */
-export const slopeOf = (c: Construction, method: PressMethod): { shoulder: number; soft?: number } =>
-  ({ shoulder: c.shoulder, soft: c.shoulder * (method === 'rubber' ? 0.5 : 0.27) });
+export const slopeOf = (c: Construction, method: PressMethod): Pick<Relief, 'shoulder' | 'inset' | 'soft'> =>
+  method === 'rubber' ? { shoulder: c.shoulder * 1.05, inset: c.shoulder * 0.09, soft: c.shoulder * 0.36 }
+    : { shoulder: c.shoulder, inset: c.shoulder * 0.18, soft: c.shoulder * 0.2 };

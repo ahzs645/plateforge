@@ -60,17 +60,17 @@ describe('how lettering was pressed', () => {
     const base: PieceMasks = { kind: 'base', role: 'base', outline: rects([0, 0, W, H]), raised: rects([40, 15, 30, 30]) };
     const at = (press: 'steel' | 'rubber', x: number) => zAt(assemble([base], { width: W, height: H, step: 0.5, construction: WHAT_IF.pressed, press })[0].sheet, x, 30);
     expect(at('steel', 55)).toBeCloseTo(at('rubber', 55), 1);
-    expect(at('steel', 74.5)).toBeCloseTo(0, 2);
-    expect(at('rubber', 74.5)).toBeGreaterThan(0.02);
+    expect(at('steel', 73)).toBeCloseTo(0, 2);
+    expect(at('rubber', 73)).toBeGreaterThan(0.02);
     expect(at('rubber', 69.5)).toBeLessThan(at('steel', 69.5));
   });
   it('bends the letter as one sheet: the curve starts inside the paint, and a narrow stroke or closed centre bends into its neighbours', () => {
-    const height = (...boxes: Box[]) => { const field = reliefField([{ mask: rects(...boxes), depth: 2.3, ...slopeOf(WHAT_IF.pressed, 'steel') }], W * SCALE, H * SCALE, SCALE); return (x: number, y = 30) => sample(field, x, y); };
-    const wide = height([40, 15, 30, 30]), narrow = height([54, 15, 2, 30]);
+    const pressed = (press: 'steel' | 'rubber') => (...boxes: Box[]) => { const field = reliefField([{ mask: rects(...boxes), depth: 2.3, ...slopeOf(WHAT_IF.pressed, press) }], W * SCALE, H * SCALE, SCALE); return (x: number, y = 30) => sample(field, x, y); };
+    const height = pressed('steel'), soft = pressed('rubber'), wide = height([40, 15, 30, 30]);
     expect(wide(55)).toBeCloseTo(2.3, 2);
-    expect(wide(69.5)).toBeLessThan(2.2);
+    expect(wide(69.5)).toBeLessThan(2.25);
     expect(wide(69.5, 16)).toBeLessThan(wide(69.5)); // a corner is lower than the edge beside it
-    expect(narrow(55)).toBeLessThan(wide(55) - 0.1);
+    expect(soft([54, 15, 2, 30])(55)).toBeLessThan(soft([40, 15, 30, 30])(55) - 0.1);
     // A 3 mm gap between two strokes stays lifted off the sheet.
     expect(height([40, 15, 10, 30], [53, 15, 10, 30])(51.5)).toBeGreaterThan(0.5);
   });

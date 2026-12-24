@@ -2,9 +2,9 @@
 
     python scripts/plate-review/press-edges.py <work> [--write]     (after elements.mjs; about a minute on four cores)
 
-Each serial is cut out of its rectified photograph and its paint found. The 3D view's own slope is built over that paint
-twice, bent as tightly as between steel dies (0.8 mm) and as gently as against rubber (1.5 mm). The light in the photograph
-is unknown, so it is fitted on half the letters and each slope is scored on the other half: how much more of the shading it
+Each serial is cut out of its rectified photograph and its paint found. A pressed slope is built over that paint twice,
+bent as tightly as between steel dies (0.8 mm) and as gently as against rubber (1.5 mm). The light in the photograph is
+unknown, so it is fitted on half the letters and each slope is scored on the other half: how much more of the shading it
 explains than paint alone. `lean` is the gentle score less the tight one.
 Plates whose pressing BCpl8s records set the limits, CRISP and SOFT; between them the photograph does not tell, and this
 does not guess. Six early flag plates pressed between steel dies lean -0.026 to -0.007, and nine in ten of 73 later ones
@@ -29,7 +29,7 @@ from overlap import W, WORK, rectified
 
 ROOT = Path(__file__).resolve().parents[2]
 PX = 4.  # samples per mm
-SHOULDER, STEEL, RUBBER = 3, .8, 1.5  # as construction.ts and pressing.ts draw them
+SHOULDER, STEEL, RUBBER = 3, .8, 1.5  # the best fits to photographs; pressing.ts draws both a little tighter
 CRISP, SOFT = 0., .015
 
 

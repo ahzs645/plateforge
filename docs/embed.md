@@ -86,9 +86,10 @@ therefore looks wrong beside the photograph instead of being hidden by drawn sha
 The flat drawing shows until the light is ready, and stays if it cannot be made. Plates are lit one at a time, and the
 code for it loads with the first one. No three.js is involved.
 
-A pressed letter bends as one sheet, with no flat top and set slope: `reliefField` lays a 3 mm slope that starts inside the paint
+A pressed letter bends as one sheet, with no flat top and set slope: `reliefField` lays a 2.2 mm slope that starts inside the paint
 and bends the whole shape, so edges, corners, narrow strokes and closed centres curve into each other. Of ten shapes tried on
-photographs of 15 plates from 1938 to 1989, this explained the most shading. The height (2.3 mm) and gloss are by eye: a
+photographs of 15 plates from 1938 to 1989, this explained the most shading. The photographs fit a slope of 2.5 to 3 mm; it is drawn a little tighter so that letters keep
+clear edges at screen size. That, the height (2.3 mm) and the gloss are by eye: a
 photograph taken straight on does not show height. The flag base's field is one raised panel (`data-relief="panel"`, `KitRecipe.panel`), with its
 decal wells as notches in the lower edge; its height is an estimate.
 

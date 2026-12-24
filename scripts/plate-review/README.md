@@ -59,8 +59,8 @@ line in a recipe and its placement no longer applies, so measure it again.
 
 ## Crisp or soft: the pressing
 
-`press-edges.py <work> [--write]` measures how gently the sheet bends round each plate's serial, by asking which of the 3D
-view's two bends explains more of the photograph's shading. It checks itself against the plates whose pressing BCpl8s records,
+`press-edges.py <work> [--write]` measures how gently the sheet bends round each plate's serial, by asking whether
+a tight or a gentle bend explains more of the photograph's shading. It checks itself against the plates whose pressing BCpl8s records,
 says nothing where the photograph is unclear, and writes `src/model3d/photographed-pressing.json`. Run it after `elements.mjs`.
 It needs `scipy` as well.
 

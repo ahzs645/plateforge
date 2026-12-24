@@ -76,7 +76,7 @@ export function layPieces(pieces: readonly PieceMasks[], { construction, press =
     if (x1 < 0) continue; // nothing drawn
     const relief = reliefField(reliefs, mask.width, mask.height, mask.scale);
     if (piece.panel && c.rim) {
-      const { data } = reliefField([{ mask: piece.panel, depth: c.rim * 0.4, shoulder: c.shoulder * 0.5, soft: c.shoulder * 0.12 }], mask.width, mask.height, mask.scale);
+      const { data } = reliefField([{ mask: piece.panel, depth: c.rim * 0.4, shoulder: c.shoulder * 0.68, soft: c.shoulder * 0.16 }], mask.width, mask.height, mask.scale);
       for (let i = 0; i < data.length; i++) relief.data[i] += data[i];
     }
     // A tab off a plate hangs clear of it; the sheet it rests on lifts everything else.

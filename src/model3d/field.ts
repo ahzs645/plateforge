@@ -65,8 +65,10 @@ export interface Relief {
   mask: Mask;
   /** Height of the finished face above the sheet, mm; negative for a groove. */
   depth: number;
-  /** Width of the slope, mm. It begins a fifth of that inside the painted edge: the paint roller also covers the start of the bend. */
+  /** Width of the slope, mm. */
   shoulder: number;
+  /** How far inside the painted edge the slope begins, mm; a fifth of its width unless given. The paint roller also covers the start of the bend. */
+  inset?: number;
   /** 'pressed' slopes down outside the shape; 'domed' rises from its edge towards its middle. */
   profile?: 'pressed' | 'domed';
   /** How gently the sheet bends, mm (standard deviation). It rounds the whole letter, so edges, corners, narrow strokes and closed centres curve into each other. */
@@ -93,13 +95,13 @@ export function blur({ width, height, scale, data }: Field, radius: number): Fie
 /** Combined relief: the highest shape wins, and grooves cut below. Shapes that bend alike are one sheet, and bend together. */
 export function reliefField(reliefs: readonly Relief[], width: number, height: number, scale: number): Field {
   const data = new Float32Array(width * height), sheets = new Map<string, { layer: Float32Array; soft?: number; sunk: boolean }>();
-  for (const { mask, depth, shoulder, profile = 'pressed', soft } of reliefs) {
+  for (const { mask, depth, shoulder, inset = shoulder * 0.2, profile = 'pressed', soft } of reliefs) {
     if (mask.width !== width || mask.height !== height) throw new RangeError('Relief masks must share one raster size');
     const d = signedDistance(mask).data, sunk = depth < 0, key = `${soft ?? 0}/${sunk}`;
     if (!sheets.has(key)) sheets.set(key, { layer: new Float32Array(data.length), soft, sunk });
     const { layer } = sheets.get(key)!;
     for (let i = 0; i < data.length; i++) {
-      const t = profile === 'domed' ? -d[i] / shoulder : 0.8 - d[i] / shoulder;
+      const t = profile === 'domed' ? -d[i] / shoulder : 1 - (d[i] + inset) / shoulder;
       if (t <= 0) continue;
       const h = depth * (profile === 'domed' ? Math.sqrt(1 - (1 - Math.min(1, t)) ** 2) : Math.min(1, t));
       layer[i] = sunk ? Math.min(layer[i], h) : Math.max(layer[i], h);
