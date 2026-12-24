@@ -58,8 +58,8 @@ export function layPieces(pieces: readonly PieceMasks[], { construction, press =
     const plate = piece.kind === 'base' || piece.kind === 'tab';
     if (plate) {
       add(piece.raised, { depth: c.relief, ...slopeOf(c, piece.kind === 'base' ? press : 'steel') });
-      add(piece.rim, { depth: c.rim, shoulder: c.shoulder });
-      add(piece.groove, { depth: -0.9, shoulder: 0.8 });
+      add(piece.rim, { depth: c.rim, ...slopeOf(c, 'steel') });
+      add(piece.groove, { depth: -0.9, shoulder: 0.8, soft: 0.25 });
     }
     if (piece.kind === 'fastener') add(mask, { depth: 1.9, shoulder: 3.6, profile: 'domed' });
     else add(piece.studs, { depth: 1, shoulder: 2, profile: 'domed' });
@@ -76,7 +76,7 @@ export function layPieces(pieces: readonly PieceMasks[], { construction, press =
     if (x1 < 0) continue; // nothing drawn
     const relief = reliefField(reliefs, mask.width, mask.height, mask.scale);
     if (piece.panel && c.rim) {
-      const { data } = reliefField([{ mask: piece.panel, depth: c.rim * 0.55, shoulder: c.shoulder }], mask.width, mask.height, mask.scale);
+      const { data } = reliefField([{ mask: piece.panel, depth: c.rim * 0.4, shoulder: c.shoulder * 0.5, soft: c.shoulder * 0.12 }], mask.width, mask.height, mask.scale);
       for (let i = 0; i < data.length; i++) relief.data[i] += data[i];
     }
     // A tab off a plate hangs clear of it; the sheet it rests on lifts everything else.

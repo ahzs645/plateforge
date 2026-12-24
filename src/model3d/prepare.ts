@@ -45,7 +45,7 @@ export async function preparePlate(svg: SVGSVGElement, plate: Plate, { material,
   const sheet = sheetMetal(source), original = plateConstruction(plate, undefined, sheet), construction = plateConstruction(plate, material, sheet);
   const drawings = plateDrawings(source, construction.material);
   const struck = drawings.pieces.find((piece) => piece.kind === 'base')?.raised && isPressed(construction) ? struckLines(current()) : [];
-  const originalPressing = struck.length ? pressingOf(struck.find((line) => line.die && isNumber(line.role))?.die, plate.parts.serial) : null;
+  const originalPressing = struck.length ? pressingOf(struck.find((line) => line.die && isNumber(line.role))?.die, plate.parts.serial, plate.format.id) : null;
   const pressing = originalPressing && method && method !== originalPressing.method ? chosenPressing(method) : originalPressing;
   return { drawings, construction, original, struck, pressing, originalPressing };
 }

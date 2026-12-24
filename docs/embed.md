@@ -86,8 +86,10 @@ therefore looks wrong beside the photograph instead of being hidden by drawn sha
 The flat drawing shows until the light is ready, and stays if it cannot be made. Plates are lit one at a time, and the
 code for it loads with the first one. No three.js is involved.
 
-The slope around pressed letters is 2.6 mm, read from photographs of six plates from 1938 to 1967, where the shading fades out 2.5
-to 3.5 mm from the paint. The flag base's field is one raised panel (`data-relief="panel"`, `KitRecipe.panel`), with its
+A pressed letter bends as one sheet, with no flat top and set slope: `reliefField` lays a 3 mm slope that starts inside the paint
+and bends the whole shape, so edges, corners, narrow strokes and closed centres curve into each other. Of ten shapes tried on
+photographs of 15 plates from 1938 to 1989, this explained the most shading. The height (2.3 mm) and gloss are by eye: a
+photograph taken straight on does not show height. The flag base's field is one raised panel (`data-relief="panel"`, `KitRecipe.panel`), with its
 decal wells as notches in the lower edge; its height is an estimate.
 
 The older drop shadow (`finish: 'embossed'` in `renderBcSvg`) remains for SVGs made without a browser.
@@ -121,18 +123,19 @@ How it works, in `src/model3d/`:
    (`tab`, `sticker`, `letters`, `fastener`) on a separately made part, `data-relief` (`raised`,
    `rim`, `groove`) on what stands up or is cut in.
 2. `raster.ts` paints each piece once in colour and once per mark as plain coverage.
-3. `field.ts` turns coverage into distance from the edge, and distance into the slope of a pressed
-   letter. The painted shape is the flat top, as a roller leaves it.
+3. `field.ts` turns coverage into distance from the edge, distance into a slope, and bends the sheet
+   over it. The bend starts inside the painted shape, because a roller also covers the start of it.
 4. `sheet.ts` meshes the outline and height into a closed solid, with bolt holes as real openings.
    `assemble.ts` stacks the pieces, and `three.ts` gives them materials.
 
 `pressing.ts` says how the letters were pressed. A raised steel die pushed the sheet into a matching
-hollow die (a narrow step with a clear edge) or into rubber (a wide, rounded slope). BCpl8s names the
-method for Astrographic's four die sets, and describes only the result for ACME and Waldale; for every
-other die it is not recorded, and `pressing.note` says so. It follows the die of the number, so choosing
-another die changes the pressing too. `dies.ts` builds the dies from the same drawing: a block for each
+hollow die (a tight bend with a clear edge) or into rubber (a gentle, rounded one). BCpl8s names the
+method for Astrographic's four die sets, and describes only the result for ACME and Waldale. Where no
+method is recorded and the design's photograph clearly shows a tight or a gentle bend, the plate is drawn
+that way (`basis: 'photograph'`, from `photographed-pressing.json`); the rest are drawn as steel. `pressing.note`
+says which it is. It follows the die of the number, so choosing another die changes the pressing too. `dies.ts` builds the dies from the same drawing: a block for each
 character of the number, one for each line of wording or emblem, and the hollow set or rubber sheet.
-Block sizes, depths and both slopes are estimates. Metal stretch, paint spread and wear are not modelled.
+Block sizes and depths are estimates. Metal stretch, paint spread and wear are not modelled.
 
 `construction.ts` says what each design was made of: leather with nickel numerals, porcelain, tin,
 cardboard, fibreboard, brass, plastic, or pressed or flat metal. The material comes from the design's

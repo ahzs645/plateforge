@@ -13,7 +13,7 @@ export interface LightOptions { /** Direction towards the lamp: right, up, out. 
 
 /** Light that reaches every slope; share of the light mirrored by the surface; how tight that highlight is. */
 const SHINE: Record<Surface, { gloss: number; tight: number; grain?: Grain }> = {
-  paint: { gloss: 0.3, tight: 14 }, porcelain: { gloss: 0.6, tight: 40, grain: 'porcelain' }, leather: { gloss: 0.12, tight: 8, grain: 'leather' }, board: { gloss: 0.03, tight: 6, grain: 'board' }, plastic: { gloss: 0.35, tight: 20 },
+  paint: { gloss: 0.45, tight: 20 }, porcelain: { gloss: 0.6, tight: 40, grain: 'porcelain' }, leather: { gloss: 0.12, tight: 8, grain: 'leather' }, board: { gloss: 0.03, tight: 6, grain: 'board' }, plastic: { gloss: 0.35, tight: 20 },
   aluminum: { gloss: 0.55, tight: 12 }, steel: { gloss: 0.55, tight: 12 }, tin: { gloss: 0.5, tight: 12 }, brass: { gloss: 0.55, tight: 12 }, nickel: { gloss: 0.7, tight: 16 },
 };
 const AMBIENT = 0.3;
@@ -36,7 +36,7 @@ export function lightPlate(layers: readonly Layer[], { from = [-0.42, 0.66, 0.78
     const tile = grain && tiles.get(grain)!;
     // The face, rounded off at the cut edge.
     // Letter edges are only as exact as a pixel; smoothed a little, their slopes do not ripple.
-    const smooth = blur(relief, 0.22).data, shape = new Float32Array(n);
+    const smooth = blur(relief, 0.18).data, shape = new Float32Array(n);
     for (let i = 0; i < n; i++) { const t = Math.min(round, Math.max(0, -outline.data[i])); shape[i] = smooth[i] - (round ? round - Math.sqrt(round * round - (round - t) ** 2) : 0); }
     for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
       const i = y * width + x, a = mask[i] / 255;

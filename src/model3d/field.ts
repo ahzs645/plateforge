@@ -61,25 +61,23 @@ export function sample(field: Field, x: number, y: number): number {
   return (data[i] * (1 - fx) + data[i + 1] * fx) * (1 - fy) + (data[i + width] * (1 - fx) + data[i + width + 1] * fx) * fy;
 }
 
-const ease = (t: number) => t * t * t * (t * (6 * t - 15) + 10);
-
 export interface Relief {
   mask: Mask;
   /** Height of the finished face above the sheet, mm; negative for a groove. */
   depth: number;
-  /** Width of the slope outside the painted edge, mm. The painted shape itself is the flat top. */
+  /** Width of the slope, mm. It begins a fifth of that inside the painted edge: the paint roller also covers the start of the bend. */
   shoulder: number;
   /** 'pressed' slopes down outside the shape; 'domed' rises from its edge towards its middle. */
   profile?: 'pressed' | 'domed';
-  /** Rounds the whole shape by about this much, mm: metal pushed into rubber keeps no sharp edge. */
+  /** How gently the sheet bends, mm (standard deviation). It rounds the whole letter, so edges, corners, narrow strokes and closed centres curve into each other. */
   soft?: number;
 }
 
-/** Two passes of a running average, close to a Gaussian. */
+/** Three passes of a running average, close to a Gaussian of this standard deviation in mm. */
 export function blur({ width, height, scale, data }: Field, radius: number): Field {
-  const n = Math.max(1, Math.round(radius * scale));
+  const n = Math.max(1, Math.round((Math.sqrt(4 * (radius * scale) ** 2 + 1) - 1) / 2));
   let from = data;
-  for (let pass = 0; pass < 2; pass++) for (const [stride, length, lines, next] of [[1, width, height, width], [width, height, width, 1]]) {
+  for (let pass = 0; pass < 3; pass++) for (const [stride, length, lines, next] of [[1, width, height, width], [width, height, width, 1]]) {
     const to = new Float32Array(from.length);
     for (let line = 0; line < lines; line++) {
       const at = (i: number) => from[line * next + Math.min(length - 1, Math.max(0, i)) * stride];
@@ -92,23 +90,24 @@ export function blur({ width, height, scale, data }: Field, radius: number): Fie
   return { width, height, scale, data: from };
 }
 
-/** Combined relief: the highest shape wins, and grooves cut below. */
+/** Combined relief: the highest shape wins, and grooves cut below. Shapes that bend alike are one sheet, and bend together. */
 export function reliefField(reliefs: readonly Relief[], width: number, height: number, scale: number): Field {
-  const data = new Float32Array(width * height);
+  const data = new Float32Array(width * height), sheets = new Map<string, { layer: Float32Array; soft?: number; sunk: boolean }>();
   for (const { mask, depth, shoulder, profile = 'pressed', soft } of reliefs) {
     if (mask.width !== width || mask.height !== height) throw new RangeError('Relief masks must share one raster size');
-    const d = signedDistance(mask).data;
-    let layer: Float32Array = soft ? new Float32Array(data.length) : data;
+    const d = signedDistance(mask).data, sunk = depth < 0, key = `${soft ?? 0}/${sunk}`;
+    if (!sheets.has(key)) sheets.set(key, { layer: new Float32Array(data.length), soft, sunk });
+    const { layer } = sheets.get(key)!;
     for (let i = 0; i < data.length; i++) {
-      // The paint roller covers the flat top and just over its edge, so the slope starts a little inside.
-      const t = profile === 'domed' ? -d[i] / shoulder : 1 - (d[i] + shoulder * 0.12) / shoulder;
+      const t = profile === 'domed' ? -d[i] / shoulder : 0.8 - d[i] / shoulder;
       if (t <= 0) continue;
-      const h = depth * (profile === 'domed' ? Math.sqrt(1 - (1 - Math.min(1, t)) ** 2) : ease(Math.min(1, t)));
-      layer[i] = depth < 0 ? Math.min(layer[i], h) : Math.max(layer[i], h);
+      const h = depth * (profile === 'domed' ? Math.sqrt(1 - (1 - Math.min(1, t)) ** 2) : Math.min(1, t));
+      layer[i] = sunk ? Math.min(layer[i], h) : Math.max(layer[i], h);
     }
-    if (!soft) continue;
-    layer = blur({ width, height, scale, data: layer }, soft).data;
-    for (let i = 0; i < data.length; i++) data[i] = depth < 0 ? Math.min(data[i], layer[i]) : Math.max(data[i], layer[i]);
+  }
+  for (const { layer, soft, sunk } of sheets.values()) {
+    const bent = soft ? blur({ width, height, scale, data: layer }, soft).data : layer;
+    for (let i = 0; i < data.length; i++) data[i] = sunk ? Math.min(data[i], bent[i]) : Math.max(data[i], bent[i]);
   }
   return { width, height, scale, data };
 }

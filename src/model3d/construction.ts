@@ -32,8 +32,8 @@ const ESTIMATE = 'Thickness, relief and the back are typical of the material, no
 const LEATHER: Construction = { material: 'leather', label: 'Leather with metal numerals', thickness: 5, round: 1.6, relief: 0, shoulder: 1, rim: 0, back: 'flat', face: 'leather', reverse: 'leather',
   attached: { thickness: 2.2, round: 0.7, surface: 'nickel' }, note: ESTIMATE };
 const PORCELAIN: Construction = { material: 'porcelain', label: 'Porcelain enamel on steel', thickness: 1.8, round: 0.7, relief: 0.22, shoulder: 0.45, rim: 0.22, back: 'flat', face: 'porcelain', reverse: 'porcelain', note: ESTIMATE };
-/** The slope around a letter fades into the sheet 2.5 to 3.5 mm from the paint on photographs of 1938, 1952, 1955, 1960, 1964 and 1967 plates. */
-const PRESSED: Construction = { material: 'pressed', label: 'Pressed steel, painted', thickness: 0.8, round: 0.2, relief: 1.5, shoulder: 2.6, rim: 1.3, back: 'pressed', face: 'paint', reverse: 'paint', note: ESTIMATE };
+/** The shoulder and its bends fit photographs of 15 plates from 1938 to 1989 (see slopeOf). The relief is by eye: a photograph taken straight on does not show height. */
+const PRESSED: Construction = { material: 'pressed', label: 'Pressed steel, painted', thickness: 0.8, round: 0.2, relief: 2.3, shoulder: 3, rim: 2, back: 'pressed', face: 'paint', reverse: 'paint', note: ESTIMATE };
 const FLAT: Construction = { material: 'flat', label: 'Flat metal, printed', thickness: 0.8, round: 0.2, relief: 0, shoulder: 1, rim: 0, back: 'flat', face: 'paint', reverse: 'aluminum', note: ESTIMATE };
 
 /** The material each plate could be remade in, whatever it was made of. */

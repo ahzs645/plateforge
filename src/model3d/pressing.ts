@@ -3,15 +3,17 @@
  * into either a matching hollow die, which leaves a narrow step with a clear outer edge, or a sheet of
  * rubber, which cannot follow the letter closely and leaves a wide, rounded slope.
  *
- * It follows the die that struck the serial, because that is what the source describes.
+ * It follows the die that struck the serial, because that is what the source describes. Where the source names no
+ * method, the shading on the design's photograph can still show a tight bend or a gentle one (scripts/plate-review/press-edges.py).
  */
 import type { Construction } from './construction';
+import PHOTOGRAPHED from './photographed-pressing.json';
 
 export type PressMethod = 'steel' | 'rubber';
 export interface Pressing {
   method: PressMethod;
-  /** 'recorded': the source names the method. 'result': it describes only how the letters came out. 'unrecorded': neither. 'chosen': the reader's choice. */
-  basis: 'recorded' | 'result' | 'unrecorded' | 'chosen';
+  /** 'recorded': the source names the method. 'result': it describes only how the letters came out. 'photograph': the photographed plate shows it. 'unrecorded': none of these. 'chosen': the reader's choice. */
+  basis: 'recorded' | 'result' | 'photograph' | 'unrecorded' | 'chosen';
   note: string;
   source?: string;
 }
@@ -39,15 +41,30 @@ function acme1979(serial: string): Pressing {
     : { method: 'steel', basis: 'result', note: 'Drawn as pressed between steel dies: this block of ACME plates is described as crisp.', source: ACME };
 }
 
+/** What the photograph of this design shows, for the die that struck it. */
+function photographed(die: string | undefined, format: string | undefined): Pressing | undefined {
+  const [struck, method] = (format && (PHOTOGRAPHED as Record<string, string[]>)[format]) || [];
+  if (!method || struck !== die) return undefined;
+  return method === 'rubber' ? { method, basis: 'photograph', note: 'Drawn as pressed against rubber: the letters bend gently on the photographed plate. How it was pressed is not recorded.' }
+    : { method: 'steel', basis: 'photograph', note: 'Drawn as pressed between steel dies: the letters bend tightly on the photographed plate. How it was pressed is not recorded.' };
+}
+
 /** @param die the serial's die id, as the drawing marks it. */
-export const pressingOf = (die: string | undefined, serial = ''): Pressing =>
-  die === 'bc-acme-1979' ? acme1979(serial) : (die && BY_DIE[die]) || UNRECORDED;
+export function pressingOf(die: string | undefined, serial = '', format?: string): Pressing {
+  const source = die === 'bc-acme-1979' ? acme1979(serial) : (die && BY_DIE[die]) || UNRECORDED;
+  // A passenger serial tells ACME's blocks apart; any other description is of the maker's plates in general.
+  if (source.basis === 'recorded' || (die === 'bc-acme-1979' && source.basis === 'result')) return source;
+  return photographed(die, format) ?? source;
+}
 
 export const chosenPressing = (method: PressMethod): Pressing => ({ method, basis: 'chosen', note: `${method === 'steel' ? STEEL : RUBBER}.` });
 
 /** Sheet pushed up by dies, not moulded or enamelled. */
 export const isPressed = (c: Construction): boolean => c.material === 'pressed' && c.back === 'pressed';
 
-/** The letter's slope for each method: estimates by eye from the source's close-ups, scaled with the relief. */
+/**
+ * How the sheet bends for each method: 0.8 mm between steel dies, 1.5 mm against rubber, for a 3 mm slope. Of the shapes tried,
+ * this one explained most of the shading on photographs of 15 plates from 1938 to 1989.
+ */
 export const slopeOf = (c: Construction, method: PressMethod): { shoulder: number; soft?: number } =>
-  method === 'rubber' ? { shoulder: c.shoulder * 1.5, soft: c.shoulder * 0.32 } : { shoulder: c.shoulder };
+  ({ shoulder: c.shoulder, soft: c.shoulder * (method === 'rubber' ? 0.5 : 0.27) });
