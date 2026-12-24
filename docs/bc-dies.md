@@ -105,7 +105,12 @@ A die here is one maker's setting: its spacing, its separator, the plates it was
 | ACME serial, 1979–81 | 1979–81 serials | `bc-acme-1979` | 2, 4, 8 from photographs, the rest each die’s own |
 | Hi-Signs serial, 1982–85 | 1982–85 serials | `bc-hisigns-1982` | 2, 3, 5 from photographs, the rest each die’s own |
 | Upright serial, 1928–35 | 1928–30 and 1933–35 serials | `bc-straight-1928` | 2, 4, 5, 6, 7, 8 from photographs, the rest each die’s own |
-| Slanted serial, 1924–32 | 1924–27 and 1931–32 serials | `bc-tacey-1924` | 0, 1, 2, 6, 7, 8 from photographs, the rest each die’s own |
+| Slanted serial, 1924–32 | 1924–27 and 1931–32 serials | `bc-tacey-1924` | drawn by hand over photographs |
+| Plain date, 1924 and 1926 | 1924 and 1926 dates | `bc-date-1924`, `bc-date-1926` | drawn by hand over photographs |
+| Date of 1925 | 1925 date | `bc-date-1925` | drawn by hand over photographs |
+| Ball-ended date, 1927–35 | 1927–29 and 1931–35 dates | `bc-date-1927` to `bc-date-1929`, `bc-date-1931` to `bc-date-1935` | drawn by hand over photographs; 1931 keeps its own 3 |
+| Thin date of 1930 | 1930 date | `bc-date-1930` | drawn by hand over photographs |
+| Thin BC of 1923 | 1923 BC | `bc-legend-bc-1923` | drawn by hand over plate 17412 |
 
 For what is known, what is assumed and how the sets were worked out, see [bc-font-sets.md](bc-font-sets.md).
 
@@ -189,7 +194,9 @@ The same photo averaging was run over the 1924–39 passenger pages. The results
   its source-led research replacement is kept separate in the research archive (`docs/research/bc-lettering/refinement-1930-eight/` in `~/Desktop/research`; see [bc-research-dies.md](bc-research-dies.md)).
 - **Separators**: a raised dot on 1930 and 1936–39 plates; a dash on the other years.
 - **Date stamps** (`bc-date-<year>`): the small date was struck with its own dies, which changed from year to year,
-  so each year has its own traced date die rather than a scaled-down serial die.
+  so it is not a scaled-down serial die. The photographs of 1924–35 show four sets, not one a year: a plain one
+  (1924, 1926), 1925's own, a ball-ended one (1927–29, 1931–35) and Thompson's of 1930. Each year used to carry a tracing
+  of its own worn plates; `scripts/plate-review/early-figures.py` now draws the shared figures cleanly.
 - **Layout**: serial, legend and date positions are medians measured over the photographed plates
   (`scripts/trace-bc-dies/layout.py`).
 

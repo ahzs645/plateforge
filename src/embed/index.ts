@@ -8,7 +8,7 @@
  *   setupPlates()                        once per page: @font-face rules and the research lettering
  *   <PlateView plate={…} />              any plate, through its template; redraws as fonts arrive
  *   <PlateDrawing plate={…} />           a B.C. plate embossed by its own 3D shape
- *   samplePlate(region, format)          a stable seeded example for a thumbnail
+ *   samplePlate(region, format)          the photographed plate, or a stable seeded example
  *   gallerySectionsFor / regionSections  the same family → era → design grouping PlateForge's gallery uses
  *   exportPlate(svg, plate, 'svg'|'png') a portable file with its fonts embedded
  *   plateforgeLink(region, format)       the same design in the full editor
@@ -32,12 +32,14 @@ export type { Card, Section } from '../core/gallery';
 export { formatSearchText, gallerySectionsFor } from '../core/gallery';
 export { generatePlate, getFormat, getRegion, getRegions, makePlate, templateFor } from '../core/registry';
 export { createRng } from '../core/random';
+export { caretIn, fitField } from '../core/fit';
 export { buildTimeline, familyOf, formatPeriod, formatsForFamily, regionFamilies, regionSubtypes, statusBadge, stepTimeline } from '../core/timeline';
 export { PlateView } from '../ui/PlateView';
 export { PlateDrawing, whenLit } from '../ui/PlateDrawing';
 export { SpecimenEvidence } from '../ui/SpecimenEvidence';
 export { useResearchDiesVersion } from '../ui/ResearchDiesToggle';
 export { samplePlate } from '../ui/samples';
+export { totemPlate } from '../templates/bc';
 export { download, fileSafe };
 export { researchDiesEnabled, setResearchDiesEnabled } from '../templates/dies/research-dies';
 

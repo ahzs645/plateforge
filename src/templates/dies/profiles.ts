@@ -280,7 +280,13 @@ export const DIE_PROFILES: readonly DieProfile[] = [
     evidence: { status: 'specimen-matched', specimens: [page('2001-2014'), page('2014-2025')],
       notes: `Thinner, crisper strokes than Astrographic; narrow oval bowls with a straight-sided 0, a bent 7 and a short-flagged 1. Letters checked on 098 SJF, 976 SKP and JA7 91L: rounded-rectangle P bowl, spurred J, flat-topped A. The 7's bend and the letter details are set by eye, not fitted. ${lettersNote}` },
   },
-  // 1924–39 date stamps: each year's two date digits were separate small dies, traced per year from photos.
+  {
+    id: 'bc-legend-bc-1923', label: 'Thin BC of 1923',
+    params: { width: 58, stroke: 5.4, curve: 'stadium', tracking: 14, one: 'plain', three: 'round', four: 'closed', seven: 'straight', narrow: 0.45, wide: 1.2 },
+    overrides: {}, allowConstructedFallback: false,
+    evidence: { status: 'specimen-matched', specimens: [page('1918-1923')], notes: 'The tall, thin B and C beside the 1923 serial, drawn over 1923 17-412. No other letters of the set are known.' },
+  },
+  // 1924–39 date stamps. The figures of 1924–35 come from the shared faces in faces.json; those of 1936–39 were traced per year.
   ...Object.entries(BC_DATES).map(([year, glyphs]): DieProfile => ({
     id: `bc-date-${year}`, label: `${year} date stamp`,
     params: { width: 55, stroke: 15, curve: 'stadium', tracking: 8, one: 'plain', three: 'round', four: 'closed', seven: 'straight', narrow: 0.45, wide: 1.2, dash: { width: 22 } },

@@ -59,7 +59,11 @@ Years were struck with their own small figures, which changed separately from th
 
 | Years on the plate | Figures |
 |---|---|
-| 1924–39 | A different small stamp for each year |
+| 1924, 1926 | One plain set |
+| 1925 | Its own, with a waved 2 and 5 |
+| 1927–29, 1931–35 | One set with ball ends; 1931 has a wider 3 |
+| 1930 | Thompson's thin figures |
+| 1936–39 | A different small stamp for each year |
 | 1940–51 | One stacked stamp; the 1951 strip, the 1952 base and the 1953–54 tabs have their own |
 | 1955–62 | Square and narrow, matching the wording. 1961 has a 1 with a foot |
 | 1964–67, and the small 1963 exempt year | Square and wide: flat-sided 6, slanted 4, straight 7 |

@@ -118,13 +118,13 @@ const STEEL_MARKS: Record<1918 | 1920 | 1923, SteelMark> = {
     holes: [...slots([54, 316], [11, 121.5], 24, 6), slot(9.5, 66.5, 5, 24), slot(96.5, 69, 5, 24), ...corners(s1918, 11.5, 15)] },
   1920: { mark: 'monogram', mono: [22.5, 22, 64, 61], year: [54.5, 118, 21.4, 75],
     holes: [...slots([121.5, 321.5], [12.5], 27, 6.5), ...[51, 91.5].flatMap((cy) => [15.3, 97.6].map((cx) => ({ cx, cy, r: 2.2 })))] },
-  1923: { mark: 'letters', year: [60, 119, 21, 80], holes: [...slots([63.6, 296.5], [12.8], 27, 6.5), ...corners(s1923, 12, 13)] },
+  1923: { mark: 'letters', year: [60, 119.2, 22.8, 80], holes: [...slots([63.6, 296.5], [12.8], 27, 6.5), ...corners(s1923, 12, 13)] },
 };
 export function steel(year: number, base: keyof typeof STEEL_MARKS, tab?: Omit<KitPanel, 'role'>): KitRecipe {
   const b = { 1918: s1918, 1920: s1920, 1923: s1923 }[base], m = STEEL_MARKS[base];
   const [x, baseline, cap, maxWidth] = m.year;
   const legends: KitText[] = [{ text: String(base), x, baseline, cap, maxWidth, die: 'bc-block-1918', role: 'year', spread: true }];
-  if (m.mark === 'letters') legends.push({ text: 'BC', x: 62.5, baseline: 85, cap: 63, maxWidth: 79, die: 'bc-legend-1940', role: 'legend', spread: true });
+  if (m.mark === 'letters') legends.push({ text: 'BC', x: 61.9, baseline: 84.3, cap: 62.2, maxWidth: 78.2, die: 'bc-legend-bc-1923', role: 'legend', spread: true });
   return recipe(`early-${year}${tab ? '-tab' : ''}`, `${year}${tab ? ' renewal tab' : ''}`, b, '1918-1923', {
     radius: 10, rim: { inset: 3.4, width: 2.6 }, holeGeometry: m.holes,
     shapes: m.mark === 'frame' ? [{ kind: 'rect', x: 15.5, y: 15.5, width: 77.5, height: 100, rx: 1, strokeWidth: 3 }] : [],

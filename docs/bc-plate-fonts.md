@@ -271,22 +271,22 @@ A plate usually carries more than one alphabet: its number, its wording and its 
 | 1920 · steel (`1920`) | 1 | **1918–23 block dies**: 1920 · 25085 |
 | 1921 · red tab (`1921-tab`) | 2 | **1918–23 block dies**: 1920 · 2082<br>**1919–22 renewal tab figures**: 1921 · 2082 |
 | 1922 · green tab (`1922-tab`) | 2 | **1918–23 block dies**: 1920 · 2082<br>**1919–22 renewal tab figures**: 1922 · 2082 |
-| 1923 · steel (`1923`) | 2 | **1918–23 block dies**: 1923 · 17412<br>**Small capitals, 1924–54**: BC |
-| 1924 (`1924`) | 3 | **bc-date-1924**: -24<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Slanted serial, 1924–32**: 25-610 |
-| 1925 (`1925`) | 3 | **bc-date-1925**: 25<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Slanted serial, 1924–32**: 48-679 |
-| 1926 (`1926`) | 3 | **bc-date-1926**: -26<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Slanted serial, 1924–32**: 20-961 |
-| 1927 (`1927`) | 3 | **bc-date-1927**: 27<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Slanted serial, 1924–32**: 43-332 |
-| 1928 (`1928`) | 3 | **bc-date-1928**: 28<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Upright serial, 1928–35**: 27-582 |
-| 1929 (`1929`) | 3 | **bc-date-1929**: 29<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Upright serial, 1928–35**: 41-311 |
-| 1930 (`1930`) | 3 | **bc-date-1930**: -30<br>**Small capitals, 1930 and 1964–78**: BRITISH COLUMBIA<br>**1930 one-year dies (Thompson)**: 36·349 |
-| 1931 (`1931`) | 3 | **bc-date-1931**: 31<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Slanted serial, 1924–32**: 42-468 |
-| 1932 (`1932`) | 3 | **bc-date-1932**: 32<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Slanted serial, 1924–32**: 23-144 |
-| 1933 (`1933`) | 3 | **bc-date-1933**: 33<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Upright serial, 1928–35**: 21-268 |
-| 1934 (`1934`) | 3 | **bc-date-1934**: 34<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Upright serial, 1928–35**: 55-191 |
-| 1935 (`1935`) | 3 | **bc-date-1935**: 35<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Upright serial, 1928–35**: 56-144 |
-| 1930 · long base (`1930-long`) | 3 | **bc-date-1930**: -30<br>**Small capitals, 1930 and 1964–78**: BRITISH COLUMBIA<br>**1930 one-year dies (Thompson)**: 102·963 |
-| 1931 · long base (`1931-long`) | 3 | **bc-date-1931**: 31<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Slanted serial, 1924–32**: 106-548 |
-| 1935 · long base (`1935-long`) | 3 | **bc-date-1935**: 35<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Upright serial, 1928–35**: 101-830 |
+| 1923 · steel (`1923`) | 2 | **1918–23 block dies**: 1923 · 17412<br>**Thin BC of 1923**: BC |
+| 1924 (`1924`) | 3 | **Plain date, 1924 and 1926**: -24<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Slanted serial, 1924–32**: 25-610 |
+| 1925 (`1925`) | 3 | **Date of 1925**: 25<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Slanted serial, 1924–32**: 48-679 |
+| 1926 (`1926`) | 3 | **Plain date, 1924 and 1926**: -26<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Slanted serial, 1924–32**: 20-961 |
+| 1927 (`1927`) | 3 | **Ball-ended date, 1927–35**: 27<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Slanted serial, 1924–32**: 43-332 |
+| 1928 (`1928`) | 3 | **Ball-ended date, 1927–35**: 28<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Upright serial, 1928–35**: 27-582 |
+| 1929 (`1929`) | 3 | **Ball-ended date, 1927–35**: 29<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Upright serial, 1928–35**: 41-311 |
+| 1930 (`1930`) | 3 | **Thin date of 1930**: -30<br>**Small capitals, 1930 and 1964–78**: BRITISH COLUMBIA<br>**1930 one-year dies (Thompson)**: 36·349 |
+| 1931 (`1931`) | 3 | **Ball-ended date, 1927–35**: 31<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Slanted serial, 1924–32**: 42-468 |
+| 1932 (`1932`) | 3 | **Ball-ended date, 1927–35**: 32<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Slanted serial, 1924–32**: 23-144 |
+| 1933 (`1933`) | 3 | **Ball-ended date, 1927–35**: 33<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Upright serial, 1928–35**: 21-268 |
+| 1934 (`1934`) | 3 | **Ball-ended date, 1927–35**: 34<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Upright serial, 1928–35**: 55-191 |
+| 1935 (`1935`) | 3 | **Ball-ended date, 1927–35**: 35<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Upright serial, 1928–35**: 56-144 |
+| 1930 · long base (`1930-long`) | 3 | **Thin date of 1930**: -30<br>**Small capitals, 1930 and 1964–78**: BRITISH COLUMBIA<br>**1930 one-year dies (Thompson)**: 102·963 |
+| 1931 · long base (`1931-long`) | 3 | **Ball-ended date, 1927–35**: 31<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Slanted serial, 1924–32**: 106-548 |
+| 1935 · long base (`1935-long`) | 3 | **Ball-ended date, 1927–35**: 35<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Upright serial, 1928–35**: 101-830 |
 | 1936 (`1936`) | 3 | **bc-date-1936**: 3 · 6<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Rounded serial, 1936–54**: 88·551 |
 | 1937 (`1937`) | 3 | **bc-date-1937**: 3 · 7<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Rounded serial, 1936–54**: 30·503 |
 | 1938 (`1938`) | 3 | **bc-date-1938**: 3 · 8<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Rounded serial, 1936–54**: 38·466 |
@@ -423,9 +423,9 @@ A plate usually carries more than one alphabet: its number, its wording and its 
 | 1919 Dealer · green tab (`trade-dealer-1919-tab`) | 3 | **1918–23 block dies**: 1918<br>**bc-dealer-1918-wide**: D-936<br>**1919–22 renewal tab figures**: 1919 · D-936 |
 | 1920 Dealer (`trade-dealer-1920`) | 2 | **1918–23 block dies**: 1920<br>**bc-dealer-1918-narrow**: D1884 |
 | 1922 Dealer · green tab (`trade-dealer-1922-tab`) | 3 | **1918–23 block dies**: 1920<br>**bc-dealer-1918-narrow**: D2253<br>**1919–22 renewal tab figures**: 1922 · D2253 |
-| 1923 Dealer (`trade-dealer-1923`) | 3 | **1918–23 block dies**: 1923<br>**Small capitals, 1924–54**: BC<br>**bc-dealer-1918-wide**: D-520 |
-| 1924–33 Dealer (`trade-dealer-1924`) | 3 | **bc-date-1928**: 28<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Upright serial, 1928–35**: D 711  |
-| 1933 Dealer · DX special issue (`trade-dealer-1933-dx`) | 3 | **bc-date-1933**: 33<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Slanted serial, 1924–32**: DX-349 |
+| 1923 Dealer (`trade-dealer-1923`) | 3 | **1918–23 block dies**: 1923<br>**Thin BC of 1923**: BC<br>**bc-dealer-1918-wide**: D-520 |
+| 1924–33 Dealer (`trade-dealer-1924`) | 3 | **Ball-ended date, 1927–35**: 28<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Upright serial, 1928–35**: D 711  |
+| 1933 Dealer · DX special issue (`trade-dealer-1933-dx`) | 3 | **Ball-ended date, 1927–35**: 33<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Slanted serial, 1924–32**: DX-349 |
 | 1936–39 Dealer (`trade-dealer-1936`) | 3 | **bc-date-1938**: 3 · 8<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Rounded serial, 1936–54**: D‒108 |
 | 1940–54 Dealer (`trade-dealer-1940`) | 3 | **Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Stacked year · 1940–51**: 4 · 6<br>**Rounded serial, 1936–54**: D·499 |
 | 1952 Dealer · totem (`trade-dealer-1952`) | 3 | **Small capitals, 1924–54**: BRITISH COLUMBIA<br>**1952 base year**: 52<br>**Rounded serial, 1936–54**: D·851 |
@@ -577,7 +577,7 @@ A plate usually carries more than one alphabet: its number, its wording and its 
 | Victoria 1913 · hired vehicle (`official-victoria-1913`) | 2 | **Municipal letter stamps, square-shouldered, heavy**: L · I · C. · V · E · H. · C · T …<br>**City of Victoria 1913 porcelain figures**: 168 |
 | 1924 · foreign touring F (`official-foreign-1924`) | 2 | **Slanted serial, 1924–32**: -24 · F·107<br>**Small capitals, 1924–54**: BRITISH COLUMBIA |
 | 1930 · doctor 19-000 (`official-doctor-1930`) | 2 | **Upright serial, 1928–35**: -30 · 19-033<br>**Small capitals, 1924–54**: BRITISH COLUMBIA |
-| 1931–35 · doctor 19-000 (`official-doctor-1931`) | 3 | **bc-date-1931**: 31<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Slanted serial, 1924–32**: 19-067 |
+| 1931–35 · doctor 19-000 (`official-doctor-1931`) | 3 | **Ball-ended date, 1927–35**: 31<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Slanted serial, 1924–32**: 19-067 |
 | 1936–37 · doctor 19-000 (`official-doctor-1936`) | 2 | **Rounded serial, 1936–54**: 3 · 6 · 19-193<br>**Small capitals, 1924–54**: BRITISH COLUMBIA |
 | 1938–39 · doctor PN (`official-doctor-pn-1938`) | 2 | **Rounded serial, 1936–54**: 3 · 9 · PN·175<br>**Small capitals, 1924–54**: BRITISH COLUMBIA |
 | 1940–43 · doctor PN (`official-doctor-pn-1940`) | 3 | **Stacked year · 1940–51**: 4 · 1<br>**Small capitals, 1924–54**: BRITISH COLUMBIA<br>**Rounded serial, 1936–54**: PN·477 |

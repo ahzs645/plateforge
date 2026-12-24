@@ -1,7 +1,7 @@
 import {useState, type ComponentType} from 'react';
 import {InfoDialog, type InfoDialogProps} from './InfoDialog';
 import {SpecimenOverlay} from './SpecimenOverlay';
-import type {PlateFormat, PlateSpecimen, Region} from '../core/types';
+import type {Parts, PlateFormat, PlateSpecimen, Region} from '../core/types';
 import './specimens.css';
 
 const views = {
@@ -15,11 +15,12 @@ type PhotoView = keyof typeof views;
  * The same photograph and provenance in the editor and any embedding host. What is known of the photograph
  * waits behind an "i"; `Info` lets a host open it in a dialog of its own.
  */
-export function SpecimenEvidence({format, region, specimenId, onUse, Info = InfoDialog}: {format: PlateFormat; region?: Region; specimenId?: string | null; onUse(specimen: PlateSpecimen): void; Info?: ComponentType<InfoDialogProps>}) {
+export function SpecimenEvidence({format, region, specimenId, parts, onUse, Info = InfoDialog}: {format: PlateFormat; /** What the plate shows now: the button to copy the photograph goes once it matches. */ parts?: Parts; region?: Region; specimenId?: string | null; onUse(specimen: PlateSpecimen): void; Info?: ComponentType<InfoDialogProps>}) {
   const [selection, setSelection] = useState<string | undefined>(specimenId ?? undefined);
   const [view, setView] = useState<PhotoView>('rectified');
   if (!format.specimens?.length) return null;
   const specimen = format.specimens.find(item => item.id === selection) ?? format.specimens[0];
+  const shown = parts && Object.entries(specimen.parts).every(([key, value]) => parts[key] === value);
   const registered = Boolean(region && specimen.corners);
   return <section className="plate-specimens" aria-label="Photographed specimens">
     <div className="plate-specimens__head">
@@ -55,7 +56,7 @@ export function SpecimenEvidence({format, region, specimenId, onUse, Info = Info
         </a>}
         <figcaption><a href={specimen.image} target="_blank" rel="noreferrer">{specimen.title} · open original photograph</a></figcaption>
       </figure>
-      <button type="button" className="plate-specimens__use" onClick={() => onUse(specimen)}>Use photographed example</button>
+      {!shown && <button type="button" className="plate-specimens__use" onClick={() => onUse(specimen)}>Use photographed example</button>}
     </article>
   </section>;
 }

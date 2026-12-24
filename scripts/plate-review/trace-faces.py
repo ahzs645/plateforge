@@ -38,6 +38,8 @@ SERIALS = json.loads((HERE/'serial-photos.json').read_text())
 SERIALS = set(SERIALS) | {d for v in SERIALS.values() for d in v.get('early', {}).get('dies', [])}
 # So are the Oakalla serials, by trace-oakalla.py, at the full size of its photographs; trace-years.py draws the year figures.
 SERIALS |= {n for f in ('serial-oakalla', 'serial-oakalla-small') for n in (f, *LIBRARY[f]['own'])} | {*json.loads((HERE/'year-photos.json').read_text())} - {'legend-1955', 'legend-1964'}
+# early-figures.py draws these by hand; the slanted serial's other figures stay as they were traced.
+SERIALS |= {'serial-tacey-1924', 'date-plain-1924', 'date-1925', 'date-ball-1927', 'date-thompson-1930', 'bc-date-1931', 'legend-bc-1923'}
 # `add` keeps the outlines already in the library and only fills in faces and dies that have none.
 KEPT = {k: v for k, v in (json.loads(OUT.read_text()) if OUT.exists() else {}).items() if ADD or k in SERIALS}
 

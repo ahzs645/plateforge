@@ -11,8 +11,8 @@
   "inputs": {
     "sourceTree": {
       "algorithm": "SHA-256 of JSON [relative path, file SHA-256] pairs sorted by path traversal",
-      "files": 545,
-      "sha256": "960b3b602c47ba5745588a148cd96a483f53b7b9a15d4c17519ca5249a7bf33a"
+      "files": 557,
+      "sha256": "c0e292a1d0289735d8c56f130d4bfe7c18288187ea64a310c136cec712844e80"
     },
     "registrySha256": "3929f31db1a126911f58e943960c36286935b0a5442f03142b140bf531793743",
     "scriptSha256": "0674cc39699deed9899f28250a304f2a22bab7c7b7aada3facd1cb835abd2724",
@@ -26,9 +26,9 @@
     "totalCases": 773,
     "sampledGlyphOccurrences": 20288,
     "sampledNonWhitespace": 19683,
-    "research": 1020,
-    "profileOverride": 17512,
-    "constructed": 1151,
+    "research": 952,
+    "profileOverride": 17584,
+    "constructed": 1147,
     "unlabelled": 0,
     "separateArtworkCharacters": 125,
     "structuralErrors": 0,
@@ -203,6 +203,13 @@
       "1904-leather-3432",
       "1904-leather-4189",
       "1908-porcelain",
+      "1924",
+      "1925",
+      "1926",
+      "1927",
+      "1931",
+      "1932",
+      "1931-long",
       "sample-1951-strip",
       "souvenir-1970-expo",
       "sample-flag",
@@ -356,6 +363,7 @@
       "official-victoria-1913",
       "official-foreign-1924",
       "official-doctor-1930",
+      "official-doctor-1931",
       "official-doctor-1936",
       "official-doctor-pn-1938",
       "official-pw-1938",
@@ -541,6 +549,8 @@
       "bicycle-cranbrook-1953",
       "bicycle-oak-bay-hex-1949",
       "trade-dealer-1914",
+      "trade-dealer-1924",
+      "trade-dealer-1933-dx",
       "trade-dealer-1964",
       "trade-dealer-1965",
       "trade-dealer-flag-slogan",
@@ -582,14 +592,12 @@
       "1919-cardboard",
       "1921-tab",
       "1922-tab",
-      "1926",
       "1936",
       "sample-1951-strip",
       "sample-1973",
       "sample-1979",
       "prototype-super-natural",
       "prototype-dogwood",
-      "commercial-1924",
       "commercial-1936",
       "commercial-1973",
       "commercial-1976",
@@ -764,72 +772,6 @@
       "reviewReady": true,
       "glyphs": "25"
     },
-    "refinement-1924-1939/1924-date": {
-      "title": "B.C. 1924 date smooth role / 1924",
-      "role": "date",
-      "reviewReady": true,
-      "glyphs": "-24"
-    },
-    "refinement-1924-1939/1925-date": {
-      "title": "B.C. 1925 date smooth role / 1925",
-      "role": "date",
-      "reviewReady": true,
-      "glyphs": "25"
-    },
-    "refinement-1924-1939/1927-date": {
-      "title": "B.C. 1927 date smooth role / 1927",
-      "role": "date",
-      "reviewReady": true,
-      "glyphs": "27"
-    },
-    "refinement-1924-1939/1928-date": {
-      "title": "B.C. 1928 date smooth role / 1928",
-      "role": "date",
-      "reviewReady": true,
-      "glyphs": "28"
-    },
-    "refinement-1924-1939/1929-date": {
-      "title": "B.C. 1929 date smooth role / 1929",
-      "role": "date",
-      "reviewReady": true,
-      "glyphs": "29"
-    },
-    "refinement-1924-1939/1930-date": {
-      "title": "B.C. 1930 date smooth role / 1930",
-      "role": "date",
-      "reviewReady": true,
-      "glyphs": "-03"
-    },
-    "refinement-1924-1939/1931-date": {
-      "title": "B.C. 1931 date smooth role / 1931",
-      "role": "date",
-      "reviewReady": true,
-      "glyphs": "13"
-    },
-    "refinement-1924-1939/1932-date": {
-      "title": "B.C. 1932 date smooth role / 1932",
-      "role": "date",
-      "reviewReady": true,
-      "glyphs": "23"
-    },
-    "refinement-1924-1939/1933-date": {
-      "title": "B.C. 1933 date smooth role / 1933",
-      "role": "date",
-      "reviewReady": true,
-      "glyphs": "3"
-    },
-    "refinement-1924-1939/1934-date": {
-      "title": "B.C. 1934 date smooth role / 1934",
-      "role": "date",
-      "reviewReady": true,
-      "glyphs": "34"
-    },
-    "refinement-1924-1939/1935-date": {
-      "title": "B.C. 1935 date smooth role / 1935",
-      "role": "date",
-      "reviewReady": true,
-      "glyphs": "35"
-    },
     "refinement-1924-1939/1936-date": {
       "title": "B.C. 1936 date smooth role / 1936",
       "role": "date",
@@ -853,12 +795,6 @@
       "role": "date",
       "reviewReady": true,
       "glyphs": "39"
-    },
-    "refinement-1924-1939/slant-serial": {
-      "title": "B.C. slant serial smooth role / 1924, 1925, 1926, 1927, 1931, 1932",
-      "role": "serial",
-      "reviewReady": true,
-      "glyphs": "-0123456789"
     },
     "refinement-1924-1939/slim-serial": {
       "title": "B.C. slim serial smooth role / 1936, 1937, 1938, 1939",
@@ -2459,7 +2395,7 @@
             "url": "https://www.bcpl8s.ca/Passenger-1924-1929.html"
           }
         ],
-        "notes": "The 1924 date digits, traced from averaged photos of that year's plates; they differ from the serial dies."
+        "notes": "Plain date, 1924 and 1926: 246- are drawn from the median of all their photographs, shared by bc-date-1924, bc-date-1926. The 1924 date digits, traced from averaged photos of that year's plates; they differ from the serial dies."
       }
     },
     "bc-date-1925": {
@@ -2473,7 +2409,7 @@
             "url": "https://www.bcpl8s.ca/Passenger-1924-1929.html"
           }
         ],
-        "notes": "The 1925 date digits, traced from averaged photos of that year's plates; they differ from the serial dies."
+        "notes": "Date of 1925: 25 are drawn from the median of all their photographs. The 1925 date digits, traced from averaged photos of that year's plates; they differ from the serial dies."
       }
     },
     "bc-date-1926": {
@@ -2487,7 +2423,7 @@
             "url": "https://www.bcpl8s.ca/Passenger-1924-1929.html"
           }
         ],
-        "notes": "The 1926 date digits, traced from averaged photos of that year's plates; they differ from the serial dies."
+        "notes": "Plain date, 1924 and 1926: 246- are drawn from the median of all their photographs, shared by bc-date-1924, bc-date-1926. The 1926 date digits, traced from averaged photos of that year's plates; they differ from the serial dies."
       }
     },
     "bc-date-1927": {
@@ -2501,7 +2437,7 @@
             "url": "https://www.bcpl8s.ca/Passenger-1924-1929.html"
           }
         ],
-        "notes": "The 1927 date digits, traced from averaged photos of that year's plates; they differ from the serial dies."
+        "notes": "Ball-ended date, 1927–35: 12345789 are drawn from the median of all their photographs, shared by bc-date-1927, bc-date-1928, bc-date-1929, bc-date-1931, bc-date-1932, bc-date-1933, bc-date-1934, bc-date-1935. The 1927 date digits, traced from averaged photos of that year's plates; they differ from the serial dies."
       }
     },
     "bc-date-1928": {
@@ -2515,7 +2451,7 @@
             "url": "https://www.bcpl8s.ca/Passenger-1924-1929.html"
           }
         ],
-        "notes": "The 1928 date digits, traced from averaged photos of that year's plates; they differ from the serial dies."
+        "notes": "Ball-ended date, 1927–35: 12345789 are drawn from the median of all their photographs, shared by bc-date-1927, bc-date-1928, bc-date-1929, bc-date-1931, bc-date-1932, bc-date-1933, bc-date-1934, bc-date-1935. The 1928 date digits, traced from averaged photos of that year's plates; they differ from the serial dies."
       }
     },
     "bc-date-1929": {
@@ -2529,7 +2465,7 @@
             "url": "https://www.bcpl8s.ca/Passenger-1924-1929.html"
           }
         ],
-        "notes": "The 1929 date digits, traced from averaged photos of that year's plates; they differ from the serial dies."
+        "notes": "Ball-ended date, 1927–35: 12345789 are drawn from the median of all their photographs, shared by bc-date-1927, bc-date-1928, bc-date-1929, bc-date-1931, bc-date-1932, bc-date-1933, bc-date-1934, bc-date-1935. The 1929 date digits, traced from averaged photos of that year's plates; they differ from the serial dies."
       }
     },
     "bc-date-1930": {
@@ -2543,7 +2479,7 @@
             "url": "https://www.bcpl8s.ca/Passenger-1930.html"
           }
         ],
-        "notes": "The 1930 date digits, traced from averaged photos of that year's plates; they differ from the serial dies."
+        "notes": "Thin date of 1930: 03- are drawn from the median of all their photographs. The 1930 date digits, traced from averaged photos of that year's plates; they differ from the serial dies."
       }
     },
     "bc-date-1931": {
@@ -2557,7 +2493,7 @@
             "url": "https://www.bcpl8s.ca/Passenger-1931-1935.html"
           }
         ],
-        "notes": "The 1931 date digits, traced from averaged photos of that year's plates; they differ from the serial dies."
+        "notes": "Ball-ended date, 1927–35: 12345789 are drawn from the median of all their photographs, shared by bc-date-1927, bc-date-1928, bc-date-1929, bc-date-1931, bc-date-1932, bc-date-1933, bc-date-1934, bc-date-1935. The 1931 date digits, traced from averaged photos of that year's plates; they differ from the serial dies."
       }
     },
     "bc-date-1932": {
@@ -2571,7 +2507,7 @@
             "url": "https://www.bcpl8s.ca/Passenger-1931-1935.html"
           }
         ],
-        "notes": "The 1932 date digits, traced from averaged photos of that year's plates; they differ from the serial dies."
+        "notes": "Ball-ended date, 1927–35: 12345789 are drawn from the median of all their photographs, shared by bc-date-1927, bc-date-1928, bc-date-1929, bc-date-1931, bc-date-1932, bc-date-1933, bc-date-1934, bc-date-1935. The 1932 date digits, traced from averaged photos of that year's plates; they differ from the serial dies."
       }
     },
     "bc-date-1933": {
@@ -2585,7 +2521,7 @@
             "url": "https://www.bcpl8s.ca/Passenger-1931-1935.html"
           }
         ],
-        "notes": "The 1933 date digits, traced from averaged photos of that year's plates; they differ from the serial dies."
+        "notes": "Ball-ended date, 1927–35: 12345789 are drawn from the median of all their photographs, shared by bc-date-1927, bc-date-1928, bc-date-1929, bc-date-1931, bc-date-1932, bc-date-1933, bc-date-1934, bc-date-1935. The 1933 date digits, traced from averaged photos of that year's plates; they differ from the serial dies."
       }
     },
     "bc-date-1934": {
@@ -2599,7 +2535,7 @@
             "url": "https://www.bcpl8s.ca/Passenger-1931-1935.html"
           }
         ],
-        "notes": "The 1934 date digits, traced from averaged photos of that year's plates; they differ from the serial dies."
+        "notes": "Ball-ended date, 1927–35: 12345789 are drawn from the median of all their photographs, shared by bc-date-1927, bc-date-1928, bc-date-1929, bc-date-1931, bc-date-1932, bc-date-1933, bc-date-1934, bc-date-1935. The 1934 date digits, traced from averaged photos of that year's plates; they differ from the serial dies."
       }
     },
     "bc-date-1935": {
@@ -2613,7 +2549,7 @@
             "url": "https://www.bcpl8s.ca/Passenger-1931-1935.html"
           }
         ],
-        "notes": "The 1935 date digits, traced from averaged photos of that year's plates; they differ from the serial dies."
+        "notes": "Ball-ended date, 1927–35: 12345789 are drawn from the median of all their photographs, shared by bc-date-1927, bc-date-1928, bc-date-1929, bc-date-1931, bc-date-1932, bc-date-1933, bc-date-1934, bc-date-1935. The 1935 date digits, traced from averaged photos of that year's plates; they differ from the serial dies."
       }
     },
     "bc-date-1936": {
@@ -3138,6 +3074,20 @@
         "notes": "Small capitals, 1978–85: ABCEFHILMNORSTU are drawn from the median of all their photographs, shared by bc-legend-acme, bc-class-1979. Lighter, slightly condensed caps with wide letter spacing (1978 NNN-057, 1979 bases)."
       }
     },
+    "bc-legend-bc-1923": {
+      "label": "Thin BC of 1923",
+      "maker": null,
+      "evidence": {
+        "status": "specimen-matched",
+        "specimens": [
+          {
+            "title": "BCpl8s · Passenger 1918–1923",
+            "url": "https://www.bcpl8s.ca/Passenger-1918-1923.html"
+          }
+        ],
+        "notes": "Thin BC of 1923: BC are drawn from the median of all their photographs. The tall, thin B and C beside the 1923 serial, drawn over 1923 17-412. No other letters of the set are known."
+      }
+    },
     "bc-legend-condensed": {
       "label": "Legend · condensed sans",
       "maker": null,
@@ -3643,7 +3593,7 @@
             "url": "https://www.bcpl8s.ca/Passenger-1931-1935.html"
           }
         ],
-        "notes": "Slanted serial, 1924–32: 012678 are drawn from the median of all their photographs. Traced from averaged photos of 1924–27 and 1931–32 plates (4–15 samples per digit). Slanted rounded numerals used 1924–27 and again in 1931 (1924 25-610)."
+        "notes": "Slanted serial, 1924–32: 0123456789- are drawn from the median of all their photographs. Traced from averaged photos of 1924–27 and 1931–32 plates (4–15 samples per digit). Slanted rounded numerals used 1924–27 and again in 1931 (1924 25-610)."
       }
     },
     "bc-tacey-1936": {
@@ -22881,7 +22831,7 @@
         {
           "role": "legend",
           "serial": false,
-          "die": "bc-legend-1940",
+          "die": "bc-legend-bc-1923",
           "text": "BC",
           "fit": "reduced",
           "glyphs": [
@@ -22889,14 +22839,14 @@
               "character": "B",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "34aefc2e3f6bfee03a025c5e1309694dd78a4c14853124fe3cd93567a42693b1",
+              "outlineSha256": "39fd0911c902bf8d364571c01b323ac6c5d2db3085bd1e4fe37a2b29532426aa",
               "index": 0
             },
             {
               "character": "C",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "dd8b1817a8edcedcd534afb0cf67ca54728f48eae07c8543e58e44f5153b4370",
+              "outlineSha256": "c488e767fc7a4588c4ee03c5d6c78e4dc137199c48bbdf2e9d85559c09ea47e1",
               "index": 1
             }
           ]
@@ -22979,8 +22929,8 @@
         "bc-tacey-1924"
       ],
       "counts": {
-        "research": 6,
-        "profileOverride": 17,
+        "research": 0,
+        "profileOverride": 23,
         "constructed": 0,
         "unlabelled": 0,
         "whitespace": 1
@@ -22995,26 +22945,23 @@
           "glyphs": [
             {
               "character": "-",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1924-date",
-              "outlineSha256": "da44e9fd2b6e03254f560425399334eeb354bcd7bc0ef1c626f6df7373791a06",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "dd0440708e0dcf514cd236745c078831817dec87730da6abb69359bc15e86f48",
               "index": 0
             },
             {
               "character": "2",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1924-date",
-              "outlineSha256": "31f837e6c4e85c607b7f1d33dfd58e44383d619e480f61b9b45379f80cc34349",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "1da76edcdc422e718897c29a4a6bbfdc6b9ee21f46f9144a0e155218ff369e4b",
               "index": 1
             },
             {
               "character": "4",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1924-date",
-              "outlineSha256": "87434402a1e7e0f287c13ab50f00145ac8a86116aa5f76573e0e3f9de647ed20",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "752feaf8d172f7853892577646e1de45361e3f5805fc212f90ffe4f9605f9afa",
               "index": 2
             }
           ]
@@ -23151,38 +23098,35 @@
               "character": "8",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "7537efd8a8c5cdc79c181d32cd6324425fbc26a4563441c171dea955932c69c3",
+              "outlineSha256": "455145001eaf069087d0816a9b2ddc4b34294b91ae9f014ec26e6ddb91296bdf",
               "index": 0
             },
             {
               "character": "-",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "dd4d23f3d32d4e0a77f7da8cf5a322b1b1db28dbc9a08bd23c6ec4ecb9e27bce",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ecffd8700ae455af1732bb4b0ce768ef12beb3279924db65e3510f1b7bb46760",
               "index": 1
             },
             {
               "character": "7",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "75074ca4d9f7db007987d87a5bfc1744405579c2bde083f2b160c82e39a3378c",
+              "outlineSha256": "4a55bb3b06865d3d5c7b74964aa314b9b29729924172200352dbe2b85d2a2830",
               "index": 2
             },
             {
               "character": "9",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "a91cbb80511030715d5522e9c876f108ec347b362e977d06051378b556ade2db",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "4eddf356342c2eaabe3575ad5273a090f2fd52918fcd5916f07cc3b88c58f055",
               "index": 3
             },
             {
               "character": "4",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "250469f481c0818dbadaebe2df60f4f62df41e5ca712562c5345a3deef9c3482",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "014c13e7f175118f242b0514f2ca85171a051dcbaa4d0b84d19fc40cdd4b76c3",
               "index": 4
             }
           ]
@@ -23216,8 +23160,8 @@
         "bc-tacey-1924"
       ],
       "counts": {
-        "research": 7,
-        "profileOverride": 16,
+        "research": 0,
+        "profileOverride": 23,
         "constructed": 0,
         "unlabelled": 0,
         "whitespace": 1
@@ -23228,22 +23172,20 @@
           "serial": false,
           "die": "bc-date-1925",
           "text": "25",
-          "fit": "reduced",
+          "fit": "natural",
           "glyphs": [
             {
               "character": "2",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1925-date",
-              "outlineSha256": "957dfbcb29be049f5fc3280a687b5d6e1da90e9e7ef6d57d3561d05517f7d21c",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "8f4a76c99a611c1bf7e035aa0998231812391c192aed0ca0e92104212e20d84e",
               "index": 0
             },
             {
               "character": "5",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1925-date",
-              "outlineSha256": "aabb49256a8cafc04a31017ecf0badd43b95400f50c8afa1cd6c34a5c5fb31e4",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "4bb6ed7aac0ce82593e8552801b32c297e291b08e389cb9b7e588db7a77c1e26",
               "index": 1
             }
           ]
@@ -23380,47 +23322,42 @@
               "character": "2",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "1fd3ab96ffbeb31b9874269bf2f4709e1e38aea09ecfcf05427ef3c834c6c38f",
+              "outlineSha256": "95b725247f17c00e9b244c1fd0999c1b35bcd5d613e1d899a518265bcd6b2d55",
               "index": 0
             },
             {
               "character": "3",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "aa9b2a54d19d6a55a0315c0780ef228908ae4402771c084d697ca6bffa116ea6",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "6c869d02142dd511ee13e8df4941bff9af0af78fc776d8350b034b7b4864fd2e",
               "index": 1
             },
             {
               "character": "-",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "dd4d23f3d32d4e0a77f7da8cf5a322b1b1db28dbc9a08bd23c6ec4ecb9e27bce",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ecffd8700ae455af1732bb4b0ce768ef12beb3279924db65e3510f1b7bb46760",
               "index": 2
             },
             {
               "character": "9",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "a91cbb80511030715d5522e9c876f108ec347b362e977d06051378b556ade2db",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "4eddf356342c2eaabe3575ad5273a090f2fd52918fcd5916f07cc3b88c58f055",
               "index": 3
             },
             {
               "character": "3",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "aa9b2a54d19d6a55a0315c0780ef228908ae4402771c084d697ca6bffa116ea6",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "6c869d02142dd511ee13e8df4941bff9af0af78fc776d8350b034b7b4864fd2e",
               "index": 4
             },
             {
               "character": "9",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "a91cbb80511030715d5522e9c876f108ec347b362e977d06051378b556ade2db",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "4eddf356342c2eaabe3575ad5273a090f2fd52918fcd5916f07cc3b88c58f055",
               "index": 5
             }
           ]
@@ -23454,9 +23391,9 @@
         "bc-tacey-1924"
       ],
       "counts": {
-        "research": 4,
-        "profileOverride": 19,
-        "constructed": 1,
+        "research": 0,
+        "profileOverride": 24,
+        "constructed": 0,
         "unlabelled": 0,
         "whitespace": 1
       },
@@ -23470,23 +23407,23 @@
           "glyphs": [
             {
               "character": "-",
-              "provenance": "constructed",
+              "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "4a8085e559e10e6ec335ed71442a61d7f9a55eabe0c4b16a2722736eb6e365cd",
+              "outlineSha256": "dd0440708e0dcf514cd236745c078831817dec87730da6abb69359bc15e86f48",
               "index": 0
             },
             {
               "character": "2",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "7458c41e551b92f607f2196593d307da9309df94131324f58b3650316dca8c57",
+              "outlineSha256": "1da76edcdc422e718897c29a4a6bbfdc6b9ee21f46f9144a0e155218ff369e4b",
               "index": 1
             },
             {
               "character": "6",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "c66882d709c2d4c10719ba59dfd0f6ec0983c6babcd719da3e288c68da38f687",
+              "outlineSha256": "1885f2d946b27d40f3b0039bfc062d63ec60cc0c74b5826daa0d85ed8bad8d76",
               "index": 2
             }
           ]
@@ -23621,48 +23558,44 @@
           "glyphs": [
             {
               "character": "5",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "e18925ab1e4283dbcb110ee77c2c4c3d3d0b7de23299cc8db4e5609fa97bd6ab",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "953eaeb7ba6e74e85acec63a8073c41611d34be0de20e537c2b6465e4238e358",
               "index": 0
             },
             {
               "character": "8",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "7537efd8a8c5cdc79c181d32cd6324425fbc26a4563441c171dea955932c69c3",
+              "outlineSha256": "455145001eaf069087d0816a9b2ddc4b34294b91ae9f014ec26e6ddb91296bdf",
               "index": 1
             },
             {
               "character": "-",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "dd4d23f3d32d4e0a77f7da8cf5a322b1b1db28dbc9a08bd23c6ec4ecb9e27bce",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ecffd8700ae455af1732bb4b0ce768ef12beb3279924db65e3510f1b7bb46760",
               "index": 2
             },
             {
               "character": "1",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "ae0289cc725ca6dcb8a800b1ebd94fb47f2ed752eaa0dd8af4e063a4574abf34",
+              "outlineSha256": "e162bc74358f9d809301a6fc5505c15e60eec1ad12068dd0ac8eccd7076f48ee",
               "index": 3
             },
             {
               "character": "5",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "e18925ab1e4283dbcb110ee77c2c4c3d3d0b7de23299cc8db4e5609fa97bd6ab",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "953eaeb7ba6e74e85acec63a8073c41611d34be0de20e537c2b6465e4238e358",
               "index": 4
             },
             {
               "character": "9",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "a91cbb80511030715d5522e9c876f108ec347b362e977d06051378b556ade2db",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "4eddf356342c2eaabe3575ad5273a090f2fd52918fcd5916f07cc3b88c58f055",
               "index": 5
             }
           ]
@@ -23696,8 +23629,8 @@
         "bc-tacey-1924"
       ],
       "counts": {
-        "research": 5,
-        "profileOverride": 18,
+        "research": 0,
+        "profileOverride": 23,
         "constructed": 0,
         "unlabelled": 0,
         "whitespace": 1
@@ -23712,18 +23645,16 @@
           "glyphs": [
             {
               "character": "2",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1927-date",
-              "outlineSha256": "9f63d6983afc306586e9758a9e57dbcff21261f5ddbf9c17c9a37f290f0621ba",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "b7cf896b27a7473cd67777a86645b5d742af78ee29a106b6e5761652ab828ef4",
               "index": 0
             },
             {
               "character": "7",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1927-date",
-              "outlineSha256": "d6f2879b2bf8cbdac0b015a3ccdd036443f7ab35f3148fac2a7190776e0fbcaf",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "eec0d9f3f4c8cc1548c14a4fac50f4888fef9b82679f6df3deabe4df08553bce",
               "index": 1
             }
           ]
@@ -23858,47 +23789,44 @@
           "glyphs": [
             {
               "character": "3",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "aa9b2a54d19d6a55a0315c0780ef228908ae4402771c084d697ca6bffa116ea6",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "6c869d02142dd511ee13e8df4941bff9af0af78fc776d8350b034b7b4864fd2e",
               "index": 0
             },
             {
               "character": "1",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "ae0289cc725ca6dcb8a800b1ebd94fb47f2ed752eaa0dd8af4e063a4574abf34",
+              "outlineSha256": "e162bc74358f9d809301a6fc5505c15e60eec1ad12068dd0ac8eccd7076f48ee",
               "index": 1
             },
             {
               "character": "-",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "dd4d23f3d32d4e0a77f7da8cf5a322b1b1db28dbc9a08bd23c6ec4ecb9e27bce",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ecffd8700ae455af1732bb4b0ce768ef12beb3279924db65e3510f1b7bb46760",
               "index": 2
             },
             {
               "character": "7",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "75074ca4d9f7db007987d87a5bfc1744405579c2bde083f2b160c82e39a3378c",
+              "outlineSha256": "4a55bb3b06865d3d5c7b74964aa314b9b29729924172200352dbe2b85d2a2830",
               "index": 3
             },
             {
               "character": "9",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "a91cbb80511030715d5522e9c876f108ec347b362e977d06051378b556ade2db",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "4eddf356342c2eaabe3575ad5273a090f2fd52918fcd5916f07cc3b88c58f055",
               "index": 4
             },
             {
               "character": "6",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "324037b3d345ccd8292d30ab8100abf96a421b141348065ddcf7f8d2fd3579ff",
+              "outlineSha256": "9f3d3245d30d23ceaf3979d7a66651070d8dfccaed1c0dd0322d73b0d39c12f5",
               "index": 5
             }
           ]
@@ -23932,8 +23860,8 @@
         "bc-straight-1928"
       ],
       "counts": {
-        "research": 5,
-        "profileOverride": 18,
+        "research": 3,
+        "profileOverride": 20,
         "constructed": 0,
         "unlabelled": 0,
         "whitespace": 1
@@ -23948,18 +23876,16 @@
           "glyphs": [
             {
               "character": "2",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1928-date",
-              "outlineSha256": "eec1b9e00833983b605a7bb1ddbb4684bce97d5a3445bc515d71161a511fa7e7",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "b7cf896b27a7473cd67777a86645b5d742af78ee29a106b6e5761652ab828ef4",
               "index": 0
             },
             {
               "character": "8",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1928-date",
-              "outlineSha256": "e3e7cb02861080d30fde811c6423f694a8ea5867b6d7542c74e54e14ea3628f1",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "271b8b905b5a8e7d0d3477271df39ad62949d4f0163bba4b7f33dfc53bc5e16a",
               "index": 1
             }
           ]
@@ -24168,8 +24094,8 @@
         "bc-straight-1928"
       ],
       "counts": {
-        "research": 6,
-        "profileOverride": 17,
+        "research": 4,
+        "profileOverride": 19,
         "constructed": 0,
         "unlabelled": 0,
         "whitespace": 1
@@ -24184,18 +24110,16 @@
           "glyphs": [
             {
               "character": "2",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1929-date",
-              "outlineSha256": "a9866af2e4dc54af42eafa6fa40a385ab08bb9b103cb549cc22db3f459967107",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "b7cf896b27a7473cd67777a86645b5d742af78ee29a106b6e5761652ab828ef4",
               "index": 0
             },
             {
               "character": "9",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1929-date",
-              "outlineSha256": "6b43ea621834720077d38571baf559808692e85d5333d3fc0b878940ef36d38a",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "dfc5cd97f6ec0ad91bbfc3d26260858e83688fbc4639af2185d19fd560409dd0",
               "index": 1
             }
           ]
@@ -24405,8 +24329,8 @@
         "bc-thompson-1930"
       ],
       "counts": {
-        "research": 9,
-        "profileOverride": 15,
+        "research": 6,
+        "profileOverride": 18,
         "constructed": 0,
         "unlabelled": 0,
         "whitespace": 1
@@ -24421,26 +24345,23 @@
           "glyphs": [
             {
               "character": "-",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1930-date",
-              "outlineSha256": "bfc1d309e14a8be2b4425fa78d7c784a473af8725e21b66e957681ac4523678a",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "c3217c3d1b66b45a66ff87d2349b13ff2d7f92572ba1d4603a0d4eb07db97afc",
               "index": 0
             },
             {
               "character": "3",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1930-date",
-              "outlineSha256": "5721eeb5b507c1153cd573a593f2a0cc88de7a1210b79600061f2eee3b842a74",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "969e892ef802bcfa4015499a0d67c2661e1a12b285b676373dcbacfea62a4c11",
               "index": 1
             },
             {
               "character": "0",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1930-date",
-              "outlineSha256": "9148c752e67205eee5011e074abc25c57b92b7fe3f01f48c7414b8d1ff98214d",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "2e92b81d40e762639d8092b7b80c32a16a3bb0ebab21464129e1032a38088ce1",
               "index": 2
             }
           ]
@@ -24652,8 +24573,8 @@
         "bc-tacey-1924"
       ],
       "counts": {
-        "research": 5,
-        "profileOverride": 18,
+        "research": 0,
+        "profileOverride": 23,
         "constructed": 0,
         "unlabelled": 0,
         "whitespace": 1
@@ -24664,22 +24585,20 @@
           "serial": false,
           "die": "bc-date-1931",
           "text": "31",
-          "fit": "natural",
+          "fit": "reduced",
           "glyphs": [
             {
               "character": "3",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1931-date",
-              "outlineSha256": "c2e05a4c04ca32ae58367fa44576ac66c0782cb45aefb6fbff2f2fde5a53064c",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "b9ed1ee2240c046057be7030551dbb86ed4348de18d6ea6a650fdeef7a496244",
               "index": 0
             },
             {
               "character": "1",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1931-date",
-              "outlineSha256": "f98fcc3d18360df646b7d6048d95d49b9bc4586733859c9b0f72c324277301ae",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "aebb151dd29191e3e2b30ba234ddab199b9109efe92fe0bdf35497c41c0f95a7",
               "index": 1
             }
           ]
@@ -24816,45 +24735,42 @@
               "character": "6",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "324037b3d345ccd8292d30ab8100abf96a421b141348065ddcf7f8d2fd3579ff",
+              "outlineSha256": "9f3d3245d30d23ceaf3979d7a66651070d8dfccaed1c0dd0322d73b0d39c12f5",
               "index": 0
             },
             {
               "character": "9",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "a91cbb80511030715d5522e9c876f108ec347b362e977d06051378b556ade2db",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "4eddf356342c2eaabe3575ad5273a090f2fd52918fcd5916f07cc3b88c58f055",
               "index": 1
             },
             {
               "character": "-",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "dd4d23f3d32d4e0a77f7da8cf5a322b1b1db28dbc9a08bd23c6ec4ecb9e27bce",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ecffd8700ae455af1732bb4b0ce768ef12beb3279924db65e3510f1b7bb46760",
               "index": 2
             },
             {
               "character": "6",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "324037b3d345ccd8292d30ab8100abf96a421b141348065ddcf7f8d2fd3579ff",
+              "outlineSha256": "9f3d3245d30d23ceaf3979d7a66651070d8dfccaed1c0dd0322d73b0d39c12f5",
               "index": 3
             },
             {
               "character": "3",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "aa9b2a54d19d6a55a0315c0780ef228908ae4402771c084d697ca6bffa116ea6",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "6c869d02142dd511ee13e8df4941bff9af0af78fc776d8350b034b7b4864fd2e",
               "index": 4
             },
             {
               "character": "0",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "0b609875261ad9c188c90fd56568ce0c69ffef0adf5dcdf7e6e971a8616b104e",
+              "outlineSha256": "428e3f068d9bf6e483eaf9247789d6a04993dfb2c78ca3a476b01aaf818ea251",
               "index": 5
             }
           ]
@@ -24888,8 +24804,8 @@
         "bc-tacey-1924"
       ],
       "counts": {
-        "research": 6,
-        "profileOverride": 17,
+        "research": 0,
+        "profileOverride": 23,
         "constructed": 0,
         "unlabelled": 0,
         "whitespace": 1
@@ -24904,18 +24820,16 @@
           "glyphs": [
             {
               "character": "3",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1932-date",
-              "outlineSha256": "c2e05a4c04ca32ae58367fa44576ac66c0782cb45aefb6fbff2f2fde5a53064c",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "d660732c2990ca250699b7900f2c7d5186fbaaed02ecc0094170d0bdfbce1501",
               "index": 0
             },
             {
               "character": "2",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1932-date",
-              "outlineSha256": "473c99bc79c1d88144884f6169aaff68cbc2b87a77b326a4ecda4c901a271218",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "b7cf896b27a7473cd67777a86645b5d742af78ee29a106b6e5761652ab828ef4",
               "index": 1
             }
           ]
@@ -25050,48 +24964,44 @@
           "glyphs": [
             {
               "character": "3",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "aa9b2a54d19d6a55a0315c0780ef228908ae4402771c084d697ca6bffa116ea6",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "6c869d02142dd511ee13e8df4941bff9af0af78fc776d8350b034b7b4864fd2e",
               "index": 0
             },
             {
               "character": "9",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "a91cbb80511030715d5522e9c876f108ec347b362e977d06051378b556ade2db",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "4eddf356342c2eaabe3575ad5273a090f2fd52918fcd5916f07cc3b88c58f055",
               "index": 1
             },
             {
               "character": "-",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "dd4d23f3d32d4e0a77f7da8cf5a322b1b1db28dbc9a08bd23c6ec4ecb9e27bce",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ecffd8700ae455af1732bb4b0ce768ef12beb3279924db65e3510f1b7bb46760",
               "index": 2
             },
             {
               "character": "1",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "ae0289cc725ca6dcb8a800b1ebd94fb47f2ed752eaa0dd8af4e063a4574abf34",
+              "outlineSha256": "e162bc74358f9d809301a6fc5505c15e60eec1ad12068dd0ac8eccd7076f48ee",
               "index": 3
             },
             {
               "character": "9",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "a91cbb80511030715d5522e9c876f108ec347b362e977d06051378b556ade2db",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "4eddf356342c2eaabe3575ad5273a090f2fd52918fcd5916f07cc3b88c58f055",
               "index": 4
             },
             {
               "character": "0",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "0b609875261ad9c188c90fd56568ce0c69ffef0adf5dcdf7e6e971a8616b104e",
+              "outlineSha256": "428e3f068d9bf6e483eaf9247789d6a04993dfb2c78ca3a476b01aaf818ea251",
               "index": 5
             }
           ]
@@ -25125,8 +25035,8 @@
         "bc-straight-1928"
       ],
       "counts": {
-        "research": 5,
-        "profileOverride": 18,
+        "research": 3,
+        "profileOverride": 20,
         "constructed": 0,
         "unlabelled": 0,
         "whitespace": 1
@@ -25141,18 +25051,16 @@
           "glyphs": [
             {
               "character": "3",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1933-date",
-              "outlineSha256": "d3187bdbda576b636b621f9fb2a69becf26fff4bc6b1b501c5077c5141f15fb3",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "d660732c2990ca250699b7900f2c7d5186fbaaed02ecc0094170d0bdfbce1501",
               "index": 0
             },
             {
               "character": "3",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1933-date",
-              "outlineSha256": "d3187bdbda576b636b621f9fb2a69becf26fff4bc6b1b501c5077c5141f15fb3",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "d660732c2990ca250699b7900f2c7d5186fbaaed02ecc0094170d0bdfbce1501",
               "index": 1
             }
           ]
@@ -25361,8 +25269,8 @@
         "bc-straight-1928"
       ],
       "counts": {
-        "research": 6,
-        "profileOverride": 17,
+        "research": 4,
+        "profileOverride": 19,
         "constructed": 0,
         "unlabelled": 0,
         "whitespace": 1
@@ -25377,18 +25285,16 @@
           "glyphs": [
             {
               "character": "3",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1934-date",
-              "outlineSha256": "ea5d96271c769a91c5f89b93cf893035ec9888f6f5ee27a2c29ec9fa86197683",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "d660732c2990ca250699b7900f2c7d5186fbaaed02ecc0094170d0bdfbce1501",
               "index": 0
             },
             {
               "character": "4",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1934-date",
-              "outlineSha256": "2090f2af9637908a660a09fff7953d17b9afe6475ee0a8c3b2730ed5e7b1360f",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "d1b6254f10073040973fd3f419df4a95c8409a7a82625a85768cc0c162f9bda5",
               "index": 1
             }
           ]
@@ -25598,8 +25504,8 @@
         "bc-straight-1928"
       ],
       "counts": {
-        "research": 6,
-        "profileOverride": 17,
+        "research": 4,
+        "profileOverride": 19,
         "constructed": 0,
         "unlabelled": 0,
         "whitespace": 1
@@ -25614,18 +25520,16 @@
           "glyphs": [
             {
               "character": "3",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1935-date",
-              "outlineSha256": "8431b72538c09ae92a7017f5a7f2f97f68294a63d0119e47b61986888311d1f1",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "d660732c2990ca250699b7900f2c7d5186fbaaed02ecc0094170d0bdfbce1501",
               "index": 0
             },
             {
               "character": "5",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1935-date",
-              "outlineSha256": "48d43ad5836e1ab14bce8406e4bc3934dc629195981ea57d82d8bd2ea005f220",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "d16ac455f57be2f10a49e7a93c78103471a85e76a33cc88d98b1b9ac4bbd293e",
               "index": 1
             }
           ]
@@ -25835,8 +25739,8 @@
         "bc-thompson-1930"
       ],
       "counts": {
-        "research": 10,
-        "profileOverride": 15,
+        "research": 7,
+        "profileOverride": 18,
         "constructed": 0,
         "unlabelled": 0,
         "whitespace": 1
@@ -25851,26 +25755,23 @@
           "glyphs": [
             {
               "character": "-",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1930-date",
-              "outlineSha256": "bfc1d309e14a8be2b4425fa78d7c784a473af8725e21b66e957681ac4523678a",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "c3217c3d1b66b45a66ff87d2349b13ff2d7f92572ba1d4603a0d4eb07db97afc",
               "index": 0
             },
             {
               "character": "3",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1930-date",
-              "outlineSha256": "5721eeb5b507c1153cd573a593f2a0cc88de7a1210b79600061f2eee3b842a74",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "969e892ef802bcfa4015499a0d67c2661e1a12b285b676373dcbacfea62a4c11",
               "index": 1
             },
             {
               "character": "0",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1930-date",
-              "outlineSha256": "9148c752e67205eee5011e074abc25c57b92b7fe3f01f48c7414b8d1ff98214d",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "2e92b81d40e762639d8092b7b80c32a16a3bb0ebab21464129e1032a38088ce1",
               "index": 2
             }
           ]
@@ -26090,8 +25991,8 @@
         "bc-tacey-1924"
       ],
       "counts": {
-        "research": 4,
-        "profileOverride": 20,
+        "research": 0,
+        "profileOverride": 24,
         "constructed": 0,
         "unlabelled": 0,
         "whitespace": 1
@@ -26106,18 +26007,16 @@
           "glyphs": [
             {
               "character": "3",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1931-date",
-              "outlineSha256": "c2e05a4c04ca32ae58367fa44576ac66c0782cb45aefb6fbff2f2fde5a53064c",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "b9ed1ee2240c046057be7030551dbb86ed4348de18d6ea6a650fdeef7a496244",
               "index": 0
             },
             {
               "character": "1",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1931-date",
-              "outlineSha256": "f98fcc3d18360df646b7d6048d95d49b9bc4586733859c9b0f72c324277301ae",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "aebb151dd29191e3e2b30ba234ddab199b9109efe92fe0bdf35497c41c0f95a7",
               "index": 1
             }
           ]
@@ -26254,51 +26153,49 @@
               "character": "1",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "ae0289cc725ca6dcb8a800b1ebd94fb47f2ed752eaa0dd8af4e063a4574abf34",
+              "outlineSha256": "e162bc74358f9d809301a6fc5505c15e60eec1ad12068dd0ac8eccd7076f48ee",
               "index": 0
             },
             {
               "character": "0",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "0b609875261ad9c188c90fd56568ce0c69ffef0adf5dcdf7e6e971a8616b104e",
+              "outlineSha256": "428e3f068d9bf6e483eaf9247789d6a04993dfb2c78ca3a476b01aaf818ea251",
               "index": 1
             },
             {
               "character": "2",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "1fd3ab96ffbeb31b9874269bf2f4709e1e38aea09ecfcf05427ef3c834c6c38f",
+              "outlineSha256": "95b725247f17c00e9b244c1fd0999c1b35bcd5d613e1d899a518265bcd6b2d55",
               "index": 2
             },
             {
               "character": "-",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "dd4d23f3d32d4e0a77f7da8cf5a322b1b1db28dbc9a08bd23c6ec4ecb9e27bce",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ecffd8700ae455af1732bb4b0ce768ef12beb3279924db65e3510f1b7bb46760",
               "index": 3
             },
             {
               "character": "8",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "7537efd8a8c5cdc79c181d32cd6324425fbc26a4563441c171dea955932c69c3",
+              "outlineSha256": "455145001eaf069087d0816a9b2ddc4b34294b91ae9f014ec26e6ddb91296bdf",
               "index": 4
             },
             {
               "character": "9",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "a91cbb80511030715d5522e9c876f108ec347b362e977d06051378b556ade2db",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "4eddf356342c2eaabe3575ad5273a090f2fd52918fcd5916f07cc3b88c58f055",
               "index": 5
             },
             {
               "character": "0",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "0b609875261ad9c188c90fd56568ce0c69ffef0adf5dcdf7e6e971a8616b104e",
+              "outlineSha256": "428e3f068d9bf6e483eaf9247789d6a04993dfb2c78ca3a476b01aaf818ea251",
               "index": 6
             }
           ]
@@ -26332,8 +26229,8 @@
         "bc-straight-1928"
       ],
       "counts": {
-        "research": 9,
-        "profileOverride": 15,
+        "research": 7,
+        "profileOverride": 17,
         "constructed": 0,
         "unlabelled": 0,
         "whitespace": 1
@@ -26348,18 +26245,16 @@
           "glyphs": [
             {
               "character": "3",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1935-date",
-              "outlineSha256": "8431b72538c09ae92a7017f5a7f2f97f68294a63d0119e47b61986888311d1f1",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "d660732c2990ca250699b7900f2c7d5186fbaaed02ecc0094170d0bdfbce1501",
               "index": 0
             },
             {
               "character": "5",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1935-date",
-              "outlineSha256": "48d43ad5836e1ab14bce8406e4bc3934dc629195981ea57d82d8bd2ea005f220",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "d16ac455f57be2f10a49e7a93c78103471a85e76a33cc88d98b1b9ac4bbd293e",
               "index": 1
             }
           ]
@@ -36584,8 +36479,8 @@
       ],
       "counts": {
         "research": 0,
-        "profileOverride": 22,
-        "constructed": 1,
+        "profileOverride": 23,
+        "constructed": 0,
         "unlabelled": 0,
         "whitespace": 1
       },
@@ -36599,23 +36494,23 @@
           "glyphs": [
             {
               "character": "-",
-              "provenance": "constructed",
+              "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "d4e6e7a57a2f0a630c7c0de5ef539bd0501e88c567ada4d33c540ddae413e338",
+              "outlineSha256": "ecffd8700ae455af1732bb4b0ce768ef12beb3279924db65e3510f1b7bb46760",
               "index": 0
             },
             {
               "character": "2",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "1fd3ab96ffbeb31b9874269bf2f4709e1e38aea09ecfcf05427ef3c834c6c38f",
+              "outlineSha256": "95b725247f17c00e9b244c1fd0999c1b35bcd5d613e1d899a518265bcd6b2d55",
               "index": 1
             },
             {
               "character": "4",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "e9045474736230da3db8c343742f0cf57b80d6f429aea4641b00b8c9ec14dbc8",
+              "outlineSha256": "014c13e7f175118f242b0514f2ca85171a051dcbaa4d0b84d19fc40cdd4b76c3",
               "index": 2
             }
           ]
@@ -36759,28 +36654,28 @@
               "character": "8",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "7537efd8a8c5cdc79c181d32cd6324425fbc26a4563441c171dea955932c69c3",
+              "outlineSha256": "455145001eaf069087d0816a9b2ddc4b34294b91ae9f014ec26e6ddb91296bdf",
               "index": 1
             },
             {
               "character": "5",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "038de1807914ee62e26a6743acf672b1a8e670b060280939dcf633d3ee720088",
+              "outlineSha256": "953eaeb7ba6e74e85acec63a8073c41611d34be0de20e537c2b6465e4238e358",
               "index": 2
             },
             {
               "character": "0",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "0b609875261ad9c188c90fd56568ce0c69ffef0adf5dcdf7e6e971a8616b104e",
+              "outlineSha256": "428e3f068d9bf6e483eaf9247789d6a04993dfb2c78ca3a476b01aaf818ea251",
               "index": 3
             },
             {
               "character": "0",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "0b609875261ad9c188c90fd56568ce0c69ffef0adf5dcdf7e6e971a8616b104e",
+              "outlineSha256": "428e3f068d9bf6e483eaf9247789d6a04993dfb2c78ca3a476b01aaf818ea251",
               "index": 4
             }
           ]
@@ -143000,8 +142895,8 @@
       ],
       "counts": {
         "research": 0,
-        "profileOverride": 20,
-        "constructed": 3,
+        "profileOverride": 21,
+        "constructed": 2,
         "unlabelled": 0,
         "whitespace": 1
       },
@@ -143015,23 +142910,23 @@
           "glyphs": [
             {
               "character": "-",
-              "provenance": "constructed",
+              "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "d4e6e7a57a2f0a630c7c0de5ef539bd0501e88c567ada4d33c540ddae413e338",
+              "outlineSha256": "ecffd8700ae455af1732bb4b0ce768ef12beb3279924db65e3510f1b7bb46760",
               "index": 0
             },
             {
               "character": "2",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "1fd3ab96ffbeb31b9874269bf2f4709e1e38aea09ecfcf05427ef3c834c6c38f",
+              "outlineSha256": "95b725247f17c00e9b244c1fd0999c1b35bcd5d613e1d899a518265bcd6b2d55",
               "index": 1
             },
             {
               "character": "4",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "e9045474736230da3db8c343742f0cf57b80d6f429aea4641b00b8c9ec14dbc8",
+              "outlineSha256": "014c13e7f175118f242b0514f2ca85171a051dcbaa4d0b84d19fc40cdd4b76c3",
               "index": 2
             }
           ]
@@ -143182,21 +143077,21 @@
               "character": "1",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "ae0289cc725ca6dcb8a800b1ebd94fb47f2ed752eaa0dd8af4e063a4574abf34",
+              "outlineSha256": "e162bc74358f9d809301a6fc5505c15e60eec1ad12068dd0ac8eccd7076f48ee",
               "index": 2
             },
             {
               "character": "7",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "75074ca4d9f7db007987d87a5bfc1744405579c2bde083f2b160c82e39a3378c",
+              "outlineSha256": "4a55bb3b06865d3d5c7b74964aa314b9b29729924172200352dbe2b85d2a2830",
               "index": 3
             },
             {
               "character": "1",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "ae0289cc725ca6dcb8a800b1ebd94fb47f2ed752eaa0dd8af4e063a4574abf34",
+              "outlineSha256": "e162bc74358f9d809301a6fc5505c15e60eec1ad12068dd0ac8eccd7076f48ee",
               "index": 4
             }
           ]
@@ -143470,8 +143365,8 @@
         "bc-tacey-1924"
       ],
       "counts": {
-        "research": 4,
-        "profileOverride": 19,
+        "research": 0,
+        "profileOverride": 23,
         "constructed": 0,
         "unlabelled": 0,
         "whitespace": 1
@@ -143488,14 +143383,14 @@
               "character": "3",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "82c459d8c48e819a4b44150c67f36cdf4da40e0551cf1017635a8a20b5f84249",
+              "outlineSha256": "b9ed1ee2240c046057be7030551dbb86ed4348de18d6ea6a650fdeef7a496244",
               "index": 0
             },
             {
               "character": "1",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "05647c157409784c84de7c235d390f3be35aede81182b6bd9609a5f11ef2c1e8",
+              "outlineSha256": "aebb151dd29191e3e2b30ba234ddab199b9109efe92fe0bdf35497c41c0f95a7",
               "index": 1
             }
           ]
@@ -143632,46 +143527,42 @@
               "character": "1",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "ae0289cc725ca6dcb8a800b1ebd94fb47f2ed752eaa0dd8af4e063a4574abf34",
+              "outlineSha256": "e162bc74358f9d809301a6fc5505c15e60eec1ad12068dd0ac8eccd7076f48ee",
               "index": 0
             },
             {
               "character": "9",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "a91cbb80511030715d5522e9c876f108ec347b362e977d06051378b556ade2db",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "4eddf356342c2eaabe3575ad5273a090f2fd52918fcd5916f07cc3b88c58f055",
               "index": 1
             },
             {
               "character": "-",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "dd4d23f3d32d4e0a77f7da8cf5a322b1b1db28dbc9a08bd23c6ec4ecb9e27bce",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ecffd8700ae455af1732bb4b0ce768ef12beb3279924db65e3510f1b7bb46760",
               "index": 2
             },
             {
               "character": "9",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "a91cbb80511030715d5522e9c876f108ec347b362e977d06051378b556ade2db",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "4eddf356342c2eaabe3575ad5273a090f2fd52918fcd5916f07cc3b88c58f055",
               "index": 3
             },
             {
               "character": "8",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "7537efd8a8c5cdc79c181d32cd6324425fbc26a4563441c171dea955932c69c3",
+              "outlineSha256": "455145001eaf069087d0816a9b2ddc4b34294b91ae9f014ec26e6ddb91296bdf",
               "index": 4
             },
             {
               "character": "4",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "250469f481c0818dbadaebe2df60f4f62df41e5ca712562c5345a3deef9c3482",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "014c13e7f175118f242b0514f2ca85171a051dcbaa4d0b84d19fc40cdd4b76c3",
               "index": 5
             }
           ]
@@ -143707,8 +143598,8 @@
         "bc-tacey-1924"
       ],
       "counts": {
-        "research": 4,
-        "profileOverride": 19,
+        "research": 0,
+        "profileOverride": 23,
         "constructed": 0,
         "unlabelled": 0,
         "whitespace": 1
@@ -143725,14 +143616,14 @@
               "character": "3",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "82c459d8c48e819a4b44150c67f36cdf4da40e0551cf1017635a8a20b5f84249",
+              "outlineSha256": "b9ed1ee2240c046057be7030551dbb86ed4348de18d6ea6a650fdeef7a496244",
               "index": 0
             },
             {
               "character": "1",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "05647c157409784c84de7c235d390f3be35aede81182b6bd9609a5f11ef2c1e8",
+              "outlineSha256": "aebb151dd29191e3e2b30ba234ddab199b9109efe92fe0bdf35497c41c0f95a7",
               "index": 1
             }
           ]
@@ -143869,46 +143760,42 @@
               "character": "1",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "ae0289cc725ca6dcb8a800b1ebd94fb47f2ed752eaa0dd8af4e063a4574abf34",
+              "outlineSha256": "e162bc74358f9d809301a6fc5505c15e60eec1ad12068dd0ac8eccd7076f48ee",
               "index": 0
             },
             {
               "character": "9",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "a91cbb80511030715d5522e9c876f108ec347b362e977d06051378b556ade2db",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "4eddf356342c2eaabe3575ad5273a090f2fd52918fcd5916f07cc3b88c58f055",
               "index": 1
             },
             {
               "character": "-",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "dd4d23f3d32d4e0a77f7da8cf5a322b1b1db28dbc9a08bd23c6ec4ecb9e27bce",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ecffd8700ae455af1732bb4b0ce768ef12beb3279924db65e3510f1b7bb46760",
               "index": 2
             },
             {
               "character": "9",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "a91cbb80511030715d5522e9c876f108ec347b362e977d06051378b556ade2db",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "4eddf356342c2eaabe3575ad5273a090f2fd52918fcd5916f07cc3b88c58f055",
               "index": 3
             },
             {
               "character": "8",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "7537efd8a8c5cdc79c181d32cd6324425fbc26a4563441c171dea955932c69c3",
+              "outlineSha256": "455145001eaf069087d0816a9b2ddc4b34294b91ae9f014ec26e6ddb91296bdf",
               "index": 4
             },
             {
               "character": "4",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "250469f481c0818dbadaebe2df60f4f62df41e5ca712562c5345a3deef9c3482",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "014c13e7f175118f242b0514f2ca85171a051dcbaa4d0b84d19fc40cdd4b76c3",
               "index": 5
             }
           ]
@@ -143962,14 +143849,14 @@
               "character": "3",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "82c459d8c48e819a4b44150c67f36cdf4da40e0551cf1017635a8a20b5f84249",
+              "outlineSha256": "b9ed1ee2240c046057be7030551dbb86ed4348de18d6ea6a650fdeef7a496244",
               "index": 0
             },
             {
               "character": "1",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "05647c157409784c84de7c235d390f3be35aede81182b6bd9609a5f11ef2c1e8",
+              "outlineSha256": "aebb151dd29191e3e2b30ba234ddab199b9109efe92fe0bdf35497c41c0f95a7",
               "index": 1
             }
           ]
@@ -150684,8 +150571,8 @@
       ],
       "counts": {
         "research": 0,
-        "profileOverride": 22,
-        "constructed": 1,
+        "profileOverride": 23,
+        "constructed": 0,
         "unlabelled": 0,
         "whitespace": 1
       },
@@ -150845,42 +150732,42 @@
               "character": "3",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "667fe484c12a5a449487c59e8613ccef5bb0ae931ab0620c6d5f1b6031174fde",
+              "outlineSha256": "6c869d02142dd511ee13e8df4941bff9af0af78fc776d8350b034b7b4864fd2e",
               "index": 0
             },
             {
               "character": "5",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "038de1807914ee62e26a6743acf672b1a8e670b060280939dcf633d3ee720088",
+              "outlineSha256": "953eaeb7ba6e74e85acec63a8073c41611d34be0de20e537c2b6465e4238e358",
               "index": 1
             },
             {
               "character": "-",
-              "provenance": "constructed",
+              "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "d4e6e7a57a2f0a630c7c0de5ef539bd0501e88c567ada4d33c540ddae413e338",
+              "outlineSha256": "ecffd8700ae455af1732bb4b0ce768ef12beb3279924db65e3510f1b7bb46760",
               "index": 2
             },
             {
               "character": "5",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "038de1807914ee62e26a6743acf672b1a8e670b060280939dcf633d3ee720088",
+              "outlineSha256": "953eaeb7ba6e74e85acec63a8073c41611d34be0de20e537c2b6465e4238e358",
               "index": 3
             },
             {
               "character": "6",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "324037b3d345ccd8292d30ab8100abf96a421b141348065ddcf7f8d2fd3579ff",
+              "outlineSha256": "9f3d3245d30d23ceaf3979d7a66651070d8dfccaed1c0dd0322d73b0d39c12f5",
               "index": 4
             },
             {
               "character": "2",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "1fd3ab96ffbeb31b9874269bf2f4709e1e38aea09ecfcf05427ef3c834c6c38f",
+              "outlineSha256": "95b725247f17c00e9b244c1fd0999c1b35bcd5d613e1d899a518265bcd6b2d55",
               "index": 5
             }
           ]
@@ -203187,7 +203074,7 @@
         {
           "role": "legend",
           "serial": false,
-          "die": "bc-legend-1940",
+          "die": "bc-legend-bc-1923",
           "text": "BC",
           "fit": "reduced",
           "glyphs": [
@@ -203195,14 +203082,14 @@
               "character": "B",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "34aefc2e3f6bfee03a025c5e1309694dd78a4c14853124fe3cd93567a42693b1",
+              "outlineSha256": "39fd0911c902bf8d364571c01b323ac6c5d2db3085bd1e4fe37a2b29532426aa",
               "index": 0
             },
             {
               "character": "C",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "dd8b1817a8edcedcd534afb0cf67ca54728f48eae07c8543e58e44f5153b4370",
+              "outlineSha256": "c488e767fc7a4588c4ee03c5d6c78e4dc137199c48bbdf2e9d85559c09ea47e1",
               "index": 1
             }
           ]
@@ -203336,7 +203223,7 @@
         {
           "role": "legend",
           "serial": false,
-          "die": "bc-legend-1940",
+          "die": "bc-legend-bc-1923",
           "text": "BC",
           "fit": "reduced",
           "glyphs": [
@@ -203344,14 +203231,14 @@
               "character": "B",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "34aefc2e3f6bfee03a025c5e1309694dd78a4c14853124fe3cd93567a42693b1",
+              "outlineSha256": "39fd0911c902bf8d364571c01b323ac6c5d2db3085bd1e4fe37a2b29532426aa",
               "index": 0
             },
             {
               "character": "C",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "dd8b1817a8edcedcd534afb0cf67ca54728f48eae07c8543e58e44f5153b4370",
+              "outlineSha256": "c488e767fc7a4588c4ee03c5d6c78e4dc137199c48bbdf2e9d85559c09ea47e1",
               "index": 1
             }
           ]
@@ -203485,7 +203372,7 @@
         {
           "role": "legend",
           "serial": false,
-          "die": "bc-legend-1940",
+          "die": "bc-legend-bc-1923",
           "text": "BC",
           "fit": "reduced",
           "glyphs": [
@@ -203493,14 +203380,14 @@
               "character": "B",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "34aefc2e3f6bfee03a025c5e1309694dd78a4c14853124fe3cd93567a42693b1",
+              "outlineSha256": "39fd0911c902bf8d364571c01b323ac6c5d2db3085bd1e4fe37a2b29532426aa",
               "index": 0
             },
             {
               "character": "C",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "dd8b1817a8edcedcd534afb0cf67ca54728f48eae07c8543e58e44f5153b4370",
+              "outlineSha256": "c488e767fc7a4588c4ee03c5d6c78e4dc137199c48bbdf2e9d85559c09ea47e1",
               "index": 1
             }
           ]
@@ -203634,7 +203521,7 @@
         {
           "role": "legend",
           "serial": false,
-          "die": "bc-legend-1940",
+          "die": "bc-legend-bc-1923",
           "text": "BC",
           "fit": "reduced",
           "glyphs": [
@@ -203642,14 +203529,14 @@
               "character": "B",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "34aefc2e3f6bfee03a025c5e1309694dd78a4c14853124fe3cd93567a42693b1",
+              "outlineSha256": "39fd0911c902bf8d364571c01b323ac6c5d2db3085bd1e4fe37a2b29532426aa",
               "index": 0
             },
             {
               "character": "C",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "dd8b1817a8edcedcd534afb0cf67ca54728f48eae07c8543e58e44f5153b4370",
+              "outlineSha256": "c488e767fc7a4588c4ee03c5d6c78e4dc137199c48bbdf2e9d85559c09ea47e1",
               "index": 1
             }
           ]
@@ -203732,8 +203619,8 @@
         "bc-tacey-1924"
       ],
       "counts": {
-        "research": 3,
-        "profileOverride": 18,
+        "research": 0,
+        "profileOverride": 21,
         "constructed": 0,
         "unlabelled": 0,
         "whitespace": 3
@@ -203748,26 +203635,23 @@
           "glyphs": [
             {
               "character": "-",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1924-date",
-              "outlineSha256": "da44e9fd2b6e03254f560425399334eeb354bcd7bc0ef1c626f6df7373791a06",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "dd0440708e0dcf514cd236745c078831817dec87730da6abb69359bc15e86f48",
               "index": 0
             },
             {
               "character": "2",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1924-date",
-              "outlineSha256": "31f837e6c4e85c607b7f1d33dfd58e44383d619e480f61b9b45379f80cc34349",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "1da76edcdc422e718897c29a4a6bbfdc6b9ee21f46f9144a0e155218ff369e4b",
               "index": 1
             },
             {
               "character": "4",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/1924-date",
-              "outlineSha256": "87434402a1e7e0f287c13ab50f00145ac8a86116aa5f76573e0e3f9de647ed20",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "752feaf8d172f7853892577646e1de45361e3f5805fc212f90ffe4f9605f9afa",
               "index": 2
             }
           ]
@@ -203925,14 +203809,14 @@
               "character": "8",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "7537efd8a8c5cdc79c181d32cd6324425fbc26a4563441c171dea955932c69c3",
+              "outlineSha256": "455145001eaf069087d0816a9b2ddc4b34294b91ae9f014ec26e6ddb91296bdf",
               "index": 3
             },
             {
               "character": "6",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "324037b3d345ccd8292d30ab8100abf96a421b141348065ddcf7f8d2fd3579ff",
+              "outlineSha256": "9f3d3245d30d23ceaf3979d7a66651070d8dfccaed1c0dd0322d73b0d39c12f5",
               "index": 4
             }
           ]
@@ -203966,8 +203850,8 @@
         "bc-tacey-1924"
       ],
       "counts": {
-        "research": 2,
-        "profileOverride": 21,
+        "research": 0,
+        "profileOverride": 23,
         "constructed": 0,
         "unlabelled": 0,
         "whitespace": 1
@@ -203984,14 +203868,14 @@
               "character": "3",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "e4a846bdcc3a3bcc72aebbf5fec6b7b1868a579d082211b6d1585358168ffefc",
+              "outlineSha256": "d660732c2990ca250699b7900f2c7d5186fbaaed02ecc0094170d0bdfbce1501",
               "index": 0
             },
             {
               "character": "3",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "e4a846bdcc3a3bcc72aebbf5fec6b7b1868a579d082211b6d1585358168ffefc",
+              "outlineSha256": "d660732c2990ca250699b7900f2c7d5186fbaaed02ecc0094170d0bdfbce1501",
               "index": 1
             }
           ]
@@ -204140,32 +204024,30 @@
             },
             {
               "character": "-",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "dd4d23f3d32d4e0a77f7da8cf5a322b1b1db28dbc9a08bd23c6ec4ecb9e27bce",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "ecffd8700ae455af1732bb4b0ce768ef12beb3279924db65e3510f1b7bb46760",
               "index": 2
             },
             {
               "character": "3",
-              "provenance": "research-candidate",
-              "unit": "refinement-1924-1939/slant-serial",
-              "outlineSha256": "aa9b2a54d19d6a55a0315c0780ef228908ae4402771c084d697ca6bffa116ea6",
-              "matchesRegistryOutline": true,
+              "provenance": "profile-override",
+              "unit": null,
+              "outlineSha256": "6c869d02142dd511ee13e8df4941bff9af0af78fc776d8350b034b7b4864fd2e",
               "index": 3
             },
             {
               "character": "2",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "1fd3ab96ffbeb31b9874269bf2f4709e1e38aea09ecfcf05427ef3c834c6c38f",
+              "outlineSha256": "95b725247f17c00e9b244c1fd0999c1b35bcd5d613e1d899a518265bcd6b2d55",
               "index": 4
             },
             {
               "character": "2",
               "provenance": "profile-override",
               "unit": null,
-              "outlineSha256": "1fd3ab96ffbeb31b9874269bf2f4709e1e38aea09ecfcf05427ef3c834c6c38f",
+              "outlineSha256": "95b725247f17c00e9b244c1fd0999c1b35bcd5d613e1d899a518265bcd6b2d55",
               "index": 5
             }
           ]

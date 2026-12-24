@@ -5,6 +5,7 @@ import { TypographyCoverage } from './TypographyCoverage';
 import { ResearchDiesToggle } from './ResearchDiesToggle';
 import { SpecimenEvidence } from './SpecimenEvidence';
 import { samplePlate } from './samples';
+import { caretIn, fitField } from '../core/fit';
 import type { FieldDef, Parts, PlateFormat, Region } from '../core/types';
 import { statusBadge } from '../core/timeline';
 import { AlertIcon, CheckIcon, ChevronDown, DownloadIcon } from './icons';
@@ -87,9 +88,12 @@ export function Inspector({ region, format, parts, onChange, onExport, onCopyLin
           autoComplete="off"
           autoCapitalize="characters"
           aria-invalid={!!error}
-          onChange={(e) =>
-            onChange({ ...parts, [field.key]: field.uppercase === false ? e.target.value : e.target.value.toUpperCase() })
-          }
+          onChange={(e) => {
+            const box = e.currentTarget, typed = box.value, caret = box.selectionStart ?? typed.length;
+            const next = fitField(format, parts, field.key, typed);
+            onChange({ ...parts, [field.key]: next });
+            if (next !== typed) requestAnimationFrame(() => { if (box.value === next) box.setSelectionRange(caretIn(next, typed, caret), caretIn(next, typed, caret)); });
+          }}
         />
       </div>
     );
@@ -200,7 +204,7 @@ export function Inspector({ region, format, parts, onChange, onExport, onCopyLin
               )}
             </section>
 
-            <SpecimenEvidence key={format.id} region={region} format={format} onUse={specimen => onChange({...samplePlate(region, format).parts, ...specimen.parts})} />
+            <SpecimenEvidence key={format.id} region={region} format={format} parts={parts} onUse={specimen => onChange({...samplePlate(region, format).parts, ...specimen.parts})} />
             <TypographyCoverage region={region} format={format} parts={parts} />
             {region.id === 'iraq' && <IraqCoverage format={format} parts={parts} />}
             {region.id === 'iran' && <IranCoverage format={format} parts={parts} />}
