@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { editorsForPage, isReferenceId, pageMatches, pageSlice, parseReferenceIndex, parseReferencePage, safePreviewUrl, safeWebUrl } from './catalogue';
+import { editorsByImage, editorsForPage, imageKey, isReferenceId, pageMatches, pageSlice, parseReferenceIndex, parseReferencePage, safePreviewUrl, safeWebUrl } from './catalogue';
 import { LEEWARD_JURISDICTIONS } from './leeward';
 import { britishColumbia } from '../regions/canada';
 
@@ -37,6 +37,22 @@ describe('sharded reference catalogue', () => {
     expect(bc.failures).toHaveLength(30);
     expect(bc.remaining).toEqual([]);
     expect(index.reports.find((r) => r.source === 'leeward')!.complete).toBe(false);
+  });
+  it('opens the exact specimen from each chapter that carries its photograph', () => {
+    const editors = editorsByImage([britishColumbia]);
+    const matches = (id: string) => parseReferencePage(read('pages/' + id + '.json'), id).images
+      .flatMap((image) => editors.get(imageKey(image.url)) ?? []);
+    const olympics = matches('bca36e3c65faa9cf');
+    for (const [formatId, id] of [
+      ['olympic-farm', 'reference-7b1d770a598b'], ['olympic-trailer', 'reference-43d142614553'],
+      ['olympic-truck', 'reference-3d45a69ca8af'],
+    ]) expect(olympics.find((m) => m.formatId === formatId)?.specimen.id).toBe(id);
+    expect(olympics.find((m) => m.formatId === 'olympic-farm')?.specimen.parts.serial).toBe('G9-0039');
+    expect(matches('61e418b237c22f5e').some((m) => m.formatId === 'olympic-truck')).toBe(true);
+    expect(matches('bfa433a2ee4234d3').some((m) => m.formatId === 'motorcycle-1974-prototype')).toBe(true);
+    expect(matches('e2589e5c6701d2ae').some((m) => m.formatId === 'parks-prototype')).toBe(true);
+    expect(imageKey('https://bcpl8s.ca/A%20B.jpg')).toBe(imageKey('https://bcpl8s.ca/A B.jpg'));
+    expect(imageKey('https://bcpl8s.ca/A%2FB.jpg')).not.toBe(imageKey('https://bcpl8s.ca/A/B.jpg'));
   });
   it('keeps source-page associations distinct from individual image reconstructions', () => {
     const regions = [britishColumbia];

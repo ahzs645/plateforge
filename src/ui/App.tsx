@@ -68,8 +68,8 @@ export function App() {
     const f = getFormat(r, nextFormat);
     setRegionId(r.id); setFormatId(f.id); setParts(nextParts ?? f.generate(createRng()));
   }, []);
-  const openEditor = useCallback((nextRegion: string, nextFormat: string) => {
-    select(nextRegion, nextFormat); setView('single'); window.scrollTo({ top: 0 });
+  const openEditor = useCallback((nextRegion: string, nextFormat: string, nextParts?: Parts) => {
+    select(nextRegion, nextFormat, nextParts); setView('single'); window.scrollTo({ top: 0 });
   }, [select]);
   const regenerate = useCallback(() => {
     setParts((previous) => regenerateParts(format, previous, createRng()));

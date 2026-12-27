@@ -12,6 +12,40 @@ const format = (r: Region, id: string) => r.formats.find((f) => f.id === id)!;
 const cz = (id: string) => format(czechRepublic, id);
 const design = (r: Region, f: PlateFormat) => ({ ...r.design, ...f.design }) as EuDesign;
 
+describe('Germany single-line plates', () => {
+  const std = format(region('eu-de'), 'standard');
+  const full = { district: 'HH', letters: 'AB', digits: '1234' };
+
+  it('allows eight characters without a suffix', () => {
+    expect(std.validate!(full)).toBeNull();
+    expect(std.validate!({ ...full, suffix: '' })).toBeNull();
+    expect(std.validate!({ ...full, district: 'STA' })).toMatch(/8 characters/);
+  });
+
+  it('accepts only one electric or historic suffix', () => {
+    for (const suffix of ['Z', 'EH', 'E1']) expect(std.validate!({ ...full, digits: '1', suffix })).toMatch(/Suffix/);
+  });
+
+  it.each(['E', 'H'])('counts %s in the eight-character limit', (suffix) => {
+    expect(std.validate!({ ...full, suffix })).toMatch(/8 characters/);
+    expect(std.validate!({ ...full, district: 'B', suffix })).toBeNull();
+    expect(std.validate!({ ...full, digits: '123', suffix })).toBeNull();
+    expect(std.validate!({ ...full, district: 'STA', digits: '12', suffix })).toBeNull();
+  });
+
+  it('keeps generated serials within eight characters including the suffix', () => {
+    const rng = createRng('reference-audit');
+    let sawElectric = false;
+    for (let i = 0; i < 10_000; i++) {
+      const parts = std.generate(rng);
+      if (parts.suffix === 'E') sawElectric = true;
+      expect(formatText(std, parts).replaceAll(' ', '').length).toBeLessThanOrEqual(8);
+      expect(std.validate!(parts)).toBeNull();
+    }
+    expect(sawElectric).toBe(true);
+  });
+});
+
 describe('Czech standard series', () => {
   const std = cz('standard');
   const car = (digit: string, region: string, series: string, number: string) => std.validate!({ digit, region, series, number });
