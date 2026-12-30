@@ -5,8 +5,8 @@ import { IRAN_EVIDENCE_RECORDS } from './iran-custom-evidence';
 const art=(svg:string)=>svg.replace(/<metadata[^>]*>[\s\S]*?<\/metadata>/g,'').replace(/<title>[\s\S]*?<\/title>/g,'').replace(/<desc>[\s\S]*?<\/desc>/g,'');
 describe('Iran full-scope flat scene engine',()=>{
  it('renders every frozen preset with valid defaults and self-contained vector geometry',()=>{
-  expect(IRAN_CUSTOM_PRESETS.length).toBe(53);
-  expect(new Set(IRAN_CUSTOM_PRESETS.map(p=>p.id)).size).toBe(53);
+  expect(IRAN_CUSTOM_PRESETS.length).toBe(83);
+  expect(new Set(IRAN_CUSTOM_PRESETS.map(p=>p.id)).size).toBe(83);
   for(const p of IRAN_CUSTOM_PRESETS){
    const s=renderIranCustom(iranCustomizerState(p.id));
    expect(s.errors,p.id).toEqual([]);expect(s.width).toBeGreaterThan(100);expect(s.height).toBeGreaterThan(80);
@@ -16,13 +16,24 @@ describe('Iran full-scope flat scene engine',()=>{
   }
  });
  it('maps every requested-source/prior image or supporting text to a preset or explicit barrier',()=>{
-  expect(IRAN_EVIDENCE_RECORDS).toHaveLength(66);
+  expect(IRAN_EVIDENCE_RECORDS).toHaveLength(98);
+  expect(IRAN_EVIDENCE_RECORDS.filter(x=>x.scope==='launch-photograph')).toHaveLength(2);
   expect(IRAN_EVIDENCE_RECORDS.filter(x=>x.scope==='requested-source')).toHaveLength(52);
   expect(IRAN_EVIDENCE_RECORDS.filter(x=>x.scope==='prior-inspected')).toHaveLength(11);
   expect(IRAN_EVIDENCE_RECORDS.filter(x=>x.scope==='supporting-text')).toHaveLength(3);
   for(const row of IRAN_CUSTOM_SOURCE_COVERAGE){expect(row.sourceUrl).toMatch(/^https?:/);expect(row.note.length).toBeGreaterThan(5);if(row.presetId)expect(IRAN_CUSTOM_PRESETS.some(x=>x.id===row.presetId),row.id).toBe(true);}
   expect(IRAN_CUSTOM_SOURCE_COVERAGE.find(x=>x.id==='ir-wlp-fake-police')?.presetId).toBeNull();
-  expect(IRAN_CUSTOM_PRESETS.some(x=>x.kind==='free-zone-2017')).toBe(false);
+  expect(IRAN_EVIDENCE_RECORDS.filter(x=>x.scope==='pilot-photograph')).toHaveLength(9);
+ });
+ it('switches both launch marks and restores an ordinary allocation after leaving the demonstration class',()=>{
+  const hybrid = applyIranClass(iranCustomizerState('national-private'), 'hybrid');
+  expect(hybrid).toMatchObject({ letter: 'ی', code: '70', ink: '#115e9e' });
+  expect(renderIranCustom(hybrid).errors).toEqual([]);
+  const ordinary = applyIranClass(hybrid, 'private');
+  expect(ordinary.code).toBe('11');
+  expect(renderIranCustom(ordinary).errors).toEqual([]);
+  expect(renderIranCustom(ordinary).svg).not.toContain('data-role="energy-mark"');
+  expect(applyIranClass(hybrid, 'electric')).toMatchObject({ letter: 'ی', code: '11', ink: '#146342' });
  });
  it('keeps historical zeros but rejects them in ordinary national main serials',()=>{
   const h=iranCustomizerState('historical-1342');expect(renderIranCustom(h).errors).toEqual([]);
@@ -84,6 +95,6 @@ describe('Iran full-scope flat scene engine',()=>{
  it('never adds evidence-free 1979 or 2017 geometry and discloses omitted tiny artwork',()=>{
   expect(IRAN_CUSTOM_PRESETS.some(x=>x.id.includes('1979'))).toBe(false);
   expect(renderIranCustom(iranCustomizerState('international-2010')).warnings.join()).toContain('medallion is omitted');
-  expect(IRAN_CUSTOM_SOURCE_COVERAGE.filter(x=>x.id.startsWith('ir-freezone-2017')).every(x=>x.presetId===null)).toBe(true);
+  expect(IRAN_CUSTOM_SOURCE_COVERAGE.filter(x=>x.id.startsWith('ir-freezone-2017')&&!x.presetId).map(x=>x.id)).toEqual(['ir-freezone-2017-government']);
  });
 });

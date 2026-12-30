@@ -29,10 +29,13 @@ try {
   assert(await page.getByRole('tab', { name: 'Library', exact: true }).first().getAttribute('aria-selected') === 'true');
   assert.equal(remoteImages.length, 0);
   await page.screenshot({ path: 'test-results/reference-library/library-desktop.png', fullPage: false });
-  await page.getByLabel('Search source pages').fill('1964-1969');
-  await page.waitForFunction(() => document.querySelectorAll('.reference-page-card').length === 1);
-  await page.getByRole('button', { name: 'Browse references', exact: true }).click();
-  await page.locator('.reference-image-card').first().waitFor();
+  const openPassengerChapter = async () => {
+    await page.getByLabel('Search source pages').fill('1964-1969');
+    await page.waitForFunction(() => document.querySelectorAll('.reference-page-card').length === 1);
+    await page.getByRole('button', { name: 'Browse references', exact: true }).click();
+    await page.locator('.reference-image-card').first().waitFor();
+  };
+  await openPassengerChapter();
   const imageCount = await page.locator('.reference-image-card').count();
   assert(imageCount > 0 && imageCount <= 24);
   assert.equal(remoteImages.length, 0, 'external images must not load before consent');
@@ -40,6 +43,24 @@ try {
   await page.waitForFunction(() => document.querySelector('.reference-image-stage')?.textContent.includes('Preview unavailable'));
   assert(remoteImages.length > 0 && remoteImages.length <= 24, 'only the current page may load previews');
   await page.getByLabel('Show externally hosted images').uncheck();
+  // Photographs open with their recorded parts. A regional code fills only one field.
+  await page.locator('.reference-image-card button').filter({hasText: '555555'}).click();
+  await page.waitForURL(`${base}#/ca-bc/1964`);
+  assert.equal(await page.locator('#field-serial').inputValue(), '555555');
+  await page.goBack();
+  await page.getByRole('button', { name: 'World directory', exact: true }).click();
+  await page.locator('.world-actions a[href="#/library/world/IR"]').click();
+  await page.getByRole('heading', {name: 'Province and free-zone codes'}).waitFor();
+  await page.getByLabel('Find a local code or place').fill('۷۲');
+  await page.locator('.world-code').filter({hasText: 'Free zone'}).click();
+  await page.waitForURL(`${base}#/iran/free-zone-2026-sarakhs`);
+  assert.equal(await page.locator('#field-code').inputValue(), '72');
+  assert(await page.locator('#field-serial').inputValue());
+  assert.equal(await page.locator('.field-error').count(), 0);
+  await page.goBack();
+  await page.getByRole('heading', {name: 'Province and free-zone codes'}).waitFor();
+  await page.getByRole('button', { name: 'Source collections', exact: true }).click();
+  await openPassengerChapter();
   await page.getByRole('button', { name: 'British Columbia · 1968', exact: true }).click();
   await page.locator('#field-serial').fill('123-456');
   assert(await page.locator('.timeline-node').count() >= 42);
@@ -52,6 +73,7 @@ try {
   await page.screenshot({ path: 'test-results/reference-library/bc-1979-editor.png', fullPage: false });
   await page.goto(`${base}#/library`);
   await page.getByRole('button', { name: 'Lettering catalogue (70)', exact: true }).click();
+  await page.locator('.reference-font-card').first().waitFor();
   assert.equal(await page.locator('.reference-font-card').count(), 70);
   await page.getByLabel('Find a lettering jurisdiction').fill('Virginia');
   await page.getByLabel('Filter lettering category').selectOption('serif');

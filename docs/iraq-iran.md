@@ -1,23 +1,23 @@
 # Iraq and Iran: implementation and research notes
 
-Iraq research snapshot: **27 September 2026**. Iran registry integration and bounded source audit: **2 October 2026**. See [Iran integration and chronology](iran-region-integration.md) for the current Iran contract; the earlier typography report retains its historical measurements.
+Updated 29 December 2026. See the [international evidence ledger](research/international/README.md), [next steps](research/international/NEXT-STEPS.md) and [Iran integration and chronology](iran-region-integration.md).
 
 ## What is implemented
 
-Two registered country regions (`iraq`, `iran`), SVG templates (`iq-flat` for Iraq, `ir` for Iran), shared script normalization, shared geometric glyph masters, seeded generation and per-format validation. The existing PlateForge region picker, format fields, gallery, timeline, batch generation and export pipeline discover these through the normal registries. No new application dependency or existing plate renderer is required.
+Both countries support the main editor, gallery, timeline, batch generation and export. The directory at `#/library/world` also opens examples with a selected code.
 
-| Region | Recipes | Coverage |
+| Region | Presets | Coverage |
 |---|---:|---|
-| Iraq | 38 | Every flat-editor preset (see `docs/research/iraq-customizer/README.md`): the 27 original recipes below, seven flat specimen-derived presets and four illustration-based layouts, drawn by the `iq-flat` template. |
-| Iran | 54 | All 53 source-guided Iran workshop presets (national classes, dated historical specimens, city/city-band layouts, temporary, earlier diplomatic/service, seven local free zones, foreign-travel and observer designs), plus the preserved `free-zone-study` alias. |
+| Iraq | 96 | The 38 `iq-flat` presets plus 14 federal instruction studies, 17 Kurdistan Region instruction studies and 27 archive designs using the `study` template. |
+| Iran | 83 | The `ir` renderer includes 28 unified free-zone studies and two energy-class examples. The additional `free-zone-study` alias keeps earlier links working. |
 
-The original 27 Iraq recipes (six modern federal and six modern KRG classes, seven 2008 bilingual classes, two earlier private layouts, six KRG legacy colour classes) and their `iq` renderer are kept in `src/regions/asia/iraq-recipes.ts` for this preview and its tests; the app draws the same ids with the flat engine. These counts describe code recipes, not unique historical issues or a complete worldwide catalogue. The seven local free-zone layouts have source-guided emblem reconstructions; they are not authenticated production masters or the separate 2017 redesign.
+The original 27 Iraqi preview recipes remain in `src/regions/asia/iraq-recipes.ts`. Use the main gallery for all 96 Iraqi designs.
 
 ## Architecture
 
 `src/regions/asia/iraq-data.ts` and `iran-data.ts` hold source references, allocations, and class vocabularies. `plate-script.ts` converts Arabic/Persian digits without reversing their logical order or discarding zeros. `iraq.ts` and `iran.ts` define fields, validation, generation and period/family metadata.
 
-`src/templates/westasia-glyphs.ts` contains original geometric studies for Latin letters, Arabic-Indic digits, Persian digits and the required isolated series letters. The original Iraqi Arabic-digit recipes use converted OFL outlines (`westasia-arabic.ts`, profile `naskh`; see [Iraq / Iran typography](iraq-iran-typography.md)). Iranian plates use the dedicated `iran-custom-fonts.ts` profiles and pre-shaped complete wordmarks; the app's Iraq plates use the flat editor's `iraq-custom-fonts.ts` profiles. Arabic ٤/٥/٦ and Persian ۴/۵/۶ are distinct masters. The accessibility mark is geometry, not an emoji.
+`src/templates/westasia-glyphs.ts` contains original geometric studies for Latin letters, Arabic-Indic digits, Persian digits and the required isolated series letters. The original Iraqi Arabic-digit recipes use converted OFL outlines (`westasia-arabic.ts`, profile `naskh`; see [Iraq / Iran typography](iraq-iran-typography.md)). Iranian plates use the dedicated `iran-custom-fonts.ts` profiles and pre-shaped complete wordmarks; the app’s Iraq plates use `iraq-custom-fonts.ts` and the shared study template with shaped legends. Arabic ٤/٥/٦ and Persian ۴/۵/۶ are distinct masters. The accessibility mark is geometry, not an emoji.
 
 `westasia-scene.ts` places serial groups explicitly and returns an escaped SVG scene; it now draws only the original Iraq recipes (`iraq-recipes.ts`) and the legacy Iran compatibility scene. `ir.ts` adapts Iran Parts through `iran-region-bridge.ts` and renders `renderIranCustom`; `iq-flat.ts` does the same for Iraq with `renderIraqCustom`. Unknown characters produce a visible missing-glyph cell rather than silently disappearing. Short Iraqi serials retain reasonable character proportions instead of stretching one digit over an entire number panel.
 
@@ -32,17 +32,19 @@ Rendered Iran and Iraq SVGs contain portable glyph and complete joined-wordmark 
 - [Original plate-class figure by Tourani et al.](https://www.researchgate.net/figure/Different-types-of-Iranian-vehicle-license-plates-with-their-corresponding-labels_fig1_346851347), from *A Robust Deep Learning Approach for Automatic Iranian Vehicle License Plate Detection and Recognition for Surveillance Systems*. Used as a visual cross-check, not a source of downloadable glyphs or official specifications.
 - Modern Iraqi plate photographs checked via [Nabaa](https://nbanews.net/arabic/hMy4HZ4i) and the [Al-Zawraa plate photograph](https://alzawraapaper.com/vrsfls/cntnt/pctr/119139.jpg). These support the white face with a coloured side strip and examples of shorter federal numbers. Photograph dates are not treated as introduction dates. Images are not redistributed.
 
-Requested atlas references: [WorldLicensePlates — Iraq](http://www.worldlicenseplates.com/world/AS_IRAQ.html) remained a retrieval gap in the September pass. The October Iran pass inspected the bounded [WorldLicensePlates — Iran](http://www.worldlicenseplates.com/world/AS_IRAN.html) and Wikipedia image set, plus separately labelled prior photographs and contemporary reports. It does not claim every Iranian issue or redistribute the catalogue photographs.
+The December pass retrieved [World License Plates, Iraq](http://www.worldlicenseplates.com/world/AS_IRAQ.html) and recorded [54 archive specimens](research/international/iraq-archive.json) after comparing repeated panels. The earlier [Iran catalogue](http://www.worldlicenseplates.com/world/AS_IRAN.html) review is supplemented by the [2026 event ledger](research/international/iran-2026.json). The [collector image index](research/international/collector/views.json) preserves paths and digests for further review.
 
 ## Important modelling decisions
 
 ### Iraq
 
-The modern model separates federal introduction in 2024 from KRG introduction in 2022. Modern colour occupies the side strip; this is not implemented as a full-face recolour. The KRG variant also has the smaller KR mark. The standard and compact view boxes use 520×110 and 335×155 respectively.
+The modern model separates federal introduction in 2024 from KRG introduction in 2022. Modern colour occupies the side strip; this is not implemented as a full-face recolour. The KRG variant also has the smaller KR mark. The earlier drawing uses 520 × 110 and 335 × 155 view boxes. The KRG instruction family uses 520.8 × 112.6, 320 × 160 and 200 × 120 mm from the ministry drawings.
 
 The overview's literal `GG X ####` conflicts with its own five-digit transition discussion and plate examples. Modern generators produce five digits. Federal validation also permits shorter carried-over serials; KRG validation requires five positions. This is a documented interpretation, not an official exhaustive grammar.
 
-**No old-to-new KRG converter is implemented.** Wikipedia refers to the first digit for generic six-digit transitions; Rudaw's quoted instructions refer to the second digit from the left and include an additional repeated-number exception involving the third digit. A converter should be based on the authoritative written instruction plus fixtures, not a plausible guess from one paragraph.
+The [KRG converter](../src/regions/asia/iraq-transition.ts) follows the ministry instruction and reported examples. Most six-digit numbers lose the second digit from the left. The conversion handles repeated figures and multiples of 100,000 separately. See the [document notes](research/international/iraq-krg.json).
+
+The federal [Gazette transcription](https://wiki.dorar-aliraq.net/iraqilaws/law/21317.html) gives a 1–99999 range with a fixed series letter. The 2010 publication family uses its narrower 14-letter list. The diagram presets preserve the older 17-letter selection.
 
 The bilingual model keeps Arabic and Latin serials synchronized from the same fields and omits the province for government/customs classes. Legacy Halabja is not invented. For older issues, historical size variation and class-specific typography remain unmeasured. The 1988 and 2001 canvases are representative layout choices, explicitly identified in the editor.
 
@@ -62,7 +64,7 @@ There are 86 distinct right-hand codes in the encoded table and 183 motorcycle c
 
 Serial glyphs are **approximations, not measured dies**: original geometric drawings, or (Arabic-script digits and letters, modern Iraqi Latin) converted font outlines. Colours are screen approximations, not official paint specifications. Flag micro-calligraphy, security marks, reflective surfaces, fastening details, exact small-lettering masters and manufacturing tolerances are not reconstructed.
 
-Next evidence passes should prioritize actual die masters or well-scaled front-on specimens; pre-1988 Iraq and Iraqi motorcycles/ICTS; earliest pre-1947 Iranian specimens; the 2017 free-zone geometry and code assignments; and date-dependent county/letter allocation validation. Temporary expiry, Bagh-e Melli historic-vehicle artwork, seven local free-zone emblems and earlier political/service layouts now have separate source-guided reconstructions. Their precise manufacturing specifications and many introduction dates remain unresolved.
+For open cases, including Wasit, early specimens, Qeshm government plates and unverified zone allocations, see the [priority list](research/international/NEXT-STEPS.md).
 
 The timeline's 2026 endpoints mean “researched through 2026,” not withdrawal. Broad gap intervals are research windows; their lower bounds are not asserted introduction years. Labels and notes make those limitations explicit.
 

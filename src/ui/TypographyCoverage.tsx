@@ -9,6 +9,7 @@ import { useResearchDiesVersion } from './ResearchDiesToggle';
 
 /** A rendering identity is not a historical authenticity rating. */
 export const TYPOGRAPHY_NOTES: Record<string, string> = {
+  study: 'These editable layouts use vector outlines and pre-shaped local legends. The choices approximate the source view. A photograph or drawing alone cannot establish a complete production alphabet.',
   'bc-historical': 'Source-guided, constructed and research-overlay lettering coexist. Each marked glyph keeps its own provenance; an outline is not automatically an observed or authenticated die.',
   ca: 'Provincial source-specific artwork is independent of generic serial and label substitutes. Portable Noto/Pinyon text does not identify a historic production font.',
   us: 'Serial and general-purpose inscription substitutes are portable. Procedural styles describe constructions, not authenticated state die alphabets.',

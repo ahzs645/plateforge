@@ -1,0 +1,908 @@
+{
+  "reviewed": "2026-12-29",
+  "source": "http://www.worldlicenseplates.com/world/AS_IRAQ.html",
+  "catalogue": "Michael Kustermann, World License Plates. Named credits transcribed where attached to a specimen or group.",
+  "rights": "Research links only. Image rights remain with the publishers and contributors. No scan redistributed.",
+  "reading": "Question marks flag uncertain readings. Digits are transliterated into ASCII. Catalogue labels are not verified issue or withdrawal dates. Revision means the printed sheet date. An occurrence is a visible example on a given page, including republications.",
+  "panels": {
+    "GI": {
+      "name": "Passenger",
+      "url": "http://www.worldlicenseplates.com/jpglps/AS_IRAQ_GI.jpg",
+      "revision": "March 2023",
+      "sha256": "a6b7632bfcae44614b7a63d04a931ce33242d8bfdcadaf55ee489cc3a15fe38a",
+      "pixels": [
+        600,
+        396
+      ]
+    },
+    "OT-C": {
+      "name": "Commercial",
+      "url": "http://www.worldlicenseplates.com/jpglps/AS_IRAQ_OT-C.jpg",
+      "revision": "March 2023",
+      "sha256": "a6cd424182170e2ff2dfd240bf04abc1ec367c8c8dafa573cab7f8868f41a9a7",
+      "pixels": [
+        600,
+        280
+      ]
+    },
+    "OT-CD": {
+      "name": "Diplomatic corps",
+      "url": "http://www.worldlicenseplates.com/jpglps/AS_IRAQ_OT-CD.jpg",
+      "revision": "March 2026",
+      "sha256": "2fd664625b034e778590d4936c886d37e6621c36cca1051ca54991d2984bc60a",
+      "pixels": [
+        600,
+        284
+      ]
+    },
+    "OT-F": {
+      "name": "Forces and Republican Guard",
+      "url": "http://www.worldlicenseplates.com/jpglps/AS_IRAQ_OT-F.jpg",
+      "revision": "March 2023",
+      "sha256": "06b71fab82081d4cb36fd1e8a2a49db309f095ea565f9d3bd4dc2fb348d564e9",
+      "pixels": [
+        600,
+        318
+      ]
+    },
+    "OT-G": {
+      "name": "Government and police",
+      "url": "http://www.worldlicenseplates.com/jpglps/AS_IRAQ_OT-G.jpg",
+      "revision": "March 2023",
+      "sha256": "8d20c364228faf2df09e2ae4e5e2fa5e97fefb6cb344464c6ab6c93088498414",
+      "pixels": [
+        600,
+        350
+      ]
+    },
+    "IN": {
+      "name": "Iraqi occupation of Kuwait, 1990–91",
+      "url": "http://www.worldlicenseplates.com/jpglps/AS_IRAQ_IN.jpg",
+      "revision": null,
+      "sha256": "a338a841270c433f625dc78ab9fab2fd4005fa97f3726e3c949d9672a12a302e",
+      "pixels": [
+        600,
+        242
+      ]
+    },
+    "OT-IS": {
+      "name": "Unofficial",
+      "url": "http://www.worldlicenseplates.com/jpglps/AS_IRAQ_OT-IS.jpg",
+      "revision": null,
+      "sha256": "e24e13b49338d89db83299473c5e3d27258254735f034edf314516847daa9407",
+      "pixels": [
+        600,
+        113
+      ]
+    },
+    "OT-TB": {
+      "name": "Taxi and bus",
+      "url": "http://www.worldlicenseplates.com/jpglps/AS_IRAQ_OT-TB.jpg",
+      "revision": null,
+      "sha256": "d2899a7c6b259b442928b84c54b2860f23970c23cfc7b6156bd684d73b8c8850",
+      "pixels": [
+        600,
+        120
+      ]
+    },
+    "OT-TT": {
+      "name": "Temporary, export and import",
+      "url": "http://www.worldlicenseplates.com/jpglps/AS_IRAQ_OT-TT.jpg",
+      "revision": "March 2023",
+      "sha256": "be5d9e14cd9212d825273cd1dc239bce6167f3971490bd35a05cba5507fad453",
+      "pixels": [
+        600,
+        301
+      ]
+    },
+    "UN": {
+      "name": "United Nations",
+      "url": "http://www.worldlicenseplates.com/jpglps/AS_IRAQ_UN.jpg",
+      "revision": "August 2025",
+      "sha256": "785dec8aab4aa8f26aa4cf664c4b91ec8d27778a84c617af501e8a3bc948d12b",
+      "pixels": [
+        600,
+        311
+      ]
+    },
+    "OT": {
+      "name": "Miscellaneous",
+      "url": "http://www.worldlicenseplates.com/jpglps/AS_IRAQ_OT.jpg",
+      "revision": null,
+      "sha256": "2fb2e4364ab49be8a5a06e05e068d6f8fa0a26d73220a0daf23b1aa6fe974b40",
+      "pixels": [
+        600,
+        275
+      ]
+    }
+  },
+  "otherSource": "https://www.alsumaria.tv/news/car-section/491277/بين-الماضي-والحاضر-تاريخ-ارقام-السيارات-في-العراق-وارتباطها-بالتغيرات",
+  "otherSourceNote": "Alsumaria retrospective of 15 June 2024. Similar or earlier versions of the catalogue panels. Repeated views are recorded by ID below. Treat these as one observation per match.",
+  "republications": {
+    "ALS-0": {
+      "url": "https://www.alsumaria.tv/uploadImages/ExtImages/Images1/ExtImage-2015453-1118972032.jpg",
+      "sha256": "7098b386a3a39c1fc5aed69a46dcfc729b0f60faabe897663b6239c5fbdfbbad",
+      "pixels": [
+        600,
+        280
+      ],
+      "occurrences": [
+        "OT-C-1",
+        "OT-C-2",
+        "OT-C-3",
+        "OT-C-4",
+        "OT-C-5"
+      ]
+    },
+    "ALS-1": {
+      "url": "https://www.alsumaria.tv/uploadImages/ExtImages/Images1/ExtImage-935658-1623366656.jpg",
+      "sha256": "24422690eca6a9f7aacafb7842cb84d46eb1fa5fa6596ce6f45fbc041445bbce",
+      "pixels": [
+        600,
+        275
+      ],
+      "occurrences": [
+        "OT-1",
+        "OT-2",
+        "OT-3",
+        "OT-4",
+        "OT-5"
+      ]
+    },
+    "ALS-2": {
+      "url": "https://www.alsumaria.tv/uploadImages/ExtImages/Images1/ExtImage-9714158-1830101376.jpg",
+      "sha256": "f78b836bc185e18d9fca53ca7d5cfcf33ee4a3438662738f5b916e5e77aed9fb",
+      "pixels": [
+        600,
+        396
+      ],
+      "occurrences": [
+        "GI-1",
+        "GI-2",
+        "GI-3",
+        "GI-4",
+        "GI-5",
+        "ALS-passenger-6",
+        "GI-7",
+        "GI-8"
+      ]
+    },
+    "ALS-3": {
+      "url": "https://www.alsumaria.tv/uploadImages/ExtImages/Images1/ExtImage-968677-850609152.jpg",
+      "sha256": "7fe4a15e2bfa03dc4d8b1dcde6ef4f1d07ee51b0b6d1f4637c3040c485642dd4",
+      "pixels": [
+        600,
+        301
+      ],
+      "occurrences": [
+        "OT-TT-1",
+        "OT-TT-2",
+        "OT-TT-3",
+        "OT-TT-4",
+        "OT-TT-5"
+      ]
+    },
+    "ALS-4": {
+      "url": "https://www.alsumaria.tv/uploadImages/ExtImages/Images1/ExtImage-8094586-1414177280.jpg",
+      "sha256": "fc1fc79c9571d3267087d3f65ca32b9f977f400d6c441503889b04492b3ce208",
+      "pixels": [
+        299,
+        178
+      ],
+      "occurrences": [
+        "UN-3"
+      ]
+    },
+    "ALS-5": {
+      "url": "https://www.alsumaria.tv/uploadImages/ExtImages/Images1/ExtImage-8094586-1248458112.jpg",
+      "sha256": "0884238cb860a52d0259b39072e52e218343e17e483d066e7968a971283e3276",
+      "pixels": [
+        600,
+        120
+      ],
+      "occurrences": [
+        "OT-TB-1",
+        "OT-TB-2",
+        "OT-TB-3"
+      ]
+    },
+    "ALS-6": {
+      "url": "https://www.alsumaria.tv/uploadImages/ExtImages/Images1/ExtImage-6890259-328636512.jpg",
+      "sha256": "479b9ee6b2a675c11ded247eaf80e52cd8a7296bbedde2c264c7ffad1cb93c46",
+      "pixels": [
+        600,
+        350
+      ],
+      "occurrences": [
+        "OT-G-1",
+        "OT-G-2",
+        "OT-G-3",
+        "OT-G-4",
+        "OT-G-5",
+        "OT-G-6"
+      ]
+    },
+    "ALS-7": {
+      "url": "https://www.alsumaria.tv/uploadImages/ExtImages/Images1/ExtImage-5428780-102806448.jpg",
+      "sha256": "7ed3d3fd149fbe91b4856dd5420cdffb4a5dca7c982402623749007b2861588a",
+      "pixels": [
+        600,
+        318
+      ],
+      "occurrences": [
+        "OT-F-1",
+        "OT-F-2",
+        "OT-F-3",
+        "OT-F-4",
+        "OT-F-5",
+        "OT-F-6",
+        "OT-F-7",
+        "OT-F-8"
+      ]
+    },
+    "ALS-8": {
+      "url": "https://www.alsumaria.tv/uploadImages/ExtImages/Images1/ExtImage-2920525-1349144320.jpg",
+      "sha256": "b61ca64074c84a4bc826ad9ae924d7f2b6a0073f1cd992290f4200c62b1e85c3",
+      "pixels": [
+        600,
+        228
+      ],
+      "occurrences": [
+        "OT-CD-1",
+        "OT-CD-2",
+        "OT-CD-3",
+        "OT-CD-5"
+      ]
+    }
+  },
+  "samples": [
+    {
+      "id": "GI-1",
+      "panel": "GI",
+      "position": "top left",
+      "caption": "1940s–1961",
+      "reading": "11083?",
+      "appearance": "white on red",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-baghdad-red",
+      "note": "Stacked د and ب at left. Raised outlines and rightmost digit uncertain."
+    },
+    {
+      "id": "GI-2",
+      "panel": "GI",
+      "position": "top right",
+      "caption": "1961",
+      "reading": "648",
+      "appearance": "white on black",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-baghdad-1961",
+      "note": "Baghdad, slanted middle cell read tentatively as غ, three digits."
+    },
+    {
+      "id": "GI-3",
+      "panel": "GI",
+      "position": "middle left",
+      "caption": "1973",
+      "reading": "99701",
+      "appearance": "black on cream",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-baghdad-1973",
+      "note": "IRQ and Arabic-Indic above western digits and بغداد. No clear disc imprint."
+    },
+    {
+      "id": "GI-4",
+      "panel": "GI",
+      "position": "middle centre",
+      "caption": "1980",
+      "reading": "77428",
+      "appearance": "black on off-white",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-baghdad-1980",
+      "note": "Similar lower pair, no visible IRQ. Dark disc left of upper serial."
+    },
+    {
+      "id": "GI-5",
+      "panel": "GI",
+      "position": "middle right",
+      "caption": "1982",
+      "reading": "34082",
+      "appearance": "black on white",
+      "credit": null,
+      "disposition": "related layout",
+      "format": "flat-erbil-rounded",
+      "note": "Divided Erbil family. Matches arrangement only. No shared die inferred."
+    },
+    {
+      "id": "GI-6",
+      "panel": "GI",
+      "position": "bottom left",
+      "caption": "2001",
+      "reading": "2232?",
+      "appearance": "black on white",
+      "credit": null,
+      "disposition": "related layout",
+      "format": "private-2001",
+      "note": "Baghdad side legend. Different example from Alsumaria."
+    },
+    {
+      "id": "GI-7",
+      "panel": "GI",
+      "position": "bottom centre",
+      "caption": "2001",
+      "reading": "9060",
+      "appearance": "black on silver",
+      "credit": null,
+      "disposition": "related layout",
+      "format": "private-2001",
+      "note": "Anbar side legend with central marks between lines."
+    },
+    {
+      "id": "GI-8",
+      "panel": "GI",
+      "position": "bottom right",
+      "caption": "2010",
+      "reading": "M 10152",
+      "appearance": "black on white",
+      "credit": "Ignacio Torres",
+      "disposition": "related layout",
+      "format": "bilingual-2008-private",
+      "note": "Baghdad, vertical IRAQ and class below. Date differs from the nominal 2008 family."
+    },
+    {
+      "id": "OT-C-1",
+      "panel": "OT-C",
+      "position": "top left",
+      "caption": "1940s–1961",
+      "reading": "3657?",
+      "appearance": "light on black",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-baghdad-commercial",
+      "note": "Stacked letters at left. Metal border."
+    },
+    {
+      "id": "OT-C-2",
+      "panel": "OT-C",
+      "position": "middle left",
+      "caption": "1940s–1961",
+      "reading": "34220?",
+      "appearance": "silver on dark metal",
+      "credit": "Jim Fox / Greg Gibson",
+      "disposition": "study",
+      "format": "archive-baghdad-commercial",
+      "note": "Same layout, five figures and textured background. Relief unmeasured."
+    },
+    {
+      "id": "OT-C-3",
+      "panel": "OT-C",
+      "position": "top right",
+      "caption": "2001",
+      "reading": "2834",
+      "appearance": "black on amber",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-basra-goods",
+      "note": "Basra, two stacked legends at left. Seal omitted."
+    },
+    {
+      "id": "OT-C-4",
+      "panel": "OT-C",
+      "position": "middle right",
+      "caption": "2001",
+      "reading": "2232?",
+      "appearance": "black on yellow",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-baghdad-goods",
+      "note": "Baghdad with stacked legends. No seal reconstruction."
+    },
+    {
+      "id": "OT-C-5",
+      "panel": "OT-C",
+      "position": "lower right",
+      "caption": "2001 Series",
+      "reading": "83406",
+      "appearance": "black on orange",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-baghdad-goods",
+      "note": "Thin strokes. Same family as preceding example, lettering distinct."
+    },
+    {
+      "id": "OT-CD-1",
+      "panel": "OT-CD",
+      "position": "top left",
+      "caption": "1960s",
+      "reading": "21-23 CD",
+      "appearance": "black on silver",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-cd-1960s",
+      "note": "Baghdad below serial. Arabic upper inscription partly unclear. Separate from the second arrangement."
+    },
+    {
+      "id": "OT-CD-2",
+      "panel": "OT-CD",
+      "position": "top centre",
+      "caption": "1960s",
+      "reading": "11-17",
+      "appearance": "black on cream",
+      "credit": "Jim Fox / Greg Gibson",
+      "disposition": "study",
+      "format": "archive-cd-baghdad",
+      "note": "CD and mirrored script groups, Baghdad lower left. Alsumaria assigns 1961."
+    },
+    {
+      "id": "OT-CD-3",
+      "panel": "OT-CD",
+      "position": "top right",
+      "caption": "1970s",
+      "reading": "3124 IRQ",
+      "appearance": "black on yellow",
+      "credit": null,
+      "disposition": "hold",
+      "format": null,
+      "note": "Western 3124 and apparent 26345 above disagree. Alsumaria assigns 1971. No synchronized generation."
+    },
+    {
+      "id": "OT-CD-4",
+      "panel": "OT-CD",
+      "position": "bottom left",
+      "caption": "1980s",
+      "reading": "50/6",
+      "appearance": "black on white",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-cd-divided",
+      "note": "C.D and Arabic diplomatic heading. Bottom Arabic reads 6/50."
+    },
+    {
+      "id": "OT-CD-5",
+      "panel": "OT-CD",
+      "position": "bottom centre",
+      "caption": "2000s, 16 = Egypt",
+      "reading": "56 / 16",
+      "appearance": "black on red and white",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-cd-egypt",
+      "note": "Two stacked western groups in red panel. Arabic-Indic 16-56 above Iraq and initials. Alsumaria labels 2002 series."
+    },
+    {
+      "id": "OT-F-1",
+      "panel": "OT-F",
+      "position": "top left",
+      "caption": "1980s–1990 Army",
+      "reading": "56723?",
+      "appearance": "white on dark olive",
+      "credit": null,
+      "disposition": "hold",
+      "format": null,
+      "note": "Triangle at left. Exact insignia unresolved."
+    },
+    {
+      "id": "OT-F-2",
+      "panel": "OT-F",
+      "position": "left second",
+      "caption": "1980s–1990 Army",
+      "reading": "108629?",
+      "appearance": "silver on dark",
+      "credit": null,
+      "disposition": "hold",
+      "format": null,
+      "note": "Right triangle. Last digit uncertain."
+    },
+    {
+      "id": "OT-F-3",
+      "panel": "OT-F",
+      "position": "top centre",
+      "caption": "1980s–1990s Army trailer",
+      "reading": "17357?",
+      "appearance": "white on grey",
+      "credit": null,
+      "disposition": "hold",
+      "format": null,
+      "note": "Left triangle and possible letter. Unresolved."
+    },
+    {
+      "id": "OT-F-4",
+      "panel": "OT-F",
+      "position": "top right",
+      "caption": "1980s–1990 Republican Guard",
+      "reading": "256223?",
+      "appearance": "white on green",
+      "credit": null,
+      "disposition": "hold",
+      "format": null,
+      "note": "Different internal triangle mark."
+    },
+    {
+      "id": "OT-F-5",
+      "panel": "OT-F",
+      "position": "middle centre",
+      "caption": "1990–2003 Army",
+      "reading": "80160?",
+      "appearance": "white on green",
+      "credit": null,
+      "disposition": "hold",
+      "format": null,
+      "note": "Scuffed left side, triangle at right."
+    },
+    {
+      "id": "OT-F-6",
+      "panel": "OT-F",
+      "position": "middle right",
+      "caption": "1990–2003 Army",
+      "reading": "43098?",
+      "appearance": "light on brown",
+      "credit": null,
+      "disposition": "hold",
+      "format": null,
+      "note": "Triangle at left."
+    },
+    {
+      "id": "OT-F-7",
+      "panel": "OT-F",
+      "position": "bottom centre",
+      "caption": "1990–2003 Army",
+      "reading": "112033?",
+      "appearance": "white on bright green",
+      "credit": "Jim Fox / Greg Gibson",
+      "disposition": "hold",
+      "format": null,
+      "note": "Triangle at right."
+    },
+    {
+      "id": "OT-F-8",
+      "panel": "OT-F",
+      "position": "bottom right",
+      "caption": "1990–2003 Army",
+      "reading": "42918?",
+      "appearance": "light on olive",
+      "credit": null,
+      "disposition": "hold",
+      "format": null,
+      "note": "Triangle at right. Damaged plate."
+    },
+    {
+      "id": "OT-G-1",
+      "panel": "OT-G",
+      "position": "top left",
+      "caption": "1982 Ministry of Health",
+      "reading": "4732",
+      "appearance": "light on blue",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-health",
+      "note": "Ruled left compartment for صحة. Relief difficult to read."
+    },
+    {
+      "id": "OT-G-2",
+      "panel": "OT-G",
+      "position": "top centre",
+      "caption": "1982 Ministry of Housing",
+      "reading": "17027",
+      "appearance": "white on cyan",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-housing",
+      "note": "Ruled left compartment for اسكان."
+    },
+    {
+      "id": "OT-G-3",
+      "panel": "OT-G",
+      "position": "middle left",
+      "caption": "2001 Ministry of Interior",
+      "reading": "1572",
+      "appearance": "white on dark blue",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-interior",
+      "note": "No divider. Ministry low at left, disc above."
+    },
+    {
+      "id": "OT-G-4",
+      "panel": "OT-G",
+      "position": "middle centre",
+      "caption": "2001 Ministry of Housing",
+      "reading": "88",
+      "appearance": "white on blue",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-housing-2001",
+      "note": "Full definite article on ministry label."
+    },
+    {
+      "id": "OT-G-5",
+      "panel": "OT-G",
+      "position": "middle right",
+      "caption": "2001 Ministry of Transport",
+      "reading": "2904",
+      "appearance": "white on navy",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-transport",
+      "note": "Full ministry legend at left."
+    },
+    {
+      "id": "OT-G-6",
+      "panel": "OT-G",
+      "position": "bottom left",
+      "caption": "2009 Police",
+      "reading": "601",
+      "appearance": "white on blue",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-police",
+      "note": "Side-by-side police legend and serial. Distinct from the divided Kurdish arrangement."
+    },
+    {
+      "id": "IN-1",
+      "panel": "IN",
+      "position": "top left",
+      "caption": "Private",
+      "reading": "142013?",
+      "appearance": "black on white",
+      "credit": null,
+      "disposition": "context",
+      "format": null,
+      "note": "Historical occupation only. Kuwait legend below at left."
+    },
+    {
+      "id": "IN-2",
+      "panel": "IN",
+      "position": "bottom left",
+      "caption": "Private",
+      "reading": "104516?",
+      "appearance": "black on white",
+      "credit": null,
+      "disposition": "context",
+      "format": null,
+      "note": "Second divided specimen. Different figure forms."
+    },
+    {
+      "id": "IN-3",
+      "panel": "IN",
+      "position": "top centre",
+      "caption": "Taxi",
+      "reading": "927",
+      "appearance": "white on red",
+      "credit": null,
+      "disposition": "context",
+      "format": null,
+      "note": "Divided taxi. Keep out of ordinary Kuwaiti and Iraqi passenger issues."
+    },
+    {
+      "id": "OT-IS-1",
+      "panel": "OT-IS",
+      "position": "left",
+      "caption": "unofficial",
+      "reading": "unreadable",
+      "appearance": "white on black",
+      "credit": null,
+      "disposition": "excluded",
+      "format": null,
+      "note": "Non-state example. No national issue inferred."
+    },
+    {
+      "id": "OT-IS-2",
+      "panel": "OT-IS",
+      "position": "right",
+      "caption": "unofficial",
+      "reading": "unreadable",
+      "appearance": "dark on light",
+      "credit": null,
+      "disposition": "excluded",
+      "format": null,
+      "note": "Second non-state example. No national issue inferred."
+    },
+    {
+      "id": "OT-TB-1",
+      "panel": "OT-TB",
+      "position": "left",
+      "caption": "2001",
+      "reading": "5219",
+      "appearance": "white on red",
+      "credit": "Dirk Elbers",
+      "disposition": "related layout",
+      "format": "flat-anbar-taxi",
+      "note": "Anbar. Compare with the older source fixture before counting as a new registration."
+    },
+    {
+      "id": "OT-TB-2",
+      "panel": "OT-TB",
+      "position": "centre",
+      "caption": "2001",
+      "reading": "40555",
+      "appearance": "white on red",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-baghdad-taxi",
+      "note": "Stacked legends, disc space. Baghdad."
+    },
+    {
+      "id": "OT-TB-3",
+      "panel": "OT-TB",
+      "position": "right",
+      "caption": "2001",
+      "reading": "762208?",
+      "appearance": "white on red",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-baghdad-taxi",
+      "note": "Baghdad. Large hand forms and different spacing."
+    },
+    {
+      "id": "OT-TT-1",
+      "panel": "OT-TT",
+      "position": "top left",
+      "caption": "1960s temporary",
+      "reading": "3371",
+      "appearance": "white and black on blue",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-customs",
+      "note": "Top Arabic customs wording, smaller dark western digits, large white Arabic-Indic digits below."
+    },
+    {
+      "id": "OT-TT-2",
+      "panel": "OT-TT",
+      "position": "top centre",
+      "caption": "1982 temporary, Baghdad only",
+      "reading": "32965",
+      "appearance": "black on orange",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-baghdad-temporary",
+      "note": "Western digits and BAGHDAD above Arabic-Indic digits and city word."
+    },
+    {
+      "id": "OT-TT-3",
+      "panel": "OT-TT",
+      "position": "top right",
+      "caption": "1990 export",
+      "reading": "112",
+      "appearance": "green on cream",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-export",
+      "note": "IRQ, 90, تصدير and three western digits. Left field abraded."
+    },
+    {
+      "id": "OT-TT-4",
+      "panel": "OT-TT",
+      "position": "bottom left",
+      "caption": "2003 restricted use",
+      "reading": "34767?",
+      "appearance": "white on black",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-anbar-import",
+      "note": "Anbar below provisional legend at left. Worn final two characters."
+    },
+    {
+      "id": "OT-TT-5",
+      "panel": "OT-TT",
+      "position": "bottom right",
+      "caption": "2003 temporary Kurdistan only",
+      "reading": "13853?",
+      "appearance": "red on white",
+      "credit": null,
+      "disposition": "hold",
+      "format": null,
+      "note": "Narrow left panel with 2003. Province reading unresolved."
+    },
+    {
+      "id": "UN-1",
+      "panel": "UN",
+      "position": "top left",
+      "caption": "1988–1991 Military Observer Group",
+      "reading": "UNIIMOG 55",
+      "appearance": "black on white",
+      "credit": "Ralf Hegewald",
+      "disposition": "shared",
+      "format": null,
+      "note": "The same identifier occurs in the Iran observer collection. One UN mission."
+    },
+    {
+      "id": "UN-2",
+      "panel": "UN",
+      "position": "top centre",
+      "caption": "1991–2002 Special Commission",
+      "reading": "UNSCOM-33",
+      "appearance": "black on white",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-unscom",
+      "note": "Single-row mission lettering. Span identifies mission association."
+    },
+    {
+      "id": "UN-3",
+      "panel": "UN",
+      "position": "bottom centre",
+      "caption": "2002, 6 = Djibouti",
+      "reading": "301 / 6",
+      "appearance": "black on blue and white",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-un-djibouti",
+      "note": "Blue stacked panel. Arabic-Indic split by a central field. No emblem reconstructed."
+    },
+    {
+      "id": "OT-1",
+      "panel": "OT",
+      "position": "top left",
+      "caption": "1980–1988 Popular Army",
+      "reading": "2402?",
+      "appearance": "black on silver",
+      "credit": null,
+      "disposition": "hold",
+      "format": null,
+      "note": "Stylized relief badge. Unresolved reading."
+    },
+    {
+      "id": "OT-2",
+      "panel": "OT",
+      "position": "lower left",
+      "caption": "1980–1988 Popular Army",
+      "reading": "32659?",
+      "appearance": "black on silver",
+      "credit": null,
+      "disposition": "hold",
+      "format": null,
+      "note": "Same type of badge, writing at upper left appears later."
+    },
+    {
+      "id": "OT-3",
+      "panel": "OT",
+      "position": "top centre",
+      "caption": "1990s out-of-state",
+      "reading": "1993 TC",
+      "appearance": "dark on coral",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-nineveh",
+      "note": "NINEVEH underneath. 1993 may be a serial or year. No date inferred from the digits."
+    },
+    {
+      "id": "OT-4",
+      "panel": "OT",
+      "position": "top right",
+      "caption": "International border traffic front",
+      "reading": "258406",
+      "appearance": "black on cream",
+      "credit": null,
+      "disposition": "study",
+      "format": "archive-erbil-border",
+      "note": "Undated. IRAQ - ERBIL below. Separate from the 2021 illustration with city suffix."
+    },
+    {
+      "id": "OT-5",
+      "panel": "OT",
+      "position": "lower right",
+      "caption": "1940s–1950s (?) Private (?)",
+      "reading": "405",
+      "appearance": "black on light field",
+      "credit": "Jim Fox / Greg Gibson",
+      "disposition": "study",
+      "format": "archive-baghdad-405",
+      "note": "Bilingual with BAGHDAD above 405. Both class and age uncertain."
+    },
+    {
+      "id": "ALS-passenger-6",
+      "panel": "ALS-2",
+      "position": "bottom left",
+      "caption": "2001",
+      "reading": "302081?",
+      "appearance": "black on silver",
+      "credit": null,
+      "disposition": "related layout",
+      "format": "private-2001",
+      "note": "Baghdad. Differs from the lighter passenger plate on the current GI panel."
+    }
+  ]
+}

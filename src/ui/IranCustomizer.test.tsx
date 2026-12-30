@@ -84,9 +84,9 @@ describe('Iran immutable editor session', () => {
 });
 
 describe('Iran editor rendering and field scope', () => {
-  it('renders every preset with exactly its applicable content fields', () => {
-    const fields = { serial: 'Serial', prefix: 'Number prefix', letter: 'Series letter', code: 'Allocation code', year: 'Year · Solar Hijri (SH)', expiry: 'Expiry · Solar Hijri (SH) year/month', city: 'City · whole-word form', zone: 'Free zone' } as const;
-    for (const preset of IRAN_CUSTOM_PRESETS) {
+  const fields = { serial: 'Serial', prefix: 'Number prefix', letter: 'Series letter', code: 'Allocation code', year: 'Year · Solar Hijri (SH)', expiry: 'Expiry · Solar Hijri (SH) year/month', city: 'City · whole-word form', zone: 'Free zone' } as const;
+  for (const preset of IRAN_CUSTOM_PRESETS) {
+    it(`renders ${preset.id} with exactly its applicable content fields`, () => {
       const state = iranCustomizerState(preset.id);
       const html = renderToStaticMarkup(<IranCustomizer initialState={state} />);
       const active = iranActiveFields(state);
@@ -98,8 +98,8 @@ describe('Iran editor rendering and field scope', () => {
       expect(html).toContain('Save SVG');
       expect(html).toContain('Generate valid number');
       expect(html).toContain('does not confirm a real registration');
-    }
-  });
+    });
+  }
   it('does not offer ignored letters, incompatible classes or non-working font choices', () => {
     const national = IRAN_CUSTOM_PRESETS.find(preset => preset.kind === 'national')!;
     const state = iranCustomizerState(national.id);

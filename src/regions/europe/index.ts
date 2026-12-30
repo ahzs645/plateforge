@@ -1,8 +1,8 @@
 import { codedFormat, patternFormat } from '../../core/format';
-import { compilePattern } from '../../core/pattern';
 import type { Rng } from '../../core/random';
 import type { PlateFormat, Region } from '../../core/types';
 import type { EuDesign } from '../../templates/eu';
+import { france } from './siv';
 import { czechRepublic } from './czech';
 
 const eu = (
@@ -62,27 +62,6 @@ const germany: PlateFormat = {
     return null;
   },
   text: (p) => `${p.district} ${p.letters} ${p.digits}${p.suffix ?? ''}`,
-};
-
-// ── France ────────────────────────────────────────────────────────────────
-const FR_DEPTS = [
-  ['75', 'Paris'], ['13', 'Bouches-du-Rhône'], ['69', 'Rhône'], ['33', 'Gironde'], ['06', 'Alpes-Maritimes'],
-  ['59', 'Nord'], ['31', 'Haute-Garonne'], ['67', 'Bas-Rhin'], ['44', 'Loire-Atlantique'], ['2A', 'Corse-du-Sud'],
-  ['974', 'La Réunion'], ['29', 'Finistère'],
-].map(([value, name]) => ({ value, label: `${value} — ${name}` }));
-const FR_SERIAL = compilePattern('AA-999-AA', { exclude: 'IOU' });
-
-const france: PlateFormat = {
-  id: 'siv',
-  label: 'SIV (2009+)',
-  pattern: 'AA-999-AA',
-  description: 'Système d’immatriculation des véhicules — I, O and U are never used. The department in the right band is the owner’s choice.',
-  fields: [
-    { key: 'serial', label: 'Serial', maxLength: 9 },
-    { key: 'dept', label: 'Department', options: FR_DEPTS },
-  ],
-  generate: (rng) => ({ serial: FR_SERIAL.generate(rng), dept: rng.pick(FR_DEPTS).value }),
-  validate: ({ serial = '' }) => (FR_SERIAL.test(serial) ? null : 'Expected AA-999-AA (no I, O, U)'),
 };
 
 // ── Ireland ───────────────────────────────────────────────────────────────

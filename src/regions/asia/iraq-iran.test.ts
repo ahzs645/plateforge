@@ -15,9 +15,11 @@ const ir = (id: string) => iran.formats.find((f) => f.id === id)!;
 
 describe('Iraq / Iran country contracts', () => {
   for (const region of [iraq, iran]) {
-    it(`${region.name}: unique recipes, sources, editable fields and deterministic valid generation`, () => {
+    it(`${region.name} has unique recipe IDs`, () => {
       expect(new Set(region.formats.map((f) => f.id)).size).toBe(region.formats.length);
-      for (const f of region.formats) {
+    });
+    for (const f of region.formats) {
+      it(`${region.id}/${f.id} has sources, editable fields and 500 valid, repeatable samples`, () => {
         expect(f.references?.length).toBeGreaterThan(0);
         expect(f.description).toMatch(/reconstruction|glyph/i);
         const a = createRng(`${region.id}/${f.id}`), b = createRng(`${region.id}/${f.id}`);
@@ -31,8 +33,8 @@ describe('Iraq / Iran country contracts', () => {
             if (field.options) expect(field.options.some((o) => o.value === parts[field.key])).toBe(true);
           }
         }
-      }
-    }, 30_000); // 500 seeded plates per recipe, each validated through its full scene.
+      });
+    }
   }
   it('registers every source-guided Iran preset and preserves the legacy free-zone route', () => {
     expect(iraq.formats).toHaveLength(27);
@@ -42,7 +44,7 @@ describe('Iraq / Iran country contracts', () => {
     expect(ir('free-zone-study').fields[0].options).toHaveLength(7);
     expect(iraq.gaps?.length).toBeGreaterThan(0);
     expect(iran.gaps?.some((g) => g.id === 'temporary')).toBe(false);
-    expect(iran.gaps?.map((g) => g.id)).toEqual(['earliest-registration', 'free-zone-2017']);
+    expect(iran.gaps?.map((g) => g.id)).toEqual(['earliest-registration', 'free-zone-2017', 'incheh-borun']);
   });
 });
 

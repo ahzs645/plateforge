@@ -77,6 +77,8 @@ export interface Timeline {
   eras: TimelineEra[];
   /** Every dated format in chronological order, across eras. */
   order: TimelineEntry[];
+  /** Same filter as the dated section. Absence of a period is significant. */
+  undated?: PlateFormat[];
 }
 
 export const formatPeriod = ([start, end]: readonly [number, number]): string => (start === end ? String(start) : `${start}–${end}`);
@@ -89,8 +91,8 @@ const byPeriod = (a: TimelineEntry, b: TimelineEntry) => a.period[0] - b.period[
  * start year; anything left over lands in a synthetic per-decade era.
  */
 export function buildTimeline(region: Region, family?: string, options: FormatFilter = {}): Timeline | null {
-  const dated = formatsForFamily(region, family, {...options, includeRelated: options.includeRelated ?? false})
-    .filter((f): f is PlateFormat & { period: readonly [number, number] } => !!f.period);
+  const matches = formatsForFamily(region, family, {...options, includeRelated: options.includeRelated ?? false});
+  const dated = matches.filter((f): f is PlateFormat & { period: readonly [number, number] } => !!f.period);
   if (dated.length < 2) return null;
   const eras = new Map<string, TimelineEra>((region.eras ?? []).filter((era) => inFamily(region, family, era.family)
     || (options.includeRelated && dated.some(format => format.era === era.id))).map((era) => [era.id, { ...era, entries: [] }]));
@@ -110,14 +112,15 @@ export function buildTimeline(region: Region, family?: string, options: FormatFi
     .sort((a, b) => a.period[0] - b.period[0]);
   const order = list.flatMap((e) => e.entries);
   const span = [Math.min(...order.map((e) => e.period[0])), Math.max(...order.map((e) => e.period[1]))] as const;
-  return { family, span, eras: list, order };
+  return { family, span, eras: list, order, undated: matches.filter(f => !f.period) };
 }
 
-/** The next/previous dated format in chronological order, or undefined at either end. */
-export function stepTimeline(timeline: Timeline, formatId: string, delta: 1 | -1): PlateFormat | undefined {
-  const i = timeline.order.findIndex((e) => e.format.id === formatId);
-  if (i < 0) return timeline.order[delta > 0 ? 0 : timeline.order.length - 1]?.format;
-  return timeline.order[i + delta]?.format;
+/** Existing consumers step chronologically. The editor can also step through the separate undated group. */
+export function stepTimeline(timeline: Timeline, formatId: string, delta: 1 | -1, includeUndated = false): PlateFormat | undefined {
+  const designs = timeline.order.map(entry => entry.format);
+  if (includeUndated) designs.push(...(timeline.undated ?? []));
+  const i = designs.findIndex(f => f.id === formatId);
+  return i < 0 ? designs[delta > 0 ? 0 : designs.length - 1] : designs[i + delta];
 }
 
 const STATUS_LABELS: Record<string, string> = {

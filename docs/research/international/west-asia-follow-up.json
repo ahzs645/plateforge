@@ -1,0 +1,86 @@
+{
+  "reviewed": "2026-12-29",
+  "rights": "Original news and collector media remain with their publishers and contributors. This file records links and digests, never permission to copy.",
+  "sources": [
+    {
+      "id": "extra1-0",
+      "url": "https://ninanews.com/website/Uploads/Images/2022/5/977300-81d7e399-ed49-4d35-90a9-5c038000d080.jpeg?v=20260614",
+      "sha256": "2f8ad211c0a4cc8acb86cee512c1966830c080ce68e4f77c324f7f098ef3775a",
+      "scope": "NINA 20 May 2022 · chart",
+      "notes": "19 boxes with names and codes, including 30 Najaf and 31 Wasit. IRQ/KR band in four Kurdish boxes. Diagram only.",
+      "report": "https://ninanews.com/Website/News/Details?key=977300"
+    },
+    {
+      "id": "extra5-0",
+      "url": "https://d2wqffb2bc8st5.cloudfront.net/images/Apr-2022/165096830616508833904565465463232.jpg",
+      "sha256": "674f4e8b65fb7cb2b3d987dd637195948b0b67e54b43e823a2ea36db8e9c800d",
+      "scope": "Kurdistan24 26 April 2022 · launch photograph",
+      "notes": "22 C 79770, white long, black inset border. The shot clips the left edge.",
+      "report": "https://www.kurdistan24.net/en/story/388135"
+    },
+    {
+      "id": "extra8-0",
+      "url": "https://ina.iq/uploads/posts/2024-06/upload_1717492228_1401568027.jpg",
+      "sha256": "ba51c67a6b57db0c926b3c637f45dbe29a37592d8ac87232390bc9d6fcec36b9",
+      "scope": "Iraqi News Agency 4 June 2024 · Najaf",
+      "notes": "Upper and lower 28 A 91581. Pair at the same presentation, one number. White field, black legends, IRQ only. Stronger evidence for 28 in use than 30 in the older chart.",
+      "report": "https://ina.iq/ar/local/210189--.html"
+    },
+    {
+      "id": "mashreg2",
+      "url": "https://cdn.mashreghnews.ir/d/2017/08/01/4/2007162.jpg",
+      "sha256": "848ee9a8bc4a27bbcc5a1b53960da2f00a4403f5a81bde25ecae8ecb64652ee7",
+      "scope": "Mashregh, 1 August 2017",
+      "notes": "Eight labelled exhibits. See iran-unified-zones.ts for each rectangle and value."
+    },
+    {
+      "id": "mehr",
+      "url": "https://media.mehrnews.com/d/2017/08/01/4/2531868.jpg",
+      "sha256": "12cbf43d80a65b810d1b6145b01ba7d834a17c2ae33823d1bca13c1730d7987a",
+      "scope": "Mehr, 1 August 2017",
+      "notes": "Yellow Qeshm installation 11112 | 12."
+    },
+    {
+      "id": "maz0",
+      "url": "https://www.eghtesadonline.com/files/fa/news/1404/11/8/8474230_304.png",
+      "sha256": "59e7cb91a407d7d3a46b46c040667582c9cd0ec69e942ab58cb9a08523c3db89",
+      "scope": "Eghtesad Online, 28 January 2026",
+      "notes": "Display in Sari 11123 | 99."
+    },
+    {
+      "id": "maz1",
+      "url": "https://www.eghtesadonline.com/files/fa/news/1404/11/8/8474231_179.png",
+      "sha256": "8f0d2be3cb7f7c09b66ffc81242824850db1fdd5c385ad072bd0442ef72ae695",
+      "scope": "Eghtesad Online, 28 January 2026",
+      "notes": "White 11122 | 99 during installation. Upper row clear, lower row partly hidden."
+    },
+    {
+      "id": "sar42",
+      "url": "https://sarakhskhabar.ir/wp-content/uploads/پلاک-منطقه-آزاد-سرخس.jpg",
+      "sha256": "461130bf6b3b742a02d61c7630080dbb6b3efcd42047073a64ff95982f3b4d15",
+      "scope": "Sarakhs Khabar, 3 June 2026",
+      "notes": "White installed example 11122 | 72 in both rows."
+    },
+    {
+      "id": "sar41",
+      "url": "https://khodrodaily.ir/wp-content/uploads/2026/06/Sarakhs-Cars-4.webp",
+      "sha256": "681a8a71ea2bc74ba31fcbf0558c4213cd7a1ae8ded7c92a8773610acdec89fa",
+      "scope": "Khodro Daily, 4 June 2026",
+      "notes": "Repeated camera view of the same plate as Sarakhs Khabar. No second vehicle inferred."
+    },
+    {
+      "id": "irsar3",
+      "url": "https://mediablog.khodro45.com/image/2026/06/sarakhs-free-zone-cover-final.webp",
+      "sha256": "203038f19244e7bcc362d975d3362422882b4e3c2ecd40ee4d027277ffc2e2b5",
+      "scope": "Khodro45, 23 June 2026",
+      "notes": "Conflicting 11122 | 12 in a cover illustration. Excluded from code assignments."
+    },
+    {
+      "id": "iranhist",
+      "url": "https://downloads.unido.org/ot/46/83/4683886/00001-10000_01069.pdf#page=36",
+      "sha256": "1cf569847ddff49bff2f27bf1e567e575babb2c5031427e8a785c59f5c25e1f3",
+      "scope": "UNIDO market study, §2.1, printed p. 22",
+      "notes": "Reports transition in 1348 SH. This statement does not independently date older five-digit objects."
+    }
+  ]
+}

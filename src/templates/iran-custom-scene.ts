@@ -1,9 +1,11 @@
 /** Flat source-aware Iran compositions; no photographic warp or background plate image. */
 import { IRAN_CUSTOM_PRESETS, IRAN_CUSTOM_PRESET_ALIASES, IRAN_CUSTOM_CLASSES, IRAN_CUSTOM_CITIES, IRAN_CUSTOM_ZONES } from './iran-custom-data';
 import { IRAN_FONT_PROFILES, renderIranGlyphRun, renderIranRoleGlyphRun, renderIranWordmark } from './iran-custom-fonts';
-import { renderIranZoneEmblem, renderIranHistoricArtwork } from './iran-custom-artwork';
+import { renderIranZoneEmblem, unifiedZoneEmblem, renderIranHistoricArtwork } from './iran-custom-artwork';
 import { IRAN_SOURCE_ROLE_RECTS } from './iran-source-layouts';
-import { validateIranNumberState } from './iran-number-generation';
+import { IRAN_NATIONAL_CLASS_IDS, validateIranNumberState } from './iran-number-generation';
+import { energyFor } from './iran-energy';
+import { IRAN_ZONE_EVENTS } from './iran-unified-zones';
 import { IRAN_CODES, IRAN_PRIVATE_LETTERS, IRAN_MOTORCYCLE_CODES } from '../regions/asia/iran-data';
 import type { IranCustomState, IranCustomResult, IranLetteringUsage } from './iran-custom-types';
 export * from './iran-custom-data';
@@ -19,12 +21,14 @@ export function iranCustomizerState(presetId:string):IranCustomState{
 export function applyIranClass(state:IranCustomState,classId:string):IranCustomState{
  const c=IRAN_CUSTOM_CLASSES.find(x=>x.id===classId);if(!c)return {...state};
  const nextLetter='letter' in c?c.letter:classId==='private'&&!IRAN_PRIVATE_LETTERS.some(x=>x===state.letter.replace(/ـ/g,''))?'ب':state.letter;
- const classProfile=['private','accessible','taxi','public','agricultural','government'].includes(classId)?'source-national-private-numerals':'source-national-numerals';
- return {...state,...(/^source-national-(?:private-)?numerals$/.test(state.fontProfile)&&Object.hasOwn(IRAN_FONT_PROFILES,classProfile)?{fontProfile:classProfile}:{}),vehicleClass:classId,bg:c.bg,ink:c.ink,letter:nextLetter,...(!['private','public'].includes(classId)?{nationalVariant:'diagram' as const}:{}),...(['police','irgc','army','defence','staff','diplomatic','service'].includes(classId)?{code:'11'}:{})};
+ const launch = energyFor(classId);
+ const classProfile=launch || ['private','accessible','taxi','public','agricultural','government'].includes(classId)?'source-national-private-numerals':'source-national-numerals';
+ const code = launch?.code ?? (energyFor(state.vehicleClass) || ['police','irgc','army','defence','staff','diplomatic','service'].includes(classId) ? '11' : state.code);
+ return {...state,...(/^source-national-(?:private-)?numerals$/.test(state.fontProfile)&&Object.hasOwn(IRAN_FONT_PROFILES,classProfile)?{fontProfile:classProfile}:{}),vehicleClass:classId,bg:c.bg,ink:c.ink,letter:nextLetter,code,...(!['private','public'].includes(classId)?{nationalVariant:'diagram' as const}:{})};
 }
 export function iranCustomSize(state:IranCustomState):{width:number;height:number}{
  const p=IRAN_CUSTOM_PRESETS.find(x=>x.id===state.presetId)??IRAN_CUSTOM_PRESETS[0];
- const sizes:Record<string,[number,number]>={national:[520,110],protocol:[520,110],motorcycle:[200,120],temporary:[520,110],'temporary-old':[320,155],'diplomatic-old':[320,155],'historic-vehicle':[305,153],'free-zone-old':[305,153],'free-zone-2017':[360,150],'city-band':[320,155],'bilingual-2002':[360,140],observer:[305,180],'consular-old':[340,130],'military-old':[340,135],international:[440,110],historical:[340,130]};
+ const sizes:Record<string,[number,number]>={national:[520,110],protocol:[520,110],motorcycle:[200,120],temporary:[520,110],'temporary-old':[320,155],'diplomatic-old':[320,155],'historic-vehicle':[305,153],'free-zone-old':[305,153],'free-zone-unified':[360,150],'city-band':[320,155],'bilingual-2002':[360,140],observer:[305,180],'consular-old':[340,130],'military-old':[340,135],international:[440,110],historical:[340,130]};
  let [width,height]=sizes[p.kind];
  if(p.kind==='historical'&&['full-city-gilan','full-city-letter','full-city-numeric','full-city-commercial','old-government'].includes(p.id)){width=320;height=155;}
  if(p.id==='international-2010'){width=520;height=110;}
@@ -75,19 +79,19 @@ export function renderIranCustom(input:IranCustomState):IranCustomResult{
  const geometryId=p.kind==='national'?`national-${s.vehicleClass}${s.nationalVariant==='early-photo'?'-early-photo':''}`:p.kind==='free-zone-old'?`free-zone-old-${s.zone}`:p.id;
  const baseReferencePreset=IRAN_CUSTOM_PRESETS.find(p=>p.id===geometryId)??p;
  const referencePreset=s.nationalVariant==='early-photo'?{...baseReferencePreset,defaults:{...baseReferencePreset.defaults,...(s.vehicleClass==='public'?{prefix:'31',serial:'957',letter:'ع',code:'32'}:{prefix:'18',serial:'399',letter:'ج',code:'94'})}}:baseReferencePreset;
- const nationalClasses=['private','accessible','taxi','public','agricultural','government','police','irgc','army','defence','staff','diplomatic','service'];
+ const launch = p.kind === 'national' && energyFor(s.vehicleClass);
  if(p.kind==='national'){
-  if(!nationalClasses.includes(s.vehicleClass))errors.push('This national layout requires a listed national vehicle class.');
+  if(!IRAN_NATIONAL_CLASS_IDS.some(id => id === s.vehicleClass))errors.push('This national layout requires a listed national vehicle class.');
   if(!/^[1-9]{2}$/.test(prefix))errors.push('National prefix requires two digits from 1–9.');
   if(!(['diplomatic','service'].includes(s.vehicleClass)?/^\d{3}$/:/^[1-9]{3}$/).test(serial))errors.push('National serial requires three digits; zero is allowed only in mission identifiers.');
   if(s.vehicleClass==='private'&&!IRAN_PRIVATE_LETTERS.some(x=>x===letter.replace(/ـ/g,'')))errors.push('Choose one of the documented private-series letters.');
   if(!/^\d{2}$/.test(code))errors.push('National allocation code requires two digits.');
   if(['police','irgc','army','defence','staff','diplomatic','service'].includes(s.vehicleClass)){if(code!=='11')warnings.push('This national class is documented from code11; later code assignments are not verified.');}
-  else if(!IRAN_CODES.some(x=>x.value===code))errors.push('Allocation code is not in the researched table.');
+  else if(!launch && !IRAN_CODES.some(x=>x.value===code))errors.push('Allocation code is not in the researched table.');
  }
  if(p.kind==='temporary'&&(!/^[1-9]{2}$/.test(prefix)||!/^[1-9]{3}$/.test(serial)||!/^\d{2}$/.test(code)))errors.push('Temporary national layout needs a two-digit prefix, three nonzero serial digits and two-digit code.');
  if(p.kind==='motorcycle'&&(!/^[1-9]{5}$/.test(serial)||!IRAN_MOTORCYCLE_CODES.some(x=>x.value===code)))errors.push('Motorcycle needs five nonzero digits and a researched three-digit allocation.');
- if(['free-zone-old','free-zone-2017','historic-vehicle'].includes(p.kind)&&!/^\d{5}$/.test(serial))errors.push('This layout requires five serial digits.');
+ if(['free-zone-old','free-zone-unified','historic-vehicle'].includes(p.kind)&&!/^\d{5}$/.test(serial))errors.push('This layout requires five serial digits.');
  if(p.kind==='protocol'&&!/^\d{4}$/.test(serial))errors.push('Protocol needs four digits.');
  const nationalPrefixWidth=w*(s.vehicleClass==='agricultural'?.27:.29)-w*.085-14;
  let uniformNationalCap:number|undefined;
@@ -123,7 +127,7 @@ export function renderIranCustom(input:IranCustomState):IranCustomResult{
   pieces.push(`<g data-role="${xml(role)}" transform="translate(${round(tx)} ${round(ty)}) scale(${round(z2)})">${result.markup}</g>`);
  }
  const run=(text:string,x:number,y:number,bw:number,bh:number,role:string,latin=false,main=true)=>{
-  const microProfile=role==='latin-serial'?'latin-freezone-candidate'
+  const microProfile=p.kind==='free-zone-unified'?'latin-sans-bold-candidate':role==='latin-serial'?'latin-freezone-candidate'
    :(role==='zone-name'&&s.zone!=='maku')||role==='club'||role==='protocol-latin'?'latin-sans-candidate':'latin-sans-bold-candidate';
   const freezoneLatin=p.kind==='free-zone-old'&&role==='latin-serial'?`source-freezone-latin-${['qeshm','chabahar'].includes(s.zone)?'wide':'tall'}`:undefined;
   const bilingualRole=freezoneLatin??(p.kind==='bilingual-2002'?(role==='latin-serial'?'source-bilingual-2002-latin':role==='latin-code'?'source-bilingual-2002-code':undefined):undefined);
@@ -136,7 +140,7 @@ export function renderIranCustom(input:IranCustomState):IranCustomResult{
   const value=latin?text:persian(text),policy=s.missingPolicy==='fallback'?'fallback':'strict';
   // Calibrate spacing once from the reference's whole numeric group, not by stretching
   // glyphs. Edits retain the same source cap metrics / advances plus the user's delta.
-  let runTracking=p.kind==='bilingual-2002'?0:tracking;
+  let runTracking=p.kind==='bilingual-2002'||(p.kind==='free-zone-unified'&&!main)?0:tracking;
   const sourceRect=IRAN_SOURCE_ROLE_RECTS[geometryId]?.[role];
   const referenceText=role==='serial'&&p.kind==='city-band'?referencePreset.defaults.prefix+referencePreset.defaults.letter+referencePreset.defaults.serial
    :role==='international-serial'?referencePreset.defaults.letter+'-'+referencePreset.defaults.serial
@@ -177,7 +181,10 @@ export function renderIranCustom(input:IranCustomState):IranCustomResult{
   run(prefix,sw+8,h*.15,nationalPrefixWidth,h*.73,'prefix');
   let mark=p.kind==='temporary'?'گ':c&&'letter' in c?c.letter:letter;
   if(s.vehicleClass==='private'&&mark.replace(/ـ/g,'')==='ه')mark='هـ';
-  if(s.vehicleClass==='accessible'){
+  if (launch) {
+   run(launch.mark, w*.32, h*.115, w*.1, h*.205, 'energy-mark', true, false);
+   run(launch.letter, w*.295, h*.35, w*.15, h*.49, 'class', false, false);
+  } else if(s.vehicleClass==='accessible'){
    const z=Math.min((w*.16-6)/90,h*.70/94),x=w*.29+(w*.16-90*z)/2+8*z,y=h*.15+(h*.70-94*z)/2;pieces.push(`<g data-role="accessibility-symbol" transform="translate(${x} ${y}) scale(${z})"><circle cx="28" cy="9" r="8"/><path d="M27 24v30h29l12 22 10-6M27 37h29" fill="none" stroke="currentColor" stroke-width="8"/><path d="M17 37a27 27 0 1 0 30 37" fill="none" stroke="currentColor" stroke-width="7"/></g>`);
   }else if(mark==='الف')word('alef',w*.29,h*.1681,w*.16,h*.6372,'class');
   else{
@@ -226,7 +233,27 @@ export function renderIranCustom(input:IranCustomState):IranCustomResult{
   const sw=w*.266;pieces.push(rule(sw,3,sw,h-3),rule(3,h*.50,sw,h*.50));run(prefix,9,h*.08,sw-18,h*.30,'month');run(year.slice(-2),9,h*.64,sw-18,h*.28,'year');word('temporary',sw+10,h*.06,w-sw-20,h*.22);run(serial,sw+8,h*.39,w-sw-18,h*.50,'serial');
  }else if(p.kind==='historic-vehicle'){
   const sw=w*.36;pieces.push(rect(3,3,sw-3,h-6,colours.strip),rule(sw,3,sw,h-3),rule(sw,h*.49,w-3,h*.49));flag(8,8,34,16);pieces.push('<g color="#ffffff" fill="currentColor">');run('I.R. IRAN',8,28,45,9,'country-latin',true,false);pieces.push('</g>');add(renderIranHistoricArtwork(8,h*.46,sw-16,h*.49));word('historic',sw+12,h*.08,w-sw-24,h*.29);run(serial,sw+8,h*.57,w-sw-16,h*.31,'serial');
- }else if(p.kind==='free-zone-old'||p.kind==='free-zone-2017'){
+ }else if(p.kind==='free-zone-unified'){
+  // The display's flag strip spans both rows. Its width is about 14% of
+  // the plate. The horizontal rule stops at the strip, crossing the code.
+  const sw=w*.145, split=h*.565, right=w*.74;
+  const zone=p.defaults.zone;
+  pieces.push(rect(3,3,sw-3,h-6,colours.strip),rule(sw,3,sw,h-3),rule(right,3,right,h-3),rule(sw,split,w-3,split));
+  flag(sw*.17,h*.07,sw*.72,h*.12);
+  pieces.push('<g color="#ffffff" fill="currentColor">');
+  run('I.R.IRAN',sw*.12,h*.24,sw*.84,h*.075,'zone-country',true,false);
+  const abbreviation = IRAN_ZONE_EVENTS.find(event => event.zone === zone)?.strip ?? (zone === 'chabahar' ? 'CH.F.Z' : zone.toUpperCase());
+  run(abbreviation,sw*.12,h*.80,sw*.84,h*.10,'zone-name',true,false);
+  pieces.push('</g>');
+  add(unifiedZoneEmblem(zone,sw*.15,h*.385,sw*.78,h*.32));
+  pieces.push(`<g data-role="unified-free-zone" data-zone="${zone}" data-code="${p.defaults.code}">`);
+  run(serial,sw+w*.025,h*.065,right-sw-w*.05,h*.445,'persian-serial');
+  run(code,right+w*.022,h*.065,w-right-w*.044,h*.445,'persian-code');
+  run(serial,sw+w*.025,h*.61,right-sw-w*.05,h*.33,'latin-serial',true);
+  run(code,right+w*.022,h*.61,w-right-w*.044,h*.33,'latin-code',true);
+  pieces.push('</g>');
+  warnings.push('The right cell follows the linked free-zone example. It is independent of the ordinary national province codes.');
+ }else if(p.kind==='free-zone-old'){
   const q=s.zone==='qeshm',ch=s.zone==='chabahar',sw=w*(q||ch?.26:.36),split=h*(q||ch?72/125:.50);
   if(!q)pieces.push(rect(3,3,sw-3,h-6,colours.strip));
   if(ch)pieces.push(rect(sw,split,w-sw-3,h-split-3,colours.strip));
@@ -237,7 +264,6 @@ export function renderIranCustom(input:IranCustomState):IranCustomResult{
   if(q||ch){pieces.push(`<g color="${ch?'#ffffff':colours.ink}" fill="currentColor">`);word(s.zone,sw*.09,h*.65,sw*.82,h*.23,'zone-name');pieces.push('</g>');}
   else{pieces.push('<g color="#ffffff" fill="currentColor">');run(s.zone.toUpperCase(),sw*.06,h*.80,sw*.88,h*.12,'zone-name',true,false);pieces.push('</g>');}
   run(serial,sw+10,h*.08,w-sw-20,h*.34,'persian-serial');pieces.push(`<g color="${ch?'#ffffff':colours.ink}" fill="currentColor">`);run(serial,sw+10,h*.60,w-sw-20,h*.27,'latin-serial',true);pieces.push('</g>');
-  if(p.kind==='free-zone-2017')warnings.push('2017 pilot text establishes dimensions and class colours; exact zone-code geometry remains provisional pending the cited pilot photograph.');
  }else if(p.kind==='bilingual-2002'){
   const sw=w*(27/258),split=h*(52/101),col=w*(80/258);band(sw,h,'#165099');pieces.push(`<ellipse data-role="source-disc-silhouette" cx="${w*14.5/258}" cy="${h*52.5/101}" rx="${w*9/258}" ry="${h*9/101}" fill="#a4b3ae"><title>Visible plain disc silhouette; no unreadable internal seal detail is invented</title></ellipse>`);warnings.push('The visible plain circular disc is a silhouette only; its tiny internal detail cannot be established from this photograph.');pieces.push(rect(sw,4,w-sw-4,split-4,colours.strip),rule(sw,split,w-4,split),rule(col,3,col,h-3));
   run(prefix,sw+5,h*.08,col-sw-10,h*.31,'allocation');run(serial,col+8,h*.08,w-col-16,h*.32,'persian-serial');run(letter,sw+5,h*.64,col-sw-10,h*.23,'latin-code',true);run(serial,col+8,h*.61,w-col-16,h*.29,'latin-serial',true);

@@ -21,7 +21,8 @@ describe('flat Iraq customizer evidence inventory', () => {
     expect(IRAQ_CUSTOM_PRESETS).toHaveLength(38);
     const ids = IRAQ_CUSTOM_PRESETS.map(preset => preset.id);
     expect(new Set(ids).size).toBe(ids.length);
-    for (const recipe of iraq.formats) expect(ids, recipe.id).toContain(recipe.id);
+    const flat = iraq.formats.filter(f => (f.template ?? iraq.template) === 'iq-flat');
+    expect(flat.map(recipe => recipe.id)).toEqual(ids);
     expect(ids.filter(id => id.startsWith('flat-'))).toHaveLength(7);
     expect(ids.filter(id => id.startsWith('illustration-'))).toHaveLength(4);
     for (const preset of IRAQ_CUSTOM_PRESETS) {
@@ -178,10 +179,11 @@ describe('flat Iraq parametric scenes', () => {
     expect(applyIraqClass(modern, 'not-a-class')).toEqual(modern);
   });
 
-  it('keeps modern range and legacy year controls usable across class transitions', () => {
+  it('keeps modern governorate-year and legacy year controls usable across class transitions', () => {
     const modern = { ...customizerState('kr-modern-temporary'), governorate: '21-22', missingPolicy: 'fallback' as const };
     const ordinary = applyIraqClass(modern, 'private');
     expect(ordinary.governorate).toBe('21');
+    expect(applyIraqClass(ordinary, 'temporary').governorate).toBe('21-22');
     expect(modern.governorate).toBe('21-22');
     expect(renderIraqCustom(ordinary).errors).toEqual([]);
     expect(applyIraqClass(modern, 'temporary').governorate).toBe('21-22');
@@ -208,7 +210,8 @@ describe('flat Iraq parametric scenes', () => {
         expect(artwork(edited.svg), `${preset.id}/province`).not.toBe(artwork(initial.svg));
       }
       if (preset.fields.includes('governorate')) {
-        const edited = renderIraqCustom({ ...base, governorate: base.governorate === '11' ? '22' : '11' });
+        const governorate = preset.kind === 'modern-temporary' && preset.kr ? '22-23' : base.governorate === '11' ? '12' : '11';
+        const edited = renderIraqCustom({ ...base, governorate });
         expect(edited.errors, `${preset.id}/governorate`).toEqual([]);
         expect(artwork(edited.svg), `${preset.id}/governorate`).not.toBe(artwork(initial.svg));
       }

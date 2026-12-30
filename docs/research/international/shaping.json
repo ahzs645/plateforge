@@ -1,0 +1,3117 @@
+[
+  {
+    "text": "بغداد",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      34.0,
+      -680.0,
+      1889.0,
+      223.0
+    ],
+    "glyphs": [
+      26,
+      8,
+      27,
+      288,
+      46,
+      323,
+      19
+    ]
+  },
+  {
+    "text": "العراق",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      2221.0,
+      252.0
+    ],
+    "glyphs": [
+      294,
+      52,
+      8,
+      29,
+      46,
+      70,
+      8
+    ]
+  },
+  {
+    "text": "البصرة",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      60.0,
+      -680.0,
+      2400.0,
+      223.0
+    ],
+    "glyphs": [
+      294,
+      88,
+      29,
+      38,
+      323,
+      16,
+      70,
+      8
+    ]
+  },
+  {
+    "text": "الأنبار",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      -34.0,
+      -858.0,
+      2003.0,
+      223.0
+    ],
+    "glyphs": [
+      28,
+      9,
+      323,
+      16,
+      288,
+      19,
+      305,
+      10,
+      71,
+      8
+    ]
+  },
+  {
+    "text": "إدخال كمركي مؤقت",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      70.0,
+      -680.0,
+      7246.0,
+      425.0
+    ],
+    "glyphs": [
+      294,
+      15,
+      294,
+      51,
+      305,
+      96,
+      77,
+      3,
+      325,
+      100,
+      59,
+      29,
+      76,
+      59,
+      3,
+      66,
+      9,
+      288,
+      25,
+      26,
+      333,
+      8
+    ]
+  },
+  {
+    "text": "مؤقت",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      70.0,
+      -655.0,
+      2158.0,
+      195.0
+    ],
+    "glyphs": [
+      294,
+      15,
+      294,
+      51,
+      305,
+      96,
+      77
+    ]
+  },
+  {
+    "text": "تصدير",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      -34.0,
+      -604.0,
+      2408.0,
+      207.0
+    ],
+    "glyphs": [
+      29,
+      325,
+      21,
+      27,
+      38,
+      294,
+      21
+    ]
+  },
+  {
+    "text": "صحة",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -641.0,
+      1867.0,
+      0.0
+    ],
+    "glyphs": [
+      294,
+      81,
+      24,
+      39
+    ]
+  },
+  {
+    "text": "اسكان",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      2284.0,
+      252.0
+    ],
+    "glyphs": [
+      288,
+      78,
+      9,
+      58,
+      35,
+      8
+    ]
+  },
+  {
+    "text": "الإسكان",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -697.0,
+      2830.0,
+      252.0
+    ],
+    "glyphs": [
+      288,
+      78,
+      9,
+      58,
+      35,
+      333,
+      10,
+      71,
+      8
+    ]
+  },
+  {
+    "text": "الداخلية",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      2931.0,
+      207.0
+    ],
+    "glyphs": [
+      294,
+      81,
+      325,
+      18,
+      68,
+      288,
+      25,
+      8,
+      27,
+      70,
+      8
+    ]
+  },
+  {
+    "text": "المواصلات",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      70.0,
+      -680.0,
+      3859.0,
+      195.0
+    ],
+    "glyphs": [
+      294,
+      14,
+      11,
+      69,
+      39,
+      8,
+      96,
+      76,
+      70,
+      8
+    ]
+  },
+  {
+    "text": "الشرطة",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      2693.0,
+      195.0
+    ],
+    "glyphs": [
+      294,
+      81,
+      43,
+      29,
+      299,
+      34,
+      70,
+      8
+    ]
+  },
+  {
+    "text": "هيئة سياسية",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      4678.0,
+      207.0
+    ],
+    "glyphs": [
+      294,
+      81,
+      325,
+      18,
+      35,
+      9,
+      325,
+      18,
+      35,
+      3,
+      294,
+      81,
+      305,
+      16,
+      325,
+      18,
+      83
+    ]
+  },
+  {
+    "text": "الأمم المتحدة",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      60.0,
+      -858.0,
+      4861.0,
+      307.0
+    ],
+    "glyphs": [
+      294,
+      88,
+      27,
+      24,
+      294,
+      18,
+      76,
+      70,
+      8,
+      3,
+      75,
+      77,
+      305,
+      10,
+      71,
+      8
+    ]
+  },
+  {
+    "text": "إربيل",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      67.0,
+      -680.0,
+      1860.0,
+      284.0
+    ],
+    "glyphs": [
+      67,
+      325,
+      18,
+      323,
+      19,
+      28,
+      333,
+      8
+    ]
+  },
+  {
+    "text": "العربية السعودية",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      5985.0,
+      223.0
+    ],
+    "glyphs": [
+      294,
+      81,
+      325,
+      21,
+      26,
+      96,
+      46,
+      34,
+      70,
+      8,
+      3,
+      294,
+      81,
+      325,
+      18,
+      323,
+      19,
+      29,
+      46,
+      70,
+      8
+    ]
+  },
+  {
+    "text": "السعودية",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      3319.0,
+      207.0
+    ],
+    "glyphs": [
+      294,
+      81,
+      325,
+      21,
+      26,
+      96,
+      46,
+      34,
+      70,
+      8
+    ]
+  },
+  {
+    "text": "الكويت",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      70.0,
+      -680.0,
+      2557.0,
+      207.0
+    ],
+    "glyphs": [
+      294,
+      15,
+      325,
+      21,
+      96,
+      58,
+      70,
+      8
+    ]
+  },
+  {
+    "text": "دولة الكويت",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      70.0,
+      -680.0,
+      4409.0,
+      207.0
+    ],
+    "glyphs": [
+      294,
+      15,
+      325,
+      21,
+      96,
+      58,
+      70,
+      8,
+      3,
+      294,
+      81,
+      70,
+      94,
+      26
+    ]
+  },
+  {
+    "text": "البحرين",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      2728.0,
+      252.0
+    ],
+    "glyphs": [
+      288,
+      79,
+      325,
+      21,
+      29,
+      24,
+      323,
+      16,
+      70,
+      8
+    ]
+  },
+  {
+    "text": "قطر",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      -34.0,
+      -680.0,
+      1477.0,
+      195.0
+    ],
+    "glyphs": [
+      29,
+      42,
+      294,
+      51
+    ]
+  },
+  {
+    "text": "عمان",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      1796.0,
+      252.0
+    ],
+    "glyphs": [
+      288,
+      78,
+      9,
+      76,
+      47
+    ]
+  },
+  {
+    "text": "الأردن",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -858.0,
+      2187.0,
+      252.0
+    ],
+    "glyphs": [
+      288,
+      78,
+      26,
+      28,
+      305,
+      10,
+      71,
+      8
+    ]
+  },
+  {
+    "text": "الاردن",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -697.0,
+      2187.0,
+      252.0
+    ],
+    "glyphs": [
+      288,
+      78,
+      26,
+      28,
+      10,
+      71,
+      8
+    ]
+  },
+  {
+    "text": "لبنان",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      1634.0,
+      252.0
+    ],
+    "glyphs": [
+      288,
+      78,
+      9,
+      288,
+      16,
+      323,
+      16,
+      70
+    ]
+  },
+  {
+    "text": "فلسطين",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      2983.0,
+      252.0
+    ],
+    "glyphs": [
+      288,
+      79,
+      325,
+      18,
+      42,
+      34,
+      68,
+      288,
+      51
+    ]
+  },
+  {
+    "text": "سوريا",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      76.0,
+      -680.0,
+      2145.0,
+      207.0
+    ],
+    "glyphs": [
+      9,
+      325,
+      21,
+      28,
+      96,
+      35
+    ]
+  },
+  {
+    "text": "دمشق",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -598.0,
+      2194.0,
+      252.0
+    ],
+    "glyphs": [
+      294,
+      53,
+      299,
+      34,
+      77,
+      26
+    ]
+  },
+  {
+    "text": "دبي",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -450.0,
+      1357.0,
+      425.0
+    ],
+    "glyphs": [
+      325,
+      100,
+      323,
+      19,
+      26
+    ]
+  },
+  {
+    "text": "أبوظبي",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -955.0,
+      2663.0,
+      425.0
+    ],
+    "glyphs": [
+      325,
+      100,
+      323,
+      16,
+      288,
+      43,
+      96,
+      323,
+      19,
+      305,
+      8
+    ]
+  },
+  {
+    "text": "الإمارات",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      70.0,
+      -697.0,
+      2999.0,
+      215.0
+    ],
+    "glyphs": [
+      294,
+      14,
+      8,
+      28,
+      9,
+      77,
+      333,
+      10,
+      71,
+      8
+    ]
+  },
+  {
+    "text": "الشارقة",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      2697.0,
+      195.0
+    ],
+    "glyphs": [
+      294,
+      81,
+      294,
+      51,
+      28,
+      9,
+      299,
+      34,
+      70,
+      8
+    ]
+  },
+  {
+    "text": "مصر",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      -34.0,
+      -400.0,
+      1667.0,
+      195.0
+    ],
+    "glyphs": [
+      29,
+      38,
+      77
+    ]
+  },
+  {
+    "text": "اليمن",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      1814.0,
+      252.0
+    ],
+    "glyphs": [
+      288,
+      79,
+      76,
+      325,
+      18,
+      70,
+      8
+    ]
+  },
+  {
+    "text": "صنعاء",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      2224.0,
+      32.0
+    ],
+    "glyphs": [
+      4,
+      9,
+      46,
+      288,
+      16,
+      39
+    ]
+  },
+  {
+    "text": "تونس",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -629.0,
+      2141.0,
+      252.0
+    ],
+    "glyphs": [
+      33,
+      288,
+      19,
+      96,
+      294,
+      21
+    ]
+  },
+  {
+    "text": "ليبيا",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      76.0,
+      -680.0,
+      1458.0,
+      223.0
+    ],
+    "glyphs": [
+      9,
+      325,
+      18,
+      323,
+      16,
+      325,
+      18,
+      70
+    ]
+  },
+  {
+    "text": "السودان",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      2950.0,
+      252.0
+    ],
+    "glyphs": [
+      288,
+      78,
+      8,
+      26,
+      96,
+      34,
+      70,
+      8
+    ]
+  },
+  {
+    "text": "الجزائر",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      -34.0,
+      -680.0,
+      2448.0,
+      195.0
+    ],
+    "glyphs": [
+      29,
+      305,
+      19,
+      8,
+      288,
+      29,
+      323,
+      24,
+      70,
+      8
+    ]
+  },
+  {
+    "text": "جيبوتي",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -604.0,
+      2788.0,
+      425.0
+    ],
+    "glyphs": [
+      325,
+      100,
+      294,
+      21,
+      96,
+      323,
+      16,
+      325,
+      18,
+      323,
+      25
+    ]
+  },
+  {
+    "text": "موريتانيا",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      76.0,
+      -680.0,
+      3205.0,
+      207.0
+    ],
+    "glyphs": [
+      9,
+      325,
+      18,
+      288,
+      19,
+      9,
+      294,
+      18,
+      325,
+      21,
+      28,
+      96,
+      77
+    ]
+  },
+  {
+    "text": "المغرب",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      70.0,
+      -680.0,
+      2504.0,
+      223.0
+    ],
+    "glyphs": [
+      323,
+      14,
+      29,
+      288,
+      46,
+      76,
+      70,
+      8
+    ]
+  },
+  {
+    "text": "خصوصي",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -601.0,
+      3434.0,
+      425.0
+    ],
+    "glyphs": [
+      325,
+      100,
+      39,
+      96,
+      38,
+      288,
+      25
+    ]
+  },
+  {
+    "text": "سورية",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -641.0,
+      2323.0,
+      207.0
+    ],
+    "glyphs": [
+      294,
+      81,
+      325,
+      21,
+      28,
+      96,
+      35
+    ]
+  },
+  {
+    "text": "سلطنة عمان",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      4401.0,
+      252.0
+    ],
+    "glyphs": [
+      288,
+      78,
+      9,
+      76,
+      47,
+      3,
+      294,
+      81,
+      288,
+      16,
+      42,
+      68,
+      35
+    ]
+  },
+  {
+    "text": "إسرائيل",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      67.0,
+      -680.0,
+      2862.0,
+      284.0
+    ],
+    "glyphs": [
+      67,
+      325,
+      18,
+      305,
+      19,
+      8,
+      29,
+      35,
+      333,
+      8
+    ]
+  },
+  {
+    "text": "عجمان",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      2453.0,
+      252.0
+    ],
+    "glyphs": [
+      288,
+      78,
+      9,
+      76,
+      323,
+      24,
+      47
+    ]
+  },
+  {
+    "text": "الفجيرة",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      60.0,
+      -680.0,
+      2691.0,
+      207.0
+    ],
+    "glyphs": [
+      294,
+      88,
+      29,
+      325,
+      18,
+      323,
+      24,
+      288,
+      50,
+      70,
+      8
+    ]
+  },
+  {
+    "text": "أم القيوين",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -955.0,
+      3651.0,
+      328.0
+    ],
+    "glyphs": [
+      288,
+      79,
+      325,
+      21,
+      96,
+      325,
+      18,
+      294,
+      50,
+      70,
+      8,
+      3,
+      72,
+      305,
+      8
+    ]
+  },
+  {
+    "text": "رأس الخيمة",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -955.0,
+      4298.0,
+      252.0
+    ],
+    "glyphs": [
+      294,
+      81,
+      76,
+      325,
+      18,
+      288,
+      24,
+      70,
+      8,
+      3,
+      32,
+      305,
+      8,
+      28
+    ]
+  },
+  {
+    "text": "الصومال",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      67.0,
+      -680.0,
+      3149.0,
+      252.0
+    ],
+    "glyphs": [
+      66,
+      9,
+      77,
+      96,
+      38,
+      70,
+      8
+    ]
+  },
+  {
+    "text": "سودان",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      2460.0,
+      252.0
+    ],
+    "glyphs": [
+      288,
+      78,
+      8,
+      26,
+      96,
+      35
+    ]
+  },
+  {
+    "text": "خ",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -619.0,
+      630.0,
+      288.0
+    ],
+    "glyphs": [
+      288,
+      22
+    ]
+  },
+  {
+    "text": "أ",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      66.0,
+      -955.0,
+      225.0,
+      -9.0
+    ],
+    "glyphs": [
+      305,
+      8
+    ]
+  },
+  {
+    "text": "١",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      143.0,
+      -598.0,
+      333.0,
+      0.0
+    ],
+    "glyphs": [
+      125
+    ]
+  },
+  {
+    "text": "نينوى",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -629.0,
+      2013.0,
+      252.0
+    ],
+    "glyphs": [
+      99,
+      96,
+      288,
+      16,
+      325,
+      18,
+      288,
+      19
+    ]
+  },
+  {
+    "text": "ميسان",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      2375.0,
+      252.0
+    ],
+    "glyphs": [
+      288,
+      78,
+      9,
+      34,
+      325,
+      18,
+      77
+    ]
+  },
+  {
+    "text": "الانبار",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      -34.0,
+      -697.0,
+      2003.0,
+      223.0
+    ],
+    "glyphs": [
+      28,
+      9,
+      323,
+      16,
+      288,
+      19,
+      10,
+      71,
+      8
+    ]
+  },
+  {
+    "text": "القادسية",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      3103.0,
+      207.0
+    ],
+    "glyphs": [
+      294,
+      81,
+      325,
+      18,
+      35,
+      26,
+      9,
+      294,
+      50,
+      70,
+      8
+    ]
+  },
+  {
+    "text": "المثنى",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      2197.0,
+      252.0
+    ],
+    "glyphs": [
+      100,
+      288,
+      16,
+      299,
+      18,
+      76,
+      70,
+      8
+    ]
+  },
+  {
+    "text": "بابل",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      67.0,
+      -680.0,
+      1417.0,
+      252.0
+    ],
+    "glyphs": [
+      67,
+      323,
+      19,
+      9,
+      323,
+      19
+    ]
+  },
+  {
+    "text": "كربلاء",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      2178.0,
+      223.0
+    ],
+    "glyphs": [
+      4,
+      11,
+      69,
+      323,
+      19,
+      29,
+      59
+    ]
+  },
+  {
+    "text": "ديالى",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      1930.0,
+      252.0
+    ],
+    "glyphs": [
+      100,
+      70,
+      9,
+      325,
+      21,
+      26
+    ]
+  },
+  {
+    "text": "كركوك",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      34.0,
+      -680.0,
+      2369.0,
+      195.0
+    ],
+    "glyphs": [
+      364,
+      56,
+      96,
+      59,
+      29,
+      59
+    ]
+  },
+  {
+    "text": "صلاح الدين",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      4179.0,
+      288.0
+    ],
+    "glyphs": [
+      288,
+      79,
+      325,
+      21,
+      27,
+      70,
+      8,
+      3,
+      22,
+      11,
+      69,
+      39
+    ]
+  },
+  {
+    "text": "ذي قار",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      -34.0,
+      -680.0,
+      2341.0,
+      425.0
+    ],
+    "glyphs": [
+      28,
+      9,
+      294,
+      51,
+      3,
+      325,
+      99,
+      288,
+      26
+    ]
+  },
+  {
+    "text": "النجف",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      63.0,
+      -680.0,
+      2223.0,
+      173.0
+    ],
+    "glyphs": [
+      288,
+      49,
+      323,
+      24,
+      288,
+      16,
+      70,
+      8
+    ]
+  },
+  {
+    "text": "واسط",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      34.0,
+      -680.0,
+      2270.0,
+      195.0
+    ],
+    "glyphs": [
+      41,
+      35,
+      8,
+      94
+    ]
+  },
+  {
+    "text": "أجرة",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      60.0,
+      -955.0,
+      1694.0,
+      195.0
+    ],
+    "glyphs": [
+      294,
+      88,
+      29,
+      323,
+      25,
+      305,
+      8
+    ]
+  },
+  {
+    "text": "حمل",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      67.0,
+      -680.0,
+      1645.0,
+      252.0
+    ],
+    "glyphs": [
+      67,
+      76,
+      25
+    ]
+  },
+  {
+    "text": "تخصصية",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -641.0,
+      3514.0,
+      207.0
+    ],
+    "glyphs": [
+      294,
+      81,
+      325,
+      18,
+      38,
+      38,
+      288,
+      24,
+      294,
+      21
+    ]
+  },
+  {
+    "text": "زراعية",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      2339.0,
+      207.0
+    ],
+    "glyphs": [
+      294,
+      81,
+      325,
+      18,
+      47,
+      8,
+      28,
+      288,
+      28
+    ]
+  },
+  {
+    "text": "إنشائية",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      2592.0,
+      284.0
+    ],
+    "glyphs": [
+      294,
+      81,
+      325,
+      18,
+      305,
+      19,
+      9,
+      299,
+      34,
+      288,
+      19,
+      333,
+      8
+    ]
+  },
+  {
+    "text": "حكومية",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      2869.0,
+      207.0
+    ],
+    "glyphs": [
+      294,
+      81,
+      325,
+      18,
+      77,
+      96,
+      58,
+      25
+    ]
+  },
+  {
+    "text": "منظمات وطنية",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      5460.0,
+      207.0
+    ],
+    "glyphs": [
+      294,
+      81,
+      325,
+      18,
+      288,
+      16,
+      43,
+      94,
+      3,
+      294,
+      14,
+      9,
+      76,
+      288,
+      42,
+      288,
+      16,
+      77
+    ]
+  },
+  {
+    "text": "شركات",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      70.0,
+      -680.0,
+      2581.0,
+      195.0
+    ],
+    "glyphs": [
+      294,
+      14,
+      9,
+      59,
+      29,
+      299,
+      35
+    ]
+  },
+  {
+    "text": "فحص مؤقت",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      70.0,
+      -672.0,
+      4646.0,
+      252.0
+    ],
+    "glyphs": [
+      294,
+      15,
+      294,
+      51,
+      305,
+      96,
+      77,
+      3,
+      37,
+      24,
+      288,
+      51
+    ]
+  },
+  {
+    "text": "دراجة",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -680.0,
+      2168.0,
+      195.0
+    ],
+    "glyphs": [
+      294,
+      81,
+      323,
+      25,
+      8,
+      28,
+      26
+    ]
+  },
+  {
+    "text": "ب",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      70.0,
+      -443.0,
+      733.0,
+      223.0
+    ],
+    "glyphs": [
+      323,
+      14
+    ]
+  },
+  {
+    "text": "ج",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -410.0,
+      630.0,
+      288.0
+    ],
+    "glyphs": [
+      340,
+      22
+    ]
+  },
+  {
+    "text": "د",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      34.0,
+      -450.0,
+      392.0,
+      0.0
+    ],
+    "glyphs": [
+      26
+    ]
+  },
+  {
+    "text": "ر",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      -34.0,
+      -383.0,
+      335.0,
+      195.0
+    ],
+    "glyphs": [
+      28
+    ]
+  },
+  {
+    "text": "س",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -383.0,
+      1010.0,
+      252.0
+    ],
+    "glyphs": [
+      32
+    ]
+  },
+  {
+    "text": "ط",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      34.0,
+      -680.0,
+      741.0,
+      0.0
+    ],
+    "glyphs": [
+      40
+    ]
+  },
+  {
+    "text": "ف",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      63.0,
+      -741.0,
+      806.0,
+      0.0
+    ],
+    "glyphs": [
+      288,
+      48
+    ]
+  },
+  {
+    "text": "ك",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      34.0,
+      -680.0,
+      559.0,
+      -1.0
+    ],
+    "glyphs": [
+      364,
+      56
+    ]
+  },
+  {
+    "text": "م",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      51.0,
+      -383.0,
+      468.0,
+      328.0
+    ],
+    "glyphs": [
+      72
+    ]
+  },
+  {
+    "text": "ن",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -399.0,
+      552.0,
+      252.0
+    ],
+    "glyphs": [
+      288,
+      78
+    ]
+  },
+  {
+    "text": "هـ",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      -8.0,
+      -479.0,
+      675.0,
+      9.0
+    ],
+    "glyphs": [
+      107,
+      83
+    ]
+  },
+  {
+    "text": "و",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      51.0,
+      -366.0,
+      445.0,
+      195.0
+    ],
+    "glyphs": [
+      94
+    ]
+  },
+  {
+    "text": "ي",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -385.0,
+      602.0,
+      425.0
+    ],
+    "glyphs": [
+      325,
+      99
+    ]
+  },
+  {
+    "text": "ا",
+    "language": "ar",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      76.486,
+      -680.0,
+      225.0,
+      -9.0
+    ],
+    "glyphs": [
+      8
+    ]
+  },
+  {
+    "text": "አ",
+    "language": "am",
+    "font": "noto-sans-ethiopic-ethiopic-700-normal.woff",
+    "sha256": "4141c5eb45017c91d6eae5794049e40a8f7ca8b8e8c55ec6e41d29d204433ba0",
+    "bounds": [
+      40.0,
+      -714.0,
+      565.0,
+      0.0
+    ],
+    "glyphs": [
+      157
+    ]
+  },
+  {
+    "text": "ኢት",
+    "language": "am",
+    "font": "noto-sans-ethiopic-ethiopic-700-normal.woff",
+    "sha256": "4141c5eb45017c91d6eae5794049e40a8f7ca8b8e8c55ec6e41d29d204433ba0",
+    "bounds": [
+      40.0,
+      -805.0,
+      1220.0,
+      67.0
+    ],
+    "glyphs": [
+      159,
+      119
+    ]
+  },
+  {
+    "text": "၂ခ",
+    "language": "my",
+    "font": "noto-sans-myanmar-myanmar-700-normal.woff",
+    "sha256": "0ca4080aafda61b12456bb08f46f0c06d694bbfd27837ab1d5611c0d5cf9773e",
+    "bounds": [
+      43.0,
+      -556.0,
+      1382.0,
+      476.0
+    ],
+    "glyphs": [
+      52,
+      5
+    ]
+  },
+  {
+    "text": "၀",
+    "language": "my",
+    "font": "noto-sans-myanmar-myanmar-700-normal.woff",
+    "sha256": "0ca4080aafda61b12456bb08f46f0c06d694bbfd27837ab1d5611c0d5cf9773e",
+    "bounds": [
+      45.0,
+      -556.0,
+      620.0,
+      10.0
+    ],
+    "glyphs": [
+      50
+    ]
+  },
+  {
+    "text": "၁",
+    "language": "my",
+    "font": "noto-sans-myanmar-myanmar-700-normal.woff",
+    "sha256": "0ca4080aafda61b12456bb08f46f0c06d694bbfd27837ab1d5611c0d5cf9773e",
+    "bounds": [
+      43.0,
+      -556.0,
+      580.0,
+      10.0
+    ],
+    "glyphs": [
+      51
+    ]
+  },
+  {
+    "text": "၂",
+    "language": "my",
+    "font": "noto-sans-myanmar-myanmar-700-normal.woff",
+    "sha256": "0ca4080aafda61b12456bb08f46f0c06d694bbfd27837ab1d5611c0d5cf9773e",
+    "bounds": [
+      43.0,
+      -546.0,
+      650.0,
+      476.0
+    ],
+    "glyphs": [
+      52
+    ]
+  },
+  {
+    "text": "၃",
+    "language": "my",
+    "font": "noto-sans-myanmar-myanmar-700-normal.woff",
+    "sha256": "0ca4080aafda61b12456bb08f46f0c06d694bbfd27837ab1d5611c0d5cf9773e",
+    "bounds": [
+      45.0,
+      -556.0,
+      582.0,
+      466.0
+    ],
+    "glyphs": [
+      53
+    ]
+  },
+  {
+    "text": "၄",
+    "language": "my",
+    "font": "noto-sans-myanmar-myanmar-700-normal.woff",
+    "sha256": "0ca4080aafda61b12456bb08f46f0c06d694bbfd27837ab1d5611c0d5cf9773e",
+    "bounds": [
+      45.0,
+      -556.0,
+      582.0,
+      466.0
+    ],
+    "glyphs": [
+      54
+    ]
+  },
+  {
+    "text": "၅",
+    "language": "my",
+    "font": "noto-sans-myanmar-myanmar-700-normal.woff",
+    "sha256": "0ca4080aafda61b12456bb08f46f0c06d694bbfd27837ab1d5611c0d5cf9773e",
+    "bounds": [
+      71.0,
+      -557.0,
+      685.0,
+      476.0
+    ],
+    "glyphs": [
+      55
+    ]
+  },
+  {
+    "text": "၆",
+    "language": "my",
+    "font": "noto-sans-myanmar-myanmar-700-normal.woff",
+    "sha256": "0ca4080aafda61b12456bb08f46f0c06d694bbfd27837ab1d5611c0d5cf9773e",
+    "bounds": [
+      78.0,
+      -1023.0,
+      685.0,
+      10.0
+    ],
+    "glyphs": [
+      56
+    ]
+  },
+  {
+    "text": "၇",
+    "language": "my",
+    "font": "noto-sans-myanmar-myanmar-700-normal.woff",
+    "sha256": "0ca4080aafda61b12456bb08f46f0c06d694bbfd27837ab1d5611c0d5cf9773e",
+    "bounds": [
+      45.0,
+      -556.0,
+      599.0,
+      476.0
+    ],
+    "glyphs": [
+      57
+    ]
+  },
+  {
+    "text": "၈",
+    "language": "my",
+    "font": "noto-sans-myanmar-myanmar-700-normal.woff",
+    "sha256": "0ca4080aafda61b12456bb08f46f0c06d694bbfd27837ab1d5611c0d5cf9773e",
+    "bounds": [
+      45.0,
+      -556.0,
+      620.0,
+      10.0
+    ],
+    "glyphs": [
+      58
+    ]
+  },
+  {
+    "text": "၉",
+    "language": "my",
+    "font": "noto-sans-myanmar-myanmar-700-normal.woff",
+    "sha256": "0ca4080aafda61b12456bb08f46f0c06d694bbfd27837ab1d5611c0d5cf9773e",
+    "bounds": [
+      78.0,
+      -557.0,
+      685.0,
+      476.0
+    ],
+    "glyphs": [
+      59
+    ]
+  },
+  {
+    "text": "کابل",
+    "language": "fa",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      67.0,
+      -680.0,
+      1605.0,
+      252.0
+    ],
+    "glyphs": [
+      67,
+      323,
+      19,
+      9,
+      59
+    ]
+  },
+  {
+    "text": "ش",
+    "language": "fa",
+    "font": "NotoNaskhArabic[wght].ttf",
+    "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+    "bounds": [
+      68.0,
+      -581.0,
+      1010.0,
+      252.0
+    ],
+    "glyphs": [
+      299,
+      32
+    ]
+  },
+  {
+    "text": "ישראל",
+    "language": "he",
+    "font": "noto-sans-hebrew-hebrew-700-normal.woff",
+    "sha256": "95d923b1beb08c835b1338d70b4fc9f53306476bfd3ec6718b79ace7c8f578e0",
+    "bounds": [
+      26.0,
+      -760.0,
+      2814.0,
+      7.0
+    ],
+    "glyphs": [
+      55,
+      3,
+      86,
+      96,
+      138
+    ]
+  },
+  {
+    "text": "ঢাকা",
+    "language": "bn",
+    "font": "noto-sans-bengali-bengali-700-normal.woff",
+    "sha256": "f9a16ae5d595001cbffb2bbef9a82113b8b3e096e0b206d08d7409cd339ad069",
+    "bounds": [
+      -10.0,
+      -703.0,
+      1948.0,
+      0.0
+    ],
+    "glyphs": [
+      38,
+      59,
+      25,
+      59
+    ]
+  },
+  {
+    "text": "মেট্রো",
+    "language": "bn",
+    "font": "noto-sans-bengali-bengali-700-normal.woff",
+    "sha256": "f9a16ae5d595001cbffb2bbef9a82113b8b3e096e0b206d08d7409cd339ad069",
+    "bounds": [
+      46.0,
+      -914.0,
+      2303.0,
+      181.0
+    ],
+    "glyphs": [
+      386,
+      49,
+      66,
+      207,
+      317,
+      274,
+      59
+    ]
+  },
+  {
+    "text": "গ",
+    "language": "bn",
+    "font": "noto-sans-bengali-bengali-700-normal.woff",
+    "sha256": "f9a16ae5d595001cbffb2bbef9a82113b8b3e096e0b206d08d7409cd339ad069",
+    "bounds": [
+      18.0,
+      -703.0,
+      698.0,
+      0.0
+    ],
+    "glyphs": [
+      27
+    ]
+  },
+  {
+    "text": "০",
+    "language": "bn",
+    "font": "noto-sans-bengali-bengali-700-normal.woff",
+    "sha256": "f9a16ae5d595001cbffb2bbef9a82113b8b3e096e0b206d08d7409cd339ad069",
+    "bounds": [
+      58.0,
+      -566.0,
+      564.0,
+      -57.0
+    ],
+    "glyphs": [
+      80
+    ]
+  },
+  {
+    "text": "১",
+    "language": "bn",
+    "font": "noto-sans-bengali-bengali-700-normal.woff",
+    "sha256": "f9a16ae5d595001cbffb2bbef9a82113b8b3e096e0b206d08d7409cd339ad069",
+    "bounds": [
+      81.0,
+      -637.0,
+      529.0,
+      6.0
+    ],
+    "glyphs": [
+      81
+    ]
+  },
+  {
+    "text": "২",
+    "language": "bn",
+    "font": "noto-sans-bengali-bengali-700-normal.woff",
+    "sha256": "f9a16ae5d595001cbffb2bbef9a82113b8b3e096e0b206d08d7409cd339ad069",
+    "bounds": [
+      65.0,
+      -637.0,
+      587.0,
+      58.0
+    ],
+    "glyphs": [
+      82
+    ]
+  },
+  {
+    "text": "৩",
+    "language": "bn",
+    "font": "noto-sans-bengali-bengali-700-normal.woff",
+    "sha256": "f9a16ae5d595001cbffb2bbef9a82113b8b3e096e0b206d08d7409cd339ad069",
+    "bounds": [
+      6.0,
+      -553.0,
+      591.0,
+      -60.0
+    ],
+    "glyphs": [
+      83
+    ]
+  },
+  {
+    "text": "৪",
+    "language": "bn",
+    "font": "noto-sans-bengali-bengali-700-normal.woff",
+    "sha256": "f9a16ae5d595001cbffb2bbef9a82113b8b3e096e0b206d08d7409cd339ad069",
+    "bounds": [
+      72.0,
+      -631.0,
+      538.0,
+      8.0
+    ],
+    "glyphs": [
+      84
+    ]
+  },
+  {
+    "text": "৫",
+    "language": "bn",
+    "font": "noto-sans-bengali-bengali-700-normal.woff",
+    "sha256": "f9a16ae5d595001cbffb2bbef9a82113b8b3e096e0b206d08d7409cd339ad069",
+    "bounds": [
+      50.0,
+      -641.0,
+      569.0,
+      8.0
+    ],
+    "glyphs": [
+      85
+    ]
+  },
+  {
+    "text": "৬",
+    "language": "bn",
+    "font": "noto-sans-bengali-bengali-700-normal.woff",
+    "sha256": "f9a16ae5d595001cbffb2bbef9a82113b8b3e096e0b206d08d7409cd339ad069",
+    "bounds": [
+      6.0,
+      -631.0,
+      595.0,
+      -28.0
+    ],
+    "glyphs": [
+      86
+    ]
+  },
+  {
+    "text": "৭",
+    "language": "bn",
+    "font": "noto-sans-bengali-bengali-700-normal.woff",
+    "sha256": "f9a16ae5d595001cbffb2bbef9a82113b8b3e096e0b206d08d7409cd339ad069",
+    "bounds": [
+      69.0,
+      -637.0,
+      578.0,
+      10.0
+    ],
+    "glyphs": [
+      87
+    ]
+  },
+  {
+    "text": "৮",
+    "language": "bn",
+    "font": "noto-sans-bengali-bengali-700-normal.woff",
+    "sha256": "f9a16ae5d595001cbffb2bbef9a82113b8b3e096e0b206d08d7409cd339ad069",
+    "bounds": [
+      5.0,
+      -634.0,
+      599.0,
+      6.0
+    ],
+    "glyphs": [
+      88
+    ]
+  },
+  {
+    "text": "৯",
+    "language": "bn",
+    "font": "noto-sans-bengali-bengali-700-normal.woff",
+    "sha256": "f9a16ae5d595001cbffb2bbef9a82113b8b3e096e0b206d08d7409cd339ad069",
+    "bounds": [
+      21.0,
+      -640.0,
+      584.0,
+      10.0
+    ],
+    "glyphs": [
+      89
+    ]
+  },
+  {
+    "text": "སྒེར་འཁོར",
+    "language": "dz",
+    "font": "noto-serif-tibetan-tibetan-700-normal.woff",
+    "sha256": "2a90dc72a26dd04eed76351fe6fc4bc9a591da046f45bedf6745a3e3872bef1e",
+    "bounds": [
+      33.0,
+      -1118.0,
+      3644.0,
+      496.0
+    ],
+    "glyphs": [
+      1097,
+      1334,
+      39,
+      1259,
+      37,
+      7,
+      1338,
+      39
+    ]
+  },
+  {
+    "text": "ກກ",
+    "language": "lo",
+    "font": "noto-sans-lao-lao-700-normal.woff",
+    "sha256": "c7991cefc9c8fa20251a141c719c3b2204f0ad92433c04651dc41ce6d52a180c",
+    "bounds": [
+      23.0,
+      -561.0,
+      1208.0,
+      10.0
+    ],
+    "glyphs": [
+      9,
+      9
+    ]
+  },
+  {
+    "text": "ຄໍາມ່ວນ",
+    "language": "lo",
+    "font": "noto-sans-lao-lao-700-normal.woff",
+    "sha256": "c7991cefc9c8fa20251a141c719c3b2204f0ad92433c04651dc41ce6d52a180c",
+    "bounds": [
+      45.0,
+      -845.0,
+      2739.0,
+      10.0
+    ],
+    "glyphs": [
+      11,
+      86,
+      59,
+      38,
+      88,
+      42,
+      30
+    ]
+  },
+  {
+    "text": "กท",
+    "language": "th",
+    "font": "noto-sans-thai-thai-700-normal.woff",
+    "sha256": "fb4f163023f0564a0bd869a24d07d9fa27f52c9f443e88c599b1c4fc49d8e7cd",
+    "bounds": [
+      55.0,
+      -561.0,
+      1198.0,
+      0.0
+    ],
+    "glyphs": [
+      27,
+      107
+    ]
+  },
+  {
+    "text": "ฉะเชิงเทรา",
+    "language": "th",
+    "font": "noto-sans-thai-thai-700-normal.woff",
+    "sha256": "fb4f163023f0564a0bd869a24d07d9fa27f52c9f443e88c599b1c4fc49d8e7cd",
+    "bounds": [
+      75.0,
+      -727.0,
+      4328.0,
+      13.0
+    ],
+    "glyphs": [
+      8,
+      75,
+      81,
+      7,
+      82,
+      56,
+      81,
+      107,
+      71,
+      76
+    ]
+  },
+  {
+    "text": "ភ្នំពេញ",
+    "language": "km",
+    "font": "noto-sans-khmer-khmer-700-normal.woff",
+    "sha256": "9fdd16df3538cb0953b0b881228cb1cf98ba0b89b81d2c279d0e4ccd97c0683a",
+    "bounds": [
+      8.0,
+      -898.0,
+      2561.0,
+      286.0
+    ],
+    "glyphs": [
+      71,
+      205,
+      133,
+      127,
+      70,
+      54
+    ]
+  },
+  {
+    "text": "УБО",
+    "language": "mn",
+    "font": "NotoSans-Regular.ttf",
+    "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+    "bounds": [
+      11.0,
+      -725.0,
+      1959.0,
+      10.0
+    ],
+    "glyphs": [
+      444,
+      426,
+      439
+    ]
+  },
+  {
+    "text": "ÅL",
+    "language": "sv",
+    "font": "NotoSans-Regular.ttf",
+    "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+    "bounds": [
+      0.0,
+      -878.0,
+      1138.0,
+      0.0
+    ],
+    "glyphs": [
+      135,
+      47
+    ]
+  },
+  {
+    "text": "ÅLAND",
+    "language": "sv",
+    "font": "NotoSans-Regular.ttf",
+    "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+    "bounds": [
+      0.0,
+      -878.0,
+      3231.0,
+      0.0
+    ],
+    "glyphs": [
+      135,
+      47,
+      36,
+      49,
+      39
+    ]
+  },
+  {
+    "text": "PRINCIPAT D’ANDORRA",
+    "language": "ca",
+    "font": "NotoSans-Regular.ttf",
+    "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+    "bounds": [
+      97.0,
+      -725.0,
+      10864.0,
+      10.0
+    ],
+    "glyphs": [
+      51,
+      53,
+      44,
+      49,
+      38,
+      44,
+      51,
+      36,
+      55,
+      3,
+      39,
+      518,
+      36,
+      49,
+      39,
+      50,
+      53,
+      53,
+      36
+    ]
+  },
+  {
+    "text": "СУ",
+    "language": "sr",
+    "font": "NotoSans-Regular.ttf",
+    "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+    "bounds": [
+      61.0,
+      -724.0,
+      1256.0,
+      10.0
+    ],
+    "glyphs": [
+      442,
+      444
+    ]
+  },
+  {
+    "text": "PŽ",
+    "language": "cnr",
+    "font": "NotoSans-Regular.ttf",
+    "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+    "bounds": [
+      97.0,
+      -944.0,
+      1128.0,
+      0.0
+    ],
+    "glyphs": [
+      51,
+      318
+    ]
+  },
+  {
+    "text": "ŠN",
+    "language": "cnr",
+    "font": "NotoSans-Regular.ttf",
+    "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+    "bounds": [
+      51.0,
+      -944.0,
+      1212.0,
+      10.0
+    ],
+    "glyphs": [
+      289,
+      49
+    ]
+  },
+  {
+    "text": "ŽB",
+    "language": "cnr",
+    "font": "NotoSans-Regular.ttf",
+    "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+    "bounds": [
+      38.0,
+      -944.0,
+      1168.0,
+      0.0
+    ],
+    "glyphs": [
+      318,
+      37
+    ]
+  },
+  {
+    "text": "CENTRO AMÉRICA",
+    "language": "es",
+    "font": "NotoSans-Regular.ttf",
+    "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+    "bounds": [
+      61.0,
+      -944.0,
+      8500.0,
+      10.0
+    ],
+    "glyphs": [
+      38,
+      40,
+      49,
+      55,
+      53,
+      50,
+      3,
+      36,
+      48,
+      139,
+      53,
+      44,
+      38,
+      36
+    ]
+  },
+  {
+    "text": "CENTROAMÉRICA",
+    "language": "es",
+    "font": "NotoSans-Regular.ttf",
+    "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+    "bounds": [
+      61.0,
+      -944.0,
+      8220.0,
+      10.0
+    ],
+    "glyphs": [
+      38,
+      40,
+      49,
+      55,
+      53,
+      50,
+      36,
+      48,
+      139,
+      53,
+      44,
+      38,
+      36
+    ]
+  },
+  {
+    "text": "CURAÇAO",
+    "language": "nl",
+    "font": "NotoSans-Regular.ttf",
+    "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+    "bounds": [
+      61.0,
+      -725.0,
+      4575.0,
+      240.0
+    ],
+    "glyphs": [
+      38,
+      56,
+      53,
+      36,
+      137,
+      36,
+      50
+    ]
+  },
+  {
+    "text": "Privé",
+    "language": "fr",
+    "font": "NotoSans-Regular.ttf",
+    "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+    "bounds": [
+      97.0,
+      -766.0,
+      2297.0,
+      10.0
+    ],
+    "glyphs": [
+      51,
+      85,
+      76,
+      89,
+      171
+    ]
+  },
+  {
+    "text": "La perle des Antilles",
+    "language": "fr",
+    "font": "NotoSans-Regular.ttf",
+    "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+    "bounds": [
+      97.0,
+      -760.0,
+      9327.0,
+      240.0
+    ],
+    "glyphs": [
+      47,
+      68,
+      3,
+      83,
+      72,
+      85,
+      79,
+      72,
+      3,
+      71,
+      72,
+      86,
+      3,
+      36,
+      81,
+      87,
+      76,
+      79,
+      79,
+      72,
+      86
+    ]
+  },
+  {
+    "text": "The Rock",
+    "language": "en",
+    "font": "NotoSans-Regular.ttf",
+    "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+    "bounds": [
+      10.0,
+      -760.0,
+      4230.0,
+      10.0
+    ],
+    "glyphs": [
+      55,
+      75,
+      72,
+      3,
+      53,
+      82,
+      70,
+      78
+    ]
+  },
+  {
+    "text": "Saint Pierre & Miquelon",
+    "language": "en",
+    "font": "NotoSans-Regular.ttf",
+    "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+    "bounds": [
+      51.0,
+      -760.0,
+      11018.0,
+      240.0
+    ],
+    "glyphs": [
+      54,
+      68,
+      76,
+      81,
+      87,
+      3,
+      51,
+      76,
+      72,
+      85,
+      85,
+      72,
+      3,
+      9,
+      3,
+      48,
+      76,
+      84,
+      88,
+      72,
+      79,
+      82,
+      81
+    ]
+  },
+  {
+    "text": "Providenciales",
+    "language": "en",
+    "font": "NotoSans-Regular.ttf",
+    "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+    "bounds": [
+      97.0,
+      -760.0,
+      6701.0,
+      10.0
+    ],
+    "glyphs": [
+      51,
+      85,
+      82,
+      89,
+      76,
+      71,
+      72,
+      81,
+      70,
+      76,
+      68,
+      79,
+      72,
+      86
+    ]
+  },
+  {
+    "text": "Turks & Caicos Islands",
+    "language": "en",
+    "font": "NotoSans-Regular.ttf",
+    "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+    "bounds": [
+      10.0,
+      -760.0,
+      10381.0,
+      10.0
+    ],
+    "glyphs": [
+      55,
+      88,
+      85,
+      78,
+      86,
+      3,
+      9,
+      3,
+      38,
+      68,
+      76,
+      70,
+      82,
+      86,
+      3,
+      44,
+      86,
+      79,
+      68,
+      81,
+      71,
+      86
+    ]
+  },
+  {
+    "text": "Tasmania - Explore the possibilities",
+    "language": "en",
+    "font": "NotoSans-Regular.ttf",
+    "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+    "bounds": [
+      10.0,
+      -760.0,
+      16316.0,
+      240.0
+    ],
+    "glyphs": [
+      55,
+      68,
+      86,
+      80,
+      68,
+      81,
+      76,
+      68,
+      3,
+      16,
+      3,
+      40,
+      91,
+      83,
+      79,
+      82,
+      85,
+      72,
+      3,
+      87,
+      75,
+      72,
+      3,
+      83,
+      82,
+      86,
+      86,
+      76,
+      69,
+      76,
+      79,
+      76,
+      87,
+      76,
+      72,
+      86
+    ]
+  },
+  {
+    "text": "Penina ole Pasefika",
+    "language": "en",
+    "font": "NotoSans-Regular.ttf",
+    "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+    "bounds": [
+      97.0,
+      -765.0,
+      8996.0,
+      10.0
+    ],
+    "glyphs": [
+      51,
+      72,
+      81,
+      76,
+      81,
+      68,
+      3,
+      82,
+      79,
+      72,
+      3,
+      51,
+      68,
+      86,
+      72,
+      1967,
+      78,
+      68
+    ]
+  },
+  {
+    "text": "ОХ",
+    "language": "mk",
+    "font": "NotoSans-Regular.ttf",
+    "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+    "bounds": [
+      61.0,
+      -725.0,
+      1343.0,
+      10.0
+    ],
+    "glyphs": [
+      439,
+      446
+    ]
+  },
+  {
+    "text": "АФ",
+    "language": "mk",
+    "font": "NotoSans-Regular.ttf",
+    "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+    "bounds": [
+      0.0,
+      -724.0,
+      1371.0,
+      10.0
+    ],
+    "glyphs": [
+      425,
+      445
+    ]
+  },
+  {
+    "text": "평양",
+    "language": "ko",
+    "font": "noto-sans-kr-korean-700-normal.woff",
+    "sha256": "ecd9994c8d35fef9b7a411b7593bea2d3ed3556a8515a4011de34cd7070fbcaf",
+    "bounds": [
+      41.0,
+      -837.0,
+      1808.0,
+      89.0
+    ],
+    "glyphs": [
+      10552,
+      6912
+    ]
+  }
+]

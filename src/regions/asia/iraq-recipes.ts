@@ -1,5 +1,5 @@
 import type { FieldDef, PlateFormat, Region } from '../../core/types';
-import { IRAQ_CLASSES, IRAQ_GOVERNORATES, IRAQ_LETTERS, IRAQ_SOURCES, iraqGovernorate } from './iraq-data';
+import { IRAQ_CLASSES, IRAQ_CODE_EVIDENCE, IRAQ_GOVERNORATES, IRAQ_LETTERS, IRAQ_SOURCES, iraqGovernorate } from './iraq-data';
 import { asciiDigits, displayDigits, isDigits, randomDigits } from './plate-script';
 
 const REVIEW_YEAR = 2026; // End of researched coverage, NOT a withdrawal date.
@@ -45,14 +45,14 @@ const bilingual: PlateFormat[] = bilingualClasses.map((c) => {
   const national = ['government', 'customs'].includes(c.id);
   return {
     id: `bilingual-2008-${c.id}`, label: `2008 bilingual · ${c.label}`, family: 'federal', era: 'bilingual', period: [2008, 2024],
-    pattern: 'L 99999 · Arabic + Latin', references: [IRAQ_SOURCES[0]],
-    description: `335 × 155 mm; large Arabic serial, smaller matching Latin serial and lower class legend.${national ? ' No province name on this class.' : ''} ${NOTE}`,
-    fields: [...(national ? [] : [provinceField(false)]), letterField(IRAQ_LETTERS.map((l) => l.latin)), serial(5, 5)],
-    generate: (rng) => ({ ...(national ? {} : { governorate: rng.pick(governors(false)).code }), letter: rng.pick(IRAQ_LETTERS).latin, serial: randomDigits(rng, 5) }),
+    pattern: 'L 1–99999 · Arabic + Latin', references: [IRAQ_SOURCES[0], IRAQ_CODE_EVIDENCE.federal2010],
+    description: `Earlier 335 × 155 drawing. Article 2 of the 2010 instructions gives 320 × 160 mm. Large Arabic serial, smaller matching Latin serial and lower class legend.${national ? ' No province name on this class.' : ''} ${NOTE}`,
+    fields: [...(national ? [] : [provinceField(false)]), letterField(IRAQ_LETTERS.map((l) => l.latin)), serial(1, 5)],
+    generate: (rng) => ({ ...(national ? {} : { governorate: rng.pick(governors(false)).code }), letter: rng.pick(IRAQ_LETTERS).latin, serial: String(rng.int(1, 99999)) }),
     validate: (p) => {
       if (!national && !governors(false).some((g) => g.code === asciiDigits(p.governorate))) return 'Select a federal governorate.';
       if (!IRAQ_LETTERS.some((l) => l.latin === p.letter)) return 'Select one of the 17 documented bilingual letter pairs.';
-      return isDigits(p.serial, 5) ? null : 'Use exactly five digits.';
+      return /^[1-9]\d{0,4}$/.test(asciiDigits(p.serial)) ? null : 'Use a serial from 1 to 99999 without padding.';
     },
     text: (p) => `${p.letter ?? ''} ${asciiDigits(p.serial)} · ${national ? c.label : iraqGovernorate(asciiDigits(p.governorate))?.name ?? ''}`,
     design: { system: 'bilingual', bg: c.colour, ink: c.ink, classLabel: c.arabic, national },

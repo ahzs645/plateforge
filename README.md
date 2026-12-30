@@ -1,8 +1,10 @@
 # PlateForge
 
-A Vite 8 + React 19 + TypeScript app that generates license plate serials **and** renders them as plates. Editable regions cover all 50 US states, DC and Puerto Rico, all 13 Canadian provinces and territories (British Columbia in historical depth), 18 European countries, China, Japan, South Korea, Vietnam, Iraq, Iran, Costa Rica, and the Mercosur countries Brazil, Argentina, Uruguay and Paraguay.
+PlateForge generates and draws editable licence plates with Vite 8, React 19 and TypeScript. Use **Single**, **Gallery**, **Batch** or **Library** to work from a design, an example or a collection of references.
 
-**Single**, **Gallery**, **Batch**, and **Library** are modes of the same application. The reference library is broader than the editable renderer collection: a source photograph is not a finished SVG reconstruction.
+Open **Library → World directory** (`#/library/world`) to search **250 countries and areas**. There are 1,244 counted presets across 245 entries, including historical, uncertain and special-purpose examples. Five entries have sources only. Four have fleet or expedition examples only. The directory keeps review labels in your browser and exports CSV and JSON.
+
+[Coverage spreadsheet](docs/research/international/coverage.csv) · [Reference examples](docs/research/international/examples.csv) · [Sources and methods](docs/research/international/README.md) · [Next steps](docs/research/international/NEXT-STEPS.md)
 
 ```bash
 npm install
@@ -27,10 +29,12 @@ npm run build
 - China follows GA 36-2018 geometry: blue, yellow front and two-row rear, trailer 挂, driving school 学, Hong Kong/Macau, small and large new-energy, police 警, embassy 使 and consulate 领. Military plates are not modelled.
 - Czech Republic: region-letter select, lettered series, EL and historic plates, personalised plates (8/7/5 characters with forbidden-letter and reserved-word checks), and the ministry's plate sizes: 520×110, 340×200, 280×200, 320×160, motorcycle 200×160 and moped 80×110. The EU template gained these sizes, two-row layouts and Czech sticker marks. Finland accepts 2–3 letters and 1–3 digits, plus personalised plates.
 - South Korea (7- and 8-character, 2020 reflective with KOR band, electric, rental, corporate, yellow commercial one- and two-row) and Vietnam (long and two-row cars, yellow commercial, blue state, motorcycles; local codes annotated for the 2025 province merger). Hangul uses system fonts.
-- Iraq (`#/iraq/<preset>`): 38 flat, parametric designs in Federal and Kurdistan Region families, 1982–2026: divided Arabic, side-legend, bilingual, motorcycle, inspection-temporary, ICTS, Erbil international and unified-Latin plates. Each is dated by a source-reviewed chronology with its evidence level and sources; the inspector edits lettering, font profile, strict/fallback glyph policy, spacing and palette, and lists font coverage and renderer notices. The earlier `#/iraq-customizer/…` and `#/iraq-timeline` links open the matching design and the gallery. See [Iraq flat editor](docs/research/iraq-customizer/README.md).
-- Iran (`#/iran/<preset>`): 53 source-guided designs plus the preserved `free-zone-study` route, in domestic, official, motorcycle, free-zone, parallel-transport, foreign-travel and foreign-forces families from the 1326 SH (1947/48) specimen to the national system. The inspector edits each design's identifiers and, under Style, its glyph profile, strict/fallback policy, layout, width/height ratio, spacing and palette, with a source and font coverage section. Dates distinguish evidence from unknown introductions; the 2017 common free-zone redesign remains a geometry barrier. The earlier `#/iran-customizer/…` and `#/iran-timeline` links open the matching design and the gallery. See [Iran integration and chronology](docs/iran-region-integration.md).
+- **Iraq** (`#/library/world/IQ`) includes 96 designs. Browse 38 [flat presets](docs/research/iraq-customizer/README.md), 14 layouts based on federal instructions, 17 Kurdistan Region studies and 27 archive reconstructions. Search governorate names and numbers, compare disputed codes or try an older Kurdistan number in the converter.
+- **Iran** (`#/library/world/IR`) includes 83 presets plus a preserved free-zone shortcut. Search car and motorcycle codes, compare seven earlier local designs with 28 unified free-zone examples, or view the electric and hybrid launch vehicles. See [Iran integration and chronology](docs/iran-region-integration.md).
+- **International studies** add 287 editable layouts for 213 other directory entries. Where available, **Use reference value** loads the numbers and letters from a cited example. [Evidence and limitations](docs/research/international/README.md) distinguish reported dimensions, photographs, drawings and unresolved cases.
+- **Repositories** (`#/library/world/projects`) lists 34 public projects. Filter by purpose or search for a country, technology or licence. The [catalogue](src/library/world/repositories.json) records source identifiers and licence notes.
 - Costa Rica: the 2013 Registro Nacional series (private, electric, motorcycle, disabled, cargo, taxi and bus province codes, official and diplomatic) and the earlier embossed plate.
-- South America (Mercosur): Brazil (CONTRAN 780/2019 use classes, the 2018 state/city marks, motorcycle, and the grey 1990–2020 series), Argentina (Mercosur and the 1995 black plate), Uruguay (department letters, special codes) and Paraguay, drawn by a shared `mercosur` template in millimetres. Venezuela never issued Mercosur plates and Bolivia's are international-transport only, so neither is included.
+- South America (Mercosur): Brazil (CONTRAN 780/2019 use classes, the 2018 state/city marks, motorcycle, and the grey 1990–2020 series), Argentina (Mercosur and the 1995 black plate), Uruguay (department letters, special codes) and Paraguay, drawn by a shared `mercosur` template in millimetres. Venezuela and Bolivia have separate international studies.
 - **Stand-in artwork** (temporary): all 94 [Not a Tesla App](https://www.notateslaapp.com/tesla-customizations/license-plates/) designs are available until each is rebuilt in SVG. The 74 state and provincial designs appear on their own region under a **Stand-in artwork** family (e.g. `#/ca-ab/stand-in-alberta-standard`), and the themed and famous designs have their own region (`#/gallery/themed`). Each is the published 600×300 artwork with the serial set in Antonio (SIL OFL, bundled) using a port of the source editor's placement: shrink to fit 86% of the plate, centre the glyph ink, and type `·` for the plate's emblem. 18 designs have their lettering baked in and are not editable. Refresh or remove the set with `node scripts/import-stand-ins.mjs <plate-library directory>`, which rewrites `src/stand-ins/manifest.json` and `src/stand-ins/assets/`.
 - B.C. and U.S. serial-lettering choices: default text, semicircular/DIN-style, squarish, oval, and hybrid. These are category-inspired illustrations, not imported official die fonts. Appearance choices persist through Generate.
 - **B.C. coverage** (`#/library/coverage`): the 67 BCpl8s topics, each linked to the formats that draw it, with ICBC's announced 2025 serial configurations.
@@ -40,7 +44,7 @@ npm run build
 
 ## Reference scope
 
-The committed reference snapshot contains 320 parsed BCpl8s pages, including all 20 linked passenger-history chapters, plus ten browser-verified Leeward article-link records and 94 link-only [Not a Tesla App](https://www.notateslaapp.com/tesla-customizations/license-plates/) visualisation pages (the Library records are link-only; the stand-in artwork is separate, see Features; regenerate with `python3 scripts/prepare_reference_library.py`, which reads `scripts/data/notateslaapp-catalog.tsv`). There are 16,474 unique image URLs, not 16,474 distinct plate designs. Supporting documents, people and decorations also occur in source pages.
+The [international snapshot](docs/research/international/README.md) tracks area coverage, vehicle signs, regional codes and source evidence separately. The existing source-collections snapshot contains 320 parsed BCpl8s pages, including all 20 linked passenger-history chapters, plus ten browser-verified Leeward article-link records and 94 link-only [Not a Tesla App](https://www.notateslaapp.com/tesla-customizations/license-plates/) visualisation pages (the Library records are link-only; the stand-in artwork is separate, see Features; regenerate with `python3 scripts/prepare_reference_library.py`, which reads `scripts/data/notateslaapp-catalog.tsv`). There are 16,474 unique image URLs, not 16,474 distinct plate designs. Supporting documents, people and decorations also occur in source pages.
 
 Thirty discovered B.C. URLs returned 404. The automated Leeward response did not establish usable series coverage; its article records are therefore link-only rather than falsely reported as a full crawl. External archives, unlinked pages, PDF contents and most individual plate reconstructions are outside the verified import. Exact gaps are retained in `public/data/reference-library/coverage-report.json` and displayed in the UI.
 
@@ -61,9 +65,9 @@ src/
     timeline.ts     country/continent grouping; eras and chronological timeline
     gallery.ts      gallery sections (family → era → design), shared with the embed
   embed/            component and data API for other sites, with per-region entries (bc.ts)
-  regions/          data and serial rules: us/, europe/, asia/, canada/
+  regions/          regional rules, including international/ studies
   templates/        SVG renderers and shared lettering/scene primitives
-  library/          reference schema, validation, filtering, dated classifications
+  library/          reference schema, validation, world/ directory and lookup data
   ui/               App, RegionPicker, FormatTimeline, GalleryView, Inspector, BatchView, ReferenceLibrary
 public/data/reference-library/
   index.json        lightweight page metadata, totals and coverage reports
@@ -79,7 +83,7 @@ A **Region** owns a template, base design and formats. A **Format** owns editabl
 
 A Region's `group` is its continent and `country` its issuing country (defaults to `name`). A Format may declare `period: [start, end]`; with at least two dated formats the region gets a timeline, grouped by the region's `eras` (or by decade when none are declared).
 
-Design values merge as `region.design ← format.design ← user overrides`. Source metadata does not automatically create or modify a plate renderer. Library code and JSON are lazy-loaded so the editor does not fetch the whole catalogue at startup.
+Design values merge as `region.design ← format.design ← user overrides`. Source metadata does not automatically create or modify a plate renderer. The directory UI, regional code links and source collections load separately. The editor shares the country metadata and layout references.
 
 ### Pattern DSL
 

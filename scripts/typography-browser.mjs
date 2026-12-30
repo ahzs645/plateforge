@@ -48,7 +48,7 @@ try{
  page.on('pageerror',e=>results.errors.push({name:'pageerror',error:String(e)}));
  await page.goto('http://127.0.0.1:4173/qa/');await page.waitForFunction(()=>!!window.typographyQA);
  const formats=await page.evaluate(()=>window.typographyQA.formats);
- assert.equal(formats.length,964);assert.equal(new Set(formats.map(f=>f.region+'/'+f.format)).size,formats.length);
+ assert.equal(formats.length,1339);assert.equal(new Set(formats.map(f=>f.region+'/'+f.format)).size,formats.length);
  const representatives=[...new Map(formats.map(f=>[f.template,f])).values()];
  const extra=formats.filter(f=>['ca-bc','ca-nu','ca-ab','ca-nt','us-ca','eu-de','eu-gb','kr','jp','cn'].includes(f.region)&&!f.format.startsWith('stand-in-')).filter(f=>/^(standard|reflective|2020|electric|green|1951|1930|1964|1978|1979-first|1985|2001-flag|1985-flag|moraine-lake|spectacular)$/.test(f.format));
  const corrections=JSON.parse(await readFile('docs/research/bc-visual-review/cases.json','utf8')).filter(row=>['apec1997','apec149','apec134','carrier2005','bicycle-prince-george-1953','bicycle-prince-george-1959','collector-passenger','collector-multi','collector-motorcycle'].includes(row.id)).map(row=>({region:'ca-bc',format:row.format,parts:row.parts,specimen:row.id}));
@@ -278,6 +278,17 @@ try{
    await app.screenshot({path:path.join(out,'mobile-japan.png'),fullPage:true});
    await app.getByRole('button',{name:'Save',exact:true}).click();const dl=app.waitForEvent('download');await app.getByRole('menuitem',{name:'Save SVG',exact:true}).click();const d=await dl;await d.delete();
    return {width:390,overflow:false};
+ });
+ await check('long country and design names fit the mobile directory',async()=>{
+   const width=320,areas=['SH','GS','TF'];
+   await app.setViewportSize({width,height:740});
+   for(const key of areas){
+     await app.goto(`http://127.0.0.1:4173/plateforge/#/library/world/${key}`);
+     await app.waitForFunction(code=>document.querySelector('.world-compact select')?.value===code,key);
+     await app.evaluate(()=>document.fonts.ready);
+     assert.ok(await app.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${key} overflows the mobile directory`);
+   }
+   return {width,areas,overflow:false};
  });
  }
  await context.close();

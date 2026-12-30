@@ -1,0 +1,311 @@
+{
+  "briefing": "https://qna.org.qa/en/news/news-details?id=ministry-of-interior-launches-vehicle-number-plate-replacement-project&date=12/12/2025",
+  "date": "2025-12-12",
+  "sources": [
+    {
+      "source": "https://qna.org.qa/en/news/news-details?id=ministry-of-interior-launches-vehicle-number-plate-replacement-project&date=12/12/2025",
+      "credit": "Qatar News Agency · Ministry of Interior briefing, 12 December 2025",
+      "image": "https://cdn.qna.org.qa/media/n35keyp1/qna_moi-1.jpg?width=1200&height=900&v=1dc6b8f7c7c79a0",
+      "sha256": "a867ca62727b949dd01525c78a8b18daedf1d825eecc0e0c6cbb7873711986f1",
+      "size": [
+        1200,
+        900
+      ],
+      "note": "Press conference speakers. No registration visible.",
+      "observations": []
+    },
+    {
+      "source": "https://qna.org.qa/en/news/news-details?id=ministry-of-interior-launches-vehicle-number-plate-replacement-project&date=12/12/2025",
+      "credit": "Qatar News Agency · Ministry of Interior briefing, 12 December 2025",
+      "image": "https://cdn.qna.org.qa/media/elzfsvfg/qna_moi-33.jpg?width=1200&height=900&v=1dc6b8f7da0fc70",
+      "sha256": "afc790fa8dc101471bf5205466cdc961067317cfaba10c4c5dfbb7abe86091d5",
+      "size": [
+        1200,
+        900
+      ],
+      "note": "Private vehicle project. All three zero strings are display placeholders. Blue cast, screen glare and perspective obscure exact paint and outline.",
+      "observations": [
+        {
+          "box": [
+            310,
+            342,
+            587,
+            129
+          ],
+          "serial": "000000 Q",
+          "role": "Private · long display",
+          "palette": "Dark on white, maroon emblem",
+          "preset": "qa/briefing-private"
+        },
+        {
+          "box": [
+            310,
+            499,
+            587,
+            129
+          ],
+          "serial": "000000 T",
+          "role": "Private · long display",
+          "palette": "Dark on white, maroon emblem",
+          "preset": "qa/briefing-private"
+        },
+        {
+          "box": [
+            310,
+            656,
+            587,
+            129
+          ],
+          "serial": "000000 R",
+          "role": "Private · long display",
+          "palette": "Dark on white, maroon emblem",
+          "preset": "qa/briefing-private"
+        }
+      ]
+    },
+    {
+      "source": "https://qna.org.qa/en/news/news-details?id=ministry-of-interior-launches-vehicle-number-plate-replacement-project&date=12/12/2025",
+      "credit": "Qatar News Agency · Ministry of Interior briefing, 12 December 2025",
+      "image": "https://cdn.qna.org.qa/media/2hao3iqv/qna_moi-2.jpg?width=1200&height=900&v=1dc6b8f7ec4e300",
+      "sha256": "babfbb275519210f1208e475dac0b5eaabb97b46e7ee045733e5d4a8ac0b7f5e",
+      "size": [
+        1200,
+        900
+      ],
+      "note": "Non-private board. White fields, largely dark lettering with tiny maroon emblems and stacked QATAR. TE appears to lack the left legend. Foreground sample covers part of rows two to four. Catalogue visible fragments only, do not infer hidden cards or roles.",
+      "observations": [
+        {
+          "box": [
+            171,
+            486,
+            132,
+            65
+          ],
+          "observed": "electric symbol 000000",
+          "occluded": false,
+          "decision": "Class and complete reading unverified, excluded"
+        },
+        {
+          "box": [
+            314,
+            486,
+            132,
+            65
+          ],
+          "observed": "PR 000000",
+          "occluded": false,
+          "decision": "Class and complete reading unverified, excluded"
+        },
+        {
+          "box": [
+            457,
+            486,
+            132,
+            65
+          ],
+          "observed": "TK 000000",
+          "occluded": false,
+          "decision": "Class and complete reading unverified, excluded"
+        },
+        {
+          "box": [
+            600,
+            486,
+            132,
+            65
+          ],
+          "observed": "BS 000000",
+          "occluded": false,
+          "decision": "Class and complete reading unverified, excluded"
+        },
+        {
+          "box": [
+            743,
+            486,
+            132,
+            65
+          ],
+          "observed": "MH 000000",
+          "occluded": false,
+          "decision": "Class and complete reading unverified, excluded"
+        },
+        {
+          "box": [
+            886,
+            486,
+            132,
+            65
+          ],
+          "observed": "FD 000000",
+          "occluded": false,
+          "decision": "Class and complete reading unverified, excluded"
+        },
+        {
+          "box": [
+            171,
+            564,
+            132,
+            65
+          ],
+          "observed": "BN 000000",
+          "occluded": false,
+          "decision": "Class and complete reading unverified, excluded"
+        },
+        {
+          "box": [
+            314,
+            564,
+            132,
+            65
+          ],
+          "observed": "PT 00000…",
+          "occluded": true,
+          "decision": "Class and complete reading unverified, excluded"
+        },
+        {
+          "box": [
+            457,
+            564,
+            132,
+            65
+          ],
+          "observed": "TX? (digits hidden)",
+          "occluded": true,
+          "decision": "Class and complete reading unverified, excluded"
+        },
+        {
+          "box": [
+            600,
+            564,
+            132,
+            65
+          ],
+          "observed": "unreadable (digits hidden)",
+          "occluded": true,
+          "decision": "Class and complete reading unverified, excluded"
+        },
+        {
+          "box": [
+            743,
+            564,
+            132,
+            65
+          ],
+          "observed": "TR 000000",
+          "occluded": false,
+          "decision": "Class and complete reading unverified, excluded"
+        },
+        {
+          "box": [
+            886,
+            564,
+            132,
+            65
+          ],
+          "observed": "EN 000000",
+          "occluded": false,
+          "decision": "Class and complete reading unverified, excluded"
+        },
+        {
+          "box": [
+            171,
+            642,
+            132,
+            65
+          ],
+          "observed": "TE 000000",
+          "occluded": false,
+          "decision": "Class and complete reading unverified, excluded"
+        },
+        {
+          "box": [
+            314,
+            642,
+            132,
+            65
+          ],
+          "observed": "UE 00000…",
+          "occluded": true,
+          "decision": "Class and complete reading unverified, excluded"
+        },
+        {
+          "box": [
+            743,
+            642,
+            132,
+            65
+          ],
+          "observed": "EV 000000",
+          "occluded": false,
+          "decision": "Class and complete reading unverified, excluded"
+        },
+        {
+          "box": [
+            886,
+            642,
+            132,
+            65
+          ],
+          "observed": "CD 000000",
+          "occluded": false,
+          "decision": "Class and complete reading unverified, excluded"
+        },
+        {
+          "box": [
+            171,
+            720,
+            132,
+            65
+          ],
+          "observed": "UN 000000",
+          "occluded": false,
+          "decision": "Class and complete reading unverified, excluded"
+        },
+        {
+          "box": [
+            314,
+            720,
+            132,
+            65
+          ],
+          "observed": "GV 000000",
+          "occluded": true,
+          "decision": "Class and complete reading unverified, excluded"
+        },
+        {
+          "box": [
+            457,
+            720,
+            132,
+            65
+          ],
+          "observed": "DP 000000",
+          "occluded": true,
+          "decision": "Class and complete reading unverified, excluded"
+        },
+        {
+          "box": [
+            420,
+            578,
+            315,
+            157
+          ],
+          "observed": "AQ 000000",
+          "occluded": false,
+          "decision": "Foreground sample. Specific use unverified, excluded"
+        }
+      ]
+    }
+  ],
+  "schedule": "Q special numbers 13–16 December 2025, new private registrations from 1 April 2026 as announced. Existing licensed vehicles to receive Q on a later timetable. No terminal date for the 2012 series inferred.",
+  "additional": [
+    {
+      "url": "https://portal.moi.gov.qa/wps/portal/MOIInternet/departmentcommittees/gatraffic/!ut/p/z0/fY7RisIwEEW_po9hEmlr-1iWRdgFRdRV8yJjMpXRJtU4uH6-wQ_w7Ry4HC5Y2IGN-OATCo8Rh-x7Wx_mre5Mu9C_i3WX8Xv2t_kqm4luJ7DCdFh28AP28y6H-Hy72Q6sG6PQU2D378LAR8VZUyRRmAp9R-XpikkCRXFjCCxCVOgTRUo4oA8c-S7pfXDsM_Q9u0K3VV9pqp1CT40qjWlUo6dGTcuj96amikqE62W2fQGcFg5I/",
+      "sha256": "25478bf6202a66b88399f95dc7d926586027693f10c4884055b00534d30b939e"
+    },
+    {
+      "url": "https://thepeninsulaqatar.com/article/25/03/2026/qatar-to-begin-phase-2-of-vehicle-number-plate-replacement-project",
+      "sha256": "77e416462a8447f7e34808e795a438ee1e1b0f29b501ae91d561eb797662ad73"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import { TypographyCoverage } from './TypographyCoverage';
 import { ResearchDiesToggle } from './ResearchDiesToggle';
 import { SpecimenEvidence } from './SpecimenEvidence';
 import { samplePlate } from './samples';
+import { areaKey, worldRoute } from '../library/world/key';
 import { caretIn, fitField } from '../core/fit';
 import type { FieldDef, Parts, PlateFormat, Region } from '../core/types';
 import { statusBadge } from '../core/timeline';
@@ -42,6 +43,7 @@ export function Inspector({ region, format, parts, onChange, onExport, onCopyLin
   const typed = format.fields.filter((f) => !f.options && !f.input && f.key !== 'lettering');
   const choices = format.fields.filter((f) => f.options || f.input || f.key === 'lettering');
   const badge = statusBadge(format);
+  const area = areaKey(region.id);
 
   // Tell the page how much of the screen the collapsed sheet covers, so the plate can scroll clear of it.
   useEffect(() => {
@@ -192,6 +194,14 @@ export function Inspector({ region, format, parts, onChange, onExport, onCopyLin
                 )}
               </dl>
               {(format.description || region.notes) && <Note key={format.id} text={(format.description ?? region.notes)!} />}
+              {format.layoutReference && <div className="insp-sources">
+                <button type="button" className="link-btn" onClick={() => onChange({ ...parts, ...format.layoutReference!.parts })}>
+                  Use reference value · <bdi>{format.layoutReference.serial}</bdi>
+                </button>
+              </div>}
+              {area && <div className="insp-sources">
+                <a href={worldRoute(area)}>{area === 'IQ' ? 'Governorate codes and sources' : area === 'IR' ? 'Province codes and sources' : 'World directory and sources'} →</a>
+              </div>}
               {!!format.references?.length && (
                 <div className="insp-sources">
                   <h3>Sources</h3>
@@ -206,7 +216,7 @@ export function Inspector({ region, format, parts, onChange, onExport, onCopyLin
 
             <SpecimenEvidence key={format.id} region={region} format={format} parts={parts} onUse={specimen => onChange({...samplePlate(region, format).parts, ...specimen.parts})} />
             <TypographyCoverage region={region} format={format} parts={parts} />
-            {region.id === 'iraq' && <IraqCoverage format={format} parts={parts} />}
+            {region.id === 'iraq' && (format.template ?? region.template) === 'iq-flat' && <IraqCoverage format={format} parts={parts} />}
             {region.id === 'iran' && <IranCoverage format={format} parts={parts} />}
 
             <section className="insp-section export-section">

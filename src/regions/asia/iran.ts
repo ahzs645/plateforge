@@ -5,6 +5,8 @@ import { IRAN_FONT_PROFILES } from '../../templates/iran-custom-fonts';
 import { generateIranNumber, iranNumberFormat, validateIranNumberState } from '../../templates/iran-number-generation';
 import type { IranCustomPreset } from '../../templates/iran-custom-types';
 import { iranCustomizerState, renderIranCustom } from '../../templates/iran-custom-scene';
+import { energyFor } from '../../templates/iran-energy';
+import { INCHEH_SOURCE, zoneImage } from '../../templates/iran-unified-zones';
 import {
   IRAN_IDENTIFIER_FIELDS, iranActiveFields, iranAppearanceParts, iranAvailableFontProfiles, iranStateForPlate, type IranIdentifierField,
 } from '../../templates/iran-region-bridge';
@@ -83,6 +85,9 @@ const retainedFormats: PlateFormat[] = [...standard,
 
 /** These are evidence/coverage windows, not inferred redesigns or fleet-wide replacement dates. */
 function chronology(preset: IranCustomPreset): Pick<PlateFormat, 'period' | 'era'> {
+  if (preset.kind === 'free-zone-unified') return preset.sortYear === 2026
+    ? { period: [2026, 2026], era: 'unified-free-zone-2026' }
+    : { period: [2017, 2017], era: 'unified-free-zone' };
   if (preset.id.startsWith('historical-')) {
     const year = Number(preset.defaults.year) + 621;
     return { period: [year, year + 1], era: 'dated-city-initials' };
@@ -97,6 +102,7 @@ function chronology(preset: IranCustomPreset): Pick<PlateFormat, 'period' | 'era
     'free-zone-old-qeshm': [2010, 2010],
   };
   if (preset.kind === 'national') {
+    if (energyFor(preset.defaults.vehicleClass)) return { period: [2026, 2026], era: 'national-energy' };
     const classYear: Record<string, number> = { private: 2004, public: 2004, police: 2012, irgc: 2016, army: 2016, defence: 2016, staff: 2016, diplomatic: 2016, service: 2016 };
     const year = classYear[preset.defaults.vehicleClass];
     return year ? { period: [year, 2026], era: year === 2004 ? 'national-rollout' : 'national-official' } : {};
@@ -133,9 +139,17 @@ function dateDescription(preset: IranCustomPreset): string {
 
 const referencesFor = (preset: IranCustomPreset) => preset.sources.map(({ label: title, url }) => ({ title, url }));
 const identifiersFor = (preset: IranCustomPreset): IranIdentifierField[] => IRAN_IDENTIFIER_FIELDS.filter((key) =>
-  preset.fields.includes(key) && !(preset.id === 'full-city-gilan' && key === 'prefix'));
+  preset.fields.includes(key) && !(preset.id === 'full-city-gilan' && key === 'prefix')
+  && !(preset.kind === 'national' && key === 'letter' && preset.defaults.vehicleClass !== 'private'));
 
 function identifierField(preset: IranCustomPreset, key: IranIdentifierField): FieldDef {
+  const launch = energyFor(preset.defaults.vehicleClass);
+  if (key === 'code' && launch) return {
+    key, label: 'Code on launch example', options: [{ value: launch.code, label: `${launch.code} · ${launch.label} display` }],
+  };
+  if (key === 'code' && preset.kind === 'free-zone-unified') return {
+    key, label: 'Zone and class code', options: [{ value: preset.defaults.code, label: preset.label }],
+  };
   if (key === 'city') return { key, label: 'Source-covered joined city legend', options: IRAN_CUSTOM_CITIES.filter(c => IRAN_FONT_PROFILES[preset.defaults.fontProfile].wordmarks[c.id]).map(c => ({ value: c.id, label: c.label })) };
   if (key === 'zone') return { key, label: 'Local free-zone design', options: IRAN_CUSTOM_ZONES.map((z) => ({ value: z.id, label: z.label })) };
   if (key === 'letter') {
@@ -153,7 +167,7 @@ function identifierField(preset: IranCustomPreset, key: IranIdentifierField): Fi
 function validateIdentifiers(preset: IranCustomPreset, fields: FieldDef[], parts: Parts): string | null {
   for (const field of fields) {
     if (parts[field.key] === undefined) return `Enter ${field.label.toLowerCase()}.`;
-    const value = field.key === 'letter' ? normalizeLetter(parts[field.key]) : parts[field.key];
+    const value = field.key === 'letter' ? normalizeLetter(parts[field.key]) : asciiDigits(parts[field.key]);
     if (field.options && !field.options.some((option) => option.value === value)) return `Choose a supplied ${field.label.toLowerCase()}.`;
   }
   return validateIranNumberState({ ...preset.defaults, ...parts }).errors[0] ?? null;
@@ -161,10 +175,20 @@ function validateIdentifiers(preset: IranCustomPreset, fields: FieldDef[], parts
 
 function recipeFor(preset: IranCustomPreset): PlateFormat {
   const fields = identifiersFor(preset).map((key) => identifierField(preset, key));
+  const launch = energyFor(preset.defaults.vehicleClass);
+  const zone = preset.kind === 'free-zone-unified' ? zoneImage(preset.id) : undefined;
+  const { serial, code } = preset.defaults;
+  const energyText = (p: Parts) => `${displayDigits(p.prefix ?? '', 'persian')} ی (${launch?.mark}) ${displayDigits(p.serial ?? '', 'persian')} | ${displayDigits(p.code ?? '', 'persian')}`;
   return {
     id: preset.id, label: preset.label, family: familyFor(preset), ...chronology(preset),
     status: preset.confidence === 'disputed' || preset.confidence === 'provisional' ? 'uncertain' : 'reproduction',
-    references: referencesFor(preset), pattern: preset.period,
+    references: referencesFor(preset),
+    layoutReference: launch ? {
+      id: 'launch-2026-' + launch.id, kind: 'photograph', image: launch.image,
+      serial: energyText(launch), parts: { prefix: launch.prefix, serial: launch.serial, code: launch.code },
+    } : zone ? { ...zone, serial: `${serial} | ${code}`, parts: { serial, code } } : undefined,
+    pattern: launch ? `99 ی (${launch.mark}) 999 | ${launch.code}`
+      : preset.kind === 'free-zone-unified' ? `99999 | ${preset.defaults.code} · Persian above Latin` : preset.period,
     description: `${preset.evidence} ${dateDescription(preset)} ${NOTE} Generation uses the full format-permitted digit repertoire. Source-observed and stylistically inferred numeral forms are labelled separately. The Iran workshop offers explicit fallback for other supplied wordforms.`,
     fields,
     generate: (rng) => {
@@ -172,7 +196,9 @@ function recipeFor(preset: IranCustomPreset): PlateFormat {
       return Object.fromEntries(identifiersFor(preset).map(key => [key, state[key]]));
     },
     validate: (parts) => validateIdentifiers(preset, fields, parts),
-    text: (parts) => fields.map((field) => {
+    text: (parts) => launch ? energyText(parts) : preset.kind === 'free-zone-unified'
+      ? `${displayDigits(parts.serial ?? '', 'persian')} | ${displayDigits(parts.code ?? '', 'persian')} / ${asciiDigits(parts.serial)} | ${asciiDigits(parts.code)}`
+      : fields.map((field) => {
       const value = parts[field.key] ?? '';
       if (field.key === 'city') return IRAN_CUSTOM_CITIES.find((c) => c.id === value)?.text ?? value;
       if (field.key === 'zone') return IRAN_CUSTOM_ZONES.find((z) => z.id === value)?.label ?? value;
@@ -230,7 +256,7 @@ export const iran: Region = {
     { id: 'civilian', label: 'Domestic / civilian', summary: 'City-initial specimens, full-city and city-band layouts, then the national system; undated special classes remain separate.' },
     { id: 'official', label: 'Official / diplomatic', summary: 'Earlier political/service layouts and separately reported modern class milestones.' },
     { id: 'motorcycle', label: 'Motorcycle' },
-    { id: 'free-zone', label: 'Local free-zone designs', summary: 'Seven local compositions and a preserved legacy route. The 2017 common redesign still has a geometry barrier.' },
+    { id: 'free-zone', label: 'Free zones', summary: 'Seven earlier local designs, the 2017 launch board and later examples by zone and vehicle class. Installed plates, display samples and illustrations have separate labels.' },
     { id: 'parallel-transport', label: 'Parallel bilingual transport' },
     { id: 'foreign-travel', label: 'Foreign-travel additional plates', summary: 'Supplementary Latin plates used alongside domestic registration, not replacements for it.' },
     { id: 'foreign-forces', label: 'Foreign forces / UN observers', summary: 'Collector-attributed foreign forces and UN mission periods are not domestic plate-era boundaries.' },
@@ -242,7 +268,10 @@ export const iran: Region = {
     { id: 'city-band-official', label: 'City-band government layout', period: [1993, 2003], family: 'official', summary: 'Collector attribution, not a verified fleet-wide introduction.' },
     { id: 'national-rollout', label: 'National system · operational 2004', period: [2004, 2026], family: 'civilian', summary: '2003 catalogue label; contemporary reporting documents operation from February–March 2004 at 520 × 110 mm. Class-specific dates are not inferred.' },
     { id: 'earlier-official', label: 'Earlier official specimens', period: [1960, 1969], family: 'official' },
+    { id: 'national-energy', label: 'Electric and hybrid · unveiling', period: [2026, 2026], family: 'civilian', summary: 'Tehran, 3 February 2026. Both launch examples appear on vehicles in the press gallery. The start of regular issue remains open.' },
     { id: 'national-official', label: 'Modern official class milestones', period: [2012, 2026], family: 'official', summary: 'Police: 2012 report. Military: 2016 report. D/S: 6 March 2016 unveiling, April–May 2016 planned operation.' },
+    { id: 'unified-free-zone-2026', label: 'New zone and class examples', period: [2026, 2026], family: 'free-zone', summary: 'Photographs and illustrations from nine more zones. Some dates refer to public notices or first fittings. Code 10 is a launch display.' },
+    { id: 'unified-free-zone', label: 'Unified designs · Qeshm unveiling', period: [2017, 2017], family: 'free-zone', summary: 'Seven white examples and one yellow public plate shown on 1 August 2017. The timeline marks the display date only.' },
     { id: 'local-free-zone', label: 'Qeshm · circa 2010 specimen', period: [2010, 2010], family: 'free-zone' },
     { id: 'parallel-transport', label: 'AA bilingual public transport', period: [2002, 2003], family: 'parallel-transport' },
     { id: 'foreign-travel', label: 'Additional foreign-travel systems', period: [1969, 2010], family: 'foreign-travel', summary: 'Collector period labels and circa-2010 specimen attribution; domestic registration runs in parallel.' },
@@ -278,7 +307,12 @@ export const iran: Region = {
     }),
   ].map(withAppearance),
   gaps: [
-    { id: 'earliest-registration', label: 'Earliest registration · specimen barrier', period: [1920, 1946], family: 'civilian', sources: IRAN_SOURCES, note: 'Research window only. Early-registration claims do not supply authenticated plate geometry; earliest dated inspected specimen is 1326 SH (1947/48). No invented 1920s template.' },
-    { id: 'free-zone-2017', label: '2017 common free-zone redesign · geometry barrier', period: [2017, 2026], family: 'free-zone', sources: [{ title: '2017 Qeshm pilot report', url: 'https://www.sarpoosh.com/car-news/automobile/automobile960502629.html' }], note: 'The 1 August 2017 pilot establishes 360 × 150 mm, bilingual numbers, emblem and class colours. The inspected report image is a generic placeholder, not a plate. Exact geometry, code arrangement and later zone-by-zone rollout remain unverified.' },
+    { id: 'earliest-registration', label: 'Earliest registration · specimen barrier', period: [1920, 1946], family: 'civilian', sources: [
+      { title: 'Francoplaque · early Iran album, IR193–198', url: 'https://francoplaque.fr/as/ir/HISTOR/6349-PASS_1920-40s' },
+      { title: 'Iran Daily · review of The First Number Plate', url: 'https://newspaper.irandaily.ir/8243/7/27457' },
+      ...IRAN_SOURCES,
+    ], note: 'Tehran ط ۱۲۲۴ (IR195) and the bilingual motorcycle plate 368 (IR198) have early collector attributions. Independent dating is still needed. The first dated editor example is 1326 SH (1947/48).' },
+    { id: 'free-zone-2017', label: 'Qeshm · government layout', period: [2017, 2017], family: 'free-zone', sources: [{ title: '2017 Qeshm pilot report', url: 'https://www.sarpoosh.com/car-news/automobile/automobile960502629.html' }], note: 'The 2017 pilot report describes a red government plate. The board shows no such example. Later red plates in other zones do not establish a 2017 Qeshm code.' },
+    { id: 'incheh-borun', label: 'Incheh Borun · text only', period: [2025, 2025], family: 'free-zone', sources: [INCHEH_SOURCE], note: 'A ministry report gives 61, 62 and 63 for this zone. A legible example and the class assigned to each code are still needed.' },
   ],
 };

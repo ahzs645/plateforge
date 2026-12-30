@@ -1,0 +1,68 @@
+{
+  "index": "https://gov.krd/government/entities/moi/publications/guidelines/",
+  "reviewed": "2026-12-29",
+  "language": "Sorani Kurdish",
+  "rights": "Links and original research notes. Consult the signed documents for legal use. Page numbers are one-based PDF indices. Published scans have poor automatic text extraction. Dates refer to instructions unless otherwise stated.",
+  "documents": {
+    "ordinary": {
+      "title": "KRG Ministry of Interior · 2/2022 · Car and motorcycle plates",
+      "url": "https://govkrd.b-cdn.net/Ministries/Ministry%20of%20Interior/Kurdish/بڵاوکراوەکان/رێنمایی/2022/رێنمایی%20ژمارە(٢)ی%20ساڵی%20٢٠٢٢ڕێنمایی%20دیاری%20كردنی%20شێواز%20و%20قەبارە%20و%20رەنگ%20و%20ناوەرۆكی%20تابلۆی%20ئۆتۆمبێل%20لە%20هەرێمی%20كوردستان.pdf",
+      "originalTitle": "ڕێنمایی ژمارە (٢)ی ساڵی ٢٠٢٢، ڕێنمایی دیاری كردنی شێواز و قەبارە و رەنگ و ناوەرۆكی تابلۆی ئۆتۆمبێل لە هەرێمی كوردستان",
+      "sha256": "29548058913c014874df8c41dc5674f760d7960bfd54978e62885872456ede64",
+      "pages": 11,
+      "locator": "pp. 2–4 and annexes 1–4",
+      "observations": "Art. 3 assigns 21 Sulaymaniyah, 22 Erbil, 23 Halabja and 24 Duhok. Art. 5 lists short and temporary 320 × 160, long 520.8 × 112.6 and motorcycle 200 × 120 mm. Arts. 6–8 give six serial positions for ordinary plates, class strip colours and a separate red temporary scheme. Art. 9 discusses conversion. IQ318 reads 22-23 above 52819 in red on white and supports the governorate plus year reading.",
+      "limits": "The annexes on PDF pp. 8–11 show envelopes, not a full alphabet. Later instructions affect temporary, official and specialist plates."
+    },
+    "mission": {
+      "title": "KRG Ministry of Interior · 4/2023 · Diplomatic, UN and Red Cross",
+      "url": "https://govkrd.b-cdn.net/Ministries/Ministry%20of%20Interior/Kurdish/بڵاوکراوەکان/رێنمایی/2023/ڕێنمایی%20ژمارە%20(٤)ی%20ساڵی%20٢٠٢٣%20،%20دیاریکردنی%20شێواز%20و%20قەبارە%20و%20رەنگ%20و%20ناوەرۆکی%20تابلۆی%20ئۆتۆمبێلی%20(دیپلۆماسی%20و%20نەتەوە%20یەکگرتووەکان%20و%20خاچی%20سوور)لە%20هەرێمی%20کوردستان%20.pdf",
+      "originalTitle": "ڕێنمایی ژمارە (٤)ی ساڵی ٢٠٢٣ ، دیاریکردنی شێواز و قەبارە و رەنگ و ناوەرۆکی تابلۆی ئۆتۆمبێلی (دیپلۆماسی و نەتەوە یەکگرتووەکان و خاچی سوور)لە هەرێمی کوردستان",
+      "sha256": "c597507b8e0574ee36cc1b1a28a261d8575c85fcb71ee88204c134b6e5ad7105",
+      "pages": 8,
+      "locator": "p. 2, illustration p. 4 and annexes",
+      "observations": "Short 320 × 160. IRQ over KR. CD and UN use a separate code, RC has none. Red CD/RC and sky blue UN lettering on white.",
+      "limits": "The illustration 400-8566 above U.N. on p. 4 lacks the strip. Its relationship to the new text is uncertain. The following four diagrams repeat the base layouts. No mission identities inferred."
+    },
+    "government": {
+      "title": "KRG Ministry of Interior · 6/2025 · Government vehicles",
+      "url": "https://govkrd.b-cdn.net/Ministries/Ministry%20of%20Interior/Kurdish/بڵاوکراوەکان/رێنمایی/2025/ڕێنمایی%20ژمارە%20(٦)ی%20ساڵی%20٢٠٢٥%20ڕێنمایی%20دیاریکردنی%20شێواز%20و%20قەبارە%20و%20ڕەنگ%20و%20ناوەڕۆکی%20تابلۆی%20ئوتومبێلی%20میری.pdf",
+      "originalTitle": "ڕێنمایی ژمارە (٦)ی ساڵی ٢٠٢٥، ڕێنمایی دیاریکردنی شێواز و قەبارە و ڕەنگ و ناوەڕۆکی تابلۆی ئوتومبێلی میری",
+      "sha256": "8977d7417eb474b5458355bf7de016fc4184ac7d6aa96a1cb80053bfee11ef63",
+      "pages": 3,
+      "locator": "pp. 1–3, arts. 1 and 3–6",
+      "observations": "Blue IRQ/KR strip, black legend, two-letter agency code with G and a dash, followed by a six-position letter and number group. Short and long sizes agree with 2/2022.",
+      "limits": "No agency allocation table or plate samples in this file. Inner Ministry assignment and exact grouping need corroboration."
+    },
+    "temporary": {
+      "title": "KRG Ministry of Interior · 13/2025 · Temporary vehicle amendment",
+      "url": "https://govkrd.b-cdn.net/Ministries/Ministry%20of%20Interior/Kurdish/بڵاوکراوەکان/رێنمایی/2025/ڕێنمایی%20ژمارە%20(١٣)ی%20ساڵی%20٢٠٢٥،%20هەمواری%20یەکەمی%20ڕێنمایی%20ژمارە%20(٢)ی%20ساڵی%20(٢٠٢٢)%20تایبەت%20بە%20دیاریکردنی%20شێواز%20و%20قەبارە%20و%20ڕەنگ%20و%20ناوەڕۆکی%20تابلۆی%20ئوتومبێل%20لە%20هەرێمی%20کوردستان.pdf",
+      "originalTitle": "ڕێنمایی ژمارە (١٣)ی ساڵی ٢٠٢٥، هەمواری یەکەمی ڕێنمایی ژمارە (٢)ی ساڵی (٢٠٢٢) تایبەت بە دیاریکردنی شێواز و قەبارە و ڕەنگ و ناوەڕۆکی تابلۆی ئوتومبێل لە هەرێمی کوردستان",
+      "sha256": "80a736c1658275f2cdef276ed3ee8d1d1b5bae3f1edbc63b16b98fd891f10e0c",
+      "pages": 1,
+      "locator": "p. 1, arts. 1–3",
+      "observations": "Five positions, two letters and three figures. White background. Annual reset, fitting on entry at border points. Effective 1 January 2026.",
+      "limits": "Read with the red legend and province/year arrangement of 2/2022. The relative position of the letters on this white entry plate, the letter set and initial sequence remain unresolved. The separate yellow export amendment places letters on the right."
+    },
+    "identification": {
+      "title": "KRG Ministry of Interior · 2/2026 · Vehicle status marks",
+      "url": "https://govkrd.b-cdn.net/Ministries/Ministry%20of%20Interior/Kurdish/بڵاوکراوەکان/رێنمایی/2026/ڕێنمایی%20ژمارە%20(٢)ی%20ساڵی%20٢٠٢٦%20،%20ڕێنمایی%20جێگیركردنی%20نیشانەكانی%20ناسینەوەی%20ئۆتۆمبیل%20لەسەر%20ژماره%20تابلۆ%20.pdf",
+      "originalTitle": "ڕێنمایی ژمارە (٢)ی ساڵی ٢٠٢٦، ڕێنمایی جێگیركردنی نیشانەكانی ناسینەوەی ئۆتۆمبیل لەسەر ژماره تابلۆ",
+      "sha256": "58af8f91bbe42aadf9a952e40deb76bd60bb985d612dde2cf71093ee4da441a5",
+      "pages": 2,
+      "locator": "pp. 1–2",
+      "observations": "Includes a black lightning mark for fully electric vehicles. Discusses additional marks on particular commercial and agricultural classes.",
+      "limits": "Vehicle status marks are distinct from the serial. Public class symbols can be studied without recreating security elements."
+    },
+    "export": {
+      "title": "KRG Ministry of Interior · 4/2026 · Export amendment",
+      "url": "https://govkrd.b-cdn.net/Ministries/Ministry%20of%20Interior/Kurdish/بڵاوکراوەکان/رێنمایی/2026/ڕێنمایی%20ژمارە%20(٤)ی%20ساڵی%20٢٠٢٦%20،%20هەمواری%20دووەمی%20ڕێنمایی%20ژمارە%20(٢)ی%20ساڵی%20(٢٠٢٢)%20تایبەت%20بە%20دیاریکردنی%20شێواز%20و%20قەبارە%20و%20ڕەنگ%20و%20ناوەڕۆکی%20تابلۆی%20ئوتومبێل%20لە%20هەرێمی%20کوردستان%20.pdf",
+      "originalTitle": "ڕێنمایی ژمارە (٤)ی ساڵی ٢٠٢٦، هەمواری دووەمی ڕێنمایی ژمارە (٢)ی ساڵی (٢٠٢٢) تایبەت بە دیاریکردنی شێواز و قەبارە و ڕەنگ و ناوەڕۆکی تابلۆی ئوتومبێل لە هەرێمی کوردستان",
+      "sha256": "6b899f9f5517844bb5bc3b7c6ed84c05c0a12657424fe22350b29a0909d801a1",
+      "pages": 2,
+      "locator": "pp. 1–2",
+      "observations": "Adds export, red legend on yellow, province and issue year separated by a dash above a five-position group with three digits at left and two letters at right (p. 2, item 6). The Erbil example IQ310, also visible on the vehicle in IQ311, reads 22-26 above 123EX. Annual sequence.",
+      "limits": "An installation confirms EX in that position. Whether the two letters are fixed remains open."
+    }
+  }
+}
