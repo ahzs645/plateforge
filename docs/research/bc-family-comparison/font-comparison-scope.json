@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-family-comparison",
+  "baseRevision": "4d265c34297e4b6e1445a77eb855b2ed67e76b24",
+  "evidence": [
+    "README.md",
+    "glyph-crops.json",
+    "calibration.json"
+  ],
+  "changed": [
+    {
+      "id": "commercial-1979/bc-hisigns-1982",
+      "reason": "The photographed 15·17·FB documents raised separators and wider pair spacing."
+    },
+    {
+      "id": "motorcycle-1949/default",
+      "reason": "Painted serial faces and stamp spacing follow the registered specimen in glyph-crops.json."
+    },
+    {
+      "id": "motorcycle-1973/default",
+      "reason": "Painted serial faces and stamp spacing follow the registered specimen in glyph-crops.json."
+    },
+    {
+      "id": "industrial-logging-1961/default",
+      "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+    },
+    {
+      "id": "industrial-logging-1972/default",
+      "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+    },
+    {
+      "id": "industrial-logging-1972/bc-oakalla-1973",
+      "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+    },
+    {
+      "id": "industrial-logging-1972/bc-acme-1978",
+      "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+    },
+    {
+      "id": "industrial-logging-1972/bc-oakalla-1970",
+      "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+    },
+    {
+      "id": "industrial-logging-1980/default",
+      "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+    },
+    {
+      "id": "industrial-logging-1980/bc-acme-1979",
+      "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+    },
+    {
+      "id": "industrial-logging-1980/bc-hisigns-1982",
+      "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+    },
+    {
+      "id": "industrial-logging-1984/default",
+      "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+    },
+    {
+      "id": "industrial-logging-1984/bc-acme-1979",
+      "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+    },
+    {
+      "id": "industrial-logging-1984/bc-hisigns-1982",
+      "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+    },
+    {
+      "id": "industrial-logging-1985/default",
+      "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+    },
+    {
+      "id": "industrial-logging-1985/bc-astro-3",
+      "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+    },
+    {
+      "id": "industrial-logging-1985/bc-astro-4",
+      "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+    },
+    {
+      "id": "industrial-logging-1985/bc-waldale",
+      "reason": "The stamped date or printed strip follows the documented quarterly registration blocks."
+    },
+    {
+      "id": "carrier-prorate-1979/bc-hisigns-1982",
+      "reason": "The P13·143 photograph documents the taller and wider serial run."
+    },
+    {
+      "id": "ham-radio-1977-acme/default",
+      "reason": "Painted serial faces and stamp spacing follow the registered specimen in glyph-crops.json."
+    }
+  ],
+  "added": [],
+  "removed": []
+}

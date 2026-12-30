@@ -49,6 +49,8 @@ export interface PlateSpecimen {
   /** Source image URL, resolved by the owning library so hosts do not copy the asset. */
   image: string;
   imageAlt: string;
+  /** Clockwise shell corners in the source image normalized to 300 × 150. */
+  corners?: readonly number[];
   parts: Parts;
   provenance: string;
   observations: string;

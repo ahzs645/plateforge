@@ -46,7 +46,7 @@ describe('all registered typography paths',()=>{
     }
     const formats = BUILT_IN_REGIONS.flatMap(r=>r.formats);
     expect(templates.size).toBe(14);
-    expect(formats).toHaveLength(1165);
+    expect(formats).toHaveLength(1245);
     expect(rows.filter(r=>!r.researchEnabled)).toHaveLength(formats.length+STAND_INS.length);
     if(process.env.TYPOGRAPHY_EVIDENCE){
       mkdirSync('typography-evidence',{recursive:true});

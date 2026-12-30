@@ -60,4 +60,10 @@
 .coverage-table th,.coverage-table td { text-align:left; padding:8px 16px 8px 0; border-bottom:1px solid var(--border); }
 .coverage-table th { font-size:11px; color:var(--muted); font-weight:600; }
 .coverage-card[data-status=implemented] .coverage-status { background:color-mix(in srgb, #16a34a 16%, transparent); color:#15803d; }
-.coverage-formats { font-size:12.5px; }
+.coverage-count { display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center; gap:4px 12px; }
+.coverage-formats { font-size:13px; width:100%; }
+.coverage-formats ul { list-style:none; padding:0; margin:6px 0 0; }
+.coverage-formats li { border-top:1px solid var(--border); }
+.coverage-formats a { display:block; padding:6px 0; overflow-wrap:anywhere; }
+.coverage-toggle { background:none; border:0; color:var(--accent); padding:6px 0; cursor:pointer; font:inherit; font-weight:600; }
+.coverage-toggle:hover,.coverage-toggle:focus-visible { text-decoration:underline; }

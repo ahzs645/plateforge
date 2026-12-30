@@ -12,7 +12,7 @@ Open **Library → World directory** in PlateForge or go to `#/library/world`. S
 | With an editor | 245 | Includes all 193 UN members and both observer states. A single study may cover just one class, place or period. |
 | Source records only | 5 | Bouvet Island, South Georgia and the South Sandwich Islands, Heard Island and McDonald Islands, Pitcairn and Tokelau. The evidence reviewed was insufficient for a dedicated layout. |
 | Limited operating examples | 4 | Antarctica, British Indian Ocean Territory, French Southern Territories and US Minor Outlying Islands. These cover specific expeditions, stations or fleets. |
-| Editable presets counted | 1,164 | Excludes the Iran compatibility shortcut and all stand-in images. Includes earlier work, reconstructions, uncertain cases and special categories. |
+| Editable presets counted | 1,244 | Excludes the Iran compatibility shortcut and all stand-in images. Includes earlier work, reconstructions, uncertain cases and special categories. |
 | New international studies outside Iraq and Iran | 287 | 213 additional directory entries. The [image ledger](layout-sources.json) distinguishes 137 photographs, 82 illustrations and 68 other references. |
 | Reference-value actions | 336 | The 287 international examples plus selected Iraqi and Iranian cases. The [CSV](examples.csv) records the route, reading, source ID and links. |
 | Resource directory | 1,632 | Country-level links across eight providers. Separate indexes contain 1,456 archive panel placements, 177 regional or historical entries and 4,843 regional code links across 87 areas. |

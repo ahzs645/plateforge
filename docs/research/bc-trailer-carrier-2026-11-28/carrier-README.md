@@ -55,6 +55,8 @@ The revised placement retains the observed wider province lettering, tall class/
 
 [carrier-source-ledger.json](carrier-source-ledger.json) records **all 61 character occurrences**, including repeated letters. Each retains its role, run index, original-photo polygon, normalized crop, selected-master flag and profile identity. [carrier-source-occurrences.png](carrier-source-occurrences.png) shows the registration boxes on the normalized photograph.
 
+Later review: the province, motor, class and commission profiles below were retired. Their traced outlines carried uneven stroke weights that 2-816 does not show, so these words now use the even alphabets of `src/templates/dies/bc-class-legends.ts`. The serial and overrun profiles remain.
+
 The profiles are independent:
 
 | Profile | Evidence and limitation |

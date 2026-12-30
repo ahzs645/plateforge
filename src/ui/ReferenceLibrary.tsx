@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import type { Parts, Region } from '../core/types';
 import { LETTERING_TYPES, isLetteringType } from '../core/lettering';
-import { editorsForPage, pageMatches, pageSlice, parseReferenceIndex, parseReferencePage, safePreviewUrl, safeWebUrl,
+import { editorsByImage, editorsForPage, imageKey, type SpecimenEditor, pageMatches, pageSlice, parseReferenceIndex, parseReferencePage, safePreviewUrl, safeWebUrl,
   type ReferenceImage, type ReferenceIndex, type ReferencePage } from '../library/catalogue';
 import { LEEWARD_DATE_SOURCE, LEEWARD_JURISDICTIONS } from '../library/leeward';
 import { buildLettering } from '../templates/lettering';
@@ -10,7 +10,7 @@ import { BcCoverage } from './BcCoverage';
 import './reference-library.css';
 
 const WorldDirectory = lazy(() => import('./WorldDirectory').then(m => ({ default: m.WorldDirectory })));
-interface Props { regions: Region[]; onOpenFormat(regionId: string, formatId: string, initial?: Parts): void }
+interface Props { regions: Region[]; onOpenFormat(regionId: string, formatId: string, parts?: Parts): void }
 type Mode = 'world' | 'sources' | 'lettering' | 'coverage';
 const MODES: readonly Mode[] = ['world', 'sources', 'lettering', 'coverage'];
 const modeFromHash = (): Mode => MODES.find(m => location.hash.split('/')[2] === m) ?? 'sources';
@@ -38,7 +38,9 @@ function Pager({ page, count, onChange }: { page: number; count: number; onChang
     <button className="btn" disabled={page + 1 >= pages} onClick={() => onChange(page + 1)}>Next</button>
   </nav>;
 }
-function ImageReference({ image, enabled }: { image: ReferenceImage; enabled: boolean }) {
+function ImageReference({ image, enabled, editors, onOpenFormat }: {
+  image: ReferenceImage; enabled: boolean; editors?: SpecimenEditor[]; onOpenFormat: Props['onOpenFormat'];
+}) {
   const [failed, setFailed] = useState(false);
   const preview = safePreviewUrl(image.thumbnailUrl) ? image.thumbnailUrl : undefined;
   useEffect(() => setFailed(false), [image.thumbnailUrl]);
@@ -49,7 +51,11 @@ function ImageReference({ image, enabled }: { image: ReferenceImage; enabled: bo
         : <p>{failed ? 'Preview unavailable. Open the source image instead.' : !preview ? 'External image link — inline preview unavailable.' : 'External previews are off.'}</p>}
     </div>
     <h3>{image.label || 'Unlabelled reference'}</h3>
-    <span className="reference-badge">{image.kind === 'layout' ? 'Possible page decoration' : 'Unclassified source image'}</span>
+    {editors?.length ? editors.map(({ regionId, formatId, label, specimen }) =>
+      <button type="button" key={regionId + '/' + formatId + '/' + specimen.id} className="btn"
+        onClick={() => onOpenFormat(regionId, formatId, { ...specimen.parts })}>
+        Edit {label} · {specimen.title}
+      </button>) : <span className="reference-badge">{image.kind === 'layout' ? 'Possible page decoration' : 'Unclassified source image'}</span>}
     <ExternalLink url={image.url}>Open original image ↗</ExternalLink>
   </article>;
 }
@@ -69,7 +75,7 @@ export function ReferenceLibrary({ regions, onOpenFormat }: Props) {
   }
   const [query, setQuery] = useState('');
   const [source, setSource] = useState('');
-  const [category, setCategory] = useState('Passenger bases');
+  const [category, setCategory] = useState('');
   const [year, setYear] = useState('');
   const [page, setPage] = useState(0);
   const [selected, setSelected] = useState('');
@@ -102,6 +108,9 @@ export function ReferenceLibrary({ regions, onOpenFormat }: Props) {
   const images = useMemo(() => detail?.images.filter((i) => (showLayout || i.kind !== 'layout') && `${i.label} ${i.url}`.toLowerCase().includes(imageQuery.trim().toLowerCase())) ?? [], [detail, imageQuery, showLayout]);
   const fontMatches = useMemo(() => LEEWARD_JURISDICTIONS.filter((r) => (!fontCategory || r.category === fontCategory)
     && `${r.name} ${r.id} ${r.group}`.toLowerCase().includes(fontQuery.trim().toLowerCase())), [fontQuery, fontCategory]);
+  const imageEditors = useMemo(() => editorsByImage(regions), [regions]);
+  // Count the same B.C. designs as the world directory, excluding the stand-in image.
+  const bcFormats = useMemo(() => regions.find(r => r.id === 'ca-bc')?.formats.filter(f => f.status !== 'stand-in') ?? [], [regions]);
   const linkedEditors = detail ? editorsForPage(detail.url, regions) : [];
   const resetPage = (setter: (value: string) => void, value: string) => { setter(value); setPage(0); };
   const retryButton = <button className="btn" onClick={() => setRetry((n) => n + 1)}>Retry metadata request</button>;
@@ -115,7 +124,7 @@ export function ReferenceLibrary({ regions, onOpenFormat }: Props) {
         <span><strong>{index.totals.pages.toLocaleString()}</strong> source-page records</span>
         <span><strong>{index.totals.uniqueImageReferences.toLocaleString()}</strong> unique image URLs</span>
         <span><strong>{LEEWARD_JURISDICTIONS.length}</strong> historical font classifications</span>
-        <span><strong>{regions.find((r) => r.id === 'ca-bc')?.formats.length ?? 0}</strong> editable B.C. presets</span>
+        <span><strong>{bcFormats.length}</strong> editable B.C. presets</span>
       </div>}
     </header>
     <nav className="reference-modes" aria-label="Library section">
@@ -129,7 +138,7 @@ export function ReferenceLibrary({ regions, onOpenFormat }: Props) {
       </>}
     </nav>
     {mode === 'world' ? <Suspense fallback={<p role="status">Loading world directory…</p>}><WorldDirectory regions={regions} onOpenFormat={onOpenFormat} /></Suspense>
-    : mode === 'coverage' ? <BcCoverage builtPresets={regions.find((r) => r.id === 'ca-bc')?.formats.length ?? 0} />
+    : mode === 'coverage' ? <BcCoverage formats={bcFormats} />
     : mode === 'lettering' ? <>
       <div className="reference-notice"><strong>Historical survey · February 2011.</strong> These are Leeward’s classifications, not verified present-day assignments or exact die fonts. <ExternalLink url={LEEWARD_DATE_SOURCE}>Survey date and introduction ↗</ExternalLink></div>
       <div className="reference-filters">
@@ -200,7 +209,8 @@ export function ReferenceLibrary({ regions, onOpenFormat }: Props) {
               <label className="reference-checkbox"><input type="checkbox" checked={previews} onChange={(e) => setPreviews(e.target.checked)} />Show externally hosted images</label></div>
             <p className="reference-muted">Previews contact the original site only after you enable them, and only for the visible page. Their availability and image contents have not all been checked. No photos are mirrored in PlateForge.</p>
             <Pager page={imagePage} count={images.length} onChange={setImagePage} />
-            <div className="reference-grid">{pageSlice(images, imagePage).map((image) => <ImageReference key={image.url} image={image} enabled={previews} />)}</div>
+            <div className="reference-grid">{pageSlice(images, imagePage).map((image) => <ImageReference key={image.url} image={image} enabled={previews}
+              editors={imageEditors.get(imageKey(image.url))} onOpenFormat={onOpenFormat} />)}</div>
             {!images.length && <p role="status">No matching imported image references. The complete article remains available at the source link.</p>}
             <Pager page={imagePage} count={images.length} onChange={setImagePage} />
             {[['Linked specimen galleries (not imported)', detail.galleries], ['Source documents (contents not imported)', detail.documents]].map(([heading, links]) => <section key={String(heading)}><h3>{String(heading)}</h3>{(links as ReferencePage['documents']).map((l) => <p key={l.url}><ExternalLink url={l.url}>{l.label || l.url}</ExternalLink></p>)}</section>)}

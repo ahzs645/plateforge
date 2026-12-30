@@ -46,6 +46,7 @@ export function parseCoverageManifest(value: unknown): CoverageManifest {
     && Array.isArray(value.officialSerialConfigurationReference.configurations)
     && value.officialSerialConfigurationReference.configurations.every((c) => has(c, ['family', 'pattern', 'example']))
     && Array.isArray(value.records) && value.records.every((r) => has(r, ['id', 'name', 'group', 'issueScope', 'reviewDepth', 'nextAction'])
+      && ((r as CoverageRecord).formats === undefined || strings((r as CoverageRecord).formats))
       && ((r as CoverageRecord).caution === null || str((r as CoverageRecord).caution))
       && safeWebUrl((r as CoverageRecord).sourceUrl) && strings((r as CoverageRecord).distinctions)
       && strings((r as CoverageRecord).additionalSources) && (r as CoverageRecord).additionalSources.every(safeWebUrl)
@@ -56,8 +57,9 @@ export function parseCoverageManifest(value: unknown): CoverageManifest {
   return manifest;
 }
 
-export function coverageMatches(r: CoverageRecord, query: string, group = '', status = ''): boolean {
+export function coverageMatches(r: CoverageRecord, query: string, group = '', status = '', labels?: ReadonlyMap<string, string>): boolean {
   if (group && r.group !== group || status && r.implementationStatus !== status) return false;
-  const haystack = `${r.name} ${r.group} ${r.issueScope} ${r.distinctions.join(' ')} ${r.nextAction}`.toLowerCase();
+  const designs = r.formats?.map((id) => id + ' ' + (labels?.get(id) ?? '')).join(' ') ?? '';
+  const haystack = `${designs} ${r.name} ${r.group} ${r.issueScope} ${r.distinctions.join(' ')} ${r.nextAction}`.toLowerCase();
   return query.toLowerCase().trim().split(/\s+/).every((word) => haystack.includes(word));
 }

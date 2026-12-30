@@ -1,0 +1,6382 @@
+[
+ {
+  "id": "x481",
+  "format": "industrial-x-1957",
+  "source": "1957-X481(XL).jpg",
+  "measured": false,
+  "reason": "Could not isolate every full-size letter and digit in both images."
+ },
+ {
+  "id": "x1-856",
+  "format": "industrial-x-1957",
+  "source": "1957-X1856.jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     35.25,
+     22.75,
+     38.0,
+     77.25
+    ],
+    "renderBox": [
+     37.0,
+     24.75,
+     37.75,
+     75.0
+    ],
+    "centerOffset": [
+     1.62,
+     0.88
+    ],
+    "heightMatchedIoU": 0.856
+   },
+   {
+    "index": 1,
+    "char": "1",
+    "sourceBox": [
+     78.75,
+     22.25,
+     38.25,
+     77.25
+    ],
+    "renderBox": [
+     81.75,
+     24.75,
+     37.0,
+     75.0
+    ],
+    "centerOffset": [
+     2.38,
+     1.38
+    ],
+    "heightMatchedIoU": 0.955
+   },
+   {
+    "index": 2,
+    "char": "8",
+    "sourceBox": [
+     137.75,
+     22.0,
+     37.0,
+     77.25
+    ],
+    "renderBox": [
+     137.0,
+     24.75,
+     35.75,
+     75.25
+    ],
+    "centerOffset": [
+     -1.38,
+     1.75
+    ],
+    "heightMatchedIoU": 0.912
+   },
+   {
+    "index": 3,
+    "char": "5",
+    "sourceBox": [
+     182.75,
+     22.0,
+     37.25,
+     77.0
+    ],
+    "renderBox": [
+     181.5,
+     24.75,
+     35.75,
+     75.25
+    ],
+    "centerOffset": [
+     -2.0,
+     1.88
+    ],
+    "heightMatchedIoU": 0.809
+   },
+   {
+    "index": 4,
+    "char": "6",
+    "sourceBox": [
+     227.75,
+     22.0,
+     37.5,
+     77.75
+    ],
+    "renderBox": [
+     225.75,
+     24.75,
+     36.0,
+     75.25
+    ],
+    "centerOffset": [
+     -2.75,
+     1.5
+    ],
+    "heightMatchedIoU": 0.93
+   }
+  ]
+ },
+ {
+  "id": "x908",
+  "format": "industrial-x-1957",
+  "source": "1958-X908.jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     56.5,
+     41.25,
+     39.25,
+     75.0
+    ],
+    "renderBox": [
+     61.75,
+     42.75,
+     36.5,
+     73.0
+    ],
+    "centerOffset": [
+     3.88,
+     0.5
+    ],
+    "heightMatchedIoU": 0.815
+   },
+   {
+    "index": 1,
+    "char": "9",
+    "sourceBox": [
+     114.0,
+     41.75,
+     37.25,
+     73.75
+    ],
+    "renderBox": [
+     115.75,
+     42.75,
+     34.5,
+     73.0
+    ],
+    "centerOffset": [
+     0.38,
+     0.62
+    ],
+    "heightMatchedIoU": 0.864
+   },
+   {
+    "index": 2,
+    "char": "0",
+    "sourceBox": [
+     158.5,
+     42.25,
+     36.75,
+     73.25
+    ],
+    "renderBox": [
+     158.5,
+     42.75,
+     35.75,
+     73.0
+    ],
+    "centerOffset": [
+     -0.5,
+     0.38
+    ],
+    "heightMatchedIoU": 0.915
+   },
+   {
+    "index": 3,
+    "char": "8",
+    "sourceBox": [
+     201.75,
+     43.0,
+     36.75,
+     72.25
+    ],
+    "renderBox": [
+     202.25,
+     42.75,
+     34.75,
+     73.25
+    ],
+    "centerOffset": [
+     -0.5,
+     0.25
+    ],
+    "heightMatchedIoU": 0.843
+   }
+  ]
+ },
+ {
+  "id": "x865",
+  "format": "industrial-x-1957",
+  "source": "1959-X865(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     65.5,
+     24.0,
+     38.5,
+     74.75
+    ],
+    "renderBox": [
+     64.25,
+     24.75,
+     37.5,
+     75.0
+    ],
+    "centerOffset": [
+     -1.75,
+     0.88
+    ],
+    "heightMatchedIoU": 0.956
+   },
+   {
+    "index": 1,
+    "char": "8",
+    "sourceBox": [
+     110.5,
+     24.5,
+     36.0,
+     74.5
+    ],
+    "renderBox": [
+     109.75,
+     24.75,
+     35.75,
+     75.25
+    ],
+    "centerOffset": [
+     -0.88,
+     0.62
+    ],
+    "heightMatchedIoU": 0.958
+   },
+   {
+    "index": 2,
+    "char": "6",
+    "sourceBox": [
+     154.25,
+     24.25,
+     36.5,
+     74.75
+    ],
+    "renderBox": [
+     154.0,
+     24.75,
+     36.0,
+     75.25
+    ],
+    "centerOffset": [
+     -0.5,
+     0.75
+    ],
+    "heightMatchedIoU": 0.947
+   },
+   {
+    "index": 3,
+    "char": "5",
+    "sourceBox": [
+     198.25,
+     23.75,
+     37.25,
+     76.0
+    ],
+    "renderBox": [
+     198.75,
+     24.75,
+     35.75,
+     75.25
+    ],
+    "centerOffset": [
+     -0.25,
+     0.62
+    ],
+    "heightMatchedIoU": 0.945
+   }
+  ]
+ },
+ {
+  "id": "x116",
+  "format": "industrial-x-1957",
+  "source": "1961-X116.jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     53.5,
+     19.0,
+     41.25,
+     83.5
+    ],
+    "renderBox": [
+     57.25,
+     24.75,
+     37.75,
+     75.0
+    ],
+    "centerOffset": [
+     2.0,
+     1.5
+    ],
+    "heightMatchedIoU": 0.805
+   },
+   {
+    "index": 1,
+    "char": "1",
+    "sourceBox": [
+     97.25,
+     19.75,
+     39.25,
+     83.25
+    ],
+    "renderBox": [
+     102.0,
+     24.75,
+     37.0,
+     75.0
+    ],
+    "centerOffset": [
+     3.62,
+     0.88
+    ],
+    "heightMatchedIoU": 0.81
+   },
+   {
+    "index": 2,
+    "char": "1",
+    "sourceBox": [
+     142.25,
+     19.0,
+     39.75,
+     84.0
+    ],
+    "renderBox": [
+     146.5,
+     24.75,
+     37.25,
+     75.0
+    ],
+    "centerOffset": [
+     3.0,
+     1.25
+    ],
+    "heightMatchedIoU": 0.821
+   },
+   {
+    "index": 3,
+    "char": "6",
+    "sourceBox": [
+     190.5,
+     18.75,
+     42.0,
+     86.5
+    ],
+    "renderBox": [
+     191.75,
+     24.75,
+     35.75,
+     75.25
+    ],
+    "centerOffset": [
+     -1.88,
+     0.38
+    ],
+    "heightMatchedIoU": 0.771
+   }
+  ]
+ },
+ {
+  "id": "x326",
+  "format": "industrial-x-1957",
+  "source": "1962-X326.jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     68.5,
+     22.0,
+     38.0,
+     76.5
+    ],
+    "renderBox": [
+     68.25,
+     21.75,
+     37.5,
+     75.0
+    ],
+    "centerOffset": [
+     -0.5,
+     -1.0
+    ],
+    "heightMatchedIoU": 0.859
+   },
+   {
+    "index": 1,
+    "char": "3",
+    "sourceBox": [
+     113.0,
+     20.75,
+     36.5,
+     76.75
+    ],
+    "renderBox": [
+     113.75,
+     21.75,
+     36.0,
+     75.25
+    ],
+    "centerOffset": [
+     0.5,
+     0.25
+    ],
+    "heightMatchedIoU": 0.885
+   },
+   {
+    "index": 2,
+    "char": "2",
+    "sourceBox": [
+     158.75,
+     20.25,
+     36.25,
+     77.0
+    ],
+    "renderBox": [
+     157.0,
+     22.25,
+     38.25,
+     74.75
+    ],
+    "centerOffset": [
+     -0.75,
+     0.88
+    ],
+    "heightMatchedIoU": 0.838
+   },
+   {
+    "index": 3,
+    "char": "6",
+    "sourceBox": [
+     204.25,
+     19.25,
+     37.75,
+     77.25
+    ],
+    "renderBox": [
+     202.5,
+     21.75,
+     36.0,
+     75.25
+    ],
+    "centerOffset": [
+     -2.62,
+     1.5
+    ],
+    "heightMatchedIoU": 0.864
+   }
+  ]
+ },
+ {
+  "id": "x1-122",
+  "format": "industrial-x-1957",
+  "source": "1963-X1122.jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     33.25,
+     19.5,
+     41.5,
+     85.25
+    ],
+    "renderBox": [
+     37.5,
+     23.75,
+     37.5,
+     75.0
+    ],
+    "centerOffset": [
+     2.25,
+     -0.88
+    ],
+    "heightMatchedIoU": 0.831
+   },
+   {
+    "index": 1,
+    "char": "1",
+    "sourceBox": [
+     80.0,
+     19.0,
+     39.5,
+     84.75
+    ],
+    "renderBox": [
+     82.0,
+     23.75,
+     37.25,
+     75.0
+    ],
+    "centerOffset": [
+     0.88,
+     -0.12
+    ],
+    "heightMatchedIoU": 0.777
+   },
+   {
+    "index": 2,
+    "char": "1",
+    "sourceBox": [
+     152.5,
+     20.5,
+     38.5,
+     83.75
+    ],
+    "renderBox": [
+     151.5,
+     23.75,
+     37.25,
+     75.0
+    ],
+    "centerOffset": [
+     -1.62,
+     -1.12
+    ],
+    "heightMatchedIoU": 0.836
+   },
+   {
+    "index": 3,
+    "char": "2",
+    "sourceBox": [
+     197.75,
+     21.25,
+     39.25,
+     83.5
+    ],
+    "renderBox": [
+     195.75,
+     24.25,
+     38.25,
+     74.75
+    ],
+    "centerOffset": [
+     -2.5,
+     -1.38
+    ],
+    "heightMatchedIoU": 0.903
+   },
+   {
+    "index": 4,
+    "char": "2",
+    "sourceBox": [
+     243.0,
+     19.5,
+     39.75,
+     83.5
+    ],
+    "renderBox": [
+     240.25,
+     24.25,
+     38.25,
+     74.75
+    ],
+    "centerOffset": [
+     -3.5,
+     0.38
+    ],
+    "heightMatchedIoU": 0.857
+   }
+  ]
+ },
+ {
+  "id": "xh896",
+  "format": "industrial-xh-1958",
+  "source": "1958-XH896(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     36.25,
+     41.25,
+     38.5,
+     70.5
+    ],
+    "renderBox": [
+     40.0,
+     42.75,
+     36.75,
+     73.0
+    ],
+    "centerOffset": [
+     2.88,
+     2.75
+    ],
+    "heightMatchedIoU": 0.753
+   },
+   {
+    "index": 1,
+    "char": "H",
+    "sourceBox": [
+     80.25,
+     41.25,
+     37.25,
+     70.25
+    ],
+    "renderBox": [
+     84.25,
+     43.0,
+     35.0,
+     73.0
+    ],
+    "centerOffset": [
+     2.88,
+     3.12
+    ],
+    "heightMatchedIoU": 0.755
+   },
+   {
+    "index": 2,
+    "char": "8",
+    "sourceBox": [
+     138.0,
+     41.0,
+     36.75,
+     69.75
+    ],
+    "renderBox": [
+     137.25,
+     42.75,
+     34.75,
+     73.25
+    ],
+    "centerOffset": [
+     -1.75,
+     3.5
+    ],
+    "heightMatchedIoU": 0.723
+   },
+   {
+    "index": 3,
+    "char": "9",
+    "sourceBox": [
+     183.0,
+     42.25,
+     36.5,
+     67.75
+    ],
+    "renderBox": [
+     181.0,
+     42.75,
+     34.5,
+     73.0
+    ],
+    "centerOffset": [
+     -3.0,
+     3.12
+    ],
+    "heightMatchedIoU": 0.667
+   },
+   {
+    "index": 4,
+    "char": "6",
+    "sourceBox": [
+     228.25,
+     42.25,
+     35.75,
+     65.0
+    ],
+    "renderBox": [
+     223.75,
+     42.75,
+     35.0,
+     73.25
+    ],
+    "centerOffset": [
+     -4.88,
+     4.62
+    ],
+    "heightMatchedIoU": 0.613
+   }
+  ]
+ },
+ {
+  "id": "xh646",
+  "format": "industrial-xh-1958",
+  "source": "1959-XH646(mid).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     38.5,
+     24.75,
+     38.0,
+     76.0
+    ],
+    "renderBox": [
+     42.0,
+     24.75,
+     37.5,
+     75.0
+    ],
+    "centerOffset": [
+     3.25,
+     -0.5
+    ],
+    "heightMatchedIoU": 0.827
+   },
+   {
+    "index": 1,
+    "char": "H",
+    "sourceBox": [
+     83.75,
+     25.0,
+     37.25,
+     75.0
+    ],
+    "renderBox": [
+     87.5,
+     25.0,
+     36.0,
+     75.0
+    ],
+    "centerOffset": [
+     3.12,
+     0.0
+    ],
+    "heightMatchedIoU": 0.926
+   },
+   {
+    "index": 2,
+    "char": "6",
+    "sourceBox": [
+     128.75,
+     23.75,
+     38.25,
+     76.25
+    ],
+    "renderBox": [
+     131.75,
+     24.75,
+     36.0,
+     75.25
+    ],
+    "centerOffset": [
+     1.88,
+     0.5
+    ],
+    "heightMatchedIoU": 0.875
+   },
+   {
+    "index": 3,
+    "char": "4",
+    "sourceBox": [
+     174.0,
+     23.75,
+     36.5,
+     75.25
+    ],
+    "renderBox": [
+     176.5,
+     24.75,
+     35.5,
+     75.0
+    ],
+    "centerOffset": [
+     2.0,
+     0.88
+    ],
+    "heightMatchedIoU": 0.92
+   },
+   {
+    "index": 4,
+    "char": "6",
+    "sourceBox": [
+     218.25,
+     23.5,
+     37.5,
+     75.25
+    ],
+    "renderBox": [
+     221.0,
+     24.75,
+     35.75,
+     75.25
+    ],
+    "centerOffset": [
+     1.88,
+     1.25
+    ],
+    "heightMatchedIoU": 0.876
+   }
+  ]
+ },
+ {
+  "id": "xh958",
+  "format": "industrial-xh-1958",
+  "source": "1959-XH958(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     40.75,
+     22.25,
+     40.75,
+     78.5
+    ],
+    "renderBox": [
+     42.0,
+     24.75,
+     37.5,
+     75.0
+    ],
+    "centerOffset": [
+     -0.38,
+     0.75
+    ],
+    "heightMatchedIoU": 0.827
+   },
+   {
+    "index": 1,
+    "char": "H",
+    "sourceBox": [
+     87.0,
+     23.0,
+     38.0,
+     77.75
+    ],
+    "renderBox": [
+     87.5,
+     25.0,
+     36.0,
+     75.0
+    ],
+    "centerOffset": [
+     -0.5,
+     0.62
+    ],
+    "heightMatchedIoU": 0.872
+   },
+   {
+    "index": 2,
+    "char": "9",
+    "sourceBox": [
+     132.25,
+     23.25,
+     37.0,
+     77.0
+    ],
+    "renderBox": [
+     132.25,
+     24.75,
+     35.5,
+     75.0
+    ],
+    "centerOffset": [
+     -0.75,
+     0.5
+    ],
+    "heightMatchedIoU": 0.925
+   },
+   {
+    "index": 3,
+    "char": "5",
+    "sourceBox": [
+     176.0,
+     23.25,
+     37.75,
+     78.0
+    ],
+    "renderBox": [
+     176.5,
+     24.75,
+     35.75,
+     75.25
+    ],
+    "centerOffset": [
+     -0.5,
+     0.12
+    ],
+    "heightMatchedIoU": 0.905
+   },
+   {
+    "index": 4,
+    "char": "8",
+    "sourceBox": [
+     221.25,
+     24.25,
+     37.0,
+     77.25
+    ],
+    "renderBox": [
+     221.0,
+     24.75,
+     35.75,
+     75.25
+    ],
+    "centerOffset": [
+     -0.88,
+     -0.5
+    ],
+    "heightMatchedIoU": 0.875
+   }
+  ]
+ },
+ {
+  "id": "xh958-lower",
+  "format": "industrial-xh-1958",
+  "source": "1959-XH958(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     43.25,
+     23.5,
+     43.5,
+     79.25
+    ],
+    "renderBox": [
+     42.0,
+     24.75,
+     37.5,
+     75.0
+    ],
+    "centerOffset": [
+     -4.25,
+     -0.88
+    ],
+    "heightMatchedIoU": 0.761
+   },
+   {
+    "index": 1,
+    "char": "H",
+    "sourceBox": [
+     90.25,
+     24.75,
+     41.0,
+     77.5
+    ],
+    "renderBox": [
+     87.5,
+     25.0,
+     36.0,
+     75.0
+    ],
+    "centerOffset": [
+     -5.25,
+     -1.0
+    ],
+    "heightMatchedIoU": 0.83
+   },
+   {
+    "index": 2,
+    "char": "9",
+    "sourceBox": [
+     137.0,
+     25.5,
+     38.5,
+     76.5
+    ],
+    "renderBox": [
+     132.25,
+     24.75,
+     35.5,
+     75.0
+    ],
+    "centerOffset": [
+     -6.25,
+     -1.5
+    ],
+    "heightMatchedIoU": 0.873
+   },
+   {
+    "index": 3,
+    "char": "5",
+    "sourceBox": [
+     181.25,
+     26.0,
+     38.0,
+     76.75
+    ],
+    "renderBox": [
+     176.5,
+     24.75,
+     35.75,
+     75.25
+    ],
+    "centerOffset": [
+     -5.88,
+     -2.0
+    ],
+    "heightMatchedIoU": 0.875
+   },
+   {
+    "index": 4,
+    "char": "8",
+    "sourceBox": [
+     225.5,
+     27.5,
+     36.25,
+     75.25
+    ],
+    "renderBox": [
+     221.0,
+     24.75,
+     35.75,
+     75.25
+    ],
+    "centerOffset": [
+     -4.75,
+     -2.75
+    ],
+    "heightMatchedIoU": 0.853
+   }
+  ]
+ },
+ {
+  "id": "x645",
+  "format": "industrial-x-1964",
+  "source": "1964-X645(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     60.25,
+     33.75,
+     37.25,
+     74.75
+    ],
+    "renderBox": [
+     59.25,
+     33.75,
+     37.75,
+     75.0
+    ],
+    "centerOffset": [
+     -0.75,
+     0.12
+    ],
+    "heightMatchedIoU": 0.862
+   },
+   {
+    "index": 1,
+    "char": "6",
+    "sourceBox": [
+     105.5,
+     33.25,
+     36.75,
+     75.0
+    ],
+    "renderBox": [
+     104.5,
+     33.75,
+     36.0,
+     75.25
+    ],
+    "centerOffset": [
+     -1.38,
+     0.62
+    ],
+    "heightMatchedIoU": 0.858
+   },
+   {
+    "index": 2,
+    "char": "4",
+    "sourceBox": [
+     150.5,
+     32.25,
+     36.25,
+     76.0
+    ],
+    "renderBox": [
+     149.25,
+     33.75,
+     35.5,
+     75.0
+    ],
+    "centerOffset": [
+     -1.62,
+     1.0
+    ],
+    "heightMatchedIoU": 0.86
+   },
+   {
+    "index": 3,
+    "char": "5",
+    "sourceBox": [
+     195.0,
+     33.5,
+     35.5,
+     74.25
+    ],
+    "renderBox": [
+     194.0,
+     33.75,
+     35.5,
+     75.25
+    ],
+    "centerOffset": [
+     -1.0,
+     0.75
+    ],
+    "heightMatchedIoU": 0.799
+   }
+  ]
+ },
+ {
+  "id": "x1-941",
+  "format": "industrial-x-1964",
+  "source": "1965-Industrial-Vehicle-X1941.gif",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     30.0,
+     32.0,
+     39.25,
+     79.25
+    ],
+    "renderBox": [
+     30.0,
+     33.75,
+     37.75,
+     75.0
+    ],
+    "centerOffset": [
+     -0.75,
+     -0.38
+    ],
+    "heightMatchedIoU": 0.816
+   },
+   {
+    "index": 1,
+    "char": "1",
+    "sourceBox": [
+     75.5,
+     32.0,
+     37.25,
+     79.25
+    ],
+    "renderBox": [
+     74.75,
+     33.75,
+     37.25,
+     75.0
+    ],
+    "centerOffset": [
+     -0.75,
+     -0.38
+    ],
+    "heightMatchedIoU": 0.838
+   },
+   {
+    "index": 2,
+    "char": "9",
+    "sourceBox": [
+     130.0,
+     33.75,
+     35.75,
+     77.5
+    ],
+    "renderBox": [
+     130.25,
+     33.75,
+     35.5,
+     75.0
+    ],
+    "centerOffset": [
+     0.12,
+     -1.25
+    ],
+    "heightMatchedIoU": 0.904
+   },
+   {
+    "index": 3,
+    "char": "4",
+    "sourceBox": [
+     175.5,
+     32.0,
+     35.5,
+     78.0
+    ],
+    "renderBox": [
+     174.5,
+     33.75,
+     35.5,
+     75.0
+    ],
+    "centerOffset": [
+     -1.0,
+     0.25
+    ],
+    "heightMatchedIoU": 0.872
+   },
+   {
+    "index": 4,
+    "char": "1",
+    "sourceBox": [
+     219.5,
+     32.75,
+     37.5,
+     78.0
+    ],
+    "renderBox": [
+     218.25,
+     33.75,
+     37.0,
+     75.0
+    ],
+    "centerOffset": [
+     -1.5,
+     -0.5
+    ],
+    "heightMatchedIoU": 0.938
+   }
+  ]
+ },
+ {
+  "id": "x7",
+  "format": "industrial-x-1964",
+  "source": "1966-X7(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     112.5,
+     33.5,
+     36.25,
+     73.5
+    ],
+    "renderBox": [
+     108.75,
+     33.75,
+     37.75,
+     75.0
+    ],
+    "centerOffset": [
+     -3.0,
+     1.0
+    ],
+    "heightMatchedIoU": 0.862
+   },
+   {
+    "index": 1,
+    "char": "7",
+    "sourceBox": [
+     157.25,
+     33.0,
+     36.0,
+     74.25
+    ],
+    "renderBox": [
+     154.75,
+     33.75,
+     35.5,
+     75.25
+    ],
+    "centerOffset": [
+     -2.75,
+     1.25
+    ],
+    "heightMatchedIoU": 0.831
+   }
+  ]
+ },
+ {
+  "id": "x1-548",
+  "format": "industrial-x-1964",
+  "source": "1966-Industrial-Vehicle-X15.gif",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     30.0,
+     29.75,
+     38.5,
+     79.25
+    ],
+    "renderBox": [
+     37.0,
+     33.75,
+     37.75,
+     75.0
+    ],
+    "centerOffset": [
+     6.62,
+     1.88
+    ],
+    "heightMatchedIoU": 0.903
+   },
+   {
+    "index": 1,
+    "char": "1",
+    "sourceBox": [
+     77.75,
+     29.75,
+     38.25,
+     78.75
+    ],
+    "renderBox": [
+     81.75,
+     33.75,
+     37.25,
+     75.0
+    ],
+    "centerOffset": [
+     3.5,
+     2.12
+    ],
+    "heightMatchedIoU": 0.847
+   },
+   {
+    "index": 2,
+    "char": "5",
+    "sourceBox": [
+     133.25,
+     29.75,
+     38.0,
+     78.75
+    ],
+    "renderBox": [
+     137.0,
+     33.75,
+     35.75,
+     75.25
+    ],
+    "centerOffset": [
+     2.62,
+     2.25
+    ],
+    "heightMatchedIoU": 0.738
+   },
+   {
+    "index": 3,
+    "char": "4",
+    "sourceBox": [
+     181.75,
+     29.75,
+     35.5,
+     79.0
+    ],
+    "renderBox": [
+     181.5,
+     33.75,
+     35.5,
+     75.0
+    ],
+    "centerOffset": [
+     -0.25,
+     2.0
+    ],
+    "heightMatchedIoU": 0.783
+   },
+   {
+    "index": 4,
+    "char": "8",
+    "sourceBox": [
+     227.0,
+     29.75,
+     36.75,
+     78.0
+    ],
+    "renderBox": [
+     226.0,
+     33.75,
+     35.75,
+     75.25
+    ],
+    "centerOffset": [
+     -1.5,
+     2.62
+    ],
+    "heightMatchedIoU": 0.86
+   }
+  ]
+ },
+ {
+  "id": "x1-348",
+  "format": "industrial-x-1964",
+  "source": "1967-Industrial-Vehicle-X1348.gif",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     35.75,
+     29.75,
+     35.5,
+     78.5
+    ],
+    "renderBox": [
+     37.0,
+     33.75,
+     37.75,
+     75.0
+    ],
+    "centerOffset": [
+     2.38,
+     2.25
+    ],
+    "heightMatchedIoU": 0.87
+   },
+   {
+    "index": 1,
+    "char": "1",
+    "sourceBox": [
+     80.5,
+     29.75,
+     39.5,
+     78.75
+    ],
+    "renderBox": [
+     81.75,
+     33.75,
+     37.25,
+     75.0
+    ],
+    "centerOffset": [
+     0.12,
+     2.12
+    ],
+    "heightMatchedIoU": 0.886
+   },
+   {
+    "index": 2,
+    "char": "3",
+    "sourceBox": [
+     137.25,
+     29.75,
+     38.75,
+     78.0
+    ],
+    "renderBox": [
+     137.0,
+     33.75,
+     35.75,
+     75.0
+    ],
+    "centerOffset": [
+     -1.75,
+     2.5
+    ],
+    "heightMatchedIoU": 0.848
+   },
+   {
+    "index": 3,
+    "char": "4",
+    "sourceBox": [
+     186.75,
+     29.75,
+     37.0,
+     77.75
+    ],
+    "renderBox": [
+     181.5,
+     33.75,
+     35.5,
+     75.0
+    ],
+    "centerOffset": [
+     -6.0,
+     2.62
+    ],
+    "heightMatchedIoU": 0.781
+   },
+   {
+    "index": 4,
+    "char": "8",
+    "sourceBox": [
+     235.0,
+     29.75,
+     36.75,
+     77.25
+    ],
+    "renderBox": [
+     226.0,
+     33.75,
+     35.75,
+     75.25
+    ],
+    "centerOffset": [
+     -9.5,
+     3.0
+    ],
+    "heightMatchedIoU": 0.899
+   }
+  ]
+ },
+ {
+  "id": "x2-032",
+  "format": "industrial-x-1964",
+  "source": "1968-Industrial-Vehicle-X2032.gif",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     34.75,
+     32.5,
+     38.25,
+     78.75
+    ],
+    "renderBox": [
+     37.0,
+     33.75,
+     37.75,
+     75.0
+    ],
+    "centerOffset": [
+     2.0,
+     -0.62
+    ],
+    "heightMatchedIoU": 0.898
+   },
+   {
+    "index": 1,
+    "char": "2",
+    "sourceBox": [
+     81.25,
+     32.75,
+     37.25,
+     78.0
+    ],
+    "renderBox": [
+     81.5,
+     34.25,
+     38.0,
+     74.5
+    ],
+    "centerOffset": [
+     0.62,
+     -0.25
+    ],
+    "heightMatchedIoU": 0.844
+   },
+   {
+    "index": 2,
+    "char": "0",
+    "sourceBox": [
+     136.5,
+     32.75,
+     37.0,
+     77.5
+    ],
+    "renderBox": [
+     136.5,
+     33.75,
+     36.5,
+     75.0
+    ],
+    "centerOffset": [
+     -0.25,
+     -0.25
+    ],
+    "heightMatchedIoU": 0.886
+   },
+   {
+    "index": 3,
+    "char": "3",
+    "sourceBox": [
+     181.75,
+     32.75,
+     38.0,
+     77.75
+    ],
+    "renderBox": [
+     181.5,
+     33.75,
+     36.0,
+     75.0
+    ],
+    "centerOffset": [
+     -1.25,
+     -0.38
+    ],
+    "heightMatchedIoU": 0.856
+   },
+   {
+    "index": 4,
+    "char": "2",
+    "sourceBox": [
+     228.25,
+     32.25,
+     38.0,
+     78.5
+    ],
+    "renderBox": [
+     224.75,
+     34.25,
+     38.25,
+     74.5
+    ],
+    "centerOffset": [
+     -3.38,
+     0.0
+    ],
+    "heightMatchedIoU": 0.854
+   }
+  ]
+ },
+ {
+  "id": "x713",
+  "format": "industrial-x-1964",
+  "source": "1969-Industrial-Vehicle-X713.gif",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     57.0,
+     30.5,
+     40.25,
+     80.75
+    ],
+    "renderBox": [
+     64.25,
+     33.75,
+     37.5,
+     75.0
+    ],
+    "centerOffset": [
+     5.88,
+     0.38
+    ],
+    "heightMatchedIoU": 0.725
+   },
+   {
+    "index": 1,
+    "char": "7",
+    "sourceBox": [
+     104.75,
+     30.25,
+     38.0,
+     81.0
+    ],
+    "renderBox": [
+     110.25,
+     33.75,
+     35.25,
+     75.25
+    ],
+    "centerOffset": [
+     4.12,
+     0.62
+    ],
+    "heightMatchedIoU": 0.821
+   },
+   {
+    "index": 2,
+    "char": "1",
+    "sourceBox": [
+     150.25,
+     30.25,
+     38.5,
+     81.0
+    ],
+    "renderBox": [
+     153.5,
+     33.75,
+     37.0,
+     75.0
+    ],
+    "centerOffset": [
+     2.5,
+     0.5
+    ],
+    "heightMatchedIoU": 0.878
+   },
+   {
+    "index": 3,
+    "char": "3",
+    "sourceBox": [
+     197.75,
+     30.25,
+     37.75,
+     81.0
+    ],
+    "renderBox": [
+     198.75,
+     33.75,
+     36.0,
+     75.0
+    ],
+    "centerOffset": [
+     0.12,
+     0.5
+    ],
+    "heightMatchedIoU": 0.799
+   }
+  ]
+ },
+ {
+  "id": "x3-011",
+  "format": "industrial-x-1964",
+  "source": "1971-X3011(XL).jpg",
+  "measured": false,
+  "reason": "Could not isolate every full-size letter and digit in both images."
+ },
+ {
+  "id": "x2-781",
+  "format": "industrial-x-1964",
+  "source": "1970-X2781(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     37.0,
+     31.75,
+     38.5,
+     76.5
+    ],
+    "renderBox": [
+     39.25,
+     33.75,
+     36.5,
+     75.0
+    ],
+    "centerOffset": [
+     1.25,
+     1.25
+    ],
+    "heightMatchedIoU": 0.865
+   },
+   {
+    "index": 1,
+    "char": "2",
+    "sourceBox": [
+     80.75,
+     31.5,
+     38.5,
+     76.75
+    ],
+    "renderBox": [
+     83.0,
+     33.75,
+     36.5,
+     75.25
+    ],
+    "centerOffset": [
+     1.25,
+     1.5
+    ],
+    "heightMatchedIoU": 0.85
+   },
+   {
+    "index": 2,
+    "char": "7",
+    "sourceBox": [
+     135.25,
+     30.75,
+     37.5,
+     76.75
+    ],
+    "renderBox": [
+     136.5,
+     34.0,
+     36.5,
+     75.0
+    ],
+    "centerOffset": [
+     0.75,
+     2.38
+    ],
+    "heightMatchedIoU": 0.795
+   },
+   {
+    "index": 3,
+    "char": "8",
+    "sourceBox": [
+     180.5,
+     31.5,
+     36.5,
+     75.75
+    ],
+    "renderBox": [
+     180.25,
+     33.75,
+     36.5,
+     75.25
+    ],
+    "centerOffset": [
+     -0.25,
+     2.0
+    ],
+    "heightMatchedIoU": 0.866
+   },
+   {
+    "index": 4,
+    "char": "1",
+    "sourceBox": [
+     224.5,
+     30.25,
+     34.75,
+     77.25
+    ],
+    "renderBox": [
+     225.5,
+     33.75,
+     33.75,
+     75.25
+    ],
+    "centerOffset": [
+     0.5,
+     2.5
+    ],
+    "heightMatchedIoU": 0.745
+   }
+  ]
+ },
+ {
+  "id": "x832",
+  "format": "industrial-x-1964",
+  "source": "1971-X832.jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     55.75,
+     32.75,
+     37.75,
+     77.5
+    ],
+    "renderBox": [
+     66.0,
+     33.75,
+     36.5,
+     75.0
+    ],
+    "centerOffset": [
+     9.62,
+     -0.25
+    ],
+    "heightMatchedIoU": 0.883
+   },
+   {
+    "index": 1,
+    "char": "8",
+    "sourceBox": [
+     100.75,
+     32.25,
+     37.75,
+     79.0
+    ],
+    "renderBox": [
+     109.75,
+     33.75,
+     36.5,
+     75.25
+    ],
+    "centerOffset": [
+     8.38,
+     -0.38
+    ],
+    "heightMatchedIoU": 0.851
+   },
+   {
+    "index": 2,
+    "char": "3",
+    "sourceBox": [
+     146.5,
+     33.0,
+     37.25,
+     77.5
+    ],
+    "renderBox": [
+     154.25,
+     33.75,
+     34.75,
+     75.25
+    ],
+    "centerOffset": [
+     6.5,
+     -0.38
+    ],
+    "heightMatchedIoU": 0.86
+   },
+   {
+    "index": 3,
+    "char": "2",
+    "sourceBox": [
+     192.0,
+     31.75,
+     39.25,
+     79.5
+    ],
+    "renderBox": [
+     197.5,
+     33.75,
+     36.25,
+     75.25
+    ],
+    "centerOffset": [
+     4.0,
+     -0.12
+    ],
+    "heightMatchedIoU": 0.87
+   }
+  ]
+ },
+ {
+  "id": "x35-356",
+  "format": "industrial-x-1972",
+  "source": "1972-X35356(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     15.25,
+     35.75,
+     36.5,
+     74.5
+    ],
+    "renderBox": [
+     17.25,
+     33.75,
+     36.75,
+     75.0
+    ],
+    "centerOffset": [
+     2.12,
+     -1.75
+    ],
+    "heightMatchedIoU": 0.862
+   },
+   {
+    "index": 1,
+    "char": "3",
+    "sourceBox": [
+     59.75,
+     35.0,
+     36.5,
+     73.25
+    ],
+    "renderBox": [
+     61.75,
+     33.75,
+     34.75,
+     75.25
+    ],
+    "centerOffset": [
+     1.12,
+     -0.25
+    ],
+    "heightMatchedIoU": 0.894
+   },
+   {
+    "index": 2,
+    "char": "5",
+    "sourceBox": [
+     104.0,
+     34.75,
+     36.75,
+     74.0
+    ],
+    "renderBox": [
+     105.0,
+     33.75,
+     36.25,
+     75.25
+    ],
+    "centerOffset": [
+     0.75,
+     -0.38
+    ],
+    "heightMatchedIoU": 0.831
+   },
+   {
+    "index": 3,
+    "char": "3",
+    "sourceBox": [
+     161.25,
+     35.25,
+     35.75,
+     72.75
+    ],
+    "renderBox": [
+     159.25,
+     33.75,
+     34.75,
+     75.25
+    ],
+    "centerOffset": [
+     -2.5,
+     -0.25
+    ],
+    "heightMatchedIoU": 0.893
+   },
+   {
+    "index": 4,
+    "char": "5",
+    "sourceBox": [
+     206.5,
+     34.5,
+     34.25,
+     72.5
+    ],
+    "renderBox": [
+     202.5,
+     33.75,
+     36.0,
+     75.25
+    ],
+    "centerOffset": [
+     -3.12,
+     0.62
+    ],
+    "heightMatchedIoU": 0.852
+   },
+   {
+    "index": 5,
+    "char": "6",
+    "sourceBox": [
+     251.0,
+     35.5,
+     33.5,
+     71.5
+    ],
+    "renderBox": [
+     246.5,
+     34.0,
+     35.5,
+     74.75
+    ],
+    "centerOffset": [
+     -3.5,
+     0.12
+    ],
+    "heightMatchedIoU": 0.815
+   }
+  ]
+ },
+ {
+  "id": "x37-447",
+  "format": "industrial-x-1972",
+  "source": "1972-X37447(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     15.5,
+     34.0,
+     34.5,
+     75.5
+    ],
+    "renderBox": [
+     17.25,
+     33.75,
+     36.75,
+     75.0
+    ],
+    "centerOffset": [
+     2.88,
+     -0.5
+    ],
+    "heightMatchedIoU": 0.906
+   },
+   {
+    "index": 1,
+    "char": "3",
+    "sourceBox": [
+     59.0,
+     34.0,
+     35.5,
+     74.0
+    ],
+    "renderBox": [
+     61.75,
+     33.75,
+     34.75,
+     75.25
+    ],
+    "centerOffset": [
+     2.38,
+     0.38
+    ],
+    "heightMatchedIoU": 0.915
+   },
+   {
+    "index": 2,
+    "char": "7",
+    "sourceBox": [
+     103.25,
+     33.75,
+     35.5,
+     75.0
+    ],
+    "renderBox": [
+     104.75,
+     34.0,
+     36.5,
+     75.0
+    ],
+    "centerOffset": [
+     2.0,
+     0.25
+    ],
+    "heightMatchedIoU": 0.729
+   },
+   {
+    "index": 3,
+    "char": "4",
+    "sourceBox": [
+     161.25,
+     32.75,
+     35.25,
+     75.75
+    ],
+    "renderBox": [
+     159.0,
+     33.75,
+     35.25,
+     75.25
+    ],
+    "centerOffset": [
+     -2.25,
+     0.75
+    ],
+    "heightMatchedIoU": 0.944
+   },
+   {
+    "index": 4,
+    "char": "4",
+    "sourceBox": [
+     205.75,
+     32.25,
+     35.0,
+     75.75
+    ],
+    "renderBox": [
+     202.75,
+     33.75,
+     35.25,
+     75.25
+    ],
+    "centerOffset": [
+     -2.88,
+     1.25
+    ],
+    "heightMatchedIoU": 0.885
+   },
+   {
+    "index": 5,
+    "char": "7",
+    "sourceBox": [
+     249.0,
+     32.75,
+     35.5,
+     74.75
+    ],
+    "renderBox": [
+     246.0,
+     34.0,
+     36.5,
+     75.0
+    ],
+    "centerOffset": [
+     -2.5,
+     1.38
+    ],
+    "heightMatchedIoU": 0.8
+   }
+  ]
+ },
+ {
+  "id": "x36-301",
+  "format": "industrial-x-1972",
+  "source": "1973-X36301(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     13.5,
+     33.75,
+     38.5,
+     76.25
+    ],
+    "renderBox": [
+     17.25,
+     33.75,
+     36.75,
+     75.0
+    ],
+    "centerOffset": [
+     2.88,
+     -0.62
+    ],
+    "heightMatchedIoU": 0.879
+   },
+   {
+    "index": 1,
+    "char": "3",
+    "sourceBox": [
+     58.75,
+     32.5,
+     36.75,
+     76.25
+    ],
+    "renderBox": [
+     61.75,
+     33.75,
+     34.75,
+     75.25
+    ],
+    "centerOffset": [
+     2.0,
+     0.75
+    ],
+    "heightMatchedIoU": 0.925
+   },
+   {
+    "index": 2,
+    "char": "6",
+    "sourceBox": [
+     104.0,
+     33.5,
+     36.75,
+     76.25
+    ],
+    "renderBox": [
+     105.5,
+     34.0,
+     35.25,
+     74.75
+    ],
+    "centerOffset": [
+     0.75,
+     -0.25
+    ],
+    "heightMatchedIoU": 0.927
+   },
+   {
+    "index": 3,
+    "char": "3",
+    "sourceBox": [
+     158.75,
+     33.25,
+     36.25,
+     75.75
+    ],
+    "renderBox": [
+     159.25,
+     33.75,
+     34.75,
+     75.25
+    ],
+    "centerOffset": [
+     -0.25,
+     0.25
+    ],
+    "heightMatchedIoU": 0.906
+   },
+   {
+    "index": 4,
+    "char": "0",
+    "sourceBox": [
+     204.0,
+     31.75,
+     35.0,
+     75.25
+    ],
+    "renderBox": [
+     203.25,
+     34.0,
+     34.5,
+     75.0
+    ],
+    "centerOffset": [
+     -1.0,
+     2.12
+    ],
+    "heightMatchedIoU": 0.95
+   },
+   {
+    "index": 5,
+    "char": "1",
+    "sourceBox": [
+     247.25,
+     31.75,
+     34.5,
+     74.25
+    ],
+    "renderBox": [
+     247.5,
+     33.75,
+     33.75,
+     75.25
+    ],
+    "centerOffset": [
+     -0.12,
+     2.5
+    ],
+    "heightMatchedIoU": 0.882
+   }
+  ]
+ },
+ {
+  "id": "x38-357",
+  "format": "industrial-x-1972",
+  "source": "1973-X38357(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     16.5,
+     29.75,
+     34.75,
+     72.25
+    ],
+    "renderBox": [
+     17.25,
+     33.75,
+     36.75,
+     75.0
+    ],
+    "centerOffset": [
+     1.75,
+     5.38
+    ],
+    "heightMatchedIoU": 0.86
+   },
+   {
+    "index": 1,
+    "char": "3",
+    "sourceBox": [
+     58.75,
+     29.75,
+     35.25,
+     72.25
+    ],
+    "renderBox": [
+     61.75,
+     33.75,
+     34.75,
+     75.25
+    ],
+    "centerOffset": [
+     2.75,
+     5.5
+    ],
+    "heightMatchedIoU": 0.721
+   },
+   {
+    "index": 2,
+    "char": "8",
+    "sourceBox": [
+     102.25,
+     29.75,
+     36.5,
+     73.0
+    ],
+    "renderBox": [
+     104.75,
+     33.75,
+     36.5,
+     75.25
+    ],
+    "centerOffset": [
+     2.5,
+     5.12
+    ],
+    "heightMatchedIoU": 0.804
+   },
+   {
+    "index": 3,
+    "char": "3",
+    "sourceBox": [
+     155.0,
+     29.75,
+     36.75,
+     74.5
+    ],
+    "renderBox": [
+     159.25,
+     33.75,
+     34.75,
+     75.25
+    ],
+    "centerOffset": [
+     3.25,
+     4.38
+    ],
+    "heightMatchedIoU": 0.774
+   },
+   {
+    "index": 4,
+    "char": "5",
+    "sourceBox": [
+     200.25,
+     29.75,
+     36.75,
+     75.25
+    ],
+    "renderBox": [
+     202.5,
+     33.75,
+     36.0,
+     75.25
+    ],
+    "centerOffset": [
+     1.88,
+     4.0
+    ],
+    "heightMatchedIoU": 0.839
+   },
+   {
+    "index": 5,
+    "char": "7",
+    "sourceBox": [
+     245.5,
+     29.75,
+     37.25,
+     74.75
+    ],
+    "renderBox": [
+     246.0,
+     34.0,
+     36.5,
+     75.0
+    ],
+    "centerOffset": [
+     0.12,
+     4.38
+    ],
+    "heightMatchedIoU": 0.804
+   }
+  ]
+ },
+ {
+  "id": "x42-042",
+  "format": "industrial-x-1972",
+  "source": "1973-X42042(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     17.0,
+     35.5,
+     37.25,
+     74.25
+    ],
+    "renderBox": [
+     17.25,
+     33.75,
+     36.75,
+     75.0
+    ],
+    "centerOffset": [
+     0.0,
+     -1.38
+    ],
+    "heightMatchedIoU": 0.837
+   },
+   {
+    "index": 1,
+    "char": "4",
+    "sourceBox": [
+     62.5,
+     36.0,
+     34.0,
+     71.75
+    ],
+    "renderBox": [
+     61.75,
+     33.75,
+     35.25,
+     75.25
+    ],
+    "centerOffset": [
+     -0.12,
+     -0.5
+    ],
+    "heightMatchedIoU": 0.816
+   },
+   {
+    "index": 2,
+    "char": "2",
+    "sourceBox": [
+     105.75,
+     36.25,
+     34.5,
+     72.75
+    ],
+    "renderBox": [
+     105.0,
+     33.75,
+     36.5,
+     75.25
+    ],
+    "centerOffset": [
+     0.25,
+     -1.25
+    ],
+    "heightMatchedIoU": 0.875
+   },
+   {
+    "index": 3,
+    "char": "0",
+    "sourceBox": [
+     159.25,
+     36.5,
+     34.5,
+     72.0
+    ],
+    "renderBox": [
+     159.5,
+     34.0,
+     34.25,
+     75.0
+    ],
+    "centerOffset": [
+     0.12,
+     -1.0
+    ],
+    "heightMatchedIoU": 0.854
+   },
+   {
+    "index": 4,
+    "char": "4",
+    "sourceBox": [
+     203.5,
+     36.25,
+     34.5,
+     72.5
+    ],
+    "renderBox": [
+     202.75,
+     33.75,
+     35.25,
+     75.25
+    ],
+    "centerOffset": [
+     -0.38,
+     -1.12
+    ],
+    "heightMatchedIoU": 0.889
+   },
+   {
+    "index": 5,
+    "char": "2",
+    "sourceBox": [
+     248.0,
+     36.25,
+     35.0,
+     73.0
+    ],
+    "renderBox": [
+     246.25,
+     33.75,
+     36.25,
+     75.25
+    ],
+    "centerOffset": [
+     -1.12,
+     -1.38
+    ],
+    "heightMatchedIoU": 0.87
+   }
+  ]
+ },
+ {
+  "id": "x36-435",
+  "format": "industrial-x-1974",
+  "source": "large/1975-X36435(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     19.0,
+     35.5,
+     35.0,
+     74.0
+    ],
+    "renderBox": [
+     17.25,
+     33.75,
+     36.75,
+     75.0
+    ],
+    "centerOffset": [
+     -0.88,
+     -1.25
+    ],
+    "heightMatchedIoU": 0.908
+   },
+   {
+    "index": 1,
+    "char": "3",
+    "sourceBox": [
+     63.0,
+     34.5,
+     35.75,
+     72.5
+    ],
+    "renderBox": [
+     61.75,
+     33.75,
+     34.75,
+     75.25
+    ],
+    "centerOffset": [
+     -1.75,
+     0.62
+    ],
+    "heightMatchedIoU": 0.887
+   },
+   {
+    "index": 2,
+    "char": "6",
+    "sourceBox": [
+     107.25,
+     34.25,
+     36.0,
+     73.5
+    ],
+    "renderBox": [
+     105.5,
+     34.0,
+     35.25,
+     74.75
+    ],
+    "centerOffset": [
+     -2.12,
+     0.38
+    ],
+    "heightMatchedIoU": 0.868
+   },
+   {
+    "index": 3,
+    "char": "4",
+    "sourceBox": [
+     161.5,
+     34.25,
+     34.5,
+     73.25
+    ],
+    "renderBox": [
+     159.0,
+     33.75,
+     35.25,
+     75.25
+    ],
+    "centerOffset": [
+     -2.12,
+     0.5
+    ],
+    "heightMatchedIoU": 0.913
+   },
+   {
+    "index": 4,
+    "char": "3",
+    "sourceBox": [
+     204.0,
+     33.75,
+     36.75,
+     73.5
+    ],
+    "renderBox": [
+     203.0,
+     33.75,
+     34.75,
+     75.25
+    ],
+    "centerOffset": [
+     -2.0,
+     0.88
+    ],
+    "heightMatchedIoU": 0.852
+   },
+   {
+    "index": 5,
+    "char": "5",
+    "sourceBox": [
+     248.5,
+     34.25,
+     37.0,
+     73.25
+    ],
+    "renderBox": [
+     246.25,
+     33.75,
+     36.0,
+     75.25
+    ],
+    "centerOffset": [
+     -2.75,
+     0.5
+    ],
+    "heightMatchedIoU": 0.907
+   }
+  ]
+ },
+ {
+  "id": "x39-661",
+  "format": "industrial-x-1974",
+  "source": "large/1976-X39661(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     18.25,
+     34.5,
+     35.5,
+     75.0
+    ],
+    "renderBox": [
+     17.25,
+     33.75,
+     36.75,
+     75.0
+    ],
+    "centerOffset": [
+     -0.38,
+     -0.75
+    ],
+    "heightMatchedIoU": 0.901
+   },
+   {
+    "index": 1,
+    "char": "3",
+    "sourceBox": [
+     62.75,
+     33.75,
+     35.5,
+     73.25
+    ],
+    "renderBox": [
+     61.75,
+     33.75,
+     34.75,
+     75.25
+    ],
+    "centerOffset": [
+     -1.38,
+     1.0
+    ],
+    "heightMatchedIoU": 0.908
+   },
+   {
+    "index": 2,
+    "char": "9",
+    "sourceBox": [
+     105.75,
+     34.5,
+     37.0,
+     73.75
+    ],
+    "renderBox": [
+     104.5,
+     34.0,
+     36.75,
+     75.0
+    ],
+    "centerOffset": [
+     -1.38,
+     0.12
+    ],
+    "heightMatchedIoU": 0.919
+   },
+   {
+    "index": 3,
+    "char": "6",
+    "sourceBox": [
+     159.5,
+     34.25,
+     36.75,
+     74.0
+    ],
+    "renderBox": [
+     159.0,
+     34.0,
+     35.5,
+     74.75
+    ],
+    "centerOffset": [
+     -1.12,
+     0.12
+    ],
+    "heightMatchedIoU": 0.903
+   },
+   {
+    "index": 4,
+    "char": "6",
+    "sourceBox": [
+     204.0,
+     34.25,
+     36.25,
+     73.75
+    ],
+    "renderBox": [
+     202.75,
+     34.0,
+     35.5,
+     74.75
+    ],
+    "centerOffset": [
+     -1.62,
+     0.25
+    ],
+    "heightMatchedIoU": 0.886
+   },
+   {
+    "index": 5,
+    "char": "1",
+    "sourceBox": [
+     247.5,
+     33.75,
+     35.75,
+     74.75
+    ],
+    "renderBox": [
+     247.5,
+     33.75,
+     33.75,
+     75.25
+    ],
+    "centerOffset": [
+     -1.0,
+     0.25
+    ],
+    "heightMatchedIoU": 0.843
+   }
+  ]
+ },
+ {
+  "id": "x40-231",
+  "format": "industrial-x-1974",
+  "source": "1974-X40231(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     17.75,
+     35.5,
+     35.0,
+     75.25
+    ],
+    "renderBox": [
+     17.25,
+     33.75,
+     36.75,
+     75.0
+    ],
+    "centerOffset": [
+     0.38,
+     -1.88
+    ],
+    "heightMatchedIoU": 0.894
+   },
+   {
+    "index": 1,
+    "char": "4",
+    "sourceBox": [
+     62.0,
+     33.5,
+     36.5,
+     75.5
+    ],
+    "renderBox": [
+     61.75,
+     33.75,
+     35.25,
+     75.25
+    ],
+    "centerOffset": [
+     -0.88,
+     0.12
+    ],
+    "heightMatchedIoU": 0.869
+   },
+   {
+    "index": 2,
+    "char": "0",
+    "sourceBox": [
+     106.0,
+     33.5,
+     38.0,
+     76.25
+    ],
+    "renderBox": [
+     106.0,
+     34.0,
+     34.25,
+     75.0
+    ],
+    "centerOffset": [
+     -1.88,
+     -0.12
+    ],
+    "heightMatchedIoU": 0.828
+   },
+   {
+    "index": 3,
+    "char": "2",
+    "sourceBox": [
+     161.25,
+     34.25,
+     37.25,
+     74.5
+    ],
+    "renderBox": [
+     158.5,
+     33.75,
+     36.5,
+     75.25
+    ],
+    "centerOffset": [
+     -3.12,
+     -0.12
+    ],
+    "heightMatchedIoU": 0.924
+   },
+   {
+    "index": 4,
+    "char": "3",
+    "sourceBox": [
+     205.5,
+     33.75,
+     36.75,
+     74.75
+    ],
+    "renderBox": [
+     203.0,
+     33.75,
+     34.75,
+     75.25
+    ],
+    "centerOffset": [
+     -3.5,
+     0.25
+    ],
+    "heightMatchedIoU": 0.84
+   },
+   {
+    "index": 5,
+    "char": "1",
+    "sourceBox": [
+     250.0,
+     33.75,
+     35.25,
+     75.25
+    ],
+    "renderBox": [
+     247.5,
+     33.75,
+     33.75,
+     75.25
+    ],
+    "centerOffset": [
+     -3.25,
+     0.0
+    ],
+    "heightMatchedIoU": 0.828
+   }
+  ]
+ },
+ {
+  "id": "x41-352",
+  "format": "industrial-x-1974",
+  "source": "large/1974-X41352XL.jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     18.0,
+     35.25,
+     36.0,
+     75.25
+    ],
+    "renderBox": [
+     17.25,
+     33.75,
+     36.75,
+     75.0
+    ],
+    "centerOffset": [
+     -0.38,
+     -1.62
+    ],
+    "heightMatchedIoU": 0.887
+   },
+   {
+    "index": 1,
+    "char": "4",
+    "sourceBox": [
+     62.5,
+     33.5,
+     36.5,
+     75.0
+    ],
+    "renderBox": [
+     61.75,
+     33.75,
+     35.25,
+     75.25
+    ],
+    "centerOffset": [
+     -1.38,
+     0.38
+    ],
+    "heightMatchedIoU": 0.84
+   },
+   {
+    "index": 2,
+    "char": "1",
+    "sourceBox": [
+     107.0,
+     34.5,
+     36.75,
+     74.25
+    ],
+    "renderBox": [
+     106.25,
+     33.75,
+     33.75,
+     75.25
+    ],
+    "centerOffset": [
+     -2.25,
+     -0.25
+    ],
+    "heightMatchedIoU": 0.878
+   },
+   {
+    "index": 3,
+    "char": "3",
+    "sourceBox": [
+     160.75,
+     33.75,
+     37.0,
+     75.0
+    ],
+    "renderBox": [
+     159.25,
+     33.75,
+     34.75,
+     75.25
+    ],
+    "centerOffset": [
+     -2.62,
+     0.12
+    ],
+    "heightMatchedIoU": 0.843
+   },
+   {
+    "index": 4,
+    "char": "5",
+    "sourceBox": [
+     205.75,
+     34.0,
+     37.0,
+     74.5
+    ],
+    "renderBox": [
+     202.5,
+     33.75,
+     36.0,
+     75.25
+    ],
+    "centerOffset": [
+     -3.75,
+     0.12
+    ],
+    "heightMatchedIoU": 0.918
+   },
+   {
+    "index": 5,
+    "char": "2",
+    "sourceBox": [
+     250.0,
+     34.25,
+     37.0,
+     74.75
+    ],
+    "renderBox": [
+     246.25,
+     33.75,
+     36.25,
+     75.25
+    ],
+    "centerOffset": [
+     -4.12,
+     -0.25
+    ],
+    "heightMatchedIoU": 0.894
+   }
+  ]
+ },
+ {
+  "id": "x46-041",
+  "format": "industrial-x-1975",
+  "source": "large/1975-X46041(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     14.0,
+     33.25,
+     38.5,
+     75.25
+    ],
+    "renderBox": [
+     17.25,
+     33.75,
+     36.75,
+     75.0
+    ],
+    "centerOffset": [
+     2.38,
+     0.38
+    ],
+    "heightMatchedIoU": 0.889
+   },
+   {
+    "index": 1,
+    "char": "4",
+    "sourceBox": [
+     71.25,
+     31.5,
+     35.5,
+     76.0
+    ],
+    "renderBox": [
+     71.5,
+     33.75,
+     35.25,
+     75.25
+    ],
+    "centerOffset": [
+     0.12,
+     1.88
+    ],
+    "heightMatchedIoU": 0.922
+   },
+   {
+    "index": 2,
+    "char": "6",
+    "sourceBox": [
+     115.0,
+     33.0,
+     36.25,
+     75.25
+    ],
+    "renderBox": [
+     115.25,
+     34.0,
+     35.25,
+     74.75
+    ],
+    "centerOffset": [
+     -0.25,
+     0.75
+    ],
+    "heightMatchedIoU": 0.897
+   },
+   {
+    "index": 3,
+    "char": "0",
+    "sourceBox": [
+     158.75,
+     31.5,
+     36.5,
+     77.0
+    ],
+    "renderBox": [
+     159.5,
+     34.0,
+     34.25,
+     75.0
+    ],
+    "centerOffset": [
+     -0.38,
+     1.5
+    ],
+    "heightMatchedIoU": 0.904
+   },
+   {
+    "index": 4,
+    "char": "4",
+    "sourceBox": [
+     204.5,
+     34.0,
+     35.5,
+     76.0
+    ],
+    "renderBox": [
+     202.75,
+     33.75,
+     35.25,
+     75.25
+    ],
+    "centerOffset": [
+     -1.88,
+     -0.62
+    ],
+    "heightMatchedIoU": 0.917
+   },
+   {
+    "index": 5,
+    "char": "1",
+    "sourceBox": [
+     248.5,
+     31.75,
+     36.0,
+     75.25
+    ],
+    "renderBox": [
+     247.5,
+     33.75,
+     33.75,
+     75.25
+    ],
+    "centerOffset": [
+     -2.12,
+     2.0
+    ],
+    "heightMatchedIoU": 0.901
+   }
+  ]
+ },
+ {
+  "id": "x00-521",
+  "format": "industrial-x-1976",
+  "source": "large/1976-X00521(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     14.0,
+     36.25,
+     35.5,
+     73.25
+    ],
+    "renderBox": [
+     14.25,
+     37.75,
+     36.0,
+     73.5
+    ],
+    "centerOffset": [
+     0.5,
+     1.62
+    ],
+    "heightMatchedIoU": 0.871
+   },
+   {
+    "index": 1,
+    "char": "0",
+    "sourceBox": [
+     65.75,
+     36.75,
+     34.25,
+     73.5
+    ],
+    "renderBox": [
+     68.0,
+     38.0,
+     34.0,
+     73.25
+    ],
+    "centerOffset": [
+     2.12,
+     1.12
+    ],
+    "heightMatchedIoU": 0.885
+   },
+   {
+    "index": 2,
+    "char": "0",
+    "sourceBox": [
+     110.25,
+     36.5,
+     34.5,
+     73.75
+    ],
+    "renderBox": [
+     111.25,
+     38.0,
+     34.0,
+     73.25
+    ],
+    "centerOffset": [
+     0.75,
+     1.25
+    ],
+    "heightMatchedIoU": 0.88
+   },
+   {
+    "index": 3,
+    "char": "5",
+    "sourceBox": [
+     160.75,
+     36.0,
+     36.75,
+     75.25
+    ],
+    "renderBox": [
+     163.25,
+     37.75,
+     35.75,
+     73.5
+    ],
+    "centerOffset": [
+     2.0,
+     0.88
+    ],
+    "heightMatchedIoU": 0.88
+   },
+   {
+    "index": 4,
+    "char": "2",
+    "sourceBox": [
+     205.75,
+     36.25,
+     35.75,
+     74.25
+    ],
+    "renderBox": [
+     206.5,
+     37.75,
+     36.0,
+     73.5
+    ],
+    "centerOffset": [
+     0.88,
+     1.12
+    ],
+    "heightMatchedIoU": 0.844
+   },
+   {
+    "index": 5,
+    "char": "1",
+    "sourceBox": [
+     250.25,
+     35.5,
+     37.0,
+     75.0
+    ],
+    "renderBox": [
+     251.0,
+     37.75,
+     33.25,
+     73.5
+    ],
+    "centerOffset": [
+     -1.12,
+     1.5
+    ],
+    "heightMatchedIoU": 0.868
+   }
+  ]
+ },
+ {
+  "id": "x54-082",
+  "format": "industrial-x-1979",
+  "source": "1980-X54082(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     26.75,
+     23.5,
+     29.5,
+     76.0
+    ],
+    "renderBox": [
+     27.0,
+     29.0,
+     25.5,
+     72.5
+    ],
+    "centerOffset": [
+     -1.75,
+     3.75
+    ],
+    "heightMatchedIoU": 0.745
+   },
+   {
+    "index": 1,
+    "char": "5",
+    "sourceBox": [
+     67.0,
+     25.25,
+     29.25,
+     73.0
+    ],
+    "renderBox": [
+     66.5,
+     29.0,
+     28.75,
+     72.5
+    ],
+    "centerOffset": [
+     -0.75,
+     3.5
+    ],
+    "heightMatchedIoU": 0.765
+   },
+   {
+    "index": 2,
+    "char": "4",
+    "sourceBox": [
+     105.75,
+     25.75,
+     32.5,
+     73.25
+    ],
+    "renderBox": [
+     105.75,
+     29.0,
+     32.25,
+     72.0
+    ],
+    "centerOffset": [
+     -0.12,
+     2.62
+    ],
+    "heightMatchedIoU": 0.901
+   },
+   {
+    "index": 3,
+    "char": "0",
+    "sourceBox": [
+     162.25,
+     25.5,
+     30.5,
+     72.75
+    ],
+    "renderBox": [
+     163.5,
+     29.0,
+     28.75,
+     72.5
+    ],
+    "centerOffset": [
+     0.38,
+     3.38
+    ],
+    "heightMatchedIoU": 0.875
+   },
+   {
+    "index": 4,
+    "char": "8",
+    "sourceBox": [
+     202.25,
+     25.75,
+     29.5,
+     73.75
+    ],
+    "renderBox": [
+     203.5,
+     29.0,
+     30.75,
+     72.75
+    ],
+    "centerOffset": [
+     1.88,
+     2.75
+    ],
+    "heightMatchedIoU": 0.81
+   },
+   {
+    "index": 5,
+    "char": "2",
+    "sourceBox": [
+     241.25,
+     26.5,
+     31.0,
+     73.75
+    ],
+    "renderBox": [
+     245.0,
+     29.0,
+     30.0,
+     72.5
+    ],
+    "centerOffset": [
+     3.25,
+     1.88
+    ],
+    "heightMatchedIoU": 0.808
+   }
+  ]
+ },
+ {
+  "id": "x55-555",
+  "format": "industrial-x-1979",
+  "source": "1979-X55555(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     26.75,
+     27.75,
+     28.75,
+     74.0
+    ],
+    "renderBox": [
+     27.0,
+     29.0,
+     25.5,
+     72.5
+    ],
+    "centerOffset": [
+     -1.38,
+     0.5
+    ],
+    "heightMatchedIoU": 0.741
+   },
+   {
+    "index": 1,
+    "char": "5",
+    "sourceBox": [
+     65.75,
+     29.0,
+     30.0,
+     71.0
+    ],
+    "renderBox": [
+     66.5,
+     29.0,
+     28.75,
+     72.5
+    ],
+    "centerOffset": [
+     0.12,
+     0.75
+    ],
+    "heightMatchedIoU": 0.863
+   },
+   {
+    "index": 2,
+    "char": "5",
+    "sourceBox": [
+     106.75,
+     28.75,
+     29.5,
+     71.25
+    ],
+    "renderBox": [
+     107.25,
+     29.0,
+     29.0,
+     72.5
+    ],
+    "centerOffset": [
+     0.25,
+     0.88
+    ],
+    "heightMatchedIoU": 0.853
+   },
+   {
+    "index": 3,
+    "char": "5",
+    "sourceBox": [
+     161.25,
+     28.75,
+     28.75,
+     71.5
+    ],
+    "renderBox": [
+     163.5,
+     29.0,
+     29.0,
+     72.5
+    ],
+    "centerOffset": [
+     2.38,
+     0.75
+    ],
+    "heightMatchedIoU": 0.878
+   },
+   {
+    "index": 4,
+    "char": "5",
+    "sourceBox": [
+     200.25,
+     29.25,
+     29.75,
+     71.5
+    ],
+    "renderBox": [
+     204.25,
+     29.0,
+     29.0,
+     72.5
+    ],
+    "centerOffset": [
+     3.62,
+     0.25
+    ],
+    "heightMatchedIoU": 0.845
+   },
+   {
+    "index": 5,
+    "char": "5",
+    "sourceBox": [
+     241.25,
+     29.5,
+     31.25,
+     71.5
+    ],
+    "renderBox": [
+     245.25,
+     29.0,
+     29.0,
+     72.5
+    ],
+    "centerOffset": [
+     2.88,
+     0.0
+    ],
+    "heightMatchedIoU": 0.795
+   }
+  ]
+ },
+ {
+  "id": "x59-916",
+  "format": "industrial-x-1979",
+  "source": "1983-X59916(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     26.25,
+     28.0,
+     31.25,
+     73.75
+    ],
+    "renderBox": [
+     27.0,
+     29.0,
+     25.5,
+     72.5
+    ],
+    "centerOffset": [
+     -2.12,
+     0.38
+    ],
+    "heightMatchedIoU": 0.724
+   },
+   {
+    "index": 1,
+    "char": "5",
+    "sourceBox": [
+     68.0,
+     30.5,
+     29.75,
+     70.5
+    ],
+    "renderBox": [
+     66.5,
+     29.0,
+     28.75,
+     72.5
+    ],
+    "centerOffset": [
+     -2.0,
+     -0.5
+    ],
+    "heightMatchedIoU": 0.915
+   },
+   {
+    "index": 2,
+    "char": "9",
+    "sourceBox": [
+     107.25,
+     31.5,
+     32.0,
+     70.25
+    ],
+    "renderBox": [
+     106.25,
+     29.0,
+     31.25,
+     72.75
+    ],
+    "centerOffset": [
+     -1.38,
+     -1.25
+    ],
+    "heightMatchedIoU": 0.881
+   },
+   {
+    "index": 3,
+    "char": "9",
+    "sourceBox": [
+     163.0,
+     31.5,
+     31.75,
+     69.5
+    ],
+    "renderBox": [
+     162.25,
+     29.0,
+     31.25,
+     72.75
+    ],
+    "centerOffset": [
+     -1.0,
+     -0.88
+    ],
+    "heightMatchedIoU": 0.85
+   },
+   {
+    "index": 4,
+    "char": "1",
+    "sourceBox": [
+     207.75,
+     32.0,
+     21.25,
+     70.75
+    ],
+    "renderBox": [
+     208.75,
+     29.0,
+     20.25,
+     72.75
+    ],
+    "centerOffset": [
+     0.5,
+     -2.0
+    ],
+    "heightMatchedIoU": 0.928
+   },
+   {
+    "index": 5,
+    "char": "6",
+    "sourceBox": [
+     244.0,
+     32.75,
+     32.0,
+     69.0
+    ],
+    "renderBox": [
+     245.25,
+     29.25,
+     28.75,
+     72.5
+    ],
+    "centerOffset": [
+     -0.38,
+     -1.75
+    ],
+    "heightMatchedIoU": 0.779
+   }
+  ]
+ },
+ {
+  "id": "x62-601",
+  "format": "industrial-x-1979",
+  "source": "1981-X62601(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     26.75,
+     26.5,
+     28.75,
+     75.75
+    ],
+    "renderBox": [
+     27.0,
+     29.0,
+     25.5,
+     72.5
+    ],
+    "centerOffset": [
+     -1.38,
+     0.88
+    ],
+    "heightMatchedIoU": 0.832
+   },
+   {
+    "index": 1,
+    "char": "6",
+    "sourceBox": [
+     59.25,
+     27.5,
+     32.0,
+     73.5
+    ],
+    "renderBox": [
+     66.5,
+     29.25,
+     28.5,
+     72.5
+    ],
+    "centerOffset": [
+     5.5,
+     1.25
+    ],
+    "heightMatchedIoU": 0.843
+   },
+   {
+    "index": 2,
+    "char": "2",
+    "sourceBox": [
+     100.75,
+     28.5,
+     31.0,
+     73.5
+    ],
+    "renderBox": [
+     107.0,
+     29.0,
+     30.0,
+     72.5
+    ],
+    "centerOffset": [
+     5.75,
+     0.0
+    ],
+    "heightMatchedIoU": 0.915
+   },
+   {
+    "index": 3,
+    "char": "6",
+    "sourceBox": [
+     162.25,
+     28.0,
+     31.75,
+     73.25
+    ],
+    "renderBox": [
+     163.5,
+     29.25,
+     28.75,
+     72.5
+    ],
+    "centerOffset": [
+     -0.25,
+     0.88
+    ],
+    "heightMatchedIoU": 0.787
+   },
+   {
+    "index": 4,
+    "char": "0",
+    "sourceBox": [
+     204.0,
+     29.0,
+     30.5,
+     74.0
+    ],
+    "renderBox": [
+     204.25,
+     29.0,
+     28.75,
+     72.5
+    ],
+    "centerOffset": [
+     -0.62,
+     -0.75
+    ],
+    "heightMatchedIoU": 0.876
+   },
+   {
+    "index": 5,
+    "char": "1",
+    "sourceBox": [
+     247.0,
+     29.0,
+     21.0,
+     74.5
+    ],
+    "renderBox": [
+     249.5,
+     29.0,
+     20.5,
+     72.75
+    ],
+    "centerOffset": [
+     2.25,
+     -0.88
+    ],
+    "heightMatchedIoU": 0.91
+   }
+  ]
+ },
+ {
+  "id": "x63-336",
+  "format": "industrial-x-1979",
+  "source": "1984-Industrial-Vehicle-X63.gif",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     21.75,
+     25.75,
+     30.0,
+     77.5
+    ],
+    "renderBox": [
+     27.0,
+     29.0,
+     25.5,
+     72.5
+    ],
+    "centerOffset": [
+     3.0,
+     0.75
+    ],
+    "heightMatchedIoU": 0.812
+   },
+   {
+    "index": 1,
+    "char": "6",
+    "sourceBox": [
+     54.5,
+     26.25,
+     33.0,
+     76.5
+    ],
+    "renderBox": [
+     66.5,
+     29.25,
+     28.5,
+     72.5
+    ],
+    "centerOffset": [
+     9.75,
+     1.0
+    ],
+    "heightMatchedIoU": 0.813
+   },
+   {
+    "index": 2,
+    "char": "3",
+    "sourceBox": [
+     96.75,
+     26.0,
+     32.25,
+     76.25
+    ],
+    "renderBox": [
+     107.0,
+     29.25,
+     29.5,
+     72.25
+    ],
+    "centerOffset": [
+     8.88,
+     1.25
+    ],
+    "heightMatchedIoU": 0.933
+   },
+   {
+    "index": 3,
+    "char": "3",
+    "sourceBox": [
+     159.25,
+     24.25,
+     34.25,
+     76.5
+    ],
+    "renderBox": [
+     163.25,
+     29.25,
+     29.5,
+     72.25
+    ],
+    "centerOffset": [
+     1.62,
+     2.88
+    ],
+    "heightMatchedIoU": 0.889
+   },
+   {
+    "index": 4,
+    "char": "3",
+    "sourceBox": [
+     201.75,
+     26.75,
+     33.75,
+     75.75
+    ],
+    "renderBox": [
+     204.25,
+     29.25,
+     29.25,
+     72.25
+    ],
+    "centerOffset": [
+     0.25,
+     0.75
+    ],
+    "heightMatchedIoU": 0.861
+   },
+   {
+    "index": 5,
+    "char": "6",
+    "sourceBox": [
+     243.75,
+     26.25,
+     33.0,
+     76.0
+    ],
+    "renderBox": [
+     245.25,
+     29.25,
+     28.75,
+     72.5
+    ],
+    "centerOffset": [
+     -0.62,
+     1.25
+    ],
+    "heightMatchedIoU": 0.838
+   }
+  ]
+ },
+ {
+  "id": "x64-034",
+  "format": "industrial-x-1979",
+  "source": "1982-Industrial-Vehicle-X64034.gif",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     21.25,
+     24.25,
+     30.25,
+     82.0
+    ],
+    "renderBox": [
+     27.0,
+     29.0,
+     25.5,
+     72.5
+    ],
+    "centerOffset": [
+     3.38,
+     0.0
+    ],
+    "heightMatchedIoU": 0.831
+   },
+   {
+    "index": 1,
+    "char": "6",
+    "sourceBox": [
+     54.5,
+     24.5,
+     32.5,
+     81.25
+    ],
+    "renderBox": [
+     66.5,
+     29.25,
+     28.5,
+     72.5
+    ],
+    "centerOffset": [
+     10.0,
+     0.38
+    ],
+    "heightMatchedIoU": 0.847
+   },
+   {
+    "index": 2,
+    "char": "4",
+    "sourceBox": [
+     94.25,
+     24.5,
+     35.5,
+     81.0
+    ],
+    "renderBox": [
+     105.75,
+     29.0,
+     32.25,
+     72.0
+    ],
+    "centerOffset": [
+     9.88,
+     0.0
+    ],
+    "heightMatchedIoU": 0.892
+   },
+   {
+    "index": 3,
+    "char": "0",
+    "sourceBox": [
+     158.5,
+     24.25,
+     34.25,
+     80.75
+    ],
+    "renderBox": [
+     163.5,
+     29.0,
+     28.75,
+     72.5
+    ],
+    "centerOffset": [
+     2.25,
+     0.62
+    ],
+    "heightMatchedIoU": 0.812
+   },
+   {
+    "index": 4,
+    "char": "3",
+    "sourceBox": [
+     200.0,
+     24.25,
+     35.5,
+     82.0
+    ],
+    "renderBox": [
+     204.25,
+     29.25,
+     29.25,
+     72.25
+    ],
+    "centerOffset": [
+     1.12,
+     0.12
+    ],
+    "heightMatchedIoU": 0.87
+   },
+   {
+    "index": 5,
+    "char": "4",
+    "sourceBox": [
+     240.5,
+     24.75,
+     36.75,
+     82.0
+    ],
+    "renderBox": [
+     243.5,
+     29.0,
+     32.5,
+     72.0
+    ],
+    "centerOffset": [
+     0.88,
+     -0.75
+    ],
+    "heightMatchedIoU": 0.861
+   }
+  ]
+ },
+ {
+  "id": "x67-870",
+  "format": "industrial-x-1979",
+  "source": "1985-X67870(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     23.5,
+     25.0,
+     27.0,
+     74.5
+    ],
+    "renderBox": [
+     27.0,
+     29.0,
+     25.5,
+     72.5
+    ],
+    "centerOffset": [
+     2.75,
+     3.0
+    ],
+    "heightMatchedIoU": 0.905
+   },
+   {
+    "index": 1,
+    "char": "6",
+    "sourceBox": [
+     58.25,
+     29.25,
+     29.5,
+     70.75
+    ],
+    "renderBox": [
+     66.5,
+     29.25,
+     28.5,
+     72.5
+    ],
+    "centerOffset": [
+     7.75,
+     0.88
+    ],
+    "heightMatchedIoU": 0.862
+   },
+   {
+    "index": 2,
+    "char": "7",
+    "sourceBox": [
+     100.5,
+     27.5,
+     30.25,
+     72.25
+    ],
+    "renderBox": [
+     106.75,
+     29.25,
+     30.25,
+     72.5
+    ],
+    "centerOffset": [
+     6.25,
+     1.88
+    ],
+    "heightMatchedIoU": 0.898
+   },
+   {
+    "index": 3,
+    "char": "8",
+    "sourceBox": [
+     159.75,
+     27.75,
+     30.75,
+     71.75
+    ],
+    "renderBox": [
+     162.5,
+     29.0,
+     31.0,
+     72.75
+    ],
+    "centerOffset": [
+     2.88,
+     1.75
+    ],
+    "heightMatchedIoU": 0.851
+   },
+   {
+    "index": 4,
+    "char": "7",
+    "sourceBox": [
+     202.75,
+     27.5,
+     30.25,
+     74.25
+    ],
+    "renderBox": [
+     203.75,
+     29.25,
+     30.5,
+     72.5
+    ],
+    "centerOffset": [
+     1.12,
+     0.88
+    ],
+    "heightMatchedIoU": 0.879
+   },
+   {
+    "index": 5,
+    "char": "0",
+    "sourceBox": [
+     246.25,
+     27.5,
+     30.25,
+     73.75
+    ],
+    "renderBox": [
+     245.25,
+     29.0,
+     28.75,
+     72.5
+    ],
+    "centerOffset": [
+     -1.75,
+     0.88
+    ],
+    "heightMatchedIoU": 0.919
+   }
+  ]
+ },
+ {
+  "id": "x68-886",
+  "format": "industrial-x-1979",
+  "source": "1986-X68886(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     22.5,
+     24.0,
+     26.5,
+     72.25
+    ],
+    "renderBox": [
+     27.0,
+     29.0,
+     25.5,
+     72.5
+    ],
+    "centerOffset": [
+     4.0,
+     5.12
+    ],
+    "heightMatchedIoU": 0.831
+   },
+   {
+    "index": 1,
+    "char": "6",
+    "sourceBox": [
+     56.75,
+     27.75,
+     28.25,
+     69.75
+    ],
+    "renderBox": [
+     66.5,
+     29.25,
+     28.5,
+     72.5
+    ],
+    "centerOffset": [
+     9.88,
+     2.88
+    ],
+    "heightMatchedIoU": 0.922
+   },
+   {
+    "index": 2,
+    "char": "8",
+    "sourceBox": [
+     98.5,
+     27.0,
+     29.75,
+     69.5
+    ],
+    "renderBox": [
+     106.25,
+     29.0,
+     31.0,
+     72.75
+    ],
+    "centerOffset": [
+     8.38,
+     3.62
+    ],
+    "heightMatchedIoU": 0.944
+   },
+   {
+    "index": 3,
+    "char": "8",
+    "sourceBox": [
+     159.0,
+     26.75,
+     29.5,
+     70.25
+    ],
+    "renderBox": [
+     162.5,
+     29.0,
+     31.0,
+     72.75
+    ],
+    "centerOffset": [
+     4.25,
+     3.5
+    ],
+    "heightMatchedIoU": 0.884
+   },
+   {
+    "index": 4,
+    "char": "8",
+    "sourceBox": [
+     201.25,
+     27.25,
+     30.5,
+     71.75
+    ],
+    "renderBox": [
+     203.5,
+     29.0,
+     30.75,
+     72.75
+    ],
+    "centerOffset": [
+     2.38,
+     2.25
+    ],
+    "heightMatchedIoU": 0.882
+   },
+   {
+    "index": 5,
+    "char": "6",
+    "sourceBox": [
+     245.25,
+     26.25,
+     31.25,
+     72.75
+    ],
+    "renderBox": [
+     245.25,
+     29.25,
+     28.75,
+     72.5
+    ],
+    "centerOffset": [
+     -1.25,
+     2.88
+    ],
+    "heightMatchedIoU": 0.821
+   }
+  ]
+ },
+ {
+  "id": "x70-123",
+  "format": "industrial-x-1979",
+  "source": "1985-X70123(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     14.0,
+     28.0,
+     34.5,
+     69.0
+    ],
+    "renderBox": [
+     11.0,
+     33.5,
+     34.25,
+     68.0
+    ],
+    "centerOffset": [
+     -3.12,
+     5.0
+    ],
+    "heightMatchedIoU": 0.928
+   },
+   {
+    "index": 1,
+    "char": "7",
+    "sourceBox": [
+     56.0,
+     28.0,
+     34.0,
+     69.5
+    ],
+    "renderBox": [
+     54.5,
+     33.25,
+     34.0,
+     68.25
+    ],
+    "centerOffset": [
+     -1.5,
+     4.62
+    ],
+    "heightMatchedIoU": 0.92
+   },
+   {
+    "index": 2,
+    "char": "0",
+    "sourceBox": [
+     97.0,
+     28.5,
+     35.0,
+     69.25
+    ],
+    "renderBox": [
+     97.25,
+     33.0,
+     35.75,
+     68.5
+    ],
+    "centerOffset": [
+     0.62,
+     4.12
+    ],
+    "heightMatchedIoU": 0.91
+   },
+   {
+    "index": 3,
+    "char": "1",
+    "sourceBox": [
+     174.5,
+     28.75,
+     15.75,
+     68.75
+    ],
+    "renderBox": [
+     176.75,
+     33.0,
+     16.0,
+     68.75
+    ],
+    "centerOffset": [
+     2.38,
+     4.25
+    ],
+    "heightMatchedIoU": 0.935
+   },
+   {
+    "index": 4,
+    "char": "2",
+    "sourceBox": [
+     210.25,
+     28.0,
+     34.25,
+     71.0
+    ],
+    "renderBox": [
+     211.25,
+     33.0,
+     33.25,
+     68.0
+    ],
+    "centerOffset": [
+     0.5,
+     3.5
+    ],
+    "heightMatchedIoU": 0.885
+   },
+   {
+    "index": 5,
+    "char": "3",
+    "sourceBox": [
+     251.5,
+     28.75,
+     35.0,
+     69.5
+    ],
+    "renderBox": [
+     253.75,
+     33.0,
+     35.75,
+     68.75
+    ],
+    "centerOffset": [
+     2.62,
+     3.88
+    ],
+    "heightMatchedIoU": 0.89
+   }
+  ]
+ },
+ {
+  "id": "x0-0005",
+  "format": "industrial-x-flag",
+  "source": "1986-X00005(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     11.75,
+     46.0,
+     31.75,
+     64.0
+    ],
+    "renderBox": [
+     12.5,
+     44.0,
+     32.5,
+     64.75
+    ],
+    "centerOffset": [
+     1.12,
+     -1.62
+    ],
+    "heightMatchedIoU": 0.943
+   },
+   {
+    "index": 1,
+    "char": "0",
+    "sourceBox": [
+     52.5,
+     44.75,
+     27.25,
+     64.0
+    ],
+    "renderBox": [
+     53.5,
+     44.0,
+     27.75,
+     64.75
+    ],
+    "centerOffset": [
+     1.25,
+     -0.38
+    ],
+    "heightMatchedIoU": 0.949
+   },
+   {
+    "index": 2,
+    "char": "0",
+    "sourceBox": [
+     140.25,
+     41.5,
+     31.5,
+     67.0
+    ],
+    "renderBox": [
+     142.25,
+     44.0,
+     27.5,
+     64.75
+    ],
+    "centerOffset": [
+     0.0,
+     1.38
+    ],
+    "heightMatchedIoU": 0.741
+   },
+   {
+    "index": 3,
+    "char": "0",
+    "sourceBox": [
+     181.0,
+     42.0,
+     28.25,
+     64.5
+    ],
+    "renderBox": [
+     180.5,
+     44.0,
+     27.5,
+     64.75
+    ],
+    "centerOffset": [
+     -0.88,
+     2.12
+    ],
+    "heightMatchedIoU": 0.814
+   },
+   {
+    "index": 4,
+    "char": "0",
+    "sourceBox": [
+     219.5,
+     41.0,
+     28.5,
+     65.25
+    ],
+    "renderBox": [
+     218.75,
+     44.0,
+     27.75,
+     64.75
+    ],
+    "centerOffset": [
+     -1.12,
+     2.75
+    ],
+    "heightMatchedIoU": 0.797
+   },
+   {
+    "index": 5,
+    "char": "5",
+    "sourceBox": [
+     257.0,
+     41.25,
+     30.75,
+     63.75
+    ],
+    "renderBox": [
+     255.5,
+     44.0,
+     31.0,
+     64.75
+    ],
+    "centerOffset": [
+     -1.38,
+     3.25
+    ],
+    "heightMatchedIoU": 0.937
+   }
+  ]
+ },
+ {
+  "id": "x0-0330",
+  "format": "industrial-x-flag",
+  "source": "1985-X00330(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     12.5,
+     43.5,
+     33.0,
+     63.5
+    ],
+    "renderBox": [
+     12.5,
+     44.0,
+     32.5,
+     64.75
+    ],
+    "centerOffset": [
+     -0.25,
+     1.12
+    ],
+    "heightMatchedIoU": 0.893
+   },
+   {
+    "index": 1,
+    "char": "0",
+    "sourceBox": [
+     53.25,
+     43.5,
+     27.25,
+     63.5
+    ],
+    "renderBox": [
+     53.5,
+     44.0,
+     27.75,
+     64.75
+    ],
+    "centerOffset": [
+     0.5,
+     1.12
+    ],
+    "heightMatchedIoU": 0.879
+   },
+   {
+    "index": 2,
+    "char": "0",
+    "sourceBox": [
+     142.0,
+     43.5,
+     29.0,
+     64.75
+    ],
+    "renderBox": [
+     142.25,
+     44.0,
+     27.5,
+     64.75
+    ],
+    "centerOffset": [
+     -0.5,
+     0.5
+    ],
+    "heightMatchedIoU": 0.807
+   },
+   {
+    "index": 3,
+    "char": "3",
+    "sourceBox": [
+     180.0,
+     44.25,
+     29.0,
+     63.25
+    ],
+    "renderBox": [
+     179.75,
+     44.0,
+     28.75,
+     64.75
+    ],
+    "centerOffset": [
+     -0.38,
+     0.5
+    ],
+    "heightMatchedIoU": 0.862
+   },
+   {
+    "index": 4,
+    "char": "3",
+    "sourceBox": [
+     218.0,
+     45.25,
+     28.0,
+     62.0
+    ],
+    "renderBox": [
+     218.0,
+     44.0,
+     28.75,
+     64.75
+    ],
+    "centerOffset": [
+     0.38,
+     0.12
+    ],
+    "heightMatchedIoU": 0.916
+   },
+   {
+    "index": 5,
+    "char": "0",
+    "sourceBox": [
+     256.75,
+     46.25,
+     26.75,
+     61.25
+    ],
+    "renderBox": [
+     257.25,
+     44.0,
+     27.5,
+     64.75
+    ],
+    "centerOffset": [
+     0.88,
+     -0.5
+    ],
+    "heightMatchedIoU": 0.8
+   }
+  ]
+ },
+ {
+  "id": "x0-0839",
+  "format": "industrial-x-flag",
+  "source": "1989-X00839(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     14.0,
+     45.25,
+     32.5,
+     62.5
+    ],
+    "renderBox": [
+     12.5,
+     44.0,
+     32.5,
+     64.75
+    ],
+    "centerOffset": [
+     -1.5,
+     -0.12
+    ],
+    "heightMatchedIoU": 0.898
+   },
+   {
+    "index": 1,
+    "char": "0",
+    "sourceBox": [
+     54.5,
+     44.75,
+     28.25,
+     63.75
+    ],
+    "renderBox": [
+     53.5,
+     44.0,
+     27.75,
+     64.75
+    ],
+    "centerOffset": [
+     -1.25,
+     -0.25
+    ],
+    "heightMatchedIoU": 0.85
+   },
+   {
+    "index": 2,
+    "char": "0",
+    "sourceBox": [
+     144.75,
+     44.75,
+     27.75,
+     64.0
+    ],
+    "renderBox": [
+     142.25,
+     44.0,
+     27.5,
+     64.75
+    ],
+    "centerOffset": [
+     -2.62,
+     -0.38
+    ],
+    "heightMatchedIoU": 0.884
+   },
+   {
+    "index": 3,
+    "char": "8",
+    "sourceBox": [
+     182.75,
+     45.0,
+     28.25,
+     62.75
+    ],
+    "renderBox": [
+     180.0,
+     44.0,
+     28.0,
+     64.75
+    ],
+    "centerOffset": [
+     -2.88,
+     0.0
+    ],
+    "heightMatchedIoU": 0.915
+   },
+   {
+    "index": 4,
+    "char": "3",
+    "sourceBox": [
+     220.25,
+     45.75,
+     28.0,
+     62.0
+    ],
+    "renderBox": [
+     218.0,
+     44.0,
+     28.75,
+     64.75
+    ],
+    "centerOffset": [
+     -1.88,
+     -0.38
+    ],
+    "heightMatchedIoU": 0.931
+   },
+   {
+    "index": 5,
+    "char": "9",
+    "sourceBox": [
+     257.75,
+     45.75,
+     29.0,
+     62.25
+    ],
+    "renderBox": [
+     256.0,
+     44.0,
+     29.75,
+     64.75
+    ],
+    "centerOffset": [
+     -1.38,
+     -0.5
+    ],
+    "heightMatchedIoU": 0.932
+   }
+  ]
+ },
+ {
+  "id": "x0-4388",
+  "format": "industrial-x-flag",
+  "source": "1988-X04388(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     13.0,
+     44.75,
+     33.5,
+     63.5
+    ],
+    "renderBox": [
+     12.5,
+     44.0,
+     32.5,
+     64.75
+    ],
+    "centerOffset": [
+     -1.0,
+     -0.12
+    ],
+    "heightMatchedIoU": 0.88
+   },
+   {
+    "index": 1,
+    "char": "0",
+    "sourceBox": [
+     53.5,
+     43.25,
+     28.5,
+     64.25
+    ],
+    "renderBox": [
+     53.5,
+     44.0,
+     27.75,
+     64.75
+    ],
+    "centerOffset": [
+     -0.38,
+     1.0
+    ],
+    "heightMatchedIoU": 0.848
+   },
+   {
+    "index": 2,
+    "char": "4",
+    "sourceBox": [
+     141.75,
+     44.0,
+     32.75,
+     63.0
+    ],
+    "renderBox": [
+     139.0,
+     44.0,
+     33.5,
+     64.5
+    ],
+    "centerOffset": [
+     -2.38,
+     0.75
+    ],
+    "heightMatchedIoU": 0.953
+   },
+   {
+    "index": 3,
+    "char": "3",
+    "sourceBox": [
+     180.75,
+     43.75,
+     29.0,
+     62.75
+    ],
+    "renderBox": [
+     179.75,
+     44.0,
+     28.75,
+     64.75
+    ],
+    "centerOffset": [
+     -1.12,
+     1.25
+    ],
+    "heightMatchedIoU": 0.89
+   },
+   {
+    "index": 4,
+    "char": "8",
+    "sourceBox": [
+     219.0,
+     44.75,
+     28.75,
+     62.5
+    ],
+    "renderBox": [
+     218.5,
+     44.0,
+     27.75,
+     64.75
+    ],
+    "centerOffset": [
+     -1.0,
+     0.38
+    ],
+    "heightMatchedIoU": 0.867
+   },
+   {
+    "index": 5,
+    "char": "8",
+    "sourceBox": [
+     257.0,
+     44.25,
+     28.25,
+     62.0
+    ],
+    "renderBox": [
+     256.75,
+     44.0,
+     28.0,
+     64.75
+    ],
+    "centerOffset": [
+     -0.38,
+     1.12
+    ],
+    "heightMatchedIoU": 0.844
+   }
+  ]
+ },
+ {
+  "id": "x1-0002",
+  "format": "industrial-x-flag",
+  "source": "1987-X10002.jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     8.75,
+     42.5,
+     35.5,
+     68.75
+    ],
+    "renderBox": [
+     12.5,
+     44.0,
+     32.5,
+     64.75
+    ],
+    "centerOffset": [
+     2.25,
+     -0.5
+    ],
+    "heightMatchedIoU": 0.872
+   },
+   {
+    "index": 1,
+    "char": "1",
+    "sourceBox": [
+     52.0,
+     42.75,
+     19.5,
+     66.25
+    ],
+    "renderBox": [
+     58.0,
+     44.25,
+     18.25,
+     64.5
+    ],
+    "centerOffset": [
+     5.38,
+     0.62
+    ],
+    "heightMatchedIoU": 0.936
+   },
+   {
+    "index": 2,
+    "char": "0",
+    "sourceBox": [
+     142.25,
+     42.25,
+     29.75,
+     66.75
+    ],
+    "renderBox": [
+     142.25,
+     44.0,
+     27.5,
+     64.75
+    ],
+    "centerOffset": [
+     -1.12,
+     0.75
+    ],
+    "heightMatchedIoU": 0.768
+   },
+   {
+    "index": 3,
+    "char": "0",
+    "sourceBox": [
+     181.25,
+     42.25,
+     28.25,
+     66.25
+    ],
+    "renderBox": [
+     180.5,
+     44.0,
+     27.5,
+     64.75
+    ],
+    "centerOffset": [
+     -1.12,
+     1.0
+    ],
+    "heightMatchedIoU": 0.852
+   },
+   {
+    "index": 4,
+    "char": "0",
+    "sourceBox": [
+     220.25,
+     42.25,
+     28.5,
+     66.75
+    ],
+    "renderBox": [
+     218.75,
+     44.0,
+     27.75,
+     64.75
+    ],
+    "centerOffset": [
+     -1.88,
+     0.75
+    ],
+    "heightMatchedIoU": 0.856
+   },
+   {
+    "index": 5,
+    "char": "2",
+    "sourceBox": [
+     257.75,
+     42.25,
+     31.0,
+     65.25
+    ],
+    "renderBox": [
+     255.25,
+     44.25,
+     31.5,
+     64.25
+    ],
+    "centerOffset": [
+     -2.25,
+     1.5
+    ],
+    "heightMatchedIoU": 0.829
+   }
+  ]
+ },
+ {
+  "id": "x1-0265",
+  "format": "industrial-x-flag",
+  "source": "1991-X10265(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     13.5,
+     42.25,
+     36.5,
+     66.0
+    ],
+    "renderBox": [
+     12.5,
+     44.0,
+     32.5,
+     64.75
+    ],
+    "centerOffset": [
+     -3.0,
+     1.12
+    ],
+    "heightMatchedIoU": 0.655
+   },
+   {
+    "index": 1,
+    "char": "1",
+    "sourceBox": [
+     58.75,
+     44.0,
+     19.25,
+     64.25
+    ],
+    "renderBox": [
+     58.0,
+     44.25,
+     18.25,
+     64.5
+    ],
+    "centerOffset": [
+     -1.25,
+     0.38
+    ],
+    "heightMatchedIoU": 0.854
+   },
+   {
+    "index": 2,
+    "char": "0",
+    "sourceBox": [
+     144.25,
+     42.5,
+     30.75,
+     65.75
+    ],
+    "renderBox": [
+     142.25,
+     44.0,
+     27.5,
+     64.75
+    ],
+    "centerOffset": [
+     -3.62,
+     1.0
+    ],
+    "heightMatchedIoU": 0.791
+   },
+   {
+    "index": 3,
+    "char": "2",
+    "sourceBox": [
+     182.0,
+     43.75,
+     31.5,
+     64.5
+    ],
+    "renderBox": [
+     178.5,
+     44.25,
+     31.5,
+     64.25
+    ],
+    "centerOffset": [
+     -3.5,
+     0.38
+    ],
+    "heightMatchedIoU": 0.939
+   },
+   {
+    "index": 4,
+    "char": "6",
+    "sourceBox": [
+     221.5,
+     44.25,
+     27.75,
+     63.25
+    ],
+    "renderBox": [
+     218.75,
+     44.0,
+     27.75,
+     64.75
+    ],
+    "centerOffset": [
+     -2.75,
+     0.5
+    ],
+    "heightMatchedIoU": 0.911
+   },
+   {
+    "index": 5,
+    "char": "5",
+    "sourceBox": [
+     257.25,
+     45.25,
+     29.75,
+     63.0
+    ],
+    "renderBox": [
+     255.5,
+     44.0,
+     31.0,
+     64.75
+    ],
+    "centerOffset": [
+     -1.12,
+     -0.38
+    ],
+    "heightMatchedIoU": 0.832
+   }
+  ]
+ },
+ {
+  "id": "x1-0450",
+  "format": "industrial-x-flag",
+  "source": "1990-X10450.jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     14.5,
+     44.0,
+     32.5,
+     64.0
+    ],
+    "renderBox": [
+     12.5,
+     44.0,
+     32.5,
+     64.75
+    ],
+    "centerOffset": [
+     -2.0,
+     0.38
+    ],
+    "heightMatchedIoU": 0.74
+   },
+   {
+    "index": 1,
+    "char": "1",
+    "sourceBox": [
+     59.25,
+     45.25,
+     18.75,
+     64.0
+    ],
+    "renderBox": [
+     58.0,
+     44.25,
+     18.25,
+     64.5
+    ],
+    "centerOffset": [
+     -1.5,
+     -0.75
+    ],
+    "heightMatchedIoU": 0.821
+   },
+   {
+    "index": 2,
+    "char": "0",
+    "sourceBox": [
+     143.25,
+     43.75,
+     29.5,
+     66.25
+    ],
+    "renderBox": [
+     142.25,
+     44.0,
+     27.5,
+     64.75
+    ],
+    "centerOffset": [
+     -2.0,
+     -0.5
+    ],
+    "heightMatchedIoU": 0.834
+   },
+   {
+    "index": 3,
+    "char": "4",
+    "sourceBox": [
+     180.25,
+     45.25,
+     32.5,
+     64.0
+    ],
+    "renderBox": [
+     177.5,
+     44.0,
+     33.5,
+     64.5
+    ],
+    "centerOffset": [
+     -2.25,
+     -1.0
+    ],
+    "heightMatchedIoU": 0.896
+   },
+   {
+    "index": 4,
+    "char": "5",
+    "sourceBox": [
+     218.75,
+     44.75,
+     30.0,
+     66.0
+    ],
+    "renderBox": [
+     217.0,
+     44.0,
+     31.25,
+     64.75
+    ],
+    "centerOffset": [
+     -1.12,
+     -1.38
+    ],
+    "heightMatchedIoU": 0.84
+   },
+   {
+    "index": 5,
+    "char": "0",
+    "sourceBox": [
+     258.0,
+     45.5,
+     27.75,
+     64.75
+    ],
+    "renderBox": [
+     257.25,
+     44.0,
+     27.5,
+     64.75
+    ],
+    "centerOffset": [
+     -0.88,
+     -1.5
+    ],
+    "heightMatchedIoU": 0.891
+   }
+  ]
+ },
+ {
+  "id": "x1-1411",
+  "format": "industrial-x-flag",
+  "source": "1992-X11411(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     12.25,
+     38.0,
+     33.5,
+     67.25
+    ],
+    "renderBox": [
+     12.5,
+     44.0,
+     32.5,
+     64.75
+    ],
+    "centerOffset": [
+     -0.25,
+     4.75
+    ],
+    "heightMatchedIoU": 0.882
+   },
+   {
+    "index": 1,
+    "char": "1",
+    "sourceBox": [
+     54.0,
+     39.25,
+     18.5,
+     66.25
+    ],
+    "renderBox": [
+     58.0,
+     44.25,
+     18.25,
+     64.5
+    ],
+    "centerOffset": [
+     3.88,
+     4.12
+    ],
+    "heightMatchedIoU": 0.954
+   },
+   {
+    "index": 2,
+    "char": "1",
+    "sourceBox": [
+     145.0,
+     39.0,
+     17.75,
+     65.75
+    ],
+    "renderBox": [
+     146.5,
+     44.25,
+     18.25,
+     64.5
+    ],
+    "centerOffset": [
+     1.75,
+     4.62
+    ],
+    "heightMatchedIoU": 0.89
+   },
+   {
+    "index": 3,
+    "char": "4",
+    "sourceBox": [
+     179.5,
+     38.75,
+     33.0,
+     66.75
+    ],
+    "renderBox": [
+     177.5,
+     44.0,
+     33.5,
+     64.5
+    ],
+    "centerOffset": [
+     -1.75,
+     4.12
+    ],
+    "heightMatchedIoU": 0.841
+   },
+   {
+    "index": 4,
+    "char": "1",
+    "sourceBox": [
+     224.5,
+     38.25,
+     18.25,
+     69.25
+    ],
+    "renderBox": [
+     223.25,
+     44.25,
+     18.25,
+     64.5
+    ],
+    "centerOffset": [
+     -1.25,
+     3.62
+    ],
+    "heightMatchedIoU": 0.832
+   },
+   {
+    "index": 5,
+    "char": "1",
+    "sourceBox": [
+     262.0,
+     40.75,
+     18.0,
+     64.75
+    ],
+    "renderBox": [
+     261.5,
+     44.25,
+     18.5,
+     64.5
+    ],
+    "centerOffset": [
+     -0.25,
+     3.38
+    ],
+    "heightMatchedIoU": 0.707
+   }
+  ]
+ },
+ {
+  "id": "x2-0123",
+  "format": "industrial-x-flag",
+  "source": "1997-X20123(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     13.0,
+     40.25,
+     34.25,
+     69.25
+    ],
+    "renderBox": [
+     13.0,
+     44.0,
+     29.25,
+     64.5
+    ],
+    "centerOffset": [
+     -2.5,
+     1.38
+    ],
+    "heightMatchedIoU": 0.772
+   },
+   {
+    "index": 1,
+    "char": "2",
+    "sourceBox": [
+     53.75,
+     36.0,
+     32.5,
+     69.75
+    ],
+    "renderBox": [
+     52.0,
+     44.25,
+     29.5,
+     64.25
+    ],
+    "centerOffset": [
+     -3.25,
+     5.5
+    ],
+    "heightMatchedIoU": 0.753
+   },
+   {
+    "index": 2,
+    "char": "0",
+    "sourceBox": [
+     138.75,
+     38.25,
+     32.75,
+     66.0
+    ],
+    "renderBox": [
+     139.75,
+     44.0,
+     30.75,
+     64.75
+    ],
+    "centerOffset": [
+     0.0,
+     5.12
+    ],
+    "heightMatchedIoU": 0.851
+   },
+   {
+    "index": 3,
+    "char": "1",
+    "sourceBox": [
+     187.75,
+     37.25,
+     11.0,
+     67.0
+    ],
+    "renderBox": [
+     188.75,
+     44.0,
+     11.0,
+     64.75
+    ],
+    "centerOffset": [
+     1.0,
+     5.62
+    ],
+    "heightMatchedIoU": 0.876
+   },
+   {
+    "index": 4,
+    "char": "2",
+    "sourceBox": [
+     218.5,
+     37.5,
+     31.5,
+     66.5
+    ],
+    "renderBox": [
+     218.5,
+     44.25,
+     29.5,
+     64.25
+    ],
+    "centerOffset": [
+     -1.0,
+     5.62
+    ],
+    "heightMatchedIoU": 0.892
+   },
+   {
+    "index": 5,
+    "char": "3",
+    "sourceBox": [
+     257.25,
+     36.0,
+     30.25,
+     66.0
+    ],
+    "renderBox": [
+     256.75,
+     44.0,
+     31.0,
+     64.75
+    ],
+    "centerOffset": [
+     -0.12,
+     7.38
+    ],
+    "heightMatchedIoU": 0.782
+   }
+  ]
+ },
+ {
+  "id": "x3-1577",
+  "format": "industrial-x-flag",
+  "source": "1999-X31577.jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     19.25,
+     41.5,
+     30.5,
+     67.5
+    ],
+    "renderBox": [
+     13.0,
+     44.0,
+     29.25,
+     64.5
+    ],
+    "centerOffset": [
+     -6.88,
+     1.0
+    ],
+    "heightMatchedIoU": 0.746
+   },
+   {
+    "index": 1,
+    "char": "3",
+    "sourceBox": [
+     58.5,
+     41.25,
+     31.0,
+     67.25
+    ],
+    "renderBox": [
+     51.0,
+     44.0,
+     31.25,
+     64.75
+    ],
+    "centerOffset": [
+     -7.38,
+     1.5
+    ],
+    "heightMatchedIoU": 0.798
+   },
+   {
+    "index": 2,
+    "char": "1",
+    "sourceBox": [
+     142.0,
+     41.5,
+     12.5,
+     67.25
+    ],
+    "renderBox": [
+     149.75,
+     44.0,
+     11.0,
+     64.75
+    ],
+    "centerOffset": [
+     7.0,
+     1.25
+    ],
+    "heightMatchedIoU": 0.901
+   },
+   {
+    "index": 3,
+    "char": "5",
+    "sourceBox": [
+     172.5,
+     39.75,
+     32.0,
+     68.0
+    ],
+    "renderBox": [
+     179.0,
+     44.0,
+     30.25,
+     64.5
+    ],
+    "centerOffset": [
+     5.62,
+     2.5
+    ],
+    "heightMatchedIoU": 0.911
+   },
+   {
+    "index": 4,
+    "char": "7",
+    "sourceBox": [
+     212.25,
+     38.5,
+     31.5,
+     67.5
+    ],
+    "renderBox": [
+     217.75,
+     44.0,
+     30.5,
+     64.75
+    ],
+    "centerOffset": [
+     5.0,
+     4.12
+    ],
+    "heightMatchedIoU": 0.918
+   },
+   {
+    "index": 5,
+    "char": "7",
+    "sourceBox": [
+     251.25,
+     39.5,
+     32.0,
+     66.75
+    ],
+    "renderBox": [
+     256.75,
+     44.0,
+     30.5,
+     64.75
+    ],
+    "centerOffset": [
+     4.75,
+     3.5
+    ],
+    "heightMatchedIoU": 0.854
+   }
+  ]
+ },
+ {
+  "id": "x3-9148",
+  "format": "industrial-x-flag",
+  "source": "2003-X39148(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     17.75,
+     38.25,
+     32.5,
+     68.0
+    ],
+    "renderBox": [
+     13.0,
+     44.0,
+     29.25,
+     64.5
+    ],
+    "centerOffset": [
+     -6.38,
+     4.0
+    ],
+    "heightMatchedIoU": 0.834
+   },
+   {
+    "index": 1,
+    "char": "3",
+    "sourceBox": [
+     59.0,
+     39.5,
+     33.25,
+     65.5
+    ],
+    "renderBox": [
+     51.0,
+     44.0,
+     31.25,
+     64.75
+    ],
+    "centerOffset": [
+     -9.0,
+     4.12
+    ],
+    "heightMatchedIoU": 0.846
+   },
+   {
+    "index": 2,
+    "char": "9",
+    "sourceBox": [
+     147.0,
+     40.25,
+     32.0,
+     63.5
+    ],
+    "renderBox": [
+     139.25,
+     44.25,
+     31.5,
+     64.25
+    ],
+    "centerOffset": [
+     -8.0,
+     4.38
+    ],
+    "heightMatchedIoU": 0.891
+   },
+   {
+    "index": 3,
+    "char": "1",
+    "sourceBox": [
+     193.0,
+     41.0,
+     11.75,
+     64.75
+    ],
+    "renderBox": [
+     188.75,
+     44.0,
+     11.0,
+     64.75
+    ],
+    "centerOffset": [
+     -4.62,
+     3.0
+    ],
+    "heightMatchedIoU": 0.901
+   },
+   {
+    "index": 4,
+    "char": "4",
+    "sourceBox": [
+     222.5,
+     42.75,
+     28.75,
+     60.5
+    ],
+    "renderBox": [
+     218.0,
+     44.0,
+     30.25,
+     64.75
+    ],
+    "centerOffset": [
+     -3.75,
+     3.38
+    ],
+    "heightMatchedIoU": 0.947
+   },
+   {
+    "index": 5,
+    "char": "8",
+    "sourceBox": [
+     259.0,
+     42.75,
+     27.75,
+     60.5
+    ],
+    "renderBox": [
+     257.0,
+     44.0,
+     30.5,
+     64.75
+    ],
+    "centerOffset": [
+     -0.62,
+     3.38
+    ],
+    "heightMatchedIoU": 0.912
+   }
+  ]
+ },
+ {
+  "id": "x5-3030",
+  "format": "industrial-x-flag",
+  "source": "2011-X53030(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     13.5,
+     42.25,
+     35.0,
+     66.0
+    ],
+    "renderBox": [
+     10.0,
+     45.0,
+     31.25,
+     63.75
+    ],
+    "centerOffset": [
+     -5.38,
+     1.62
+    ],
+    "heightMatchedIoU": 0.884
+   },
+   {
+    "index": 1,
+    "char": "5",
+    "sourceBox": [
+     53.5,
+     42.75,
+     35.25,
+     65.25
+    ],
+    "renderBox": [
+     48.5,
+     45.0,
+     33.0,
+     63.75
+    ],
+    "centerOffset": [
+     -6.12,
+     1.5
+    ],
+    "heightMatchedIoU": 0.921
+   },
+   {
+    "index": 2,
+    "char": "3",
+    "sourceBox": [
+     136.25,
+     42.75,
+     34.75,
+     64.5
+    ],
+    "renderBox": [
+     138.5,
+     45.0,
+     33.75,
+     63.75
+    ],
+    "centerOffset": [
+     1.75,
+     1.88
+    ],
+    "heightMatchedIoU": 0.883
+   },
+   {
+    "index": 3,
+    "char": "0",
+    "sourceBox": [
+     178.5,
+     43.25,
+     33.75,
+     64.0
+    ],
+    "renderBox": [
+     178.5,
+     45.0,
+     33.0,
+     63.75
+    ],
+    "centerOffset": [
+     -0.38,
+     1.62
+    ],
+    "heightMatchedIoU": 0.908
+   },
+   {
+    "index": 4,
+    "char": "3",
+    "sourceBox": [
+     218.5,
+     42.75,
+     33.5,
+     63.5
+    ],
+    "renderBox": [
+     217.75,
+     45.0,
+     33.75,
+     63.75
+    ],
+    "centerOffset": [
+     -0.62,
+     2.38
+    ],
+    "heightMatchedIoU": 0.854
+   },
+   {
+    "index": 5,
+    "char": "0",
+    "sourceBox": [
+     257.5,
+     43.25,
+     32.5,
+     62.5
+    ],
+    "renderBox": [
+     257.75,
+     45.0,
+     33.0,
+     63.75
+    ],
+    "centerOffset": [
+     0.5,
+     2.38
+    ],
+    "heightMatchedIoU": 0.823
+   }
+  ]
+ },
+ {
+  "id": "x6-0457",
+  "format": "industrial-x-flag",
+  "source": "2015-X60457(XL).jpg",
+  "measured": true,
+  "occurrences": [
+   {
+    "index": 0,
+    "char": "X",
+    "sourceBox": [
+     14.5,
+     43.75,
+     34.25,
+     66.0
+    ],
+    "renderBox": [
+     10.0,
+     45.0,
+     31.25,
+     63.75
+    ],
+    "centerOffset": [
+     -6.0,
+     0.12
+    ],
+    "heightMatchedIoU": 0.82
+   },
+   {
+    "index": 1,
+    "char": "6",
+    "sourceBox": [
+     55.0,
+     43.5,
+     34.0,
+     65.0
+    ],
+    "renderBox": [
+     48.25,
+     45.25,
+     33.25,
+     63.5
+    ],
+    "centerOffset": [
+     -7.12,
+     1.0
+    ],
+    "heightMatchedIoU": 0.943
+   },
+   {
+    "index": 2,
+    "char": "0",
+    "sourceBox": [
+     134.75,
+     44.25,
+     34.0,
+     64.5
+    ],
+    "renderBox": [
+     138.75,
+     45.0,
+     33.25,
+     63.75
+    ],
+    "centerOffset": [
+     3.62,
+     0.38
+    ],
+    "heightMatchedIoU": 0.849
+   },
+   {
+    "index": 3,
+    "char": "4",
+    "sourceBox": [
+     173.75,
+     43.5,
+     33.75,
+     64.75
+    ],
+    "renderBox": [
+     178.25,
+     45.0,
+     33.5,
+     63.75
+    ],
+    "centerOffset": [
+     4.38,
+     1.0
+    ],
+    "heightMatchedIoU": 0.923
+   },
+   {
+    "index": 4,
+    "char": "5",
+    "sourceBox": [
+     212.75,
+     43.75,
+     33.25,
+     64.5
+    ],
+    "renderBox": [
+     218.25,
+     45.0,
+     32.75,
+     63.75
+    ],
+    "centerOffset": [
+     5.25,
+     0.88
+    ],
+    "heightMatchedIoU": 0.874
+   },
+   {
+    "index": 5,
+    "char": "7",
+    "sourceBox": [
+     252.25,
+     43.75,
+     34.0,
+     65.0
+    ],
+    "renderBox": [
+     257.25,
+     45.0,
+     34.0,
+     63.5
+    ],
+    "centerOffset": [
+     5.0,
+     0.5
+    ],
+    "heightMatchedIoU": 0.887
+   }
+  ]
+ },
+ {
+  "id": "x5-4650",
+  "format": "industrial-x-flag",
+  "source": "2014-X54650(XL).jpg",
+  "measured": false,
+  "reason": "In-service plate is too small and oblique for contour metrics."
+ }
+]

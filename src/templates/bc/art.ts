@@ -9,7 +9,7 @@ import { BC_LOGO, MONOGRAM_1914, MONOGRAM_1918, SPIRIT_FLAG } from './emblems';
 
 export interface ArtBox { x: number; y: number; width: number; height: number }
 /** A vector master drawn in its own viewBox units; `aspect: 'stretch'` fills the box, otherwise it is fitted. */
-export interface ArtMaster { viewBox: [number, number]; draw(): SvgNode[]; aspect?: 'stretch' | 'meet'; accuracy?: 'approximate' | 'supplied-image' }
+export interface ArtMaster { viewBox: [number, number]; draw(): SvgNode[]; aspect?: 'stretch' | 'meet'; accuracy?: 'approximate' | 'supplied-image' | 'supplied-vector' }
 
 const FLAG_BLUE = '#1f3f8f', FLAG_RED = '#c8203a', FLAG_GOLD = '#f2b632';
 

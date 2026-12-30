@@ -13,7 +13,8 @@ describe('1952 commercial base and separately mounted 1953 tab', () => {
     expect(renewed.holeAt).toEqual(base.holeAt);
     expect(renewed.legends.find((t) => t.role === 'province')).toEqual(base.legends.find((t) => t.role === 'province'));
     expect(renewed.legends.find((t) => t.role === 'year')?.text).toBe('52');
-    expect(base.serial.cap).toBe(66);
+    // C13-576 and C29-419 both measure 64.5 of 300 plate widths.
+    expect(base.serial.cap * 300 / base.width).toBeCloseTo(64.5);
     expect(base.legends.find((t) => t.role === 'province')?.cap).toBe(20);
   });
 
@@ -21,9 +22,10 @@ describe('1952 commercial base and separately mounted 1953 tab', () => {
     const tab = kitRecipe('commercial-1953-tab').renewalPanel!;
     expect([tab.x, tab.y, tab.width, tab.height]).toEqual([272, -1.5, 63, 140]);
     expect(tab.bodyPath).toContain('H0 V127 H12 Q17 127 15 121 L0 98');
-    expect(tab.rimPath).toBe('M0 4 H51 Q59 4 59 12 V128 Q59 136 51 136 H0');
+    expect(tab.rimPath).toContain('H48.6 A9.5 9.5 0 0 1 58.1 12.6');
+    expect([tab.rimWidth, tab.bead]).toEqual([4.1, true]);
     expect(tab.holes).toEqual([{cx: 29, cy: 14.5, r: 3}, {cx: 29, cy: 127, r: 3}]);
-    expect(tab.texts?.[0]).toMatchObject({text: '53', cap: 32.5, die: 'bc-tab-1953'});
+    expect(tab.texts?.[0]).toMatchObject({text: '53', cap: 32.1, die: 'bc-commercial-tab-1953'});
     expect(tab.art?.[0].art).toBe('vehicles-totem');
     expect(tab.serial).toBeUndefined(); // Independent tab number is not the base serial.
   });

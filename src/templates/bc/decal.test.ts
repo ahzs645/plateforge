@@ -40,13 +40,13 @@ describe('Photographed B.C. decal printing systems',()=>{
     const early=decalTypography('2017','JUN')!;
     const late=decalTypography('2017','JUL')!;
     expect(early.layout?.cornerRadius).toBe(0);
-    expect(late.layout?.cornerRadius).toBe(.10);
+    expect(late.layout?.cornerRadius).toBe(.12);
     expect(late.runs['decal-month'][0].cap).toBeLessThan(early.runs['decal-month'][0].cap);
     const d=get('2017');
     const june=buildDecal(decalArt(d,{decalMonth:'JUN'}),box);
     const july=buildDecal(decalArt(d,{decalMonth:'JUL'}),box);
     expect((june.children[0] as SvgNode).attrs.rx).toBe(0);
-    expect((july.children[0] as SvgNode).attrs.rx).toBe(10);
+    expect((july.children[0] as SvgNode).attrs.rx).toBe(12);
     expect(find(june,'decal-month')[0].attrs['aria-label']).toBe('JUN');
     expect(find(july,'decal-month')[0].attrs['aria-label']).toBe('JUL');
   });
@@ -76,9 +76,9 @@ describe('Photographed B.C. decal printing systems',()=>{
     expect(b.x+b.width/2).toBe(30);
     expect(b.y+b.height/2).toBe(40);
   });
-  it('keeps the supplied Expo artwork and the distinct double-outline variant',()=>{
+  it('keeps the supplied Expo artwork and the framed 1999 variant',()=>{
     expect(serializeSvgNode(render('1986'))).toContain('user-supplied-Expo86logo.svg');
-    expect(find(render('1999-white'),'decal-inner-border')).toHaveLength(1);
+    expect(find(render('1999-white'),'decal-frame')).toHaveLength(1);
     expect(get('2008').serialInk).toBe(get('2008').ink);
   });
   it('covers every catalogue variant with its own source-linked typography review',()=>{

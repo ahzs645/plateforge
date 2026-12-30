@@ -15,6 +15,17 @@ function meta(root: SvgNode) {
   return JSON.parse(value.children[0] as string);
 }
 describe('B.C. later passenger bases', () => {
+  it('uses the photographed well and sticker for either spelling of AWR707', () => {
+    const stickerX = (serial: string, month: string) => {
+      const scene = buildBcLaterScene({baseId: '1982-third'}, {serial, decal: '1985', decalMonth: month});
+      const sticker = byRole(scene, 'renewal-decal')[0].children[0] as SvgNode;
+      return {sticker: Number(sticker.attrs.x), well: Number(byRole(scene, 'blank-renewal-box')[0].attrs.x)};
+    };
+    const observed = stickerX('AWR707', 'OCT');
+    expect(stickerX('AWR-707', 'OCT')).toEqual(observed);
+    expect(observed.sticker).toBeGreaterThan(observed.well);
+    expect(stickerX('AWR707', 'SEP')).not.toEqual(observed);
+  });
   it('extends the registry without replacing the twenty-five legacy formats', () => {
     expect(BC_LATER_RECIPES).toHaveLength(17);
     expect(britishColumbia.formats.length).toBeGreaterThanOrEqual(42);
@@ -53,7 +64,7 @@ describe('B.C. later passenger bases', () => {
     expect(validateLaterSerial('700-001', recipe)).toBeNull();
     expect(validateLaterSerial('700-000', recipe)).not.toBeNull();
     expect(validateLaterSerial('720-001', recipe)).not.toBeNull();
-    expect(byRole(buildBcLaterScene({ year: 1964 }, { serial: '123456' }), 'base-year')[0].attrs.y).toBe(136);
+    expect(byRole(buildBcLaterScene({ year: 1964 }, { serial: '123456' }), 'base-year')[0].attrs.y).toBe(133);
   });
   it('checks letter-block membership and does not accept zero or malformed serials', () => {
     const first = bcLaterRecipe({ baseId: '1970-1972' });

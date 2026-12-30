@@ -50,10 +50,11 @@ describe('B.C. Motor Carrier evidence regressions',()=>{
     }
   });
 
-  it('keeps issuer lettering, independent role profiles and the numeric serial in the export',()=>{
+  it('keeps issuer lettering, an even class alphabet per line and the numeric serial in the export',()=>{
     const svg=render('carrier-mc-1972','2-816','1972');
     expect(svg).toContain('aria-label="PUBLIC UTILITIES COMMISSION"');
-    for(const id of ['province','motor','class','commission','serial'])expect(svg).toContain(`data-die="bc-carrier-${id}-1972"`);
+    // 2-816 shows one stroke weight within each line, so the words share the even class alphabets.
+    for(const id of ['bc-class-1964','bc-class-narrow','bc-carrier-serial-1972'])expect(svg).toContain(`data-die="${id}"`);
     expect(svg).not.toContain('bc-oakalla');
     const metadata=JSON.parse(/<metadata>(.*?)<\/metadata>/.exec(svg)![1].replaceAll('&quot;','"').replaceAll('&amp;','&').replaceAll('&lt;','<').replaceAll('&gt;','>'));
     expect(metadata.dimensionEvidence).toContain('provisional');

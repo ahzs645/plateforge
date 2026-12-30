@@ -78,7 +78,7 @@ function makeFormat(recipe: BcYear, dashless = false, lateDate = false): PlateFo
         { value: 'loose', label: recipe.year === 1951 ? 'Strip on its own' : 'Tab on its own' },
         ...(recipe.year === 1951 ? [{ value: 'top', label: 'Across the top (misapplied)' }] : []),
       ] }] : []),
-      { key: 'finish', label: 'Rendering', preserveOnGenerate: true, options: [{ value: 'flat', label: 'Flat / editable SVG' }, { value: 'embossed', label: 'Subtle embossed preview' }] },
+      { key: 'finish', label: 'Rendering', preserveOnGenerate: true, options: [{ value: 'flat', label: 'Flat / editable SVG' }, { value: 'embossed', label: 'Embossed, lit from its 3D shape' }] },
     ],
     design: { year: recipe.year, dashless, ...(lateDate ? { dateDie: 'bc-oakalla-1955' } : {}) },
     period: [recipe.year, recipe.year],

@@ -27,5 +27,8 @@ describe('B.C. coverage manifest', () => {
     const bad = structuredClone(JSON.parse(readFileSync('public/data/reference-library/bc-coverage.json', 'utf8')));
     bad.records[0].sourceUrl = 'javascript:alert(1)';
     expect(() => parseCoverageManifest(bad)).toThrow();
+    const invalid = structuredClone(manifest);
+    Object.assign(invalid.records[0], { formats: [42] });
+    expect(() => parseCoverageManifest(invalid)).toThrow();
   });
 });

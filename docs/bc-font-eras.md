@@ -20,7 +20,7 @@ averaged glyphs, photo overlays and the BCpl8s excerpts this survey is based on 
 | 1918–23 | Tacey | First embossed plates, made on equipment bought from Washington State; the dies closely match Washington's 1918–20 dies. Same dies in 1918, 1920 and 1923. | `bc-block-1918` |
 | 1924–27 | Tacey | New **slanted "oval or scroll" dies**, said to be inspired by Massachusetts; used through 1927. The 1926 "-26" resembles 1924's date. | `bc-tacey-1924` (traced) |
 | 1928–29 | Tacey | "New straighter dies". | `bc-straight-1928` (traced) |
-| 1930 | Thompson Heating & Ventilating | **One-and-done dies**, never used again (possibly sub-contracted); a small raised dot separates the groups. | `bc-thompson-1930`, `bc-legend-1930` (committed master from seven plates; its 8 is synthesized from 3. New 48·244 source now supports a separate research 8) |
+| 1930 | Thompson Heating & Ventilating | **One-and-done dies**, never used again (possibly sub-contracted); a small raised dot separates the groups. | `bc-thompson-1930`, `bc-legend-1930` (committed master from seven plates; its 8 is drawn from 48·244, the one photograph of it) |
 | 1931–32 | Oakalla Prison (with Tacey's machinery) | Tacey's slanted dies reappear. | `bc-tacey-1924` (**1932 corrected** from the straight dies after checking photos) |
 | 1933–35 | Oakalla | Tacey's straight dies again; four-figure numbers carry a long leading bar. | `bc-straight-1928` (traced) |
 | 1936–39 | Oakalla | Slanted dies on the "slimline" plates, with the date stacked. 1937's date stamp was redesigned. New dies for 1938 copied the 1937 design so closely that they look identical. | `bc-tacey-1936` (traced); raised dot between groups |
@@ -32,16 +32,15 @@ averaged glyphs, photo overlays and the BCpl8s excerpts this survey is based on 
 | 1978 | ACME Signalisation, Montreal | Narrower **"Quebec dies"**, identical to the 1977 Quebec dies. | `bc-acme-1978` |
 | 1979–82 | ACME | Same dies on the 1979 base. The first block is crisp; the second is "sloppy", except about EAX–FKS (maybe to GDN), which is crisp again; about 50,000 sets of the third block. | `bc-acme-1979` |
 | 1982–85 | Hi-Signs, Edmonton | **"Nova Scotia dies"**: the same dies Hi-Signs used on Nova Scotia plates from 1980. | `bc-hisigns-1982` |
-| 1985–2001 | Astrographic Industries, Surrey | Four die types: male/female (early LAA), neoprene-top, narrow **non-passenger** dies (N/P block and the 1984 reveal plates), and **Classic** for the rest. A short **Waldale** run (KRL–ARC) appeared in 1998–99. | `bc-astro-1` to `bc-astro-4`, `bc-waldale` |
+| 1985–2001 | Astrographic Industries, Surrey | Four die types: male/female (early LAA), neoprene-top, narrow **non-passenger** dies (N/P block and the 1984 reveal plates), and **Classic** for the rest. The first two strike the Classic letters. A short **Waldale** run (KRL–ARC) appeared in 1998–99. | `bc-astro-1` to `bc-astro-4`, `bc-waldale` |
 | 2002– | Waldale, Amherst NS | Waldale dies from 000-HGA (December 2002), with some overlap (HFE; JFG–JFK). | `bc-waldale` |
 
 **Legends and layout, 1924–39.** Each die family has its own traced BRITISH COLUMBIA legend (`bc-legend-1924`,
 `bc-legend-1928`, `bc-legend-1936`). Serial, legend and date positions are medians measured over the photographed
 plates (`scripts/trace-bc-dies/layout.py`). 1936–39 plates separate the groups with a raised dot.
 
-**Date stamps.** The small date on 1924–39 plates was struck with its own dies, which changed from year to
-year: bold and rounded 1924–29, light and narrow in 1930, curly in 1933, and narrow and stacked in 1936–39. Each
-year has its own traced date die (`bc-date-<year>`), not the serial die.
+**Date stamps.** The small date was struck with its own dies, not the serial's, and they changed more slowly than the
+years: [bc-font-sets.md](bc-font-sets.md#year-figures) lists which years share a set.
 
 ## Other plate types
 

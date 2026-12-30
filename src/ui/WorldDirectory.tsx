@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createRng } from '../core/random';
 import type { Region } from '../core/types';
 import {
   areas, editorFormats, exportRow, isArea, m49Source, normalizeSearch, projects, providers, reviewLabels,
@@ -130,6 +131,11 @@ function RegionalLookup({ row }: { row: WorldRow }) {
 function AreaDetail({ row, status, onReview, onOpen }: {
   row: WorldRow; status: ReviewState; onReview(value: ReviewState): void; onOpen: OpenPlate;
 }) {
+  // Code lookups supply individual fields. Photographs and directory examples already have their own parts.
+  const openAllocation: OpenPlate = (regionId, formatId, fields) => {
+    const format = row.editors.find(r => r.id === regionId)?.formats.find(f => f.id === formatId);
+    if (format) onOpen(regionId, formatId, { ...format.generate(createRng()), ...fields });
+  };
   return <article className="world-detail">
     <header className="world-title">
       <div><p>{row.subregion} · {scopes[row.scope]}</p>
@@ -145,7 +151,7 @@ function AreaDetail({ row, status, onReview, onOpen }: {
       ? <><p>{row.count} editable {row.count === 1 ? 'preset' : 'presets'} · {row.studies} reproduction · {row.uncertain} uncertain{row.other > 0 && ' · ' + row.other + ' other special status'}</p>
         <PlateExample row={row} onOpen={onOpen} /></>
       : !row.coverageNote && <div className="reference-notice"><strong>Source record only</strong><p>No dedicated editable design in this catalogue. Check the issuing system and dated evidence before drawing a layout.</p></div>}
-    {(row.key === 'IQ' || row.key === 'IR') && <AllocationLookup area={row.key} onOpen={onOpen} />}
+    {(row.key === 'IQ' || row.key === 'IR') && <AllocationLookup area={row.key} onOpen={openAllocation} />}
     <SignsTable row={row} />
     {row.regionalCodes.length > 0 && <RegionalLookup row={row} />}
     <section className="world-block">

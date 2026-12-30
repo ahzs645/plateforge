@@ -8,9 +8,9 @@ are **unvalidated research candidates**, not certified historical alphabets.
 The [2 November 2026 continuation](research/bc-font-audit-2026-11-02/README.md)
 adds an audit of actual emitted glyphs for every current B.C. format and explicit
 die choice, plus a frozen before/after comparison. Ordinary passenger candidate
-pools are constrained by `src/templates/dies/research-policy.ts`; their named
-Astrographic variants and historical Waldale trial no longer inherit another
-family's research merely because a broader registry binding ranks it first.
+pools are constrained by `src/templates/dies/research-policy.ts`; The four Astrographic
+dies and Waldale's have since been drawn from the median of about 400 photographs ([bc-dies.md](bc-dies.md#the-flag-era-serials))
+and no longer take research lettering at all.
 
 ## How a plate picks its glyphs
 
@@ -45,14 +45,9 @@ alphabet and apply the year lift twice. This exception preserves the dedicated
 source reconstruction; it does not certify exact tooling. Photograph comparisons
 are published at `public/bc-font-comparisons/renewal1951/index.html`.
 
-Collector serials and the corresponding flag-base passenger recipes use shared
-Astrographic Classic (`1985-flag`) and Waldale (`2001-flag`) masters. These
-canonical bindings contain only their named family's source units; unobserved
-characters use that production profile's constructed fallback. A shared serial
-freezes the merged alphabet before measuring and splitting the run, preventing
-different digit groups from switching to another unit. Other selectable
-Astrographic variants retain their separate profiles. Collector inscriptions
-use fixed Harrington Regular outlines, independently of these serial masters.
+Collector serials use the same photographed Astrographic and Waldale letters as the flag-base plates, whether or
+not research lettering is on. Collector inscriptions
+use fixed Harrington Regular outlines, independently of the serial.
 
 Research glyphs are tagged `data-source="research"` in the SVG. The **Research
 lettering** checkbox in the B.C. inspector switches back to the production dies

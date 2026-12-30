@@ -158,7 +158,7 @@ try {
     const parts = format.generate(createRng('bc-font-evidence:' + format.id));
     cases.push({ id: format.id + '/default', format, parts, kind: 'default', selectedDie: parts.die ?? null });
     for (const option of format.fields.find(field => field.key === 'die')?.options ?? []) {
-      cases.push({ id: format.id + '/' + option.value, format, parts: { ...parts, die: option.value }, kind: 'explicit-die', selectedDie: option.value, selectionLabel: option.label });
+      cases.push({ id: format.id + '/' + (option.value || 'by-serial-block'), format, parts: { ...parts, die: option.value }, kind: 'explicit-die', selectedDie: option.value, selectionLabel: option.label });
     }
   }
   const focusSpecs = [

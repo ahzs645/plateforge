@@ -26,7 +26,7 @@ const eu = (
 });
 
 // ── Germany ───────────────────────────────────────────────────────────────
-// District code (1–3) + 1–2 letters + 1–4 digits (no leading zero), 8 characters max.
+// District code (1–3) + 1–2 letters + 1–4 digits (no leading zero), at most 8 characters including E/H.
 const DE_DISTRICTS = ['B', 'M', 'HH', 'K', 'F', 'S', 'D', 'DO', 'E', 'HB', 'H', 'L', 'DD', 'N', 'KA', 'MA', 'HD', 'BN', 'MS', 'AC', 'WI', 'KI', 'LU', 'ROS', 'HRO', 'GÖ', 'FFB', 'STA', 'LB', 'ES'];
 const DE_LETTERS = 'ABCDEFGHIJKLMNOPRSTUVWXYZ';
 
@@ -45,15 +45,20 @@ const germany: PlateFormat = {
     const district = rng.pick(DE_DISTRICTS);
     const letterCount = rng.int(1, 2);
     const letters = Array.from({ length: letterCount }, () => rng.pick(DE_LETTERS)).join('');
-    const maxDigits = Math.min(4, 8 - district.length - letterCount);
+    const remaining = 8 - district.length - letterCount;
+    const maxDigits = Math.min(4, remaining);
     const n = rng.int(1, 10 ** rng.int(Math.max(1, maxDigits - 1), maxDigits) - 1);
-    return { district, letters, digits: `${n}`, suffix: rng.chance(0.08) ? 'E' : '' };
+    // Keep the seeded draw order. Reserve suffix space only when fitting generated digits.
+    const suffix = rng.chance(0.08) ? 'E' : '';
+    const digits = String(n).slice(0, remaining - suffix.length);
+    return { district, letters, digits, suffix };
   },
-  validate({ district = '', letters = '', digits = '' }) {
+  validate({ district = '', letters = '', digits = '', suffix = '' }) {
     if (!/^[A-ZÄÖÜ]{1,3}$/.test(district)) return 'District must be 1–3 letters';
     if (!/^[A-Z]{1,2}$/.test(letters)) return 'Letters must be 1–2 letters';
     if (!/^[1-9]\d{0,3}$/.test(digits)) return 'Digits must be 1–4 digits without a leading zero';
-    if ((district + letters + digits).length > 8) return 'German plates allow at most 8 characters';
+    if (suffix !== '' && suffix !== 'E' && suffix !== 'H') return 'Suffix must be E, H or blank';
+    if ((district + letters + digits + suffix).length > 8) return 'German plates allow at most 8 characters';
     return null;
   },
   text: (p) => `${p.district} ${p.letters} ${p.digits}${p.suffix ?? ''}`,

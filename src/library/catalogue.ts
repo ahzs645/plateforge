@@ -1,4 +1,4 @@
-import type { Region } from '../core/types';
+import type { PlateSpecimen, Region } from '../core/types';
 export interface ReferenceLink { url: string; label: string }
 export interface ReferenceImage extends ReferenceLink {
   thumbnailUrl: string;
@@ -81,6 +81,29 @@ export function editorsForPage(url: string, regions: Region[]) {
   return regions.flatMap((r) => r.formats.filter((f) => f.references?.some((s) => s.url === url))
     .map((f) => ({ regionId: r.id, formatId: f.id, label: `${r.name} · ${f.label}` })));
 }
+export interface SpecimenEditor {
+  regionId: string; formatId: string; label: string; specimen: PlateSpecimen;
+}
+
+// Image matches are independent of page citations. Retain all formats that use the
+// same photograph, including when another chapter republishes that image.
+export function imageKey(url: string): string {
+  try { return decodeURI(url); } catch { return url; }
+}
+export function editorsByImage(regions: Region[]) {
+  const matches = new Map<string, SpecimenEditor[]>();
+  for (const { id: regionId, formats } of regions) for (const format of formats) {
+    for (const specimen of format.specimens ?? []) {
+      if (!safeWebUrl(specimen.image)) continue;
+      const key = imageKey(specimen.image);
+      const group = matches.get(key) ?? [];
+      group.push({ regionId, formatId: format.id, label: format.label, specimen });
+      matches.set(key, group);
+    }
+  }
+  return matches;
+}
+
 export function pageSlice<T>(items: readonly T[], page: number, size = 24): T[] {
   if (!Number.isInteger(page) || page < 0 || !Number.isInteger(size) || size < 1) throw new RangeError('Invalid pagination.');
   return items.slice(page * size, (page + 1) * size);

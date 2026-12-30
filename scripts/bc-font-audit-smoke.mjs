@@ -48,12 +48,12 @@ function inspectSerial(svg) {
   }));
 }
 const cases = [
-  ...[1, 2, 3, 4].map(type => ({ format: '1985-flag', die: `bc-astro-${type}`, serial: 'LAA-067', unit: `research-bc-astro-${type}-` })),
-  { format: '1985-flag', die: 'bc-waldale', serial: 'KRL-067', unit: 'research-bc-waldale-trial-run-1998-1999' },
-  { format: '2001-flag', die: 'bc-astro-4', serial: '067-LAA', unit: 'research-bc-astro-4-' },
-  { format: '2001-flag', die: 'bc-waldale', serial: '067-SJF', unit: 'research-bc-waldale-passenger-' },
-  { format: '2025-flag', serial: 'A12-3UY', unit: 'research-bc-waldale-passenger-', fallback: 'UY' },
-  { format: '2025-flag', serial: 'A12-3UZ', unit: 'research-bc-waldale-passenger-', fallback: 'UZ' },
+  ...[1, 2, 3, 4].map(type => ({ format: '1985-flag', die: `bc-astro-${type}`, serial: 'LAA-067' })),
+  { format: '1985-flag', die: 'bc-waldale', serial: 'KRL-067' },
+  { format: '2001-flag', die: 'bc-astro-4', serial: '067-LAA' },
+  { format: '2001-flag', die: 'bc-waldale', serial: '067-SJF' },
+  { format: '2025-flag', serial: 'A12-3UY' },
+  { format: '2025-flag', serial: 'A12-3UZ', fallback: 'Z' },
 ];
 try {
   browser = await browserType.launch({ headless: true });
@@ -73,8 +73,8 @@ try {
     const svg = page.locator('.plate-preview svg');
     const glyphs = await svg.evaluate(inspectSerial);
     assert.equal(glyphs.map(g => g.character).join(''), item.serial.replace('-', ''));
-    assert(glyphs.some(g => g.unit), 'Expected observed research glyphs');
-    assert(glyphs.filter(g => g.unit).every(g => g.unit.startsWith(item.unit)), 'Selected family borrowed another family');
+    assert(glyphs.every(g => !g.unit), 'Research lettering replaced a photographed letter');
+    assert(glyphs.filter(g => !item.fallback?.includes(g.character)).every(g => g.provenance === 'profile-override'), 'A photographed letter was not used');
     if (item.die) assert(glyphs.every(g => g.die === item.die));
     for (const char of item.fallback ?? '') {
       const occurrences = glyphs.filter(g => g.character === char);
@@ -120,12 +120,15 @@ try {
     return { images };
   });
   await check('research toggle switches to production and back', async () => {
+    // The 1940 serial still takes its traced research figures; the flag plates no longer do.
+    await page.goto(`${base}#/ca-bc/1940`);
+    await page.locator('#field-serial').fill('67-890');
     const toggle = page.getByRole('checkbox', { name: 'Research lettering', exact: true });
     await toggle.uncheck();
     assert.equal(await page.locator('.plate-preview [data-research-unit]').count(), 0);
     await toggle.check();
     await page.locator('.plate-preview [data-research-unit]').first().waitFor();
-    assert.equal(await page.locator('#field-serial').inputValue(), 'A12-3UZ');
+    assert.equal(await page.locator('#field-serial').inputValue(), '67-890');
     assert.equal(await page.getByRole('link', { name: 'Review B.C. font families and glyph evidence' }).getAttribute('href'), '/plateforge/bc-font-audit/');
     return { serialPreserved: true };
   });

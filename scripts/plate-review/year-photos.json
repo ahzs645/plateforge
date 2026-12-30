@@ -1,0 +1,22 @@
+{
+  "bc-year-1964": {
+    "4": ["1964 base-year", "ham-radio-1964 year", "industrial-x-1964 year", "official-defence-1964 year", "sample-1964 base-year"],
+    "5": ["1965 base-year", "commercial-1965-decal year"],
+    "6": ["1964 base-year", "1965 base-year", "1967 base-year", "1967-overrun base-year", "commercial-1965-decal year", "ham-radio-1964 year", "industrial-x-1964 year", "official-defence-1964 year", "sample-1964 base-year"],
+    "7": ["1967 base-year", "1967-overrun base-year", "commercial-1965 year"],
+    "9": ["official-defence-comox year-left-1"]
+  },
+  "bc-year-1961": {"1": ["1961 base-year", "farm-truck-1961 year", "industrial-logging-1961 year"]},
+  "bc-year-1972": {"1": ["commercial-1972 century", "commercial-1973 century", "commercial-1973-no-dash century", "farm-tractor-1968 century", "industrial-sa-1973 century", "industrial-sa-1976 century", "trade-dealer-1976 century"]},
+  "legend-1955": {
+    "0": ["1960 base-year", "commercial-1960-cf year", "trade-dealer-1955 base-year"],
+    "2": ["1962 base-year", "1962-no-dash base-year", "carrier-prorate-1962 year", "carrier-reciprocity-1962 year-unit"],
+    "3": ["1963 base-year", "ham-radio-1963 year", "prototype-1964-colours base-year"],
+    "4": ["trailer-1949 year"]
+  },
+  "legend-1964": {
+    "2": ["commercial-1972 year", "farm-tractor-1968 year", "industrial-x-1972 year", "carrier-prorate-1972 year"],
+    "3": ["commercial-1973 year", "commercial-1973-no-dash year", "industrial-sa-1973 year", "carrier-reciprocity-1973 year"],
+    "4": ["farm-truck-1974 year", "farm-tractor-1974 year", "motorcycle-1974 year", "motorcycle-1974-prototype year"]
+  }
+}

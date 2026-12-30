@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>British Columbia plate comparisons</title>
+  <style>
+    * {box-sizing:border-box}
+    body {margin:0; color:#1c342e; background:#f6f4ef; font:16px system-ui,sans-serif}
+    main {max-width:1050px; margin:auto; padding:24px}
+    header {background:#183f38; color:white; padding:22px max(24px,calc((100% - 1000px)/2)); font:600 clamp(24px,4vw,38px) Georgia,serif}
+    label,figcaption {font-weight:600}
+    select,button {font:inherit; border:1px solid #899b91; border-radius:5px; padding:8px; background:white; color:inherit}
+    .choices,.photographs {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px}
+    .choices select {display:block; width:100%; margin:6px 0 15px}
+    .photographs {grid-template-columns:repeat(3,minmax(0,1fr))}
+    figure {margin:0}
+    figcaption {font-size:.9rem; margin-bottom:5px}
+    figure img {width:100%; height:clamp(120px,20vw,180px); object-fit:contain; background:#ecece4}
+    figure img:not([src]) {visibility:hidden}
+    .stage {max-width:700px; margin:20px auto}
+    #frame {position:relative; overflow:hidden; background:#ddd; margin:8px auto}
+    #frame img {position:absolute; inset:0; width:100%; height:100%}
+    .slider,nav {display:flex; gap:12px; align-items:center}
+    input {width:100%; accent-color:#265f53}
+    a {color:#1d5c4d; margin-right:20px}
+    p {line-height:1.5}
+    h1 {font:600 25px Georgia,serif}
+    nav {justify-content:space-between; margin:12px 0}
+    button:disabled {opacity:.4}
+    @media(max-width:600px) {
+      main {padding:14px}
+      .choices,.photographs {grid-template-columns:1fr; gap:8px}
+      figure img {height:150px}
+    }
+  </style>
+</head>
+<body>
+  <header>British Columbia plate comparisons</header>
+  <main>
+    <div class="choices">
+      <label>Plate family<select id="family"></select></label>
+      <label>Format<select id="format"></select></label>
+    </div>
+    <nav><button id="back">Previous</button><span id="position"></span><button id="forward">Next</button></nav>
+    <h1 id="heading"></h1>
+    <div class="photographs">
+      <figure><figcaption id="original-label">Original photograph</figcaption><img id="photo" alt="Original source photograph"></figure>
+      <figure id="rectified-panel"><figcaption>Rectified photograph</figcaption><img id="rectified" alt="Source photograph rectified to the catalogue proportions"></figure>
+      <figure><figcaption>PlateForge reconstruction</figcaption><img id="render" alt="PlateForge reconstruction"></figure>
+    </div>
+    <div id="overlay" class="stage">
+      <label for="opacity">Reconstruction opacity</label>
+      <div class="slider"><input id="opacity" type="range" min="0" max="100" value="50"><output id="value" for="opacity">50%</output></div>
+      <div id="frame"><img id="ref" alt=""><img id="model" alt="Reconstruction superimposed on the rectified photograph"></div>
+    </div>
+    <p id="limit"></p><p id="credit"></p>
+    <p><a id="chapter" target="_blank" rel="noreferrer">Source chapter</a><a id="original" target="_blank" rel="noreferrer">Open original photograph</a></p>
+  </main>
+  <script id="records" type="application/json"><!-- PLATE_RECORDS --></script>
+  <script>
+    const element = id => document.getElementById(id);
+    const rows = JSON.parse(element('records').textContent);
+    const family = element('family'), format = element('format'), opacity = element('opacity');
+    let current;
+    function options(select, items) {
+      select.replaceChildren(...items.map(([caption,id]) => new Option(caption,id)));
+    }
+    function image(id, data) {
+      if (data) element(id).src = 'data:image/jpeg;base64,' + data;
+      else element(id).removeAttribute('src');
+    }
+    function selectFamily(id) {
+      family.value = id;
+      options(format,rows.filter(r => r.family === id).map(r => [r.title,r.id]));
+    }
+    function blend() {
+      element('value').value = opacity.value + '%';
+      element('model').style.opacity = opacity.value / 100;
+    }
+    function show(index) {
+      current = index;
+      const row = rows[index];
+      const [original,rectified,render] = row.images;
+      if (family.value !== row.family || !format.length) selectFamily(row.family);
+      format.value = row.id;
+      element('position').textContent = (index+1) + ' of ' + rows.length;
+      element('back').disabled = index === 0;
+      element('forward').disabled = index === rows.length-1;
+      element('heading').textContent = [row.title,row.mark].filter(Boolean).join(' · ');
+      element('original-label').textContent = rectified ? 'Original · shell outline' : 'Original photograph';
+      image('photo',original);
+      image('rectified',rectified);
+      image('render',render);
+      element('rectified-panel').hidden = !rectified;
+      element('overlay').hidden = !rectified;
+      element('frame').style.aspectRatio = row.size.width + '/' + row.size.height;
+      element('frame').style.width = 'min(100%, ' + (55*row.size.width/row.size.height) + 'vh)';
+      image('ref',rectified);
+      image('model',rectified ? render : null);
+      element('limit').textContent = row.limit || (rectified
+        ? 'The outline marks the four estimated shell corners. Rectification uses the catalogue proportions.'
+        : 'The source does not establish a reliable four-corner registration.');
+      element('credit').textContent = row.credit || '';
+      element('original').hidden = !row.source;
+      if (row.source) element('original').href = row.source;
+      element('chapter').href = row.chapter;
+      opacity.value = 50;
+      blend();
+      history.replaceState(null,'','#' + encodeURIComponent(row.id));
+    }
+    options(family,Array.from(new Set(rows.map(r => r.family)), f => [f,f]));
+    family.onchange = () => { selectFamily(family.value); show(rows.findIndex(r => r.id === format.value)); };
+    format.onchange = () => show(rows.findIndex(r => r.id === format.value));
+    element('back').onclick = () => show(current-1);
+    element('forward').onclick = () => show(current+1);
+    opacity.oninput = blend;
+    const start = rows.findIndex(row => row.id === (decodeURIComponent(location.hash.slice(1)) || '2025-flag'));
+    show(Math.max(0,start));
+  </script>
+</body>
+</html>

@@ -39,7 +39,7 @@ describe('international directory', () => {
     expect(rows.filter(r => !r.count).map(r => r.key).sort()).toEqual(['BV', 'GS', 'HM', 'PN', 'TK']);
     expect(rows.filter(r => !r.count).every(r => r.coverageNote)).toBe(true);
     expect(rows.filter(r => r.count && r.coverageNote).map(r => r.key).sort()).toEqual(['AQ', 'IO', 'TF', 'UM']);
-    expect(rows.reduce((sum, r) => sum + r.count, 0)).toBe(1164);
+    expect(rows.reduce((sum, r) => sum + r.count, 0)).toBe(1244);
     const regions = rows.flatMap(r => r.editors);
     expect(new Set(regions.map(r => r.id)).size).toBe(regions.length);
     expect(REGIONS.filter(r => editorFormats(r).length && !regions.includes(r)).map(r => r.id)).toEqual([]);

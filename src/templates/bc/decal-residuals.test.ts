@@ -28,14 +28,14 @@ describe('Second-pass decal evidence corrections', () => {
     for (const year of ['2010', '2011', '2012', '2013', '2014', '2015', '2016']) {
       expect(radius(year)).toBe(0);
     }
-    expect(radius('2004')).toBe(8);
+    expect(radius('2004')).toBe(10);
     for (const year of ['2005', '2006', '2007', '2008', '2009']) {
-      expect(radius(year)).toBe(10);
+      expect(radius(year)).toBe(13);
     }
     expect(radius('2017', 'JUN')).toBe(0);
-    expect(radius('2017', 'JUL')).toBe(10);
-    expect(radius('2017', 'NOV')).toBe(10);
-    expect(radius('2018')).toBe(10);
+    expect(radius('2017', 'JUL')).toBe(12);
+    expect(radius('2017', 'NOV')).toBe(12);
+    expect(radius('2018')).toBe(12);
   });
 
   it('uses complete observed year strings naturally across all later month selections', () => {

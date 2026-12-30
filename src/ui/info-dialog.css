@@ -1,0 +1,12 @@
+.info-button { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
+.info-button:hover { color: var(--text); background: var(--surface-2); }
+.info-button:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+.info-dialog { width: min(560px, 100% - 24px); max-width: none; max-height: none; padding: 0; border: 0; border-radius: var(--radius); background: var(--surface); color: var(--text); box-shadow: var(--shadow-pop); }
+.info-dialog::backdrop { background: var(--overlay); }
+.info-dialog__panel { display: grid; grid-template-rows: auto minmax(0, 1fr); max-height: 85dvh; }
+.info-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--border); }
+.info-dialog h2 { margin: 0; font-size: 1.05rem; }
+.info-dialog__body { padding: 16px 20px 20px; overflow: auto; overscroll-behavior: contain; font-size: .95rem; line-height: 1.6; overflow-wrap: anywhere; }
+.info-dialog__body > :first-child { margin-top: 0; }
+.info-dialog__body > :last-child { margin-bottom: 0; }
+.info-dialog__body a { color: inherit; }
