@@ -60,7 +60,9 @@
 @media (max-width:820px) {
   .world-split { grid-template-columns:minmax(0,1fr); gap:14px; scroll-margin-top:70px; }
   .world-list { display:none; }
-  .world .world-compact { display:grid; }
+  /* WebKit counts long native option labels in the page width. Leave room for the focus ring. */
+  .world .world-compact { display:grid; overflow:clip; padding:4px; margin:-4px; }
+  .world-compact select { text-overflow:ellipsis; }
   .world-detail { padding:16px; }
   .world-actions { gap:8px; }
   .world-actions .btn { padding:8px 10px; }
