@@ -279,16 +279,16 @@ try{
    await app.getByRole('button',{name:'Save',exact:true}).click();const dl=app.waitForEvent('download');await app.getByRole('menuitem',{name:'Save SVG',exact:true}).click();const d=await dl;await d.delete();
    return {width:390,overflow:false};
  });
- await check('long country names fit the mobile directory',async()=>{
-   await app.setViewportSize({width:390,height:844});
-   const areas=['SH','GS'];
+ await check('long country and design names fit the mobile directory',async()=>{
+   const width=320,areas=['SH','GS','TF'];
+   await app.setViewportSize({width,height:740});
    for(const key of areas){
      await app.goto(`http://127.0.0.1:4173/plateforge/#/library/world/${key}`);
      await app.waitForFunction(code=>document.querySelector('.world-compact select')?.value===code,key);
      await app.evaluate(()=>document.fonts.ready);
      assert.ok(await app.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${key} overflows the mobile directory`);
    }
-   return {width:390,areas,overflow:false};
+   return {width,areas,overflow:false};
  });
  }
  await context.close();
