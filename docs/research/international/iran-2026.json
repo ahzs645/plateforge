@@ -1,0 +1,985 @@
+{
+  "reviewed": "2026-12-29",
+  "scope": "Selected 2026 free-zone and energy plates beyond the 2017, Mazandaran and Sarakhs references. Dates describe events, report dates or page updates as labelled. Plates in a line-up and close-ups can be repeated views. Only readable specimens and explicitly selected supporting views count. Boxes are approximate x, y, width, height in pixels from top left.",
+  "rights": "Research links and digests. No image redistribution licence assumed. Unreadable and incidental vehicles are excluded.",
+  "pages": {
+    "zsist1": {
+      "title": "نصب پلاک منطقه آزاد سیستان روی اولین سری خودرو های وارداتی این منطقه آزاد تجاری",
+      "credit": "Khodro Daily",
+      "url": "https://khodrodaily.ir/2026/03/18/40892/",
+      "published": "2026-03-18",
+      "sha256": "db6139b33980b1bc4dbad7625328fa52ab7682e5ecfa53f630f50291a4cd7d0f"
+    },
+    "zqsr5": {
+      "title": "آزادسازی تردد خودروهای منطقه آزاد قصرشیرین در کرمانشاه + رونمایی از پلاک ۸۸",
+      "credit": "Persian Khodro",
+      "url": "https://www.persiankhodro.com/news/150036/تردد-خودروهای-منطقه-آزاد-قصرشیرین-در-سراسر-کرمانشاه-آزاد-می-شود",
+      "published": "2026-06-11",
+      "sha256": "2f1fa74cb0e3fca17ad071ed829e6483a8e39ec0052ed3df085d6dab5bd9f269"
+    },
+    "zqsr9": {
+      "title": "صدور پلاک‌های اختصاصی زرد و قرمز در منطقه آزاد قصرشیرین - ایمنا",
+      "credit": "IMNA",
+      "url": "https://www.imna.ir/news/1025434/صدور-پلاک-های-اختصاصی-زرد-و-قرمز-در-منطقه-آزاد-قصرشیرین",
+      "published": "2026-12-06",
+      "sha256": "031fda462b8a90cc1c8a6fc73452628b0f42b78d208dae00e4b49b0cadb11b44"
+    },
+    "ika2-4": {
+      "title": "رونمایی از پلاک اختصاصی پایتخت؛ آغاز شماره‌گذاری خودرو در شهر فرودگاهی - تسنیم",
+      "credit": "Tasnim",
+      "url": "http://www.tasnimnews.ir/fa/news/1405/03/25/3618042/رونمایی-از-پلاک-اختصاصی-پایتخت-آغاز-شماره-گذاری-خودرو-در-شهر-فرودگاهی",
+      "published": "2026-06-15",
+      "sha256": "884c113046c14bb1f36f9fa6ad73d2a6b4961aee9f3716a167fad4b7ca4ceed9"
+    },
+    "ika-1": {
+      "title": "رونمایی از پلاك خودروهای منطقه آزاد شهر فرودگاهی امام خمینی(ره)",
+      "credit": "Imam Khomeini Airport City",
+      "url": "https://www.ikac.ir/en-US/Ikac-ict/5280/news/view/14595/86002/Staging/رونمایی-از-پلاك-خودروهای-منطقه-آزاد-شهر-فرودگاهی-امام-خمینی(ره)",
+      "published": "2026-06-16",
+      "sha256": "fe55d82fddf5c589813db4b53f93317abf92d6d32b4ac7b2235178ed99cf2ea0"
+    },
+    "xtraika-1": {
+      "title": "تکلیف پلاک منطقه آزاد فرودگاهی مشخص شد",
+      "credit": "IRIB via Bartarinha",
+      "url": "https://www.bartarinha.ir/بخش-اخبار-روز-20/1599077-تکلیف-پلاک-منطقه-آزاد-فرودگاهی-مشخص-شد",
+      "published": "2026-06-17",
+      "sha256": "84abad4ec97767c739a496dd073962c70eeeb96efc9cdb4d88bf00f3f0776e9a"
+    },
+    "ika-2": {
+      "title": "رونمایی از پلاک اختصاصی منطقه آزاد؛ تهران صاحب منطقه آزاد می‌شود - زومیت",
+      "credit": "Zoomit",
+      "url": "https://www.zoomit.ir/iran-news/461432-imam-khomeini-airport-free-zone-plate/",
+      "published": "2026-06-16",
+      "sha256": "bd4e3fdc6ffaef265e5b4530857e67621faa2b9740f4f9ea4eb505cec40b68aa"
+    },
+    "zbane8": {
+      "title": "شماره‌گذاری نخستین خودروهای منطقه آزاد تجاری بانه و مریوان - ایمنا",
+      "credit": "IMNA",
+      "url": "https://www.imna.ir/photo/984142/شماره-گذاری-اولین-خودروهای-منطقه-آزاد-تجاری-بانه-و-مریوان",
+      "published": "2026-06-30",
+      "sha256": "cedd694a05b5f0e3ea64c0cb845907797134a7017ce535f78e559f5b89a4e4ec"
+    },
+    "zmeh1": {
+      "title": "رونمایی از پلاک منطقه آزاد مهران؛ گام مهم در ساماندهی تردد خودروها | ماشین3",
+      "credit": "Mashin3",
+      "url": "https://www.mashin3.com/fa/news-view/39075/رونمایی-پلاک-منطقه-آزاد-مهران.html",
+      "published": "2026-07-19",
+      "sha256": "337911259d99e8731a5ea97fe90e7a84212223df8baaca7b8efc619392689cd0"
+    },
+    "zmeh8": {
+      "title": "پلاک‌گذاری خودرو‌های منطقه آزاد مهران آغاز شد | شهرآرانیوز",
+      "credit": "Shahrara News",
+      "url": "https://shahraranews.ir/fa/news/462613/پلاک-گذاری-خودرو-های-منطقه-آزاد-مهران-آغاز-شد",
+      "published": "2026-11-26",
+      "sha256": "67deac54f1274d23dc2efe945171b7507f48df3d2af3191aa39da47a734999ed"
+    },
+    "zbus8": {
+      "title": "رونمایی از پلاک منطقه آزاد بوشهر؛ شماره‌گذاری خودروهای زیر ۵ سال در دستور پیگیری",
+      "credit": "Mashin3",
+      "url": "https://www.mashin3.com/news/رونمایی-پلاک-منطقه-آزاد-بوشهر",
+      "published": "2026-10-14",
+      "sha256": "1d6f6c8cdfdd36c34d1e4457f4fd366a477b520431c93dad416b822a69bdc90d"
+    },
+    "zbus7": {
+      "title": "پلاک منطقه آزاد بوشهر بالاخره رونمایی شد؛ چه خودروهایی وارد بوشهر می‌شوند؟",
+      "credit": "Persian Khodro",
+      "url": "https://www.persiankhodro.com/news/151122/پلاک-منطقه-آزاد-بوشهر-بالاخره-رونمایی-شد-چه-خودروهایی-وارد-بوشهر",
+      "published": "2026-10-14",
+      "sha256": "083cd10a6e1bcd0eee42e70b360d85e62edb4fc911b9098574bd3ce933b46db1"
+    },
+    "xtraard-6": {
+      "title": "فراخوان خودرو - سازمان منطقه آزاد تجاری صنعتی اردبیل-بیله سوار",
+      "credit": "Ardabil–Bileh Savar Free Zone Authority",
+      "url": "https://ard-ftz.ir/فراخوان-خودرو/",
+      "published": "2026-10-17 (page revision)",
+      "sha256": "f137fb2be3c713c1f21fc63ceff5e631e684b723ebd8d7dc3fe6763b088a0f8a"
+    },
+    "zard5": {
+      "title": "نخستین پلاک خودروهای وارداتی منطقه آزاد تجاری اردبیل – بیله سوار رونمایی شد | پایگاه خبری تحلیلی فریاد ارس",
+      "credit": "Faryad-e Aras",
+      "url": "https://faryadearas.ir/اولین-پلاک-خودروهای-وارداتی-منطقه-آزا/",
+      "published": "1404 SH (event year in text)",
+      "sha256": "0c1fbaf2ca4a7b70d5029e47f36dd5e598b9bd1dbf739c9aa5b446e2d6a6c1ec"
+    },
+    "xtrain-1": {
+      "title": "نماینده وزیر و مدیرکل اقتصاد و دارایی گلستان: پلاک ‌های اختصاصی ۶۱، ۶۲ و ۶۳ برای تسهیل تردد خودروها در منطقه آزاد اینچه ‌برون ",
+      "credit": "Iranian Ministry of Economic Affairs and Finance",
+      "url": "https://www.mefa.ir/news/644838/نماینده-وزیر-و-مدیرکل-اقتصاد-و-دارایی-گلستان-پلاک-های-اختصاصی",
+      "published": "2025-10-18",
+      "sha256": "6ec645bd4266c0d925de64264ee0ed37f4fa071a1f12fb0101116a992294e516"
+    },
+    "zinche1": {
+      "title": "اختصاص پلاک‌های ۶۱ تا ۶۳ به منطقه آزاد اینچه‌برون/ حرکت مهمی در رونق تجارت مرزی استان گلستان - خبرگزاری میراث آریا",
+      "credit": "Cultural Heritage News Agency",
+      "url": "https://www.chtn.ir/news/1404072602453/اختصاص-پلاک-های-۶۱-تا-۶۳-به-منطقه-آزاد-اینچه-برون-حرکت-مهمی",
+      "published": "2025-10-18",
+      "sha256": "959777d81b5ce51b993d44d1aa63a177757d25731871df4693b347ee24d78d93"
+    },
+    "ev1-1": {
+      "title": "رونمایی از پلاک جدید خودروهای هیبریدی و برقی با حضور محصولات نبکا",
+      "credit": "Asbe Bokhar",
+      "url": "https://asbe-bokhar.com/article/news/unveiling-of-new-license-plates-for-hybrid-and-electric-vehicles/",
+      "published": "2026-02-03",
+      "sha256": "57b3f63d4bde4a25fa1ab33ed4b83a9a8ac13274018c0fcff923d2d2c618ab9a"
+    },
+    "ev0-0": {
+      "title": "رونمایی از پلاک اختصاصی خودروهای برقی و هیبریدی",
+      "credit": "Khodro45",
+      "url": "https://khodro45.com/mag/avn-electric-hybrid-plate-1404-11-14/",
+      "published": "2026-02-03",
+      "sha256": "21f1c4689ff377c1661c019aa91f739ece37d10c35f7ce741641571957673cf4"
+    },
+    "ev0-1": {
+      "title": "پلاک خاص برای خودروهای هیبریدی و برقی | باما",
+      "credit": "Bama",
+      "url": "https://bama.ir/news/27577/پلاک-خاص-برای-خودروهای-هیبریدی-و-برقی",
+      "published": "February 2026",
+      "sha256": "5a3a794396833b3d11a54b72df153d0348696a1818c43a7714eb52f0581eaa07"
+    },
+    "ev0-4": {
+      "title": "رونمایی از پلاک اختصاصی خودروهای برقی و هیبریدی در ایران",
+      "credit": "Khodrobank",
+      "url": "https://www.khodrobank.com/reviews/41608/رونمایی-از-پلاک-اختصاصی-خودروهای-برقی-و-هیبریدی-در-ایران",
+      "published": "February 2026",
+      "sha256": "6a28dd66681f6e3f58090ef156f60519adb3318d20f1f674670919613e7220b9"
+    },
+    "ev1-3": {
+      "title": "رونمایی رسمی از پلاک‌های جدید خودروهای هیبریدی و برقی در ایران | خودرو",
+      "credit": "Car.ir",
+      "url": "https://car.ir/news/31453-unveiling-of-hybrid-car-license-plates",
+      "published": "February 2026",
+      "sha256": "560485d09fe177b21b88f8adc37095881fec738e9ad8ea068393e93af30d5a7c"
+    },
+    "ev2-0": {
+      "title": "Tehran's New Green and Blue Licence Plates Explained",
+      "credit": "Living in Tehran",
+      "url": "https://livingintehran.com/2026/02/04/what-those-new-green-and-blue-license-plates-mean-for-tehrans-roads/",
+      "published": "2026-02-04",
+      "sha256": "48bb07a5f9970e4c1f8838d03e8e29bfd3618e8cfdb7bc7f72afe1b2d2008987"
+    }
+  },
+  "photos": {
+    "zsist1-0": {
+      "page": "zsist1",
+      "credit": "Khodro Daily",
+      "url": "https://khodrodaily.ir/wp-content/uploads/2026/03/Sistan-Import-Cars.webp",
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "5088bc723e4d8410d299765c298f3ebcd745785d9ee9ccfb97d95572e1873475",
+      "role": "installation",
+      "caption": "White plate on the first group of imports. The installer partly covers the upper left corner."
+    },
+    "zqsr5-2": {
+      "page": "zqsr5",
+      "credit": "Persian Khodro",
+      "url": "https://media.persiankhodro.com/d/2026/06/11/4/212774.jpg?ts=1781181585000",
+      "size": [
+        990,
+        660
+      ],
+      "sha256": "dad62d464a738e24c60d6cd4e61d9ad65da11cb74f44fb751df2e73e7a6ef0e4",
+      "role": "display",
+      "caption": "Hand-held example during the opening. Left strip partly covered."
+    },
+    "zqsr5-0": {
+      "page": "zqsr5",
+      "credit": "Persian Khodro",
+      "url": "https://media.persiankhodro.com/d/2026/06/11/4/212775.jpg?ts=1781181587000",
+      "size": [
+        990,
+        660
+      ],
+      "sha256": "d7460db7639f36c1476269ab6fa3d2fbe107c7029f53ca8bf368156ba352cff0",
+      "role": "installation",
+      "caption": "Same registration held against the front of a car. Hand across lower part."
+    },
+    "zqsr9-0": {
+      "page": "zqsr9",
+      "credit": "IMNA",
+      "url": "https://media.imna.ir/d/2026/12/06/4/2501781.jpg?ts=1796538193000",
+      "size": [
+        1280,
+        853
+      ],
+      "sha256": "8486871f7b53d26fe0ab2ab8532e595557951b44e029ea8fba2d242cd4b8370a",
+      "role": "illustration",
+      "caption": "Two panels. Article quotes the zone director about public and government classifications. Exact figures come from the illustration."
+    },
+    "ika2-4": {
+      "page": "ika2-4",
+      "credit": "Tasnim",
+      "url": "https://newsmedia.tasnimmedia.com/Tasnim/Uploaded/Image/1405/03/25/140503251630433037100944.jpg",
+      "size": [
+        800,
+        557
+      ],
+      "sha256": "47f1ff3f16eab784521aaa181e58e8c427df460de545e267482cded70d7a231a",
+      "role": "display",
+      "caption": "Unveiling event with warm lighting. Flag strip reads IKAC.F.Z."
+    },
+    "ika-2": {
+      "page": "ika-2",
+      "credit": "Amin Jalali, IRNA Images via Zoomit",
+      "url": "https://api2.zoomit.ir/media/172929346-6a312db4ba65f255ec2e1f71?w=1920&q=75",
+      "size": [
+        1280,
+        853
+      ],
+      "sha256": "f78ac6fb8c56ed2526bda1e30a3ee13d52f5895d898de4a1ead8af2154d93246",
+      "role": "display",
+      "caption": "Yellow plate held before a bus. Hand obscures part of the lower strip."
+    },
+    "zbane8-g15": {
+      "page": "zbane8",
+      "credit": "J. Dasar, IMNA",
+      "url": "https://media.imna.ir/d/2026/06/30/3/2423716.jpg?ts=1782799549000",
+      "size": [
+        720,
+        514
+      ],
+      "sha256": "5013ff4345e8822a901f7569f320da4437e579659606f392b37e46d6b37e31a6",
+      "role": "installation",
+      "caption": "White example in front grille."
+    },
+    "zbane8-g17": {
+      "page": "zbane8",
+      "credit": "J. Dasar, IMNA",
+      "url": "https://media.imna.ir/d/2026/06/30/3/2423717.jpg?ts=1782799559000",
+      "size": [
+        720,
+        480
+      ],
+      "sha256": "608d7abdcdca820328838b63393ede56b0991e70b7973e51e477bbfac617f2fa",
+      "role": "installation",
+      "caption": "Amber plate in front grille."
+    },
+    "zbane8-0": {
+      "page": "zbane8",
+      "credit": "J. Dasar, IMNA",
+      "url": "https://media.imna.ir/d/2026/06/30/4/2423699.jpg?ts=1782799391000",
+      "size": [
+        1280,
+        853
+      ],
+      "sha256": "579135b19ea29445c8e31991c6d8c843baa350991199cd159cfc63ff6d922ac9",
+      "role": "display",
+      "caption": "Foreground red example and a stack with several partially visible plates. The lead image matches the gallery view."
+    },
+    "zbane8-g13": {
+      "page": "zbane8",
+      "credit": "J. Dasar, IMNA",
+      "url": "https://media.imna.ir/d/2026/06/30/3/2423699.jpg?ts=1782799391000",
+      "size": [
+        720,
+        480
+      ],
+      "sha256": "bd78b7bab5abd6e4653ba7ffe5ef21973fffa43b3f996a3115521299cfa91c96",
+      "role": "display",
+      "caption": "Second resolution of the same scene."
+    },
+    "zbane8-g5": {
+      "page": "zbane8",
+      "credit": "J. Dasar, IMNA",
+      "url": "https://media.imna.ir/d/2026/06/30/3/2423706.jpg?ts=1782799463000",
+      "size": [
+        720,
+        480
+      ],
+      "sha256": "54d3e8b889e732242d8223e01dc8b601dcbffec1b7c72844b0c6ef36771ef638",
+      "role": "display",
+      "caption": "Signing board with three small plate diagrams."
+    },
+    "zmeh1-0": {
+      "page": "zmeh1",
+      "credit": "Mashin3",
+      "url": "https://file.mashin3.com/Uploads/news/1405/4/160.jpg",
+      "size": [
+        660,
+        371
+      ],
+      "sha256": "739c56f6cf2f0e48782ce61632769fb08ac277feb8d3bcc5a3c0af4c97cebc24",
+      "role": "illustration",
+      "caption": "Three illustrated plates in an announcement of a future unveiling."
+    },
+    "zmeh8-0": {
+      "page": "zmeh8",
+      "credit": "Shahrara News",
+      "url": "https://shahraranews.ir/media/68fcfc57ZTp3ZWJwfGY6MzY5NDEwNy5qcGd8ZnVpOjMxNDE0Mzh8bDpmYXx2OjE.webp",
+      "size": [
+        1020,
+        637
+      ],
+      "sha256": "10bc2096f3f1a97267b394a8117c43c9c41b55b950f1c21490f0b31e020a395d",
+      "role": "display",
+      "caption": "November unveiling. A white 17 plate in front of a display which repeats 17 and shows a partly hidden yellow panel."
+    },
+    "zbus8-0": {
+      "page": "zbus8",
+      "credit": "Mashin3 montage with IRNA material",
+      "url": "https://file.mashin3.com/uploads/news/1405/7/192.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "sha256": "9070c9549af449b930356af79cfcc469d517371d1ac8ae415197027403ee9d80",
+      "role": "installation",
+      "caption": "Composite. Three close-ups down the left side. Ceremonial board and vehicles at right. IRNA watermark on a close-up."
+    },
+    "zbus7-0": {
+      "page": "zbus7",
+      "credit": "Persian Khodro",
+      "url": "https://media.persiankhodro.com/d/2026/10/14/4/215183.jpg?ts=1791972236000",
+      "size": [
+        1264,
+        848
+      ],
+      "sha256": "308e8a77ea4100a1332d327cab6d3aa98fa7232029ca96ef38d5a575d89d74a4",
+      "role": "installation",
+      "caption": "The vehicle line-up shows the same three plate colours."
+    },
+    "xtraard-6-0": {
+      "page": "xtraard-6",
+      "credit": "Ardabil–Bileh Savar Free Zone Authority",
+      "url": "https://ard-ftz.ir/wp-content/uploads/2026/10/3687359051663220483_356117839561358-9.jpg",
+      "size": [
+        1060,
+        1500
+      ],
+      "sha256": "f562940acaa5f5aa2f621f7d04c0724fda961d88496dace41347e46262148a33",
+      "role": "illustration",
+      "caption": "Official notice. Upper, middle and lower plates are individually transcribed. Page created in February and updated in October 2026. Image URL includes 2026/10. Neither proves the issue date."
+    },
+    "ev1-1-5": {
+      "page": "ev1-1",
+      "credit": "Asbe Bokhar",
+      "url": "https://asbe-bokhar.com/wp-content/uploads/2026/02/NEBKA-EV-HYBRID-NUMBERING-PLATE-4.jpg",
+      "size": [
+        1200,
+        675
+      ],
+      "sha256": "28f243f7e2fd5687207d81d9cd8e2ee524dbb1221f41389d4193f2bdf60da67a",
+      "role": "installed launch plate",
+      "caption": "Hybrid in blue."
+    },
+    "ev1-1-6": {
+      "page": "ev1-1",
+      "credit": "Asbe Bokhar",
+      "url": "https://asbe-bokhar.com/wp-content/uploads/2026/02/NEBKA-EV-HYBRID-NUMBERING-PLATE-5.jpg",
+      "size": [
+        1200,
+        675
+      ],
+      "sha256": "6a83f2eea4ae133d9254bf3a95c419d1aa3f73b2be22d961e5938f030432ab90",
+      "role": "installed launch plate",
+      "caption": "Electric in green."
+    },
+    "ev1-1-7": {
+      "page": "ev1-1",
+      "credit": "Asbe Bokhar",
+      "url": "https://asbe-bokhar.com/wp-content/uploads/2026/02/NEBKA-EV-HYBRID-NUMBERING-PLATE-1.jpg",
+      "size": [
+        1200,
+        675
+      ],
+      "sha256": "9d8517a384156204407beaf83991380a78e56726441b40214f6222023f2b66c5",
+      "role": "installed launch plate",
+      "caption": "Hybrid in blue."
+    },
+    "ev1-1-8": {
+      "page": "ev1-1",
+      "credit": "Asbe Bokhar",
+      "url": "https://asbe-bokhar.com/wp-content/uploads/2026/02/NEBKA-EV-HYBRID-NUMBERING-PLATE-2.jpg",
+      "size": [
+        1200,
+        675
+      ],
+      "sha256": "6b50cacd736105b2f56da81fe1b5452dfb66e54aafb6fb1484fda2a021cda669",
+      "role": "installed launch plate",
+      "caption": "Electric in green."
+    },
+    "ev1-1-9": {
+      "page": "ev1-1",
+      "credit": "Asbe Bokhar",
+      "url": "https://asbe-bokhar.com/wp-content/uploads/2026/02/NEBKA-EV-HYBRID-NUMBERING-PLATE-3.jpg",
+      "size": [
+        1200,
+        675
+      ],
+      "sha256": "73739d0f33a353080fefc7c2ad89c17396a440ffaf6d493c5a8c514e5b6d6fce",
+      "role": "installed launch plate",
+      "caption": "Hybrid in blue."
+    },
+    "ev1-1-10": {
+      "page": "ev1-1",
+      "credit": "Asbe Bokhar",
+      "url": "https://asbe-bokhar.com/wp-content/uploads/2026/02/NEBKA-EV-HYBRID-NUMBERING-PLATE-6.jpg",
+      "size": [
+        1200,
+        675
+      ],
+      "sha256": "c61eb9c583aa924c1691293d7ce39937842a050e314fcd96341c2466f5a36f09",
+      "role": "installed launch plate",
+      "caption": "Electric in green."
+    },
+    "ev0-0": {
+      "page": "ev0-0",
+      "credit": "Khodro45",
+      "url": "https://mediablog.khodro45.com/image/2026/02/ev-hev-plate-iran.webp",
+      "size": [
+        800,
+        451
+      ],
+      "sha256": "ee775bd515fe3c18a6b7e18c7c56a2610d5f382a36b16fec42c3860e7fdd416a",
+      "role": "fitting photograph",
+      "caption": "Fitting of the green plate, repeated view. The installer partly hides the serial."
+    },
+    "ev0-1": {
+      "page": "ev0-1",
+      "credit": "Bama",
+      "url": "https://cdn-sth1.bama.ir/uploads/BamaImages/News/8efad0eb-a0de-4fc3-90c9-10b817935221/article_639057163847270957.jpg?x-img=v1/format,type_webp/autorotate/resize,w_960,h_542?width=984",
+      "size": [
+        960,
+        540
+      ],
+      "sha256": "cde3f2ef562bd5d30a8b7940e013c291d3155062bef2aa7b63707a1061de44b1",
+      "role": "fitting photograph",
+      "caption": "Fitting of the green plate, repeated view. The installer partly hides the serial."
+    },
+    "ev0-4": {
+      "page": "ev0-4",
+      "credit": "Khodrobank",
+      "url": "https://cdn.khodrobank.com/Reviews/thumbnail_31211_3.jpg",
+      "size": [
+        180,
+        120
+      ],
+      "sha256": "ff97a94018ae8ca2a8dc0065f58c64e5d92c169aaaaf7c0af9190233bc5d3dd1",
+      "role": "fitting photograph",
+      "caption": "Fitting of the green plate, repeated view. The installer partly hides the serial."
+    },
+    "ev1-1": {
+      "page": "ev1-1",
+      "credit": "Asbe Bokhar",
+      "url": "https://asbe-bokhar.com/wp-content/uploads/2026/02/unveiling-of-new-license-plates-for-hybrid-and-electric-vehicles-.jpg",
+      "size": [
+        1200,
+        675
+      ],
+      "sha256": "ec879f53a9426f44dc38cc55b8d45ed0f214ab4264a51d1241123e19c9b0d1dd",
+      "role": "fitting photograph",
+      "caption": "Fitting of the green plate, repeated view. The installer partly hides the serial."
+    },
+    "ev1-3": {
+      "page": "ev1-3",
+      "credit": "Car.ir",
+      "url": "https://cdn2.car.ir/uploads/files/2026/02/03/thOmrL3gbk1UaZd6zTiq9SXHRtl6WhKhdT98jEx0.webp",
+      "size": [
+        1200,
+        675
+      ],
+      "sha256": "c182e7a21e248973d14405f6656654333e5cc12936d1e7fe7f4bbef46eadb1ca",
+      "role": "fitting photograph",
+      "caption": "Fitting of the green plate, repeated view. The installer partly hides the serial."
+    },
+    "ev1-3-6": {
+      "page": "ev1-3",
+      "credit": "Car.ir",
+      "url": "https://cdn2.car.ir/uploads/files/2026/02/03/thOmrL3gbk1UaZd6zTiq9SXHRtl6WhKhdT98jEx0--650x.webp",
+      "size": [
+        650,
+        365
+      ],
+      "sha256": "1d7c4a8e88a90193440f05a65e74fb1cc466bac7a283e3a36ce7e603725c975c",
+      "role": "fitting photograph",
+      "caption": "Fitting of the green plate, repeated view. The installer partly hides the serial."
+    },
+    "ev2-0": {
+      "page": "ev2-0",
+      "credit": "Living in Tehran",
+      "url": "https://livingintehran.com/wp-content/uploads/2026/02/172693451.png",
+      "size": [
+        1280,
+        960
+      ],
+      "sha256": "c7cfa3b69313ee7df485af6a136c173fe00671f8f425860fef2a51a3a31697c5",
+      "role": "fitting photograph",
+      "caption": "Fitting of the green plate, repeated view. The installer partly hides the serial."
+    }
+  },
+  "occurrences": [
+    {
+      "image": "zsist1-0",
+      "zone": "sistan",
+      "vehicleClass": "private",
+      "reading": "11316 | 71",
+      "detail": "Both rows on the fitted example read 11316 | 71. The small circular mark in the strip is approximate.",
+      "box": [
+        535,
+        584,
+        230,
+        102
+      ],
+      "format": "free-zone-2026-sistan"
+    },
+    {
+      "image": "zqsr5-2",
+      "zone": "qasr",
+      "vehicleClass": "private",
+      "reading": "11123 | 88",
+      "detail": "The report names 88. Photographs show the white 11123 plate by itself and during fitting.",
+      "box": [
+        344,
+        426,
+        398,
+        188
+      ],
+      "format": "free-zone-2026-qasr"
+    },
+    {
+      "image": "zqsr5-0",
+      "zone": "qasr",
+      "vehicleClass": "private",
+      "reading": "11123 | 88",
+      "detail": "Upper group readable. No separate registration inferred.",
+      "related": "zqsr5-2",
+      "format": "free-zone-2026-qasr"
+    },
+    {
+      "image": "zqsr9-0",
+      "zone": "qasr",
+      "vehicleClass": "public",
+      "reading": "11122 | 89",
+      "detail": "IMNA reports yellow plates for taxis and public transport. Its illustration shows 89. A fitted example is still needed.",
+      "box": [
+        57,
+        6,
+        1125,
+        401
+      ],
+      "format": "free-zone-2026-qasr-public"
+    },
+    {
+      "image": "zqsr9-0",
+      "zone": "qasr",
+      "vehicleClass": "government",
+      "reading": "11139 | 91",
+      "detail": "IMNA reports red government plates. Its illustration shows 91. The jump from 89 is preserved. No code 90 is inferred.",
+      "box": [
+        57,
+        446,
+        1125,
+        428
+      ],
+      "format": "free-zone-2026-qasr-government"
+    },
+    {
+      "image": "ika2-4",
+      "zone": "airport",
+      "vehicleClass": "display",
+      "reading": "11122 | 10",
+      "detail": "The backlit launch display has 10 in both rows. The airport confirms the unveiling. The Tehran governor later limited the permit to public fleets. The editor uses a neutral ground for the illuminated display and makes no private assignment.",
+      "box": [
+        385,
+        250,
+        160,
+        88
+      ],
+      "format": "free-zone-2026-airport"
+    },
+    {
+      "image": "ika-2",
+      "zone": "airport",
+      "vehicleClass": "public",
+      "reading": "11123 | 20",
+      "detail": "Yellow sample beside a bus. The orb and horizontal lines resemble the airport display. The hand hides most of the zone name. Attribution to this zone and use is provisional.",
+      "box": [
+        442,
+        639,
+        382,
+        183
+      ],
+      "format": "free-zone-2026-airport-public"
+    },
+    {
+      "image": "zbane8-g15",
+      "zone": "baneh",
+      "vehicleClass": "private",
+      "reading": "11134 | 51",
+      "detail": "White field with code 51. A separate diagram at the signing shows 11122. The small zone abbreviation is approximated as BAM.F.Z.",
+      "box": [
+        270,
+        340,
+        185,
+        80
+      ],
+      "format": "free-zone-2026-baneh"
+    },
+    {
+      "image": "zbane8-g17",
+      "zone": "baneh",
+      "vehicleClass": "public",
+      "reading": "11125 | 52",
+      "detail": "Orange-yellow plate with code 52 on the demonstration vehicle. Public use is inferred from the colour.",
+      "box": [
+        348,
+        309,
+        167,
+        90
+      ],
+      "format": "free-zone-2026-baneh-public"
+    },
+    {
+      "image": "zbane8-0",
+      "zone": "baneh",
+      "vehicleClass": "government",
+      "reading": "11126 | 53",
+      "detail": "White characters on red in the foreground of the stack. Government use is inferred from the colour.",
+      "box": [
+        0,
+        380,
+        1280,
+        414
+      ],
+      "format": "free-zone-2026-baneh-government"
+    },
+    {
+      "image": "zbane8-g13",
+      "zone": "baneh",
+      "vehicleClass": "government",
+      "reading": "11126 | 53",
+      "detail": "Repeated foreground specimen.",
+      "related": "zbane8-0",
+      "format": "free-zone-2026-baneh-government"
+    },
+    {
+      "image": "zbane8-g5",
+      "zone": "baneh",
+      "vehicleClass": "private",
+      "reading": "11122 | 51",
+      "detail": "Printed display. Two more classes partly covered.",
+      "format": "free-zone-2026-baneh"
+    },
+    {
+      "image": "zmeh8-0",
+      "zone": "mehran",
+      "vehicleClass": "private",
+      "reading": "11122 | 17",
+      "detail": "The white display and separate board both show 17. A July diagram predates the photographed unveiling.",
+      "box": [
+        350,
+        322,
+        280,
+        126
+      ],
+      "format": "free-zone-2026-mehran"
+    },
+    {
+      "image": "zmeh8-0",
+      "zone": "mehran",
+      "vehicleClass": "private",
+      "reading": "11122 | 17",
+      "detail": "Background panel, lower-right corner hidden.",
+      "box": [
+        318,
+        180,
+        305,
+        107
+      ],
+      "related": "zmeh8-0 foreground",
+      "format": "free-zone-2026-mehran"
+    },
+    {
+      "image": "zmeh1-0",
+      "zone": "mehran",
+      "vehicleClass": "private",
+      "reading": "11122 | 17",
+      "detail": "Earlier diagram top row.",
+      "box": [
+        120,
+        3,
+        540,
+        124
+      ],
+      "format": "free-zone-2026-mehran"
+    },
+    {
+      "image": "zmeh1-0",
+      "zone": "mehran",
+      "vehicleClass": "public",
+      "reading": "11122 | 18",
+      "detail": "The announcement graphic shows a yellow 18. A yellow panel is visible in November but the code is hidden.",
+      "box": [
+        120,
+        126,
+        540,
+        123
+      ],
+      "format": "free-zone-2026-mehran-public"
+    },
+    {
+      "image": "zmeh1-0",
+      "zone": "mehran",
+      "vehicleClass": "government",
+      "reading": "11122 | 19",
+      "detail": "The red 19 comes from the announcement graphic. Its classification follows the colour convention. No fitted plate in this source.",
+      "box": [
+        120,
+        250,
+        540,
+        121
+      ],
+      "format": "free-zone-2026-mehran-government"
+    },
+    {
+      "image": "zbus8-0",
+      "zone": "bushehr",
+      "vehicleClass": "private",
+      "reading": "11122 | 25",
+      "detail": "White plate on the car at left. The display board also shows 11123 | 25.",
+      "box": [
+        0,
+        50,
+        247,
+        108
+      ],
+      "format": "free-zone-2026-bushehr"
+    },
+    {
+      "image": "zbus7-0",
+      "zone": "bushehr",
+      "vehicleClass": "private",
+      "reading": "11122 | 25",
+      "detail": "Repeated view of mounted plate.",
+      "related": "zbus8-0 left column"
+    },
+    {
+      "image": "zbus8-0",
+      "zone": "bushehr",
+      "vehicleClass": "private",
+      "reading": "11123 | 25",
+      "detail": "Display on easel, below the commemorative panel. More miniature panels repeat the colours."
+    },
+    {
+      "image": "zbus8-0",
+      "zone": "bushehr",
+      "vehicleClass": "public",
+      "reading": "11122 | 26",
+      "detail": "The yellow plate sits on a minibus. The report distinguishes public from private and government classes.",
+      "box": [
+        29,
+        245,
+        229,
+        100
+      ],
+      "format": "free-zone-2026-bushehr-public"
+    },
+    {
+      "image": "zbus7-0",
+      "zone": "bushehr",
+      "vehicleClass": "public",
+      "reading": "11122 | 26",
+      "detail": "Repeated view of mounted plate.",
+      "related": "zbus8-0 left column"
+    },
+    {
+      "image": "zbus8-0",
+      "zone": "bushehr",
+      "vehicleClass": "public",
+      "reading": "11122 | 26",
+      "detail": "Display on easel, below the commemorative panel. More miniature panels repeat the colours.",
+      "related": "same reading as mounted plate"
+    },
+    {
+      "image": "zbus8-0",
+      "zone": "bushehr",
+      "vehicleClass": "government",
+      "reading": "11122 | 27",
+      "detail": "White characters on red, seen on the ambulance. The legend and the internal rules are white.",
+      "box": [
+        32,
+        435,
+        234,
+        108
+      ],
+      "format": "free-zone-2026-bushehr-government"
+    },
+    {
+      "image": "zbus7-0",
+      "zone": "bushehr",
+      "vehicleClass": "government",
+      "reading": "obscured | unclear",
+      "detail": "Line-up. The red plate is too small here to verify all characters.",
+      "related": "zbus8-0 left column"
+    },
+    {
+      "image": "zbus8-0",
+      "zone": "bushehr",
+      "vehicleClass": "government",
+      "reading": "11122 | 27",
+      "detail": "Display on easel, below the commemorative panel. More miniature panels repeat the colours.",
+      "related": "same reading as mounted plate"
+    },
+    {
+      "image": "xtraard-6-0",
+      "zone": "ardabil",
+      "vehicleClass": "private",
+      "reading": "11122 | 92",
+      "detail": "White 92 at the bottom of the authority poster. The diagram and local class report agree. The event day in the latter conflicts with the named weekday.",
+      "box": [
+        230,
+        645,
+        190,
+        82
+      ],
+      "format": "free-zone-2026-ardabil"
+    },
+    {
+      "image": "xtraard-6-0",
+      "zone": "ardabil",
+      "vehicleClass": "public",
+      "reading": "11122 | 93",
+      "detail": "The authority poster shows yellow. The local report describes orange. Both associate 93 with the middle design.",
+      "box": [
+        201,
+        580,
+        190,
+        83
+      ],
+      "format": "free-zone-2026-ardabil-public"
+    },
+    {
+      "image": "xtraard-6-0",
+      "zone": "ardabil",
+      "vehicleClass": "government",
+      "reading": "11122 | 94",
+      "detail": "White lettering on red in the top diagram. The authority uses 94 and local reporting identifies the class as government.",
+      "box": [
+        165,
+        507,
+        190,
+        82
+      ],
+      "format": "free-zone-2026-ardabil-government"
+    },
+    {
+      "image": "ev1-1-5",
+      "vehicleClass": "hybrid",
+      "reading": "54 ی (H) 111 | 70",
+      "detail": "E and H appear above the Persian letter. Main group with three digits after the letter, separate country and code cell.",
+      "format": "national-hybrid"
+    },
+    {
+      "image": "ev1-1-6",
+      "vehicleClass": "electric",
+      "reading": "56 ی (E) 999 | 11",
+      "detail": "E and H appear above the Persian letter. Main group with three digits after the letter, separate country and code cell.",
+      "format": "national-electric"
+    },
+    {
+      "image": "ev1-1-7",
+      "vehicleClass": "hybrid",
+      "reading": "54 ی (H) 111 | 70",
+      "detail": "E and H appear above the Persian letter. Main group with three digits after the letter, separate country and code cell.",
+      "format": "national-hybrid",
+      "related": "ev1-1-5"
+    },
+    {
+      "image": "ev1-1-8",
+      "vehicleClass": "electric",
+      "reading": "56 ی (E) 999 | 11",
+      "detail": "E and H appear above the Persian letter. Main group with three digits after the letter, separate country and code cell.",
+      "format": "national-electric",
+      "related": "ev1-1-6"
+    },
+    {
+      "image": "ev1-1-9",
+      "vehicleClass": "hybrid",
+      "reading": "54 ی (H) 111 | 70",
+      "detail": "E and H appear above the Persian letter. Main group with three digits after the letter, separate country and code cell.",
+      "format": "national-hybrid",
+      "related": "ev1-1-5"
+    },
+    {
+      "image": "ev1-1-10",
+      "vehicleClass": "electric",
+      "reading": "56 ی (E) 999 | 11",
+      "detail": "E and H appear above the Persian letter. Main group with three digits after the letter, separate country and code cell.",
+      "format": "national-electric",
+      "related": "ev1-1-6"
+    },
+    {
+      "image": "ev0-0",
+      "vehicleClass": "electric",
+      "reading": "56 ی (E) … | 11",
+      "format": "national-electric",
+      "related": "ev1-1-6",
+      "detail": "Same launch and registration. No independent code inferred."
+    },
+    {
+      "image": "ev0-1",
+      "vehicleClass": "electric",
+      "reading": "56 ی (E) … | 11",
+      "format": "national-electric",
+      "related": "ev1-1-6",
+      "detail": "Same launch and registration. No independent code inferred."
+    },
+    {
+      "image": "ev0-4",
+      "vehicleClass": "electric",
+      "reading": "56 ی (E) … | 11",
+      "format": "national-electric",
+      "related": "ev1-1-6",
+      "detail": "Same launch and registration. No independent code inferred."
+    },
+    {
+      "image": "ev1-1",
+      "vehicleClass": "electric",
+      "reading": "56 ی (E) … | 11",
+      "format": "national-electric",
+      "related": "ev1-1-6",
+      "detail": "Same launch and registration. No independent code inferred."
+    },
+    {
+      "image": "ev1-3",
+      "vehicleClass": "electric",
+      "reading": "56 ی (E) … | 11",
+      "format": "national-electric",
+      "related": "ev1-1-6",
+      "detail": "Same launch and registration. No independent code inferred."
+    },
+    {
+      "image": "ev1-3-6",
+      "vehicleClass": "electric",
+      "reading": "56 ی (E) … | 11",
+      "format": "national-electric",
+      "related": "ev1-1-6",
+      "detail": "Same launch and registration. No independent code inferred."
+    },
+    {
+      "image": "ev2-0",
+      "vehicleClass": "electric",
+      "reading": "56 ی (E) … | 11",
+      "format": "national-electric",
+      "related": "ev1-1-6",
+      "detail": "Same launch and registration. No independent code inferred."
+    }
+  ],
+  "limits": [
+    {
+      "zone": "Incheh Borun",
+      "codes": [
+        "61",
+        "62",
+        "63"
+      ],
+      "status": "text only",
+      "reason": "The ministry confirms three identifiers. This source does not assign individual colours or provide a clear specimen.",
+      "pages": [
+        "xtrain-1",
+        "zinche1"
+      ]
+    }
+  ]
+}

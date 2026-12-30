@@ -4,6 +4,7 @@ import { IRAN_CODES, IRAN_MOTORCYCLE_CODES, IRAN_PRIVATE_LETTERS } from '../regi
 import { asciiDigits, normalizeLetter, randomDigits } from '../regions/asia/plate-script';
 import { IRAN_CUSTOM_PRESETS, IRAN_CUSTOM_PRESET_ALIASES, IRAN_CUSTOM_CLASSES, IRAN_CUSTOM_CITIES, IRAN_CUSTOM_ZONES } from './iran-custom-data';
 import type { IranCustomPreset, IranCustomState } from './iran-custom-types';
+import { energyFor } from './iran-energy';
 
 export type IranNumberField = 'serial' | 'prefix' | 'code' | 'year';
 export interface IranNumberRule {
@@ -26,7 +27,7 @@ export interface IranNumberFormat {
   boundary: string;
 }
 export const IRAN_NUMBER_BOUNDARY = 'Valid means this researched reconstruction format only. It does not confirm a real registration, county/letter allocation, issue date or manufacturing specification.';
-export const IRAN_NATIONAL_CLASS_IDS = ['private', 'accessible', 'taxi', 'public', 'agricultural', 'government', 'police', 'irgc', 'army', 'defence', 'staff', 'diplomatic', 'service'] as const;
+export const IRAN_NATIONAL_CLASS_IDS = ['private', 'accessible', 'taxi', 'public', 'agricultural', 'government', 'police', 'irgc', 'army', 'defence', 'staff', 'diplomatic', 'service', 'electric', 'hybrid'] as const;
 const nationalStartingCode = new Set(['police', 'irgc', 'army', 'defence', 'staff', 'diplomatic', 'service']);
 const nationalMission = new Set(['diplomatic', 'service']);
 const allDigits = '0123456789';
@@ -46,8 +47,17 @@ export function iranNumberFormat(state: IranCustomState): IranNumberFormat {
     numeric.push({ field: 'prefix', minLength: month ? 1 : preset.defaults.prefix.length, maxLength: month ? 2 : preset.defaults.prefix.length, digits: national || preset.kind === 'temporary' ? nonzeroDigits : allDigits, ...(month ? { min: 1, max: 12 } : {}), generation: month ? 'preserve' : 'random', meaning: month ? 'Solar Hijri expiry month, 1–12; preserved during generation.' : 'Numeric prefix / extension in the source arrangement.' });
   }
   if (preset.fields.includes('code')) {
-    const values = national ? (nationalStartingCode.has(state.vehicleClass) ? ['11'] : IRAN_CODES.map(code => code.value)) : preset.kind === 'motorcycle' ? IRAN_MOTORCYCLE_CODES.map(code => code.value) : undefined;
-    numeric.push({ field: 'code', minLength: preset.defaults.code.length, maxLength: preset.defaults.code.length, digits: preset.kind === 'motorcycle' ? nonzeroDigits : allDigits, ...(values ? { values } : {}), generation: 'preserve', meaning: national ? (nationalStartingCode.has(state.vehicleClass) ? 'Documented starting national code 11 only; later assignments are not modelled.' : 'Researched allocation table, with shared and historical exceptions; preserved during generation.') : preset.kind === 'motorcycle' ? 'Researched three-digit motorcycle allocation; preserved during generation.' : 'Source numeric extension / temporary code, not a verified modern provincial assignment; preserved during generation.' });
+    const launch = national && energyFor(state.vehicleClass);
+    const values = launch ? [launch.code]
+      : national ? (nationalStartingCode.has(state.vehicleClass) ? ['11'] : IRAN_CODES.map(code => code.value))
+      : preset.kind === 'free-zone-unified' ? [preset.defaults.code]
+      : preset.kind === 'motorcycle' ? IRAN_MOTORCYCLE_CODES.map(code => code.value) : undefined;
+    const meaning = launch ? `Only ${launch.code} is shown on this launch example. Other assignments are unresolved.`
+      : preset.kind === 'free-zone-unified' ? 'Zone and class fixed by the selected reference.'
+      : national ? (nationalStartingCode.has(state.vehicleClass) ? 'Documented starting national code 11 only; later assignments are not modelled.' : 'Researched allocation table, with shared and historical exceptions; preserved during generation.')
+      : preset.kind === 'motorcycle' ? 'Researched three-digit motorcycle allocation; preserved during generation.'
+      : 'Source numeric extension / temporary code, not a verified modern provincial assignment; preserved during generation.';
+    numeric.push({ field: 'code', minLength: preset.defaults.code.length, maxLength: preset.defaults.code.length, digits: preset.kind === 'motorcycle' ? nonzeroDigits : allDigits, ...(values ? { values } : {}), generation: 'preserve', meaning });
   }
   if (preset.fields.includes('year')) numeric.push({ field: 'year', minLength: 4, maxLength: 4, digits: allDigits, min: 1200, max: 1399, generation: 'preserve', meaning: 'Printed Solar Hijri specimen / expiry year, 1200–1399; preserved, not inferred from generation or converted to a redesign date.' });
   const selectedClass = IRAN_CUSTOM_CLASSES.find(item => item.id === state.vehicleClass);
@@ -71,6 +81,7 @@ export function validateIranNumberState(state: IranCustomState): { errors: strin
   const errors = format.numeric.flatMap(rule => { const error = numberError(rule, state[rule.field]); return error ? [error] : []; });
   const warnings: string[] = [];
   if (!format.classes.includes(state.vehicleClass)) errors.push('Choose a vehicle class supported by this preset.');
+  if (preset.kind === 'free-zone-unified' && state.zone !== preset.defaults.zone) errors.push('The zone and class must match the selected reference.');
   if (preset.fields.includes('letter') && (preset.kind !== 'national' || state.vehicleClass === 'private') && !format.letters.some(letter => normalizeLetter(letter) === normalizeLetter(state.letter).trim())) errors.push(`Choose a supported series letter / source legend. ${format.letterBoundary}`);
   if (preset.fields.includes('city') && !IRAN_CUSTOM_CITIES.some(city => city.id === state.city)) errors.push('Choose a supplied complete joined city wordmark.');
   if (preset.fields.includes('zone') && !IRAN_CUSTOM_ZONES.some(zone => zone.id === state.zone)) errors.push('Choose a documented free zone.');
@@ -88,6 +99,7 @@ export function generateIranNumber(state: IranCustomState, source: Rng | string 
   const next = { ...state, presetId: preset.id };
   let format = iranNumberFormat(next);
   if (!format.classes.includes(next.vehicleClass)) next.vehicleClass = preset.defaults.vehicleClass;
+  if (preset.kind === 'free-zone-unified') next.zone = preset.defaults.zone;
   format = iranNumberFormat(next);
   for (const rule of format.numeric) {
     if (rule.generation === 'random') next[rule.field] = randomDigits(rng, rule.maxLength, rule.digits === allDigits);

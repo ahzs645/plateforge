@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import type { Region } from '../core/types';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import type { Parts, Region } from '../core/types';
 import { LETTERING_TYPES, isLetteringType } from '../core/lettering';
 import { editorsForPage, pageMatches, pageSlice, parseReferenceIndex, parseReferencePage, safePreviewUrl, safeWebUrl,
   type ReferenceImage, type ReferenceIndex, type ReferencePage } from '../library/catalogue';
@@ -9,10 +9,11 @@ import { SvgScene } from '../templates/SvgScene';
 import { BcCoverage } from './BcCoverage';
 import './reference-library.css';
 
-interface Props { regions: Region[]; onOpenFormat(regionId: string, formatId: string): void }
-type Mode = 'sources' | 'lettering' | 'coverage';
-const MODES: readonly Mode[] = ['sources', 'lettering', 'coverage'];
-const modeFromHash = (): Mode => MODES.find((m) => location.hash === `#/library/${m}`) ?? 'sources';
+const WorldDirectory = lazy(() => import('./WorldDirectory').then(m => ({ default: m.WorldDirectory })));
+interface Props { regions: Region[]; onOpenFormat(regionId: string, formatId: string, initial?: Parts): void }
+type Mode = 'world' | 'sources' | 'lettering' | 'coverage';
+const MODES: readonly Mode[] = ['world', 'sources', 'lettering', 'coverage'];
+const modeFromHash = (): Mode => MODES.find(m => location.hash.split('/')[2] === m) ?? 'sources';
 const DATA = `${import.meta.env.BASE_URL}data/reference-library/`;
 const PAGE_SIZE = 24;
 const REVIEW_NOTES: Record<string, string> = {
@@ -58,7 +59,14 @@ export function ReferenceLibrary({ regions, onOpenFormat }: Props) {
   const [error, setError] = useState('');
   const [retry, setRetry] = useState(0);
   const [mode, setMode] = useState<Mode>(modeFromHash);
-  useEffect(() => { history.replaceState(null, '', mode === 'sources' ? '#/library' : `#/library/${mode}`); }, [mode]);
+  useEffect(() => {
+    const onHash = () => setMode(modeFromHash());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+  function switchMode(next: Mode) {
+    location.hash = next === 'sources' ? '#/library' : `#/library/${next}`;
+  }
   const [query, setQuery] = useState('');
   const [source, setSource] = useState('');
   const [category, setCategory] = useState('Passenger bases');
@@ -74,20 +82,21 @@ export function ReferenceLibrary({ regions, onOpenFormat }: Props) {
   const [fontQuery, setFontQuery] = useState('');
   const [fontCategory, setFontCategory] = useState('');
   useEffect(() => {
+    if (mode !== 'sources' || index) return;
     const controller = new AbortController();
     setError('');
     readJson(`${DATA}index.json`, controller.signal).then(parseReferenceIndex).then(setIndex)
       .catch((e) => { if (!controller.signal.aborted) setError(errorText(e)); });
     return () => controller.abort();
-  }, [retry]);
+  }, [retry, mode, index]);
   useEffect(() => {
     setDetail(undefined); setDetailError(''); setImageQuery(''); setImagePage(0);
-    if (!selected) return;
+    if (!selected || mode !== 'sources') return;
     const controller = new AbortController();
     readJson(`${DATA}pages/${selected}.json`, controller.signal).then((value) => parseReferencePage(value, selected)).then(setDetail)
       .catch((e) => { if (!controller.signal.aborted) setDetailError(errorText(e)); });
     return () => controller.abort();
-  }, [selected, retry]);
+  }, [selected, retry, mode]);
   const categories = useMemo(() => [...new Set(index?.pages.map((p) => p.category) ?? [])].sort(), [index]);
   const matches = useMemo(() => index?.pages.filter((p) => pageMatches(p, query, source, category, year)) ?? [], [index, query, source, category, year]);
   const images = useMemo(() => detail?.images.filter((i) => (showLayout || i.kind !== 'layout') && `${i.label} ${i.url}`.toLowerCase().includes(imageQuery.trim().toLowerCase())) ?? [], [detail, imageQuery, showLayout]);
@@ -100,9 +109,9 @@ export function ReferenceLibrary({ regions, onOpenFormat }: Props) {
   return <section className="reference-library" aria-label="Plate reference library">
     <header className="reference-header">
       <p className="reference-eyebrow">PLATEFORGE / REFERENCE LIBRARY</p>
-      <h1>Plate designs, specimens and lettering</h1>
-      <p>Browse the source collections alongside the editable generators. A reference image is not a finished SVG reconstruction.</p>
-      {index && <div className="reference-stats" aria-label="Catalogue coverage">
+      <h1>{mode === 'world' ? 'Plates around the world' : 'Plate designs, specimens and lettering'}</h1>
+      <p>{mode === 'world' ? 'Explore registration systems, vehicle signs and sources. Start with Iraq or Iran, or look up another country or area.' : 'Browse source collections alongside the editable designs. Open the world directory for international codes and repositories.'}</p>
+      {mode === 'sources' && index && <div className="reference-stats" aria-label="Catalogue coverage">
         <span><strong>{index.totals.pages.toLocaleString()}</strong> source-page records</span>
         <span><strong>{index.totals.uniqueImageReferences.toLocaleString()}</strong> unique image URLs</span>
         <span><strong>{LEEWARD_JURISDICTIONS.length}</strong> historical font classifications</span>
@@ -110,13 +119,17 @@ export function ReferenceLibrary({ regions, onOpenFormat }: Props) {
       </div>}
     </header>
     <nav className="reference-modes" aria-label="Library section">
-      <button className="btn" aria-pressed={mode === 'sources'} onClick={() => setMode('sources')}>Source collections</button>
-      <button className="btn" aria-pressed={mode === 'lettering'} onClick={() => setMode('lettering')}>Lettering catalogue ({LEEWARD_JURISDICTIONS.length})</button>
-      <button className="btn" aria-pressed={mode === 'coverage'} onClick={() => setMode('coverage')}>B.C. coverage &amp; gaps</button>
-      <a className="btn" href={`${import.meta.env.BASE_URL}bc-font-comparisons/die-grouping/`}>B.C. die families across plate types ↗</a>
-      <a className="btn" href={`${import.meta.env.BASE_URL}bc-font-comparisons/die-grouping/?view=timeline`}>B.C. die and lettering periods ↗</a>
+      <button className="btn" aria-pressed={mode === 'world'} onClick={() => switchMode('world')}>World directory</button>
+      <button className="btn" aria-pressed={mode === 'sources'} onClick={() => switchMode('sources')}>Source collections</button>
+      <button className="btn" aria-pressed={mode === 'lettering'} onClick={() => switchMode('lettering')}>Lettering catalogue ({LEEWARD_JURISDICTIONS.length})</button>
+      <button className="btn" aria-pressed={mode === 'coverage'} onClick={() => switchMode('coverage')}>B.C. coverage &amp; gaps</button>
+      {mode !== 'world' && <>
+        <a className="btn" href={`${import.meta.env.BASE_URL}bc-font-comparisons/die-grouping/`}>B.C. die families across plate types ↗</a>
+        <a className="btn" href={`${import.meta.env.BASE_URL}bc-font-comparisons/die-grouping/?view=timeline`}>B.C. die and lettering periods ↗</a>
+      </>}
     </nav>
-    {mode === 'coverage' ? <BcCoverage builtPresets={regions.find((r) => r.id === 'ca-bc')?.formats.length ?? 0} />
+    {mode === 'world' ? <Suspense fallback={<p role="status">Loading world directory…</p>}><WorldDirectory regions={regions} onOpenFormat={onOpenFormat} /></Suspense>
+    : mode === 'coverage' ? <BcCoverage builtPresets={regions.find((r) => r.id === 'ca-bc')?.formats.length ?? 0} />
     : mode === 'lettering' ? <>
       <div className="reference-notice"><strong>Historical survey · February 2011.</strong> These are Leeward’s classifications, not verified present-day assignments or exact die fonts. <ExternalLink url={LEEWARD_DATE_SOURCE}>Survey date and introduction ↗</ExternalLink></div>
       <div className="reference-filters">

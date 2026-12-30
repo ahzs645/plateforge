@@ -1,4 +1,7 @@
-/** Frozen requested-source records plus recovered prior specimens. */
+import { IRAN_ZONE_EVIDENCE } from './iran-unified-zones';
+import { IRAN_ENERGY_EVIDENCE } from './iran-energy';
+
+/** Original inventory plus separately identified follow-up evidence. */
 export const IRAN_EVIDENCE_RECORDS = [
   {
     "id": "ir-wlp-1949-private",
@@ -567,7 +570,7 @@ export const IRAN_EVIDENCE_RECORDS = [
     "note": "Sample serial12365; diagram is an illustration, not an introduction-dated specimen. Wikipedia gives no start date; do not treat logo or file upload date as issue date.",
     "sourceUrl": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Iran",
     "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Pelake_MAT_Anzali.png/250px-Pelake_MAT_Anzali.png",
-    "dateLabel": "local generation, before2017 common redesign",
+    "dateLabel": "local generation, before the 2017 common redesign",
     "scope": "requested-source",
     "rights": "Wikimedia individual file license not verified; source link retained",
     "geometry": "Compact~2:1; blue leftcolumn35% with flag, zone emblem, Latin zone name; white right area divided horizontally with Persian five digits above same Latin digits below."
@@ -580,7 +583,7 @@ export const IRAN_EVIDENCE_RECORDS = [
     "note": "Sample serial12365; diagram is an illustration, not an introduction-dated specimen. Wikipedia gives no start date; do not treat logo or file upload date as issue date.",
     "sourceUrl": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Iran",
     "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Pelake_MAT_Aras.png/250px-Pelake_MAT_Aras.png",
-    "dateLabel": "local generation, before2017 common redesign",
+    "dateLabel": "local generation, before the 2017 common redesign",
     "scope": "requested-source",
     "rights": "Wikimedia individual file license not verified; source link retained",
     "geometry": "Compact~2:1; blue leftcolumn35% with flag, zone emblem, Latin zone name; white right area divided horizontally with Persian five digits above same Latin digits below."
@@ -593,7 +596,7 @@ export const IRAN_EVIDENCE_RECORDS = [
     "note": "Sample serial12365; diagram is an illustration, not an introduction-dated specimen. Wikipedia gives no start date; do not treat logo or file upload date as issue date.",
     "sourceUrl": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Iran",
     "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Pelake_MAT_Arvand.png/250px-Pelake_MAT_Arvand.png",
-    "dateLabel": "local generation, before2017 common redesign",
+    "dateLabel": "local generation, before the 2017 common redesign",
     "scope": "requested-source",
     "rights": "Wikimedia individual file license not verified; source link retained",
     "geometry": "Compact~2:1; blue leftcolumn35% with flag, zone emblem, Latin zone name; white right area divided horizontally with Persian five digits above same Latin digits below."
@@ -606,7 +609,7 @@ export const IRAN_EVIDENCE_RECORDS = [
     "note": "Sample serial12365; diagram is an illustration, not an introduction-dated specimen. Wikipedia gives no start date; do not treat logo or file upload date as issue date.",
     "sourceUrl": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Iran",
     "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Pelake_MAT_Kish.png/250px-Pelake_MAT_Kish.png",
-    "dateLabel": "local generation, before2017 common redesign",
+    "dateLabel": "local generation, before the 2017 common redesign",
     "scope": "requested-source",
     "rights": "Wikimedia individual file license not verified; source link retained",
     "geometry": "Compact~2:1; blue leftcolumn35% with flag, zone emblem, Latin zone name; white right area divided horizontally with Persian five digits above same Latin digits below."
@@ -619,7 +622,7 @@ export const IRAN_EVIDENCE_RECORDS = [
     "note": "Sample11111; drawn emblem is yellow-orange oval with curved blue-and-white ribbon. Wikipedia gives no start date; do not treat logo or file upload date as issue date.",
     "sourceUrl": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Iran",
     "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Pelake_MAT_MAKU.png/250px-Pelake_MAT_MAKU.png",
-    "dateLabel": "local generation, before2017 common redesign",
+    "dateLabel": "local generation, before the 2017 common redesign",
     "scope": "requested-source",
     "rights": "Wikimedia individual file license not verified; source link retained",
     "geometry": "Compact~2:1; blue leftcolumn35% with flag, zone emblem, Latin zone name; white right area divided horizontally with Persian five digits above same Latin digits below."
@@ -632,7 +635,7 @@ export const IRAN_EVIDENCE_RECORDS = [
     "note": "Diagram shows12365 Persian but12356 Latin. Preserve discrepancy in evidence; editor should keep repeated number consistent by default. Wikipedia gives no start date; do not treat logo or file upload date as issue date.",
     "sourceUrl": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Iran",
     "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Pelake_MAT_Chabahar.png/250px-Pelake_MAT_Chabahar.png",
-    "dateLabel": "local generation, before2017 common redesign",
+    "dateLabel": "local generation, before the 2017 common redesign",
     "scope": "requested-source",
     "rights": "Wikimedia individual file license not verified; source link retained",
     "geometry": "Compact~2:1; narrowblueleft25% split horizontally: line-art emblemabove, چابهار below. Rightupperwhite Persianrow; rightlowerblue Latinrow in white."
@@ -645,7 +648,7 @@ export const IRAN_EVIDENCE_RECORDS = [
     "note": "Diagram shows12365 Persian but12356 Latin. Treat mismatch as source-artwork error, not a rule; WLP actual photo12713 matches both rows. Wikipedia gives no start date; do not treat logo or file upload date as issue date.",
     "sourceUrl": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Iran",
     "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Pelake_MAT_Qeshm.png/250px-Pelake_MAT_Qeshm.png",
-    "dateLabel": "local generation, before2017 common redesign",
+    "dateLabel": "local generation, before the 2017 common redesign",
     "scope": "requested-source",
     "rights": "Wikimedia individual file license not verified; source link retained",
     "geometry": "Compact~2:1; white leftcolumn25% with circular orange/blue wave emblem and قشم wordmark; right splitrows Persianabove/Latinbelow."
@@ -653,9 +656,9 @@ export const IRAN_EVIDENCE_RECORDS = [
   {
     "id": "ir-freezone-2017-private",
     "label": "2017 unified free-zone private",
-    "presetId": null,
-    "status": "text-only · geometry barrier",
-    "note": "Text verifies Qeshm pilot on 1 August 2017, 360 × 150 mm, bilingual numbers, zone emblem and white/yellow/red class colours. The only report image is a generic news placeholder: no geometry or zone-code arrangement can be reconstructed.",
+    "presetId": "free-zone-2017-qeshm",
+    "status": "supporting text · dimensions and white field",
+    "note": "The pilot report describes 360 × 150 mm plates. The separate launch board supplies the layout.",
     "sourceUrl": "https://www.sarpoosh.com/car-news/automobile/automobile960502629.html",
     "imageUrl": null,
     "dateLabel": "2017-08-01",
@@ -666,9 +669,9 @@ export const IRAN_EVIDENCE_RECORDS = [
   {
     "id": "ir-freezone-2017-public",
     "label": "2017 unified free-zone public",
-    "presetId": null,
-    "status": "text-only · geometry barrier",
-    "note": "Text verifies Qeshm pilot on 1 August 2017, 360 × 150 mm, bilingual numbers, zone emblem and white/yellow/red class colours. The only report image is a generic news placeholder: no geometry or zone-code arrangement can be reconstructed.",
+    "presetId": "free-zone-2017-qeshm-public",
+    "status": "supporting text · dimensions and yellow field",
+    "note": "The pilot report describes 360 × 150 mm plates. Separate fitting and display photographs support the layout.",
     "sourceUrl": "https://www.sarpoosh.com/car-news/automobile/automobile960502629.html",
     "imageUrl": null,
     "dateLabel": "2017-08-01",
@@ -681,7 +684,7 @@ export const IRAN_EVIDENCE_RECORDS = [
     "label": "2017 unified free-zone government",
     "presetId": null,
     "status": "text-only · geometry barrier",
-    "note": "Text verifies Qeshm pilot on 1 August 2017, 360 × 150 mm, bilingual numbers, zone emblem and white/yellow/red class colours. The only report image is a generic news placeholder: no geometry or zone-code arrangement can be reconstructed.",
+    "note": "The report mentions red government plates. Neither the launch board nor the fitting photo shows their code or exact layout.",
     "sourceUrl": "https://www.sarpoosh.com/car-news/automobile/automobile960502629.html",
     "imageUrl": null,
     "dateLabel": "2017-08-01",
@@ -857,5 +860,7 @@ export const IRAN_EVIDENCE_RECORDS = [
     "scope": "prior-inspected",
     "rights": "Unspecified; research reference, do not redistribute as licensed source",
     "geometry": "Black on yellow, blue left band, right boxed code"
-  }
+  },
+  ...IRAN_ZONE_EVIDENCE,
+  ...IRAN_ENERGY_EVIDENCE,
 ];

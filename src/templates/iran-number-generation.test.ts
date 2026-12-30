@@ -52,7 +52,7 @@ describe('Iran format-bounded number generation', () => {
   });
   it('audits every preset and actual alternate render, including all permissible numerals per role', () => {
     const report = buildIranNumberAudit();
-    expect(report.presetCount).toBe(53);
+    expect(report.presetCount).toBe(83);
     expect(report.totalChecks).toBeGreaterThan(3000);
     const failures = report.presets.filter(preset => !preset.passed).map(preset => ({ id: preset.id, failed: preset.checks.filter(check => !check.pass) }));
     expect(failures).toEqual([]);

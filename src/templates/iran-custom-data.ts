@@ -1,8 +1,11 @@
 import { IRAN_EVIDENCE_RECORDS } from './iran-custom-evidence';
+import { ENERGY_GALLERY, ENERGY_REPORT, IRAN_ENERGY } from './iran-energy';
+import { IRAN_ZONE_EVENTS, IRAN_ZONE_EXHIBITS, QESHM_INSTALLATION, QESHM_REPORT, ZONE_BOARD, zonePresetId } from './iran-unified-zones';
 import type { IranCustomKind, IranCustomPreset, IranCustomState, IranSourceCoverage } from './iran-custom-types';
 export const IRAN_CUSTOM_CLASSES = [
   {id:'private',label:'Private',bg:'#fafaf6',ink:'#171717'},
   {id:'accessible',label:'Accessibility',bg:'#fafaf6',ink:'#171717'},
+  ...IRAN_ENERGY,
   {id:'taxi',label:'Taxi',bg:'#ffc913',ink:'#171717',letter:'ت'},
   {id:'public',label:'Public transport',bg:'#ffc913',ink:'#171717',letter:'ع'},
   {id:'agricultural',label:'Agricultural',bg:'#ffc913',ink:'#171717',letter:'ک'},
@@ -15,6 +18,7 @@ export const IRAN_CUSTOM_CLASSES = [
   {id:'diplomatic',label:'Diplomatic',bg:'#00a2e8',ink:'#171717',letter:'D'},
   {id:'service',label:'Consular / international services',bg:'#00a2e8',ink:'#171717',letter:'S'},
   {id:'commercial',label:'Commercial',bg:'#e98639',ink:'#171717'},
+  {id:'display',label:'Unveiling display · use unresolved',bg:'#fafaf6',ink:'#171717'},
   {id:'temporary',label:'Temporary passage',bg:'#fafaf6',ink:'#171717',letter:'گ'},
   {id:'historic',label:'Historic vehicle',bg:'#663d28',ink:'#ffffff'},
   {id:'protocol',label:'Protocol',bg:'#ed1c24',ink:'#ffffff'},
@@ -33,6 +37,7 @@ const WIKI={label:'Wikipedia · Iranian registration plates (secondary)',url:'ht
 const WLP={label:'WorldLicensePlates · Iran specimen catalogue',url:'http://www.worldlicenseplates.com/world/AS_IRAN.html'};
 const DNA={label:'DNA collector archive · Iran',url:'https://dna.nl/iran.htm'};
 const RF={label:'Radio Farda · national rollout already operational, 26 April 2004',url:'https://www.radiofarda.com/a/340739.html'};
+const UNIDO={label:'UNIDO · market study, section 2.1, printed page 22',url:'https://downloads.unido.org/ot/46/83/4683886/00001-10000_01069.pdf#page=36'};
 const commonFields: (keyof IranCustomState)[]=['serial','fontProfile','missingPolicy','layout','aspectRatio','bg','ink','tracking','mainScale','border'];
 const defaults: IranCustomState={presetId:'',serial:'345',prefix:'12',letter:'ب',code:'11',city:'tehran',year:'1326',expiry:'1405/07',zone:'qeshm',vehicleClass:'private',fontProfile:'parastoo-candidate',missingPolicy:'strict',layout:'source',aspectRatio:0,nationalVariant:'diagram',bg:'#fafaf6',ink:'#171717',strip:'#165099',tracking:3,mainScale:1,border:true};
 function preset(id:string,label:string,family:string,kind:IranCustomKind,period:string,sortYear:number,patch:Partial<IranCustomState>,fields:(keyof IranCustomState)[],sourceArtworks:string[],evidence:string,dateNote:string,confidence:IranCustomPreset['confidence']='observed'):IranCustomPreset{
@@ -61,6 +66,16 @@ export const IRAN_CUSTOM_PRESETS: IranCustomPreset[] = [
  const year=c.id==='police'?2012:['irgc','army','defence','staff','diplomatic','service'].includes(c.id)?2016:2003;
  return {...preset(`national-${c.id}`,`National · ${c.label}`,'National long plates','national',year===2003?'2003 catalogue; operational Feb–Mar 2004 onward':`${year} reported introduction onward`,year,{vehicleClass:c.id,bg:c.bg,ink:c.ink,letter:'letter' in c?c.letter:'ب',serial:['diplomatic','service'].includes(c.id)?'214':'345'},['prefix','letter','code','vehicleClass','nationalVariant'],[`wiki-${c.id}`,...(c.id==='public'?['iran05trucku','wlp-2003-public']:c.id==='private'?['wlp-2003']:[])],'Current class layout supported by secondary diagram; candidate glyphs and palette.','2003 is a catalogue label. Radio Farda, 26 April 2004, reports rollout since Esfand 1382 and 52 × 11 cm. Police: 30 September 2012, military: 30 May 2016, diplomatic: unveiling 6 March 2016; operation planned April–May 2016 are separately reported class milestones.','illustrated'),sources:[WIKI,RF,WLP]};
  }),
+ ...IRAN_ENERGY.map(c => ({
+   ...preset(`national-${c.id}`, `National · ${c.label} (${c.mark})`, 'National long plates', 'national',
+     '3 February 2026 · Tehran unveiling', 2026,
+     { vehicleClass: c.id, prefix: c.prefix, serial: c.serial, code: c.code, letter: c.letter, bg: c.bg, ink: c.ink,
+       fontProfile: 'source-national-private-numerals' },
+     ['prefix', 'letter', 'code', 'vehicleClass', 'nationalVariant'], ['launch-2026-' + c.id],
+     `${c.id === 'electric' ? 'Green' : 'Blue'} characters on white. A small Latin ${c.mark} sits above Persian ی. The right cell stays at ${c.code}, the photographed example. National numeral forms are borrowed for comparison.`,
+     'Launch photographs show fitting to two cars on 14 Bahman 1404. First regular issue and the allocation range remain open.'),
+   sources: [ENERGY_GALLERY, ENERGY_REPORT],
+ })),
  preset('protocol','Protocol · joined legend','National special layouts','protocol','Current family · introduction unresolved',2004,{serial:'1234',vehicleClass:'protocol',bg:'#ed1c24',ink:'#ffffff'},[],['wiki-protocol'],'Illustrated separate protocol legend and four-digit arrangement.','No verified introduction date; sort position is a grouping device, not a claimed first issue.','illustrated'),
  preset('motorcycle','Motorcycle · three over five','National special layouts','motorcycle','Current family · introduction unresolved',2004,{serial:'12345',code:'111'},['code'],['wiki-motorcycle'],'Illustrated three-digit allocation above five-digit serial.','Drawing dimensions are illustrative; year of introduction not established.','illustrated'),
  preset('temporary','Temporary passage · expiry panel','National special layouts','temporary','Current family · introduction unresolved',2004,{serial:'365',prefix:'12',letter:'گ',vehicleClass:'temporary'},['prefix','code','expiry'],['wiki-temporary'],'Distinct temporary arrangement with expiry field, not a standard provincial allocation.','Expiry is explicitly Solar Hijri year/month; no legal validity is implied.','illustrated'),
@@ -68,7 +83,7 @@ export const IRAN_CUSTOM_PRESETS: IranCustomPreset[] = [
  preset('diplomatic-old','Political / services · earlier format','Earlier official','diplomatic-old','Before 6 March 2016 · start unresolved',1990,{serial:'345',prefix:'12',vehicleClass:'diplomatic'},['prefix'],['wiki-diplomatic-old'],'Earlier political/services layout; no modern D/S mission code projected backward.','Start date unresolved;2016 is the reported succeeding format change.','illustrated'),
  preset('service-old','Services · earlier format','Earlier official','diplomatic-old','Before 6 March 2016 · start unresolved',1990,{serial:'345',prefix:'12',vehicleClass:'service'},['prefix'],['wiki-service-old'],'Observed compact white plate: three figures above prefix and joined service label.','Start date unresolved; 2016 is the reported succeeding format change.','illustrated'),
  preset('historic-vehicle','Historic vehicle · Bagh-e Melli','National special layouts','historic-vehicle','Current family · introduction unresolved',2010,{serial:'12345',vehicleClass:'historic',bg:'#643200',ink:'#ffffff'},[],['wiki-historic'],'Historic-vehicle class is a modern plate for older cars, not a historical issue.','American-proportion format; building emblem reconstructed from source art, not a certified master.','illustrated'),
- ...IRAN_CUSTOM_ZONES.map(z=>preset(`free-zone-old-${z.id}`,`${z.label} · local free-zone design`,'Legacy free-zone designs','free-zone-old','Local generation · before2017 redesign; boundaries unresolved',2010,{serial:'12713',zone:z.id},['zone'],[`wiki-free-zone-${z.id}`,...(z.id==='qeshm'?['wlp-qeshm-2010']:[])],'Distinct local badge and bilingual-number composition; logo is a source-guided illustration.','Circa 2010 applies only to the WLP Qeshm specimen, not all seven zones.','illustrated')),
+ ...IRAN_CUSTOM_ZONES.map(z=>preset(`free-zone-old-${z.id}`,`${z.label} · local free-zone design`,'Legacy free-zone designs','free-zone-old','Local generation · before the 2017 redesign; boundaries unresolved',2010,{serial:'12713',zone:z.id},['zone'],[`wiki-free-zone-${z.id}`,...(z.id==='qeshm'?['wlp-qeshm-2010']:[])],'Distinct local badge and bilingual-number composition; logo is a source-guided illustration.','Circa 2010 applies only to the WLP Qeshm specimen, not all seven zones.','illustrated')),
  preset('public-2002','Public transport · AA bilingual','Parallel bilingual transport','bilingual-2002','2002–2003 · catalogue attribution',2002,{serial:'19916',prefix:'111',letter:'AA',vehicleClass:'public',bg:'#fafaf6',strip:'#e6a029'},['prefix','letter'],['wlp-public-2002'],'Observed Persian upper row / Latin lower row, separate left code blocks.','Public transport plate; not a foreign-travel plate.'),
  preset('international-teh','Foreign travel · TEH','Foreign-travel additional plates','international','1969–1998 · additional plate',1969,{serial:'4470',letter:'TEH',fontProfile:'latin-candidate'},['letter'],['wlp-travel-teh'],'Additional Latin plate used alongside domestic registration.','Collector period; colour differences do not prove a different issue generation.'),
  preset('international-teh-green','Foreign travel · green TEH','Foreign-travel additional plates','international','1969–1998 · additional plate',1969,{serial:'32312',letter:'TEH',fontProfile:'latin-candidate',ink:'#328343'},['letter'],['wlp-travel-teh-green'],'Green Latin lettering specimen, same additional-plate system.','Not inferred to be an official vehicle class.'),
@@ -79,6 +94,36 @@ export const IRAN_CUSTOM_PRESETS: IranCustomPreset[] = [
  preset('us-topographical','U.S. topographical training team','Foreign forces / observers','military-old','1963–1971 · catalogue attribution',1963,{serial:'30784',vehicleClass:'military',bg:'#ddcb38'},[],['wlp-us-topographical'],'Observed yellow plate with joined team legend and Persian serial.','Historical label reconstructed as a complete wordmark, not arbitrary isolated characters.'),
 ];
 export const IRAN_CUSTOM_PRESET_ALIASES: Record<string,string>={'free-zone-study':'free-zone-old-qeshm'};
+for (const { zone, code, serial } of IRAN_ZONE_EXHIBITS) {
+ const name = IRAN_CUSTOM_ZONES.find(item => item.id === zone)!.label;
+ const isPublic = code === '12';
+ const entry = preset(
+   zonePresetId(zone, code), `${name} · ${isPublic ? 'public' : 'private'} · ${code}`,
+   'Unified free-zone launch', 'free-zone-unified', '1 August 2017 · launch display', 2017,
+   { zone, code, serial, vehicleClass: isPublic ? 'public' : 'private', bg: isPublic ? '#ffd427' : '#fafaf6',
+     strip: '#234b9d', tracking: 18 },
+   ['code', 'strip'], [],
+   `Five digits and a separate ${code} cell, repeated in Persian and Latin. ` +
+    (isPublic ? 'The installation photo also shows this yellow Qeshm layout.' : 'White display example photographed on the launch board.') +
+    ' The editor permits all digits for layout tests. Issued serial ranges remain unverified.',
+   'The date records the Qeshm unveiling. First issue and replacement dates for each zone require separate evidence.',
+   isPublic ? 'observed' : 'illustrated',
+ );
+ entry.sources = [ZONE_BOARD, QESHM_REPORT, ...(zone === 'qeshm' ? [QESHM_INSTALLATION] : [])];
+ IRAN_CUSTOM_PRESETS.push(entry);
+}
+for (const { id, zone, name, date, code, serial, sources, note, kind, vehicleClass, uncertain } of IRAN_ZONE_EVENTS) {
+ const bg = vehicleClass === 'government' ? '#c51b29' : vehicleClass === 'public' ? (zone === 'baneh' ? '#f49c1d' : '#ffcb25') : '#fafaf6';
+ const entry = preset(
+   `free-zone-2026-${id}`, `${name} · ${vehicleClass} · ${code}`, 'Unified free-zone launch', 'free-zone-unified',
+   date, 2026, { zone, code, serial, vehicleClass, bg, ink: vehicleClass === 'government' ? '#ffffff' : '#171717', strip: '#244b98', tracking: 18 },
+   ['code', 'strip'], [], note + ' Serial ranges and the full allocation table remain open.',
+   'The date identifies the cited event or publication. Proportions use the 2017 family. Small band lettering is standardised to capitals.',
+   uncertain ? 'provisional' : kind === 'illustration' ? 'illustrated' : 'observed',
+ );
+ entry.sources = [...sources];
+ IRAN_CUSTOM_PRESETS.push(entry);
+}
 // Source-specific specimen masters retain observed forms; completed numerals are
 // explicitly inferred. Strict still blocks genuinely missing outlines.
 const specimenFonts:Record<string,string>={
@@ -115,10 +160,11 @@ IRAN_CUSTOM_PRESETS.find(p=>p.id==='public-2002')!.defaults.fontProfile='source-
 IRAN_CUSTOM_PRESETS.find(p=>p.id==='public-2002')!.defaults.tracking=0;
 // Attach exact artwork references to presets, rather than silently omitting same-family specimens.
 for (const p of IRAN_CUSTOM_PRESETS) {
+ if (p.id.startsWith('full-city-')) p.sources.push(UNIDO);
  p.sourceArtworks = IRAN_EVIDENCE_RECORDS.filter(r=>r.presetId===p.id).map(r=>r.id);
  const sources=IRAN_EVIDENCE_RECORDS.filter(r=>r.presetId===p.id);
  p.sources=[...new Map([...p.sources,...sources.map(r=>({label:r.label,url:r.imageUrl||r.sourceUrl}))].map(s=>[s.url,s])).values()];
 }
 export const IRAN_CUSTOM_SOURCE_COVERAGE: IranSourceCoverage[] = IRAN_EVIDENCE_RECORDS.map(r=>({...r}));
 IRAN_CUSTOM_SOURCE_COVERAGE.push({id:'earliest-registration',label:'Earliest registration claims · 1920s',presetId:null,status:'evidence barrier',note:'No authenticated physical specimen or geometry in the bounded source set. No invented 1920s template; earliest dated inspected specimen is 1326 SH (1947/48).',sourceUrl:'https://dna.nl/iran.htm'});
-export const IRAN_CUSTOM_COVERAGE_COUNTS={requestedImages:52,excludedFakes:1,priorPhotographs:11,supportingTextOnly:3,earlyEvidenceBarriers:1};
+export const IRAN_CUSTOM_COVERAGE_COUNTS={requestedImages:52,excludedFakes:1,priorPhotographs:11,supportingTextOnly:3,pilotExamples:IRAN_ZONE_EXHIBITS.length+1,laterZonePhotographs:3,earlyEvidenceBarriers:1};

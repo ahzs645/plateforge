@@ -42,7 +42,7 @@ describe('Iraq / Iran country contracts', () => {
     expect(ir('free-zone-study').fields[0].options).toHaveLength(7);
     expect(iraq.gaps?.length).toBeGreaterThan(0);
     expect(iran.gaps?.some((g) => g.id === 'temporary')).toBe(false);
-    expect(iran.gaps?.map((g) => g.id)).toEqual(['earliest-registration', 'free-zone-2017']);
+    expect(iran.gaps?.map((g) => g.id)).toEqual(['earliest-registration', 'free-zone-2017', 'incheh-borun']);
   });
 });
 

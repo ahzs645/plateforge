@@ -1,4 +1,4 @@
-export type IranCustomKind = 'national' | 'protocol' | 'motorcycle' | 'historical' | 'city-band' | 'international' | 'temporary' | 'temporary-old' | 'diplomatic-old' | 'historic-vehicle' | 'free-zone-old' | 'free-zone-2017' | 'bilingual-2002' | 'observer' | 'consular-old' | 'military-old';
+export type IranCustomKind = 'national' | 'protocol' | 'motorcycle' | 'historical' | 'city-band' | 'international' | 'temporary' | 'temporary-old' | 'diplomatic-old' | 'historic-vehicle' | 'free-zone-old' | 'free-zone-unified' | 'bilingual-2002' | 'observer' | 'consular-old' | 'military-old';
 export interface IranCustomState {
   presetId: string; serial: string; prefix: string; letter: string; code: string; city: string;
   year: string; expiry: string; zone: string; vehicleClass: string; fontProfile: string;

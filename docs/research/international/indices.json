@@ -1,0 +1,59 @@
+{
+  "checked": "2026-12-29",
+  "indices": {
+    "geneva.html": [
+      "https://treaties.un.org/Pages/ViewDetailsV.aspx?src=TREATY&mtdsg_no=XI-B-1&chapter=11&Temp=mtdsg5&clang=_en",
+      "7738331a0e2a1163e65fe7c22c27ed07ba0ada4b98a427a34049ac7a917bb7c5"
+    ],
+    "vienna.html": [
+      "https://treaties.un.org/Pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XI-B-19&chapter=11&Temp=mtdsg3&clang=_en",
+      "5cb96a977a3258947c1679634b8fa38844a9c17d6585ef0c06436d3d53659fb6"
+    ],
+    "regional code sitemap": [
+      "https://globalplatecollector.com/sitemap.xml",
+      "15d9eb4865bac22205fed85d26cabbd231b93a02603b49238d19e1ff3b5da73a"
+    ],
+    "overview": [
+      "https://unstats.un.org/unsd/methodology/m49/overview/",
+      "b9048114f6e7f2abda83bf03d4263c9d7cd1bd7230e3d0461025ee7839a7a1fb"
+    ],
+    "album directory": [
+      "http://www.worldlicenseplates.com/hp.html",
+      "d13fac79f91d25eced6747d85d036e8cb3b41ca8b0749063e4620db5aa88f116"
+    ],
+    "atlas codes": [
+      "https://github.com/timii/plate-atlas/blob/0e2d4d277c03de2343d39a2a1ca750d4c04081ec/src/data/current-license-plates.json",
+      "git blob 88f812138032007d6ff966f62a8382b78d2acd85"
+    ]
+  },
+  "unmatchedGenevaNames": [
+    [
+      "Aden",
+      "ADN"
+    ],
+    [
+      "Alderney",
+      "GBA"
+    ],
+    [
+      "British Honduras",
+      "BH"
+    ],
+    [
+      "Netherlands Antilles",
+      "NA"
+    ],
+    [
+      "Southern Rhodesia",
+      "RSR"
+    ],
+    [
+      "Tanganyika",
+      "EAT"
+    ],
+    [
+      "Zanzibar",
+      "EAZ"
+    ]
+  ]
+}

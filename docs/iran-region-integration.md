@@ -1,6 +1,6 @@
 # Iran: ordinary registry integration
 
-Snapshot: 2 October 2026. The registered `iran` region exposes **53 source-guided presets plus one compatibility route**. These are distinct editable recipes from a bounded inspected source set, not a claim that every Iranian plate ever issued is represented.
+Updated 29 December 2026. The registered `iran` region exposes **83 source-guided presets plus one compatibility route**. These are distinct editable recipes from a bounded inspected source set, not a claim that every Iranian plate ever issued is represented.
 
 ## One renderer, all main-app modes
 
@@ -31,7 +31,9 @@ The original timeline accepts numeric periods only. A dated recipe can represent
 - Bilingual AA public transport, additional foreign-travel plates, and foreign forces/UN observers are separate parallel families
 - The 2026 endpoint is the research cutoff, not a withdrawal date
 
-The old broad “pre-national,” temporary, historic-vehicle and earlier-diplomatic implementation gaps are removed because those layouts now have editable recipes. Two evidence barriers remain: earliest registration without an authenticated pre-1947 specimen, and the separate 2017 common free-zone redesign. The latter’s report confirms dimensions/class colours but its inspected image is a generic placeholder; exact geometry and zone-code assignments cannot be inferred from it.
+The 2017 Qeshm launch board supports eight layouts. Twenty additional zone examples and two national energy-class displays are dated to events or reports in 2026. Use `#/iran/free-zone-2017-qeshm-public`, `#/iran/free-zone-2026-sarakhs` and `#/iran/national-hybrid` to inspect examples. The [international evidence ledger](research/international/README.md#iran) links the source records and distinguishes photographs from illustrations.
+
+Three timeline questions remain open. Early collector attributions need independent dating. The red government design at the Qeshm pilot has no verified example. The announced Incheh Borun numbers 61, 62 and 63 still need legible views and class assignments.
 
 ## Verification
 

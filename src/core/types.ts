@@ -87,6 +87,14 @@ export interface PlateFormat {
   subtype?: string;
   /** Actual photographed objects used to assess this reconstruction. */
   specimens?: readonly PlateSpecimen[];
+  /** A linked source view of a layout. Illustrations stay distinct from photographed objects. */
+  layoutReference?: {
+    id: string;
+    serial: string;
+    parts: Parts;
+    kind: 'photograph' | 'illustration' | 'reference';
+    image: string;
+  };
   /** Issue status; anything other than `issued` is shown with a badge. */
   status?: PlateStatus;
 }

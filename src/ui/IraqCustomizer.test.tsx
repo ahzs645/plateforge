@@ -217,6 +217,6 @@ describe('Iraq editor server-rendered contract (not browser interaction coverage
     const modernTemporary = iraqEditorReducer(createIraqEditorSession('flat-modern-long'), { type: 'class', classId: 'temporary' });
     const html = renderToStaticMarkup(<IraqCustomizer initialState={modernTemporary.current} />);
     expect(html).not.toContain('aria-label="Letter"');
-    expect(html).toContain('Governorate code / range');
+    expect(html).toContain('Governorate code and issue year (GG-YY)');
   });
 });

@@ -1,15 +1,15 @@
 # Iran: source-backed editable plate system
 
-Research cutoff: **2 October 2026**. Baseline: **66c4de5fbb9e4d50f49a23afca11c1626a0a8b22** from `ahzs645/plateforge` main. This work was not pushed, merged, or deployed.
+Updated 29 December 2026. See the [international research notes](../international/README.md#iran) and [next steps](../international/NEXT-STEPS.md).
 
 ## Bounded coverage
 
-- 53 editable flat presets, available in the main app, Iran workshop, chronological source explorer, and offline app
-- 54 main Iran routes: the 53 presets plus the preserved `free-zone-study` route alias
+- 83 editable flat presets, available in the main app, Iran workshop, chronological source explorer, and offline app
+- 84 main Iran routes including 83 presets and the preserved `free-zone-study` route alias
 - 52 image records from the two requested sources: 23 WorldLicensePlates rows and 29 Wikipedia diagrams/vehicle photographs
 - One WorldLicensePlates plate explicitly marked **fake** is excluded as an issued specimen
 - 11 additional previously inspected historical photographs are retained as evidence
-- Three text-only 2017 free-zone class records have an explicit geometry barrier
+- Eight 2017 exhibits, 20 later unified free-zone examples and two 2026 energy-class designs extend the earlier snapshot
 - Earliest-registration claims have no invented 1920s plate template
 
 These are separate counts. Several sources support one editable preset; aliases are not additional designs.
@@ -17,11 +17,11 @@ These are separate counts. Several sources support one editable preset; aliases 
 ## Important corrections
 
 - An April 2004 contemporary report says national rollout began in **Esfand 1382 (February–March 2004)** and already describes **520 × 110 mm** plates. Collector attribution to 2003 and the secondary 2005 dimension claim are kept separate
-- **Solar Hijri specimen years** are never silently treated as Gregorian introduction years. The earliest inspected dated specimen is **1326 SH / 1947–48**
+- **Solar Hijri specimen years** are never silently treated as Gregorian introduction years. The earliest dated editor example is **1326 SH / 1947–48**
 - The 1993/1998 city-band attribution is disputed, with phased replacement documented in 2004
 - The 6 March 2016 diplomatic/service date is an **unveiling**, with operation planned for Ordibehesht 1395 (April–May 2016), not proof of completed replacement
 - Foreign-travel TEH, THR, and touring-club plates are parallel additional plates. The 2002–03 AA bilingual plate is public transport, not a travel plate
-- All seven old free-zone layouts are distinct. The 2017 report establishes a Qeshm pilot and class colours, but its image is only a generic news placeholder. No exact 2017 layout or zone-code arrangement is fabricated
+- All seven old free-zone layouts are distinct. The 2017 launch board and fitting show seven white designs and one yellow public layout. The red Qeshm government example remains open
 - The 2010 travel plate’s tiny touring-club medallion is omitted and disclosed; the source does not establish its internal artwork clearly enough
 
 ## What is editable
@@ -37,7 +37,7 @@ Every inferred numeral remains labelled in the editor, SVG and audit. Strict mod
 ## Navigation and builds
 
 - `#/iran/<preset-id>` opens a preset in the main editor; every editor control is in the inspector (identifiers under Serial, glyph profile, policy, layout, ratio, spacing and palette under Style), with a *Source & font coverage* section
-- `#/gallery/iran` lays out every preset by family and era, with the two evidence barriers
+- `#/gallery/iran` lays out every preset by family and era, with three open evidence questions
 - The older `#/iran-customizer/<preset-id>` and `#/iran-timeline` links redirect to those; the separate editor and source explorer pages remain only in the offline HTML
 - `node scripts/build-iran-customizer.mjs preview/iran-customizer.html` creates one offline HTML app using the same React components and scene engine, all licences embedded, no network dependency
 - `node scripts/build-iran-review.mjs preview/iran-review` renders every preset and a standalone review board
@@ -49,7 +49,7 @@ OFL and GL font licences are bundled in full. Source photos and third-party illu
 
 ## Verification
 
-The package includes automated scene, glyph, bridge, route, reducer, export-lock and SSR tests; full-suite/type/build results are recorded in the delivery’s `VERIFICATION.txt`. Independent raster QA compares all inspected source images to source-matched editable states. Actual interactive cloud-browser testing remains blocked by `ERR_BLOCKED_BY_CLIENT` on the local preview URL; no browser-click verification is claimed. No restriction was bypassed.
+The test suite checks scene geometry, glyphs, route aliases, the region bridge, editor actions, export locking and rendering. See [current verification commands](../international/README.md#reproduce-the-checks).
 
 ## Number generation and per-preset format audit
 
@@ -80,10 +80,7 @@ mode permits embedded, labelled inferred numerals, but still blocks genuinely
 missing glyphs or complete words. Generation does not silently turn fallback on.
 
 Run `node scripts/build-iran-number-audit.mjs` to regenerate
-[`numbering-audit.json`](numbering-audit.json). It audits all 53 presets separately:
-active fields; numeric lengths and repertoires; class/letter/code constraints;
-year behavior; actual numeral provenance; every digit in numeric roles; invalid
-input; alternate layouts; and 32 seeded generated scenes per preset. Its pass/fail
+[`numbering-audit.json`](numbering-audit.json). For each of 83 presets it checks active fields, numeric lengths and repertoires, class and code constraints, year behavior, numeral provenance, invalid input, alternate layouts and 32 seeded generated scenes. Its pass/fail
 status is computed from both the shared validator and actual renderer. The
 associated Vitest tests also cover repeated editor edits/generation/navigation,
 reset isolation, exact SVG snapshots and overlapping asynchronous exports.

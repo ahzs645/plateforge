@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { createRng } from '../../core/random';
 import { buildTimeline, familyOf, regionFamilies } from '../../core/timeline';
 import { iran } from './iran';
+import { displayDigits } from './plate-script';
 import { IRAN_FREE_ZONES, IRAN_PRIVATE_LETTERS } from './iran-data';
 import { irTemplate } from '../../templates/ir';
 import { IRAN_CUSTOM_PRESETS, IRAN_CUSTOM_ZONES } from '../../templates/iran-custom-data';
@@ -12,6 +13,57 @@ import { IRAN_APPEARANCE_FIELDS, iranStateForPlate, iranSvgBody } from '../../te
 const format = (id: string) => iran.formats.find((f) => f.id === id)!;
 
 describe('Iran source presets in the ordinary application registry', () => {
+  it.each([
+    ['electric', 'E', '56', '999', '11'],
+    ['hybrid', 'H', '54', '111', '70'],
+  ])('keeps the %s unveiling separate from the ordinary code list', (id, mark, prefix, serial, code) => {
+    const f = format('national-' + id);
+    expect(f.layoutReference?.parts).toEqual({ prefix, serial, code });
+    expect(f.fields.some(field => field.key === 'letter')).toBe(false);
+    expect(f.period).toEqual([2026, 2026]);
+    const parts = { ...f.generate(createRng('launch')), prefix: '۴١', serial: '١۲۳', code: displayDigits(code, 'persian') };
+    expect(f.validate!(parts)).toBeNull();
+    expect(f.text!(parts)).toBe(`۴۱ ی (${mark}) ۱۲۳ | ${displayDigits(code, 'persian')}`);
+    expect(f.validate!({ ...parts, serial: '۱۰۱' })).toBeTruthy();
+    expect(f.validate!({ ...parts, code: '22' })).toBeTruthy();
+    const scene = renderIranCustom(iranStateForPlate(f.design!, parts)!);
+    expect(scene.errors).toEqual([]);
+    expect(scene.svg).toContain('data-role="energy-mark"');
+    expect(scene.svg).toContain('data-role="class"');
+  });
+  it('synchronizes the documented zone and use across both scripts without changing the older designs', () => {
+    const studies = IRAN_CUSTOM_PRESETS.filter(p => p.kind === 'free-zone-unified');
+    expect(studies.map(p => [p.defaults.zone, p.defaults.code])).toEqual([
+      ['qeshm', '11'], ['qeshm', '12'], ['kish', '22'], ['arvand', '33'], ['maku', '44'],
+      ['aras', '55'], ['anzali', '66'], ['chabahar', '77'], ['mazandaran', '99'], ['sarakhs', '72'],
+      ['sistan', '71'], ['qasr', '88'], ['qasr', '89'], ['qasr', '91'], ['airport', '10'], ['airport', '20'],
+      ['baneh', '51'], ['baneh', '52'], ['baneh', '53'], ['mehran', '17'], ['mehran', '18'], ['mehran', '19'],
+      ['bushehr', '25'], ['bushehr', '26'], ['bushehr', '27'], ['ardabil', '92'], ['ardabil', '93'], ['ardabil', '94'],
+    ]);
+    for (const { id, defaults, sortYear } of studies) {
+      const f = format(id), parts = { ...f.generate(createRng(id)), serial: '۰١2۳4' };
+
+      expect(f.period).toEqual([sortYear, sortYear]);
+      expect(f.layoutReference?.parts).toEqual({ serial: defaults.serial, code: defaults.code });
+      expect(f.layoutReference?.kind).toBe(['89', '91', '18', '19', '92', '93', '94'].includes(defaults.code) ? 'illustration' : 'photograph');
+      expect(f.validate!(parts)).toBeNull();
+      expect(f.text!(parts)).toBe(`۰۱۲۳۴ | ${displayDigits(defaults.code, 'persian')} / 01234 | ${defaults.code}`);
+      expect(f.validate!({ ...parts, code: defaults.code === '12' ? '72' : '12' })).toBeTruthy();
+      expect(f.validate!({ ...parts, zone: 'other' })).toBeTruthy();
+      expect(f.validate!({ ...parts, vehicleClass: defaults.vehicleClass === 'government' ? 'private' : 'government' })).toBeTruthy();
+      const scene = renderIranCustom({ ...defaults, serial: parts.serial });
+      expect([scene.width, scene.height]).toEqual([360, 150]);
+      expect(scene.errors).toEqual([]);
+      expect(scene.svg).toContain(`data-zone="${defaults.zone}" data-code="${defaults.code}"`);
+      expect(scene.svg).toContain(`data-role="free-zone-emblem" data-zone="${defaults.zone}"`);
+      for (const role of ['persian-code', 'persian-serial', 'latin-code', 'latin-serial']) {
+        expect(scene.letteringUsage?.some(usage => usage.role === role)).toBe(true);
+      }
+    }
+    expect(IRAN_CUSTOM_ZONES).toHaveLength(7);
+    expect(format('free-zone-2026-bushehr-government').generate(createRng('bushehr'))).toMatchObject({ code: '27', bg: '#c51b29', ink: '#ffffff' });
+    expect(format('free-zone-2026-airport').status).toBe('uncertain');
+  });
   it('keeps every original route and exposes every source-backed preset', () => {
     const original = ['private', 'accessible', 'taxi', 'public', 'agricultural', 'government', 'police', 'irgc', 'army', 'defence', 'staff', 'diplomatic', 'service'].map((id) => `national-${id}`);
     for (const id of [...original, 'protocol', 'motorcycle', 'free-zone-study', ...IRAN_CUSTOM_PRESETS.map((p) => p.id)]) expect(format(id), id).toBeDefined();
@@ -165,7 +217,7 @@ describe('Iran chronology in the ordinary timeline', () => {
     for (const id of ['old-government', 'protocol', 'motorcycle', 'temporary', 'temporary-old', 'diplomatic-old', 'service-old', 'historic-vehicle', 'free-zone-old-kish', 'national-accessible', 'national-taxi', 'national-agricultural', 'national-government']) {
       expect(format(id).period, id).toBeUndefined();
     }
-    expect(iran.gaps?.map((gap) => gap.id)).toEqual(['earliest-registration', 'free-zone-2017']);
-    expect(iran.gaps?.find((gap) => gap.id === 'free-zone-2017')?.note).toContain('generic placeholder');
+    expect(iran.gaps?.map((gap) => gap.id)).toEqual(['earliest-registration', 'free-zone-2017', 'incheh-borun']);
+    expect(iran.gaps?.find((gap) => gap.id === 'free-zone-2017')?.note).toContain('red government plate');
   });
 });

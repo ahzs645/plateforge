@@ -1,0 +1,164 @@
+{
+  "reviewed": "2026-12-29",
+  "sources": {
+    "publication": {
+      "title": "Dorar Al-Iraq · Arabic transcript of Instruction 2 · Gazette 4162, starting on p. 54",
+      "url": "https://wiki.dorar-aliraq.net/iraqilaws/law/21317.html",
+      "sha256": "dc4711fa85df26eed2be53663823dcd97416cf84835050cdad1c299eadd8fa62",
+      "supports": "Articles 2, 8, 9, 10, 12, 13 and 24. Effective at publication.",
+      "limits": "Some table cells are merged or absent. The Ministry host returned HTTP 503 for the attempted Gazette files. Treat as a transcription. Later amendments and present legal force have not been established.",
+      "date": "2010-08-30"
+    },
+    "index": {
+      "title": "Qanun IQ · title record, 8b58f25f0144d9fa7fd1886c9345df08",
+      "url": "https://laws.mohamyiq.com/summary/8b58f25f0144d9fa7fd1886c9345df08",
+      "sha256": "9f03812a364efc7132ed8b81b52a2a274cde4afdc9a5342e43f21062bbd49922",
+      "supports": "Identifies the instruction as No. 2 of 2009. Issue or publication date 30 August 2010.",
+      "limits": "Title page only. Year of the instrument and its publication year are distinct.",
+      "date": "2010-08-30"
+    },
+    "krgIntro": {
+      "title": "Gulan Media · Erbil traffic announcement",
+      "url": "https://www.gulanmedia.com/ar/story/280879/بالتنسيق-مع-بغداد-..-مرور-أربيل-تكشف-عن-الشكل-الجديد-للوحات-السيارات-الموحدة",
+      "sha256": "7cf605700cc5c604c1470304ebedb3c0a2fdc3f594c9b13181ab24ffebd0c5a9",
+      "supports": "Reports printing the first unified plate in Erbil under Instruction 2/2022.",
+      "limits": "A printing milestone in one governorate.",
+      "date": "2022-04-25"
+    },
+    "krgReplacement": {
+      "title": "Kurdistan24 · Erbil traffic directorate clarification",
+      "url": "https://www.kurdistan24.net/ar/story/867540",
+      "sha256": "dc14b5fe1ad4c4ba51555b9e4c93f4e11500a909d4aeb5102055d60b4f441741",
+      "supports": "Describes replacement at renewal or sale, at the owner’s request, or on damage or loss. Denies a blanket exchange deadline.",
+      "limits": "Erbil only, at the date of the statement. Older examples can remain in use beyond a new design’s appearance.",
+      "date": "2025-10-05"
+    },
+    "krgEV": {
+      "title": "Kurdistan24 · Erbil police spokesperson",
+      "url": "https://www.kurdistan24.net/ckb/story/930510",
+      "sha256": "a7bb44d87bfe0241866fe718aa348738badf6ff3e1469146d958c06de9c58f7d",
+      "supports": "Describes a lightning motif to distinguish electric vehicles. Compare KRG Instruction 2/2026.",
+      "limits": "The accompanying photograph shows the briefing. No geometry or start of issue inferred. The editor follows the narrower class wording in the instruction.",
+      "date": "2026-08-05"
+    },
+    "federalNotice": {
+      "title": "Almutalee · General Traffic Directorate statement 11/2025",
+      "url": "https://almutalee.com/news/توجيه-جديد-من-المرور-لتوحيد-لوحات-المركبات-كافة-وغرامة-للمخالفين",
+      "sha256": "cdbd03ba4deefc84e81e8bb8197652141ce28647f2c81254d2f13ace70720254",
+      "supports": "Reproduction of a dated notice and two plate drawings.",
+      "limits": "The deadline in the notice concerns the listed categories. It cannot date every Iraqi design.",
+      "date": "2025-10-23"
+    },
+    "noticeImage": {
+      "title": "Statement 11/2025 · two-row table",
+      "url": "https://almutalee.com/upload_list/source/Uploads/1000198380.jpg",
+      "sha256": "fc67d72bdb7d4e6518584d3eb20cbfdeb1569cb2dbe00342f60599d249ba9bec",
+      "supports": "First row black temporary inspection. Second row old printing. Deadline stated as 25 December 2025.",
+      "limits": "Examples are small illustrations. Only the tabled classes are identified here.",
+      "date": "2025-10-23",
+      "pixels": [
+        597,
+        835
+      ]
+    },
+    "display": {
+      "title": "Display photograph accompanying the report",
+      "url": "https://almutalee.com/upload_list/source/News/upload_1730985656_330027629-1.jpg",
+      "sha256": "7265bd6be19e0d7d0c1f59d8c1abb0912847627ef1ac7025966be23c94f6db46",
+      "supports": "Front row 11 N 24790. Partly hidden stacked example behind.",
+      "limits": "The report date does not date the display. Repeated images in reflective panels excluded.",
+      "pixels": [
+        938,
+        578
+      ]
+    },
+    "iranBook": {
+      "title": "Iran Daily · The First Number Plate, Iranica, issue 8243, p. 7",
+      "url": "https://newspaper.irandaily.ir/8243/7/27457",
+      "sha256": "5211861980e915de425fa2e6acf3db0883ae1b88aac6b96a381df898f8048db0",
+      "supports": "Review of a history published by the Cultural Museums Institute with the Traffic Police Applied Research Center. Reports 1926 drafting and 1929 rules.",
+      "limits": "Research lead only. No first registration date, vehicle-arrival chronology or plate drawing inferred from the review. The book itself was not inspected."
+    }
+  },
+  "analysis": {
+    "basis": "Transcribed federal rule, published in 2010. View numbers refer to the separate collector ledger. Timing of the earlier rollout and any later amendments is a separate question.",
+    "dimensions": {
+      "2": "320 × 160 mm, rounded rectangle. Motorcycle and temporary registration 200 × 120 mm.",
+      "8": "Vertical class strip at left. Large upper Arabic letter and 1–99999, smaller paired English line, lower legend twice the height of the English line. Province on the right for non-national classes.",
+      "9": "Two horizontal fields on the small format. Arabic upper serial and a motorcycle or temporary inspection footer.",
+      "10": "Three fields. 90 mm coloured centre, two equal sides. 115 mm each by subtraction. Organisation above vehicle sequence. English at left, Arabic at right.",
+      "12": "Traffic directorate designs using adapted computer type. No manufacturer or exact face is inferred.",
+      "13": "Hold the letter fixed and centre one through four figures.",
+      "24": "Takes effect upon publication."
+    },
+    "letterList": [
+      "أ",
+      "ب",
+      "ج",
+      "د",
+      "ر",
+      "س",
+      "ط",
+      "ف",
+      "ك",
+      "م",
+      "ن",
+      "هـ",
+      "و",
+      "ي"
+    ],
+    "letterLimits": "The Latin list is lost in the available text. Pairings are working transliterations. Compare actual A, B, H, F and S in IQ328–332, IQ341–342, IQ349 and IQ354. The diagram family keeps its wider secondary 17-letter selection. No Q, L or Z inferred for the 14-letter legal study.",
+    "widthEvidence": {
+      "one": "IQ331",
+      "two": "IQ332",
+      "three": "IQ328",
+      "four": [
+        "IQ329",
+        "IQ330",
+        "IQ349",
+        "IQ354",
+        "IQ356"
+      ],
+      "five": "IQ341"
+    },
+    "classLimits": "White, red, yellow, green, blue and orange are interpreted from the table, layout diagrams and photographs. Construction green and organisation and company blue are provisional because row spans are lost. All seals, manufacturing details and material effects omitted.",
+    "missionLimits": "No host-state lookup is inferred from the numbers. CD and UN are observed on IQ378 and IQ379. The text also describes administrative staff, consular, Red Cross, Arab and other organisations. Missing English abbreviations and collapsed colours prevent separate studies of those variants. KRG instructions have different geometry.",
+    "observations": [
+      {
+        "source": "noticeImage",
+        "place": "row 1",
+        "reading": "١٢٣",
+        "legend": "فحص مؤقت بغداد",
+        "role": "temporary inspection",
+        "colour": "light on black",
+        "related": "IQ383–387"
+      },
+      {
+        "source": "noticeImage",
+        "place": "row 2",
+        "reading": "١٢٣",
+        "legend": "العراق بغداد",
+        "role": "old printing sample",
+        "colour": "dark on pale",
+        "related": "private-2001"
+      },
+      {
+        "source": "display",
+        "place": "foreground",
+        "reading": "11 N 24790",
+        "role": "Baghdad · long",
+        "colour": "black on white",
+        "related": "federal-modern-private"
+      },
+      {
+        "source": "display",
+        "place": "back centre",
+        "reading": "11 A / 12345?",
+        "role": "Baghdad · compact",
+        "colour": "black on white",
+        "related": "federal-modern-private",
+        "limits": "Part of lower row blocked. Side reflections are not new objects."
+      }
+    ]
+  }
+}

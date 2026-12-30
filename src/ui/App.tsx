@@ -68,15 +68,20 @@ export function App() {
     const f = getFormat(r, nextFormat);
     setRegionId(r.id); setFormatId(f.id); setParts(nextParts ?? f.generate(createRng()));
   }, []);
-  const openEditor = useCallback((nextRegion: string, nextFormat: string) => {
-    select(nextRegion, nextFormat); setView('single'); window.scrollTo({ top: 0 });
+  const openEditor = useCallback((nextRegion: string, nextFormat: string, initial?: Parts) => {
+    const r = getRegion(nextRegion);
+    if (!r) return;
+    const f = getFormat(r, nextFormat);
+    if (location.hash.startsWith('#/library')) history.pushState(null, '', `#/${r.id}/${f.id}`);
+    select(nextRegion, nextFormat, initial && { ...f.generate(createRng()), ...initial });
+    setView('single'); window.scrollTo({ top: 0 });
   }, [select]);
   const regenerate = useCallback(() => {
     setParts((previous) => regenerateParts(format, previous, createRng()));
     setSpin((n) => n + 1);
   }, [format]);
   const step = useCallback((delta: 1 | -1) => {
-    const next = timeline && stepTimeline(timeline, format.id, delta);
+    const next = timeline && stepTimeline(timeline, format.id, delta, true);
     if (next) select(region.id, next.id);
   }, [timeline, format.id, region.id, select]);
   useEffect(() => {
@@ -159,8 +164,10 @@ export function App() {
     <header className="topbar">
       <a className="brand" href="#/" onClick={(e) => e.preventDefault()} aria-label="PlateForge"><Logo /><span>PlateForge</span></a>
       <button className="region-trigger" onClick={() => setPickerOpen(true)} aria-haspopup="dialog">
-        <span className="flag" aria-hidden="true">{region.flag}</span>
-        <span className="region-trigger-text"><span className="region-trigger-name">{region.name}</span><span className="region-trigger-group">{country === region.name ? region.group : country}</span></span>
+        {view === 'library' ? <span className="region-trigger-name">Choose a plate editor</span> : <>
+          <span className="flag" aria-hidden="true">{region.flag}</span>
+          <span className="region-trigger-text"><span className="region-trigger-name">{region.name}</span><span className="region-trigger-group">{country === region.name ? region.group : country}</span></span>
+        </>}
         <ChevronDown /><kbd className="hide-mobile">{isMac ? '⌘' : 'Ctrl'} K</kbd>
       </button>
       <div className="topbar-end">

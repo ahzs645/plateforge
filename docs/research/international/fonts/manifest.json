@@ -1,0 +1,50 @@
+{
+  "bn": {
+    "font": "noto-sans-bengali-bengali-700-normal.woff",
+    "source": "https://www.npmjs.com/package/@fontsource/noto-sans-bengali/v/5.3.1",
+    "license": "bengali-LICENSE.txt",
+    "sha256": "f9a16ae5d595001cbffb2bbef9a82113b8b3e096e0b206d08d7409cd339ad069"
+  },
+  "am": {
+    "font": "noto-sans-ethiopic-ethiopic-700-normal.woff",
+    "source": "https://www.npmjs.com/package/@fontsource/noto-sans-ethiopic/v/5.3.1",
+    "license": "ethiopic-LICENSE.txt",
+    "sha256": "4141c5eb45017c91d6eae5794049e40a8f7ca8b8e8c55ec6e41d29d204433ba0"
+  },
+  "he": {
+    "font": "noto-sans-hebrew-hebrew-700-normal.woff",
+    "source": "https://www.npmjs.com/package/@fontsource/noto-sans-hebrew/v/5.3.1",
+    "license": "hebrew-LICENSE.txt",
+    "sha256": "95d923b1beb08c835b1338d70b4fc9f53306476bfd3ec6718b79ace7c8f578e0"
+  },
+  "km": {
+    "font": "noto-sans-khmer-khmer-700-normal.woff",
+    "source": "https://www.npmjs.com/package/@fontsource/noto-sans-khmer/v/5.3.1",
+    "license": "khmer-LICENSE.txt",
+    "sha256": "9fdd16df3538cb0953b0b881228cb1cf98ba0b89b81d2c279d0e4ccd97c0683a"
+  },
+  "lo": {
+    "font": "noto-sans-lao-lao-700-normal.woff",
+    "source": "https://www.npmjs.com/package/@fontsource/noto-sans-lao/v/5.3.1",
+    "license": "lao-LICENSE.txt",
+    "sha256": "c7991cefc9c8fa20251a141c719c3b2204f0ad92433c04651dc41ce6d52a180c"
+  },
+  "my": {
+    "font": "noto-sans-myanmar-myanmar-700-normal.woff",
+    "source": "https://www.npmjs.com/package/@fontsource/noto-sans-myanmar/v/5.3.1",
+    "license": "myanmar-LICENSE.txt",
+    "sha256": "0ca4080aafda61b12456bb08f46f0c06d694bbfd27837ab1d5611c0d5cf9773e"
+  },
+  "th": {
+    "font": "noto-sans-thai-thai-700-normal.woff",
+    "source": "https://www.npmjs.com/package/@fontsource/noto-sans-thai/v/5.3.1",
+    "license": "thai-LICENSE.txt",
+    "sha256": "fb4f163023f0564a0bd869a24d07d9fa27f52c9f443e88c599b1c4fc49d8e7cd"
+  },
+  "dz": {
+    "font": "noto-serif-tibetan-tibetan-700-normal.woff",
+    "source": "https://www.npmjs.com/package/@fontsource/noto-serif-tibetan/v/5.3.1",
+    "license": "tibetan-LICENSE.txt",
+    "sha256": "2a90dc72a26dd04eed76351fe6fc4bc9a591da046f45bedf6745a3e3872bef1e"
+  }
+}

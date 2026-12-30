@@ -114,6 +114,44 @@ function place(markup: string, naturalWidth: number, naturalHeight: number, x: n
  * stay white and unpainted gaps stay transparent. Unknown IDs render no emblem.
  */
 export function renderIranZoneEmblem(zoneId: string, x: number, y: number, width: number, height: number, ink?: string): IranArtworkResult {
+  return drawZoneEmblem(zoneId, x, y, width, height, 'local', ink);
+}
+
+/** Simplified shapes for the later flag strip. Only the seven earlier masters
+ * are shared with local-generation layouts. */
+const LATER_MARKS = new Map<string, string>([
+  ['sistan', '<circle cx="50" cy="50" r="45" stroke="#182655" stroke-width="7" fill="#edc96f"/>' +
+    path('M7 56Q29 68 91 28Q57 82 7 56', '#ab6546') + path('M11 35L54 10L39 42L86 37L40 53Z', '#f3e3ac')],
+  ['qasr', '<circle cx="50" cy="50" r="47" fill="#eda13d"/>' +
+    path('M8 57Q46 32 92 57A45 45 0 0 1 8 57', '#df623e') +
+    '<path d="M50 97V45M48 51Q43 17 22 10M49 52Q33 26 2 30M51 52Q65 23 98 30M52 51Q57 16 77 8M49 51Q26 51 10 86M52 51Q74 51 90 86" fill="none" stroke="#203360" stroke-width="5"/>'],
+  ['airport', '<circle cx="50" cy="45" r="26" fill="#4d9fd2"/>' +
+    path('M3 58Q34 45 94 70Q57 60 3 58 M5 71Q42 48 98 55Q51 60 5 71', '#f1f3fe')],
+  ['baneh', '<path d="M14 83C-10 48 22 7 53 9C90 10 110 58 85 82" fill="none" stroke="#84c9e3" stroke-width="5"/>' +
+    path('M15 48C30 2 105 18 78 57Q57 77 30 75C61 61 69 33 33 41Z', '#55b8a9') +
+    path('M26 82Q73 53 87 47Q73 78 26 82', '#f2f5ff')],
+  ['bushehr', path('M83 15Q12 8 13 59Q22 111 84 78Q51 80 37 67C26 42 62 35 83 36Z', '#edc741', 'stroke="white" stroke-width="5"') +
+    path('M23 57Q69 38 88 63Q68 86 26 64Q60 71 77 60Q52 51 23 57', '#a0c5d6')],
+  ['mehran', path('M5 92H95V86H65V76Q84 68 71 36L64 6L55 42Q46 68 60 76V86H48Q21 59 44 24Q12 34 23 86H15V22H42V16H9V86H5Z M77 77Q63 65 78 19Q99 63 81 77V86H77Z', '#fafafa')],
+  ['ardabil', '<path d="M15 7V55C15 94 58 101 58 56V49 M85 92V45C85 6 42 -1 42 44V52" fill="none" stroke="#39b391" stroke-width="14" />'],
+]);
+
+export function unifiedZoneEmblem(zoneId: string, x: number, y: number, width: number, height: number): IranArtworkResult {
+  if ((!LATER_MARKS.has(zoneId) && zoneId !== 'mazandaran' && zoneId !== 'sarakhs') || !validBox(x, y, width, height)) {
+    return drawZoneEmblem(zoneId, x, y, width, height, 'unified');
+  }
+  const mark = LATER_MARKS.get(zoneId) ?? (zoneId === 'sarakhs'
+    ? '<path d="M50 3L97 50L50 97L3 50Z M27 26L73 74M27 74L73 26M3 50H97M50 3V97" fill="none" stroke="#f2f5ff" stroke-width="3.4"/>'
+    : '<circle cx="50" cy="50" r="48" fill="#ffffff" stroke="#9bbcc7" stroke-width="3"/>' +
+      path('M49 7C8 35 34 86 89 65C68 107 7 85 11 48C12 29 25 12 49 7', '#79ae67') +
+      path('M48 10C18 50 58 84 92 55C76 88 24 77 27 40C28 25 36 16 48 10 M41 39L48 45L55 39V53H50V47L48 49L45 47V53H41Z M58 39H68V43H62V45H67V49H62V53H58Z M70 39H82V43L76 49H82V53H70V49L76 43H70Z', '#54b9d6'));
+  return {
+    markup: `<g data-role="free-zone-emblem" data-zone="${zoneId}" data-artwork-provenance="source-guided-approximation">${place(mark, 100, 100, x, y, width, height)}</g>`,
+    warnings: ['The small emblem is a schematic interpretation of the published view.'],
+  };
+}
+
+function drawZoneEmblem(zoneId: string, x: number, y: number, width: number, height: number, series: 'local' | 'unified', ink?: string): IranArtworkResult {
   const id = zoneId.trim().toLowerCase();
   if (!Object.hasOwn(ZONES, id)) return { markup: '', warnings: ['No source-guided emblem is available for this free zone; no generic replacement was drawn.'] };
   if (!validBox(x, y, width, height)) return { markup: '', warnings: ['The free-zone emblem needs a finite, positive drawing box.'] };
@@ -122,8 +160,15 @@ export function renderIranZoneEmblem(zoneId: string, x: number, y: number, width
   const safeInk = ink === undefined ? undefined : /^(?:#[\da-f]{3}|#[\da-f]{6}|currentColor)$/i.test(ink) ? ink : undefined;
   if (ink !== undefined && safeInk === undefined) warnings.push('Invalid emblem ink was ignored; the reference-study palette was retained.');
   else if (safeInk !== undefined) warnings.push('Emblem ink is a user colour customization, not the reference palette.');
+  let mark = master.draw(safeInk);
+  if (series === 'unified') {
+    warnings.push('The 2017 band adapts a local emblem study to the low-resolution unveiling board. Small lettering and colours are approximate.');
+    if (id === 'qeshm') mark = '<circle cx="50" cy="50" r="49" fill="#ffffff"/>' + mark.replaceAll('#ff3d00', '#ffd12e').replaceAll('#001eca', '#284f99');
+    if (id === 'arvand') mark = '<rect width="100" height="92" fill="#ffffff"/>' + mark;
+    if (id === 'chabahar') mark = path('M47 3C10 30 2 68 16 82C37 101 68 82 64 49L40 50C28 52 26 68 37 70C44 71 49 65 44 59L53 58C57 81 20 82 25 59C29 45 44 35 48 24Z M6 93H64V98H6Z M7 102H63V107H7Z', '#ffffff');
+  }
   return {
-    markup: `<g data-role="free-zone-emblem" data-zone="${id}" data-artwork-provenance="source-guided-approximation"><title>${master.label} free-zone emblem, visual approximation</title>${place(master.draw(safeInk), master.width, master.height, x, y, width, height)}</g>`,
+    markup: `<g data-role="free-zone-emblem" data-zone="${id}" data-artwork-provenance="source-guided-approximation"><title>${master.label} free-zone emblem, visual approximation</title>${place(mark, master.width, master.height, x, y, width, height)}</g>`,
     warnings,
   };
 }

@@ -1,0 +1,432 @@
+[
+  {
+    "id": "sistan",
+    "zone": "sistan",
+    "name": "Sistan",
+    "native": "سیستان",
+    "strip": "SISTAN",
+    "vehicleClass": "private",
+    "serial": "11316",
+    "code": "71",
+    "date": "18 March 2026 · fitting report",
+    "kind": "installation",
+    "note": "Both rows on the fitted example read 11316 | 71. The small circular mark in the strip is approximate.",
+    "image": "https://khodrodaily.ir/wp-content/uploads/2026/03/Sistan-Import-Cars.webp",
+    "sources": [
+      {
+        "label": "Khodro Daily · 2026-03-18",
+        "url": "https://khodrodaily.ir/2026/03/18/40892/"
+      }
+    ],
+    "uncertain": false
+  },
+  {
+    "id": "qasr",
+    "zone": "qasr",
+    "name": "Qasr-e Shirin",
+    "native": "قصر شیرین",
+    "strip": "Q.SHIRIN",
+    "vehicleClass": "private",
+    "serial": "11123",
+    "code": "88",
+    "date": "11 June 2026 · opening report",
+    "kind": "display",
+    "note": "The report names 88. Photographs show the white 11123 plate by itself and during fitting.",
+    "image": "https://media.persiankhodro.com/d/2026/06/11/4/212774.jpg?ts=1781181585000",
+    "sources": [
+      {
+        "label": "Persian Khodro · 2026-06-11",
+        "url": "https://www.persiankhodro.com/news/150036/تردد-خودروهای-منطقه-آزاد-قصرشیرین-در-سراسر-کرمانشاه-آزاد-می-شود"
+      }
+    ],
+    "uncertain": false
+  },
+  {
+    "id": "qasr-public",
+    "zone": "qasr",
+    "name": "Qasr-e Shirin",
+    "native": "قصر شیرین",
+    "strip": "Q.SHIRIN",
+    "vehicleClass": "public",
+    "serial": "11122",
+    "code": "89",
+    "date": "6 December 2026 · issue report",
+    "kind": "illustration",
+    "note": "IMNA reports yellow plates for taxis and public transport. Its illustration shows 89. A fitted example is still needed.",
+    "image": "https://media.imna.ir/d/2026/12/06/4/2501781.jpg?ts=1796538193000",
+    "sources": [
+      {
+        "label": "IMNA · 2026-12-06",
+        "url": "https://www.imna.ir/news/1025434/صدور-پلاک-های-اختصاصی-زرد-و-قرمز-در-منطقه-آزاد-قصرشیرین"
+      }
+    ],
+    "uncertain": true
+  },
+  {
+    "id": "qasr-government",
+    "zone": "qasr",
+    "name": "Qasr-e Shirin",
+    "native": "قصر شیرین",
+    "strip": "Q.SHIRIN",
+    "vehicleClass": "government",
+    "serial": "11139",
+    "code": "91",
+    "date": "6 December 2026 · issue report",
+    "kind": "illustration",
+    "note": "IMNA reports red government plates. Its illustration shows 91. The jump from 89 is preserved. No code 90 is inferred.",
+    "image": "https://media.imna.ir/d/2026/12/06/4/2501781.jpg?ts=1796538193000",
+    "sources": [
+      {
+        "label": "IMNA · 2026-12-06",
+        "url": "https://www.imna.ir/news/1025434/صدور-پلاک-های-اختصاصی-زرد-و-قرمز-در-منطقه-آزاد-قصرشیرین"
+      }
+    ],
+    "uncertain": true
+  },
+  {
+    "id": "airport",
+    "zone": "airport",
+    "name": "Imam Khomeini Airport City",
+    "native": "شهر فرودگاهی امام خمینی",
+    "strip": "IKAC.F.Z",
+    "vehicleClass": "display",
+    "serial": "11122",
+    "code": "10",
+    "date": "15 June 2026 · unveiling",
+    "kind": "display",
+    "note": "The backlit launch display has 10 in both rows. The airport confirms the unveiling. The Tehran governor later limited the permit to public fleets. The editor uses a neutral ground for the illuminated display and makes no private assignment.",
+    "image": "https://newsmedia.tasnimmedia.com/Tasnim/Uploaded/Image/1405/03/25/140503251630433037100944.jpg",
+    "sources": [
+      {
+        "label": "Tasnim · 2026-06-15",
+        "url": "http://www.tasnimnews.ir/fa/news/1405/03/25/3618042/رونمایی-از-پلاک-اختصاصی-پایتخت-آغاز-شماره-گذاری-خودرو-در-شهر-فرودگاهی"
+      },
+      {
+        "label": "Imam Khomeini Airport City · 2026-06-16",
+        "url": "https://www.ikac.ir/en-US/Ikac-ict/5280/news/view/14595/86002/Staging/رونمایی-از-پلاك-خودروهای-منطقه-آزاد-شهر-فرودگاهی-امام-خمینی(ره)"
+      },
+      {
+        "label": "IRIB via Bartarinha · 2026-06-17",
+        "url": "https://www.bartarinha.ir/بخش-اخبار-روز-20/1599077-تکلیف-پلاک-منطقه-آزاد-فرودگاهی-مشخص-شد"
+      }
+    ],
+    "uncertain": true
+  },
+  {
+    "id": "airport-public",
+    "zone": "airport",
+    "name": "Imam Khomeini Airport City",
+    "native": "شهر فرودگاهی امام خمینی",
+    "strip": "IKAC.F.Z",
+    "vehicleClass": "public",
+    "serial": "11123",
+    "code": "20",
+    "date": "16 June 2026 · press photograph",
+    "kind": "display",
+    "note": "Yellow sample beside a bus. The orb and horizontal lines resemble the airport display. The hand hides most of the zone name. Attribution to this zone and use is provisional.",
+    "image": "https://api2.zoomit.ir/media/172929346-6a312db4ba65f255ec2e1f71?w=1920&q=75",
+    "sources": [
+      {
+        "label": "Amin Jalali, IRNA Images via Zoomit · 2026-06-16",
+        "url": "https://www.zoomit.ir/iran-news/461432-imam-khomeini-airport-free-zone-plate/"
+      },
+      {
+        "label": "Tasnim · 2026-06-15",
+        "url": "http://www.tasnimnews.ir/fa/news/1405/03/25/3618042/رونمایی-از-پلاک-اختصاصی-پایتخت-آغاز-شماره-گذاری-خودرو-در-شهر-فرودگاهی"
+      },
+      {
+        "label": "Imam Khomeini Airport City · 2026-06-16",
+        "url": "https://www.ikac.ir/en-US/Ikac-ict/5280/news/view/14595/86002/Staging/رونمایی-از-پلاك-خودروهای-منطقه-آزاد-شهر-فرودگاهی-امام-خمینی(ره)"
+      },
+      {
+        "label": "IRIB via Bartarinha · 2026-06-17",
+        "url": "https://www.bartarinha.ir/بخش-اخبار-روز-20/1599077-تکلیف-پلاک-منطقه-آزاد-فرودگاهی-مشخص-شد"
+      }
+    ],
+    "uncertain": true
+  },
+  {
+    "id": "baneh",
+    "zone": "baneh",
+    "name": "Baneh and Marivan",
+    "native": "بانه و مریوان",
+    "strip": "BAM.F.Z",
+    "vehicleClass": "private",
+    "serial": "11134",
+    "code": "51",
+    "date": "30 June 2026 · gallery",
+    "kind": "installation",
+    "note": "White field with code 51. A separate diagram at the signing shows 11122. The small zone abbreviation is approximated as BAM.F.Z.",
+    "image": "https://media.imna.ir/d/2026/06/30/3/2423716.jpg?ts=1782799549000",
+    "sources": [
+      {
+        "label": "J. Dasar, IMNA · 2026-06-30",
+        "url": "https://www.imna.ir/photo/984142/شماره-گذاری-اولین-خودروهای-منطقه-آزاد-تجاری-بانه-و-مریوان"
+      }
+    ],
+    "uncertain": false
+  },
+  {
+    "id": "baneh-public",
+    "zone": "baneh",
+    "name": "Baneh and Marivan",
+    "native": "بانه و مریوان",
+    "strip": "BAM.F.Z",
+    "vehicleClass": "public",
+    "serial": "11125",
+    "code": "52",
+    "date": "30 June 2026 · gallery",
+    "kind": "installation",
+    "note": "Orange-yellow plate with code 52 on the demonstration vehicle. Public use is inferred from the colour.",
+    "image": "https://media.imna.ir/d/2026/06/30/3/2423717.jpg?ts=1782799559000",
+    "sources": [
+      {
+        "label": "J. Dasar, IMNA · 2026-06-30",
+        "url": "https://www.imna.ir/photo/984142/شماره-گذاری-اولین-خودروهای-منطقه-آزاد-تجاری-بانه-و-مریوان"
+      }
+    ],
+    "uncertain": false
+  },
+  {
+    "id": "baneh-government",
+    "zone": "baneh",
+    "name": "Baneh and Marivan",
+    "native": "بانه و مریوان",
+    "strip": "BAM.F.Z",
+    "vehicleClass": "government",
+    "serial": "11126",
+    "code": "53",
+    "date": "30 June 2026 · gallery",
+    "kind": "display",
+    "note": "White characters on red in the foreground of the stack. Government use is inferred from the colour.",
+    "image": "https://media.imna.ir/d/2026/06/30/4/2423699.jpg?ts=1782799391000",
+    "sources": [
+      {
+        "label": "J. Dasar, IMNA · 2026-06-30",
+        "url": "https://www.imna.ir/photo/984142/شماره-گذاری-اولین-خودروهای-منطقه-آزاد-تجاری-بانه-و-مریوان"
+      }
+    ],
+    "uncertain": false
+  },
+  {
+    "id": "mehran",
+    "zone": "mehran",
+    "name": "Mehran",
+    "native": "مهران",
+    "strip": "MEHRAN",
+    "vehicleClass": "private",
+    "serial": "11122",
+    "code": "17",
+    "date": "26 November 2026 · unveiling report",
+    "kind": "display",
+    "note": "The white display and separate board both show 17. A July diagram predates the photographed unveiling.",
+    "image": "https://shahraranews.ir/media/68fcfc57ZTp3ZWJwfGY6MzY5NDEwNy5qcGd8ZnVpOjMxNDE0Mzh8bDpmYXx2OjE.webp",
+    "sources": [
+      {
+        "label": "Shahrara News · 2026-11-26",
+        "url": "https://shahraranews.ir/fa/news/462613/پلاک-گذاری-خودرو-های-منطقه-آزاد-مهران-آغاز-شد"
+      },
+      {
+        "label": "Mashin3 · 2026-07-19",
+        "url": "https://www.mashin3.com/fa/news-view/39075/رونمایی-پلاک-منطقه-آزاد-مهران.html"
+      }
+    ],
+    "uncertain": false
+  },
+  {
+    "id": "mehran-public",
+    "zone": "mehran",
+    "name": "Mehran",
+    "native": "مهران",
+    "strip": "MEHRAN",
+    "vehicleClass": "public",
+    "serial": "11122",
+    "code": "18",
+    "date": "19 July 2026 · diagram",
+    "kind": "illustration",
+    "note": "The announcement graphic shows a yellow 18. A yellow panel is visible in November but the code is hidden.",
+    "image": "https://file.mashin3.com/Uploads/news/1405/4/160.jpg",
+    "sources": [
+      {
+        "label": "Mashin3 · 2026-07-19",
+        "url": "https://www.mashin3.com/fa/news-view/39075/رونمایی-پلاک-منطقه-آزاد-مهران.html"
+      },
+      {
+        "label": "Shahrara News · 2026-11-26",
+        "url": "https://shahraranews.ir/fa/news/462613/پلاک-گذاری-خودرو-های-منطقه-آزاد-مهران-آغاز-شد"
+      }
+    ],
+    "uncertain": true
+  },
+  {
+    "id": "mehran-government",
+    "zone": "mehran",
+    "name": "Mehran",
+    "native": "مهران",
+    "strip": "MEHRAN",
+    "vehicleClass": "government",
+    "serial": "11122",
+    "code": "19",
+    "date": "19 July 2026 · diagram",
+    "kind": "illustration",
+    "note": "The red 19 comes from the announcement graphic. Its classification follows the colour convention. No fitted plate in this source.",
+    "image": "https://file.mashin3.com/Uploads/news/1405/4/160.jpg",
+    "sources": [
+      {
+        "label": "Mashin3 · 2026-07-19",
+        "url": "https://www.mashin3.com/fa/news-view/39075/رونمایی-پلاک-منطقه-آزاد-مهران.html"
+      }
+    ],
+    "uncertain": true
+  },
+  {
+    "id": "bushehr",
+    "zone": "bushehr",
+    "name": "Bushehr",
+    "native": "بوشهر",
+    "strip": "BUSHEHR",
+    "vehicleClass": "private",
+    "serial": "11122",
+    "code": "25",
+    "date": "14 October 2026 · launch report",
+    "kind": "installation",
+    "note": "White plate on the car at left. The display board also shows 11123 | 25.",
+    "image": "https://file.mashin3.com/uploads/news/1405/7/192.jpg",
+    "sources": [
+      {
+        "label": "Mashin3 montage with IRNA material · 2026-10-14",
+        "url": "https://www.mashin3.com/news/رونمایی-پلاک-منطقه-آزاد-بوشهر"
+      },
+      {
+        "label": "Persian Khodro · 2026-10-14",
+        "url": "https://www.persiankhodro.com/news/151122/پلاک-منطقه-آزاد-بوشهر-بالاخره-رونمایی-شد-چه-خودروهایی-وارد-بوشهر"
+      }
+    ],
+    "uncertain": false
+  },
+  {
+    "id": "bushehr-public",
+    "zone": "bushehr",
+    "name": "Bushehr",
+    "native": "بوشهر",
+    "strip": "BUSHEHR",
+    "vehicleClass": "public",
+    "serial": "11122",
+    "code": "26",
+    "date": "14 October 2026 · launch report",
+    "kind": "installation",
+    "note": "The yellow plate sits on a minibus. The report distinguishes public from private and government classes.",
+    "image": "https://file.mashin3.com/uploads/news/1405/7/192.jpg",
+    "sources": [
+      {
+        "label": "Mashin3 montage with IRNA material · 2026-10-14",
+        "url": "https://www.mashin3.com/news/رونمایی-پلاک-منطقه-آزاد-بوشهر"
+      },
+      {
+        "label": "Persian Khodro · 2026-10-14",
+        "url": "https://www.persiankhodro.com/news/151122/پلاک-منطقه-آزاد-بوشهر-بالاخره-رونمایی-شد-چه-خودروهایی-وارد-بوشهر"
+      }
+    ],
+    "uncertain": false
+  },
+  {
+    "id": "bushehr-government",
+    "zone": "bushehr",
+    "name": "Bushehr",
+    "native": "بوشهر",
+    "strip": "BUSHEHR",
+    "vehicleClass": "government",
+    "serial": "11122",
+    "code": "27",
+    "date": "14 October 2026 · launch report",
+    "kind": "installation",
+    "note": "White characters on red, seen on the ambulance. The legend and the internal rules are white.",
+    "image": "https://file.mashin3.com/uploads/news/1405/7/192.jpg",
+    "sources": [
+      {
+        "label": "Mashin3 montage with IRNA material · 2026-10-14",
+        "url": "https://www.mashin3.com/news/رونمایی-پلاک-منطقه-آزاد-بوشهر"
+      },
+      {
+        "label": "Persian Khodro · 2026-10-14",
+        "url": "https://www.persiankhodro.com/news/151122/پلاک-منطقه-آزاد-بوشهر-بالاخره-رونمایی-شد-چه-خودروهایی-وارد-بوشهر"
+      }
+    ],
+    "uncertain": false
+  },
+  {
+    "id": "ardabil",
+    "zone": "ardabil",
+    "name": "Ardabil and Bileh Savar",
+    "native": "اردبیل و بیله سوار",
+    "strip": "ARDABIL",
+    "vehicleClass": "private",
+    "serial": "11122",
+    "code": "92",
+    "date": "October 2026 · official notice revision",
+    "kind": "illustration",
+    "note": "White 92 at the bottom of the authority poster. The diagram and local class report agree. The event day in the latter conflicts with the named weekday.",
+    "image": "https://ard-ftz.ir/wp-content/uploads/2026/10/3687359051663220483_356117839561358-9.jpg",
+    "sources": [
+      {
+        "label": "Ardabil–Bileh Savar Free Zone Authority · 2026-10-17 (page revision)",
+        "url": "https://ard-ftz.ir/فراخوان-خودرو/"
+      },
+      {
+        "label": "Faryad-e Aras · 1404 SH (event year in text)",
+        "url": "https://faryadearas.ir/اولین-پلاک-خودروهای-وارداتی-منطقه-آزا/"
+      }
+    ],
+    "uncertain": true
+  },
+  {
+    "id": "ardabil-public",
+    "zone": "ardabil",
+    "name": "Ardabil and Bileh Savar",
+    "native": "اردبیل و بیله سوار",
+    "strip": "ARDABIL",
+    "vehicleClass": "public",
+    "serial": "11122",
+    "code": "93",
+    "date": "October 2026 · official notice revision",
+    "kind": "illustration",
+    "note": "The authority poster shows yellow. The local report describes orange. Both associate 93 with the middle design.",
+    "image": "https://ard-ftz.ir/wp-content/uploads/2026/10/3687359051663220483_356117839561358-9.jpg",
+    "sources": [
+      {
+        "label": "Ardabil–Bileh Savar Free Zone Authority · 2026-10-17 (page revision)",
+        "url": "https://ard-ftz.ir/فراخوان-خودرو/"
+      },
+      {
+        "label": "Faryad-e Aras · 1404 SH (event year in text)",
+        "url": "https://faryadearas.ir/اولین-پلاک-خودروهای-وارداتی-منطقه-آزا/"
+      }
+    ],
+    "uncertain": true
+  },
+  {
+    "id": "ardabil-government",
+    "zone": "ardabil",
+    "name": "Ardabil and Bileh Savar",
+    "native": "اردبیل و بیله سوار",
+    "strip": "ARDABIL",
+    "vehicleClass": "government",
+    "serial": "11122",
+    "code": "94",
+    "date": "October 2026 · official notice revision",
+    "kind": "illustration",
+    "note": "White lettering on red in the top diagram. The authority uses 94 and local reporting identifies the class as government.",
+    "image": "https://ard-ftz.ir/wp-content/uploads/2026/10/3687359051663220483_356117839561358-9.jpg",
+    "sources": [
+      {
+        "label": "Ardabil–Bileh Savar Free Zone Authority · 2026-10-17 (page revision)",
+        "url": "https://ard-ftz.ir/فراخوان-خودرو/"
+      },
+      {
+        "label": "Faryad-e Aras · 1404 SH (event year in text)",
+        "url": "https://faryadearas.ir/اولین-پلاک-خودروهای-وارداتی-منطقه-آزا/"
+      }
+    ],
+    "uncertain": true
+  }
+]

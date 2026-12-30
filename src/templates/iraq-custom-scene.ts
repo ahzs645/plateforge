@@ -17,7 +17,12 @@ export function applyIraqClass(state: IraqCustomState, classId: string): IraqCus
   const c = IRAQ_CUSTOM_CLASSES.find(x=>x.id===classId); if(!c)return {...state};
   const stripClass = p.kind==='modern' || p.kind==='modern-temporary' || p.kind==='bilingual' || p.kind==='international';
   if(p.kind==='inspection-temporary')return {...state,vehicleClass:classId,bg:'#f8f8f3',ink:'#171717',strip:'#f8f8f3'};
-  return {...state,vehicleClass:classId,governorate:classId!=='temporary'&&['modern','modern-temporary'].includes(p.kind)?state.governorate.split('-')[0]:state.governorate,year:classId==='temporary'&&['divided','police','legacy-temporary'].includes(p.kind)?state.year||'2021':state.year,bg:stripClass?'#f8f8f3':c.colour,ink:classId==='temporary'?'#cc2233':stripClass?'#171717':c.ink,strip:classId==='temporary'?'#f8f8f3':c.colour};
+  let governorate = state.governorate;
+  if (['modern', 'modern-temporary'].includes(p.kind)) {
+    if (classId !== 'temporary') governorate = governorate.split('-')[0];
+    else if (p.kr && !governorate.includes('-')) governorate += '-22';
+  }
+  return {...state,vehicleClass:classId,governorate,year:classId==='temporary'&&['divided','police','legacy-temporary'].includes(p.kind)?state.year||'2021':state.year,bg:stripClass?'#f8f8f3':c.colour,ink:classId==='temporary'?'#cc2233':stripClass?'#171717':c.ink,strip:classId==='temporary'?'#f8f8f3':c.colour};
 }
 function kindFor(base: IraqCustomKind, vehicleClass: string): IraqCustomKind {
   if(['modern','modern-temporary'].includes(base))return vehicleClass==='temporary'?'modern-temporary':'modern';
@@ -41,8 +46,12 @@ export function renderIraqCustom(input: IraqCustomState): IraqCustomResult {
   const s={...p.defaults,...input},kind=kindFor(p.kind,s.vehicleClass),{width:w,height:h}=iraqCustomSize(s);
   const serial=ascii(String(s.serial??'')).trim(),gov=ascii(String(s.governorate??'')).trim(),year=ascii(String(s.year??'')).trim(),letter=String(s.letter??'').trim().toUpperCase();
   if(!/^\d{1,8}$/.test(serial))errors.push('Serial must contain 1–8 digits (Western, Arabic-Indic or Persian input).');
-  if((kind==='modern'||kind==='modern-temporary')&&!/^\d{2}(?:-\d{2})?$/.test(gov))errors.push('Governorate must be two digits, or a two-code range for a temporary plate.');
-  if(kind==='modern'&&gov.includes('-'))errors.push('A governorate range belongs to the temporary layout.');
+  if (['bilingual', 'short-bilingual', 'inspection-temporary'].includes(kind) && !/^[1-9]\d{0,4}$/.test(serial)) {
+    warnings.push('Freeform number outside the 1–99999 sequence in articles 8 and 9 of the federal instructions published in 2010.');
+  }
+  if (kind === 'modern-temporary' && p.kr) {
+    if (!/^2[1-4]-2[2-5]$/.test(gov)) errors.push('Use a KRG governorate (21–24) and the issue year (22–25) in GG-YY order. For 2026 use the amended layout.');
+  } else if ((kind === 'modern' || kind === 'modern-temporary') && !/^\d{2}$/.test(gov)) errors.push('Governorate must be two digits.');
   if((['modern','bilingual','short-bilingual','inspection-temporary','icts'].includes(kind))&&!/^[A-Z]$/.test(letter))errors.push('Use one Latin series letter.');
   if(['bilingual','short-bilingual','inspection-temporary','icts'].includes(kind)&&!IRAQ_LETTERS.some(x=>x.latin===letter))errors.push('Select one of the documented bilingual letter pairs.');
   if(kind==='international'&&!/^[A-Z]{2,4}$/.test(letter))errors.push('International suffix must contain 2–4 Latin letters.');
@@ -126,12 +135,25 @@ export function renderIraqCustom(input: IraqCustomState): IraqCustomResult {
     else{run(safeSerial,sw+12,h*.43,w-sw-24,h*.32,profile,'serial');run(suffix,sw+12,h*.88,w-sw-24,h*.30,profile,'suffix');}
     warnings.push('International city suffix is editable Latin lettering. The compact arrangement is a labelled editor adaptation, not an independently observed compact issue.');
   } else if(kind==='short-bilingual'||kind==='inspection-temporary'){
-    const split=h*.57,ar=IRAQ_LETTERS.find(x=>x.latin===safeLetter)?.arabic??'';parts.push(rule(5,split,w-5,split));run(ar+safeSerial,18,split-14,w-36,h*.36,profile,'serial');
+    const split=h*.57,ar=IRAQ_LETTERS.find(x=>x.latin===safeLetter)?.arabic??'';parts.push(rule(5,split,w-5,split));
+    run(ar,15,split-14,w*.15,h*.36,profile,'serial');
+    run(safeSerial,w*.2,split-14,w*.75,h*.36,profile,'serial');
     if(kind==='inspection-temporary')word(s.vehicleClass==='temporary'?'inspection-temporary':s.vehicleClass,18,h*.91,w-36,h*.24,'inspection-class');
     else{word(s.vehicleClass,12,h*.91,w*.44,h*.23,'motorcycle-class');word(s.province,w*.52,h*.91,w*.43,h*.23,'province');}
   } else if(kind==='bilingual'||kind==='icts'){
     const sw=38,footer=h*.72;parts.push(rect(5,5,sw-5,h-10,colours.strip));parts.push(rule(sw,5,sw,h-5));parts.push(rule(sw,footer,w-5,footer));stripWord(kind==='icts'?'ICTS':'IRAQ',8,12,sw-12,h-24,true);
-    const ar=IRAQ_LETTERS.find(x=>x.latin===safeLetter)?.arabic??'';run(ar+safeSerial,sw+12,h*.44,w-sw-24,h*.30,profile,'serial');run(safeLetter+safeSerial,sw+14,h*.65,w-sw-28,h*.13,'modern-eng','latin-pair');
+    const ar=IRAQ_LETTERS.find(x=>x.latin===safeLetter)?.arabic??'';
+    if (kind === 'bilingual') {
+      // Article 13. A shorter number is centred in its own field. Its letter stays in place.
+      const left = sw + 10, space = w - sw - 20, initial = space * .16, start = left + space * .2;
+      run(ar, left, h*.44, initial, h*.30, profile, 'serial');
+      run(safeSerial, start, h*.44, space*.8, h*.30, profile, 'serial');
+      run(safeLetter, left, h*.65, initial, h*.13, 'modern-eng', 'latin-pair');
+      run(safeSerial, start, h*.65, space*.8, h*.13, 'modern-eng', 'latin-pair');
+    } else {
+      run(ar+safeSerial,sw+12,h*.44,w-sw-24,h*.30,profile,'serial');
+      run(safeLetter+safeSerial,sw+14,h*.65,w-sw-28,h*.13,'modern-eng','latin-pair');
+    }
     const national=['government','customs'].includes(s.vehicleClass);if(kind==='icts')word(s.vehicleClass==='icts'?'counter-terrorism':s.vehicleClass,sw+10,h*.92,w-sw-20,h*.18,'icts-legend');else if(national)word(s.vehicleClass,sw+14,h*.91,w-sw-28,h*.18,'class');else{word(s.vehicleClass,sw+10,h*.92,(w-sw)*.45,h*.18,'class');word(s.province,sw+(w-sw)*.52,h*.92,(w-sw)*.43,h*.18,'province');}
   } else if(kind==='side'){
     const split=w*.39;word('iraq',10,h*.30,split-18,h*.20,'country');word(s.province,10,h*.89,split-18,h*.22,'province');run(safeSerial,split+10,h*.81,w-split-24,h*.63,profile,'serial');
